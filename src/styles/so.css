@@ -1,0 +1,79 @@
+/* Solana fiyat alarmı sayfası (22. gün): A "Hap şeridi". Şerit sayfanın kareli zemininde mürekkep çizgisiyle, tek vurgu turuncu. Önek: so- */
+.so-bleed { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden; }
+.so-st { height: 520px; }
+.so-st .zb { position: absolute; z-index: 4; }
+.so-bl { position: absolute; left: 50%; top: 70px; transform: translateX(-50%) rotate(-4deg); width: min(620px, 86vw); display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 22px; border: 2.5px solid var(--tx); border-radius: 26px; background: var(--bg); z-index: 2; }
+.so-pl { height: 74px; border: 2.5px solid var(--tx); border-radius: 40px; background: color-mix(in srgb, var(--pri) 18%, var(--bg)); display: grid; place-items: center; color: var(--tx); transition: transform .45s cubic-bezier(.2, 1.4, .4, 1), opacity .4s, background .3s; }
+.so-pl i { font: 800 20px var(--mono); font-style: normal; white-space: nowrap; }
+.so-pl.out { transform: translateY(-30px) scale(.85); opacity: .35; }
+.so-pl.cur { background: var(--pri); color: #231703; opacity: 1; transform: translateY(-14px) scale(1.05); }
+.so-card { position: absolute; left: 50%; top: 310px; transform: translateX(-50%) translateY(10px); width: min(540px, 86vw); opacity: 0; transition: .5s cubic-bezier(.2, 1.3, .4, 1); text-align: center; z-index: 6; }
+.so-card.on { opacity: 1; transform: translateX(-50%); }
+.so-k { font: 800 13px var(--mono); color: var(--pri); }
+.so-card h3 { font-size: 22px; margin: 4px 0; }
+.so-card p { color: var(--mut); margin: 0; }
+.so-ze { --zs: 130px; left: calc(50% - min(310px, 43vw) - 110px); top: 50px; }
+.so-za { --zs: 120px; left: calc(50% + min(310px, 43vw) - 10px); top: 290px; transform: scaleX(-1); }
+.so-zo { --zs: 120px; left: calc(50% - min(310px, 43vw) - 90px); top: 340px; }
+.so-say { position: absolute; z-index: 7; left: calc(50% + min(310px, 43vw) - 20px); top: 80px; max-width: 210px; margin: 0; background: var(--sf); color: var(--tx); border: 1.5px solid var(--tx); border-radius: 16px; padding: 7px 11px; font-size: 13.5px; line-height: 1.35; opacity: 0; transform: translateY(6px) scale(.96); transition: .35s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.so-say.on { opacity: 1; transform: none; }
+.so-pop { position: absolute; left: 50%; top: 4px; z-index: 9; opacity: 0; transform: translate(-50%, -12px); transition: .4s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.so-pop.on { opacity: 1; transform: translate(-50%, 0); }
+.so-ps { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; width: min(330px, 86vw); background: color-mix(in srgb, var(--sf) 94%, transparent); border: 1px solid var(--bd); border-radius: 18px; padding: 10px 12px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .4); text-align: start; font-size: 13.5px; line-height: 1.35; }
+.so-ps img { width: 34px; height: 34px; border-radius: 9px; }
+.so-ps-h { display: flex; justify-content: space-between; gap: 8px; color: var(--mut); font-size: 12px; }
+.so-ps-t { display: block; font-weight: 700; color: var(--tx); }
+.so-ps-b { display: block; font: 600 12px var(--mono); color: var(--mut); white-space: pre-wrap; text-align: left; }
+.so-kn { display: grid; justify-items: center; gap: 6px; padding: 8px 16px 0; position: relative; z-index: 5; }
+.so-r { display: flex; justify-content: center; }
+.so-ig { display: inline-flex; align-items: center; gap: 2px; border: 1.5px solid var(--tx); border-radius: 999px; padding: 3px; background: var(--bg); }
+.so-ig button { min-width: 38px; height: 38px; padding: 0 10px; border-radius: 999px; border: 0; background: transparent; color: var(--tx); display: grid; place-items: center; cursor: pointer; font: 800 13px var(--mono); white-space: nowrap; }
+.so-ig button[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+.so-ig button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.so-cap { margin: 0; font: 600 12.5px var(--mono); color: var(--mut); text-align: center; text-wrap: balance; }
+.so-head { max-width: 860px; margin: 30px auto 0; text-align: center; }
+.so-head h1 { font-size: clamp(32px, 4.2vw, 54px); text-wrap: balance; }
+:lang(ja) .so-head h1, :lang(zh) .so-head h1 { word-break: auto-phrase; }
+.so-kick { font: 600 12px/1.6 var(--mono); color: var(--cat3); margin: 0 0 14px; }
+.so-intro { color: var(--mut); font-size: 18px; margin: 16px auto 0; max-width: 720px; }
+/* hap bilgiler */
+.so-hp { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 34px; }
+.so-hp li { display: flex; gap: 12px; }
+.so-hp svg { width: 30px; height: 30px; flex: none; fill: none; stroke: var(--tx); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.so-hp b { display: block; font-size: 16.5px; margin: 2px 0 4px; }
+.so-hp p { color: var(--mut); margin: 0; font-size: 14.5px; }
+.so-src { color: var(--mut); font-size: 13px; margin-top: 22px; }
+/* kurulum */
+.so-ph { position: relative; width: 100%; border-radius: 30px; border: 7px solid var(--frame); overflow: hidden; background: var(--sf); box-shadow: var(--shadow); }
+.so-ph img { display: block; width: 100%; height: auto; }
+.so-c ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.so-c li { position: relative; }
+.so-n { font: 800 13px var(--mono); color: var(--pri); }
+.so-c h3 { margin: 6px 0; font-size: 19px; }
+.so-c p { color: var(--mut); margin: 0 0 18px; }
+.so-rise { position: relative; width: 240px; transition: opacity .9s, transform .9s cubic-bezier(.2, 1.1, .3, 1); }
+.so-js .so-rise:not(.in) { opacity: 0; transform: translateY(40px); }
+.so-rise .zb { position: absolute; --zs: 96px; inset-inline-end: -46px; bottom: -14px; }
+.so-pw { width: min(300px, 100%); display: grid; gap: 14px; padding: 10px 0 70px; }
+.so-pw .so-ps { width: 100%; }
+.so-lvl { font: 800 15px var(--mono); border: 2px solid var(--tx); border-radius: 10px; padding: 6px 12px; justify-self: start; background: var(--bg); }
+@media (max-width: 760px) {
+  .so-st { height: 600px; }
+  .so-bl { top: 130px; gap: 10px; padding: 14px; }
+  .so-pl { height: 58px; } .so-pl i { font-size: 15px; }
+  .so-card { top: 330px; }
+  .so-ze { --zs: 96px; left: 6px; top: 10px; }
+  .so-za { --zs: 96px; left: auto; right: 4px; top: 490px; }
+  .so-zo { --zs: 96px; left: 4px; top: 490px; }
+  .so-say { left: auto; right: 10px; top: 20px; max-width: calc(100vw - 130px); }
+  .so-pop { top: 60px; }
+  .so-pw .zb { inset-inline-end: -6px; }
+  .so-hp { grid-template-columns: 1fr; }
+  .so-c ol { grid-template-columns: 1fr; gap: 44px; }
+  .so-rise { margin-inline: auto; width: min(240px, 100%); }
+  .so-pw { width: min(300px, 100%); }
+  .so-head { margin-top: 22px; }
+  .so-intro { font-size: 16.5px; }
+}
+@media (max-width: 420px) { .so-kn { padding-inline: 0; } .so-ig button { height: 34px; min-width: 30px; padding: 0 7px; font-size: 11.5px; } .so-cap { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .so-st *, .so-rise { transition: none !important; animation: none !important; } }

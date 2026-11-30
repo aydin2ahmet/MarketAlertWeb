@@ -1,0 +1,74 @@
+---
+/**
+ * İlk ekran, tasarım A "Hap şeridi" (2026-11-30, Ahmet). Kareli zeminde mürekkeple çizilmiş bir ilaç şeridi: altı kabarcığın her birinde
+ * bir Solana bilgisi (kuruluş, ana ağ, Proof of History, ücret, Firedancer, MarketAlert'teki dört piyasa). Zilbe haplara sırayla basar,
+ * hap kabarır ve altında kısa bilgiye dönüşür; Zilba okur. Son hapta Zilbo zili çalar, sunucunun SOL push'u düşer.
+ * Ayarlar tek satır: hap 1–6 ya da hepsi. JS yoksa ya da hareket azaltma açıksa son hap açık durur.
+ */
+import Zb from '../eth/Zb.astro';
+import SoPush from './SoPush.astro';
+import { soPush } from '../../lib/so-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/so.css';
+interface Props { code: string; hreflang: string; so: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, so, h1, introHtml, setupTitle } = Astro.props;
+const push = soPush(code, dateLocale(hreflang));
+const F: string[][] = so.facts, last = F.length - 1;
+const cfg = { F, all: so.capAll, one: so.capOne, done: so.say.done };
+---
+<section class="so-h" data-so-h data-cfg={JSON.stringify(cfg)}>
+  <div class="so-bleed so-st" role="img" aria-label={so.alt}>
+    <div class="so-bl" aria-hidden="true">{F.map((f, i) => <span class={`so-pl${i === last ? ' cur out' : ' out'}`}><i>{f[0]}</i></span>)}</div>
+    <div class="so-card on" aria-hidden="true"><b class="so-k">{F[last][0]}</b><h3>{F[last][1]}</h3><p>{F[last][2]}</p></div>
+    <div class="so-pop on" aria-hidden="true"><SoPush push={push} now={so.now} /></div>
+    <Zb who="zilbe" class="so-ze" /><Zb who="zilba" class="so-za" /><Zb who="zilbo" class="so-zo" />
+    <p class="so-say" aria-hidden="true"></p>
+  </div>
+  <div class="so-kn">
+    <div class="so-r"><span class="so-ig" role="group" aria-label={so.aria}>{F.map((f, i) => <button type="button" data-h={i} aria-pressed="false" aria-label={f[1]}>{i + 1}</button>)}<button type="button" data-h="-1" aria-pressed="true">{so.all}</button></span></div>
+    <p class="so-cap">{so.capAll}</p>
+  </div>
+  <div class="so-head">
+    <p class="so-kick">{so.kicker}</p><h1>{h1}</h1>
+    <p class="so-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { fill } from '../../lib/tp';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-so-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}'), F = C.F as string[][];
+    const st = r.querySelector<HTMLElement>('.so-st')!, pl = [...st.querySelectorAll<HTMLElement>('.so-pl')], card = st.querySelector<HTMLElement>('.so-card')!;
+    const pop = st.querySelector<HTMLElement>('.so-pop')!, sb = st.querySelector<HTMLElement>('.so-say')!;
+    const ze = st.querySelector<HTMLElement>('.so-ze'), za = st.querySelector<HTMLElement>('.so-za'), zo = st.querySelector<HTMLElement>('.so-zo');
+    const S = { k: -1 }; let run = 0, vis = false, started = false;
+    const show = (i: number) => {
+      pl.forEach((p, j) => { p.classList.toggle('cur', j === i); });
+      card.querySelector('.so-k')!.textContent = F[i][0]; card.querySelector('h3')!.textContent = F[i][1]; card.querySelector('p')!.textContent = F[i][2];
+      card.classList.remove('on'); void card.offsetWidth; card.classList.add('on');
+    };
+    const open = async (i: number, ok: () => boolean) => {
+      pl[i].classList.add('out'); zbPlay(ze, 'zilbe-el'); await sleep(450); if (!ok()) return;
+      show(i); zbPlay(za, i % 2 ? 'zilba-el' : 'zilba-sasir');
+      if (i === F.length - 1) { await sleep(600); if (!ok()) return; zbPlay(zo, 'zilbo-zil'); pop.classList.add('on'); sb.textContent = C.done; sb.classList.add('on'); }
+    };
+    const go = async () => {
+      const k = ++run, ok = () => k === run;
+      r.querySelector('.so-cap')!.textContent = S.k < 0 ? C.all : fill(C.one, { n: S.k + 1, t: F[S.k][1] });
+      if (zbReduce) { pl.forEach(p => p.classList.add('out')); show(S.k < 0 ? F.length - 1 : S.k); pop.classList.toggle('on', S.k < 0 || S.k === F.length - 1); return; }
+      while (document.hidden || !vis) { await sleep(400); if (!ok()) return; }
+      pl.forEach(p => p.classList.remove('out', 'cur')); pop.classList.remove('on'); sb.classList.remove('on'); card.classList.remove('on');
+      await sleep(300); if (!ok()) return;
+      if (S.k >= 0) { await open(S.k, ok); return; }
+      for (let i = 0; i < F.length; i++) { if (!ok()) return; await open(i, ok); await sleep(2800); }
+      await sleep(2600); if (ok()) go();
+    };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !started) { started = true; go(); } }, { threshold: .1 }).observe(st);
+    zbPrime(r);
+    r.querySelectorAll<HTMLElement>('[data-h]').forEach(b => b.onclick = () => {
+      S.k = +b.dataset.h!; r.querySelectorAll<HTMLElement>('[data-h]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); go();
+    });
+  }
+</script>

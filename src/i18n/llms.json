@@ -162,6 +162,20 @@
       ]
     ]
   },
+  "coins/solana-price-alert": {
+    "line": "Get notified when SOL rises above or falls below your level, with six short sourced facts about Solana on the page.",
+    "what": "A Solana price alert watches SOL/USDT or SOL/USDC on Binance Spot or Futures and notifies you by push, and optionally Telegram, when your level is reached. It is available on both plans, Plus and Pro.",
+    "facts": [
+      "The four SOL markets are Spot USDT, Spot USDC, Futures USDT and Futures USDC; the notification title names the market.",
+      "Short wicks are caught: if SOL touches 180.12 for a moment, an alert above 180 fires even if the last price falls back.",
+      "Pairs such as SOL/BTC or SOL/ETH are not tracked; alerts follow the SOL price in USDT or USDC.",
+      "Solana background on the page: Solana Labs founded 2018, mainnet beta March 2020, Proof of History, base fee 5,000 lamports per signature (half burned), Firedancer client live on mainnet December 2025."
+    ],
+    "example": "Notify me once if SOL rises above 180 USDT.",
+    "faq": [
+      ["Can I be notified every time SOL moves?", "Yes, set the trigger to Repeat and pick the gap between notifications (Plus and Pro)."]
+    ]
+  },
   "features/voice-crypto-alerts": {
    "line": "Say an alert out loud; the voice assistant turns the sentence into conditions and creates it.",
    "what": "The voice assistant creates crypto alerts from a spoken sentence. Speech becomes text on the device in the app language; only the text is sent. A clear request is applied directly and shown as an alert card; if something is missing, the assistant asks. Every plan, signed in; each sentence uses one AI message.",
