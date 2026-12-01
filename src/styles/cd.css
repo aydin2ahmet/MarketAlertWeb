@@ -1,0 +1,94 @@
+/* Alarmın canlı durumu sayfası (23. gün): B "Sıcak–soğuk". Termometreler sayfanın kareli zemininde mürekkep çizgisiyle, tek vurgu turuncu. Önek: cd- */
+.cd-bleed { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden; }
+.cd-st { height: 600px; --ok: #1C7A4B; }
+:root[data-theme=dark] .cd-st, :root[data-theme=dark] .cd-rl { --ok: #4ADE80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .cd-st { --ok: #4ADE80; } }
+.cd-st .zb { position: absolute; z-index: 4; }
+.cd-ts { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 10px; }
+.cd-t { display: grid; justify-items: center; gap: 6px; width: 130px; }
+.cd-t.big { width: 170px; }
+.cd-lb { font: 700 13px var(--mono); color: var(--mut); text-align: center; min-height: 18px; text-wrap: balance; }
+.cd-tube { position: relative; width: 34px; height: 300px; border: 2.5px solid var(--tx); border-bottom: 0; border-radius: 18px 18px 0 0; background: var(--bg); }
+.cd-t.big .cd-tube { width: 46px; height: 340px; }
+.cd-m { position: absolute; left: 5px; right: 5px; bottom: 0; height: 0; background: var(--pri); border-radius: 12px 12px 0 0; transition: height 1s cubic-bezier(.3, .9, .3, 1), background .3s; }
+.cd-t.met .cd-m, .cd-t.met .cd-bulb { background: var(--ok); }
+.cd-tube s { position: absolute; left: -8px; right: -8px; border-top: 2px solid var(--tx); text-decoration: none; }
+.cd-tube s em { position: absolute; inset-inline-start: calc(100% + 6px); top: -9px; font: 700 11.5px var(--mono); font-style: normal; white-space: nowrap; color: var(--mut); }
+.cd-tube s.top { border-color: var(--ok); } .cd-tube s.top em { color: var(--ok); }
+.cd-ts.two .cd-t:not(.big) .cd-tube s em { display: none; }
+.cd-bulb { width: 58px; height: 58px; margin-top: -10px; border-radius: 50%; border: 2.5px solid var(--tx); background: var(--pri); transition: background .3s; }
+.cd-v { font: 800 17px var(--mono); min-height: 22px; }
+.cd-d { font: 600 12.5px var(--mono); color: var(--mut); text-align: center; line-height: 1.7; }
+.cd-pipe { align-self: center; width: 40px; border-top: 2.5px dashed var(--tx); position: relative; margin-bottom: 40px; }
+.cd-pipe b { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); font: 700 12px var(--mono); color: var(--pri); white-space: nowrap; }
+.cd-lv { display: inline-flex; align-items: center; gap: 6px; font: 700 13px var(--disp); color: var(--tx); border: 1.5px solid var(--tx); border-radius: 999px; padding: 3px 11px; background: var(--bg); white-space: nowrap; }
+.cd-lv i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; }
+.cd-lv-mid i { background: color-mix(in srgb, var(--pri) 50%, transparent); }
+.cd-lv-near { background: var(--pri); color: #231703; border-color: var(--pri); } .cd-lv-near i { background: #231703; }
+.cd-lv-met { border-color: var(--ok); color: var(--ok); } .cd-lv-met i { background: var(--ok); }
+.cd-ze { --zs: 124px; left: calc(50% - 380px); top: 130px; }
+.cd-za { --zs: 124px; left: calc(50% + 260px); top: 380px; transform: scaleX(-1); }
+.cd-zo { --zs: 116px; left: calc(50% + 270px); top: 120px; }
+.cd-say { position: absolute; z-index: 7; left: calc(50% + 190px); top: 320px; max-width: 190px; margin: 0; background: var(--sf); color: var(--tx); border: 1.5px solid var(--tx); border-radius: 16px; padding: 7px 12px; font: 700 15px var(--disp); opacity: 0; transform: translateY(6px) scale(.96); transition: .35s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.cd-say.on { opacity: 1; transform: none; }
+.cd-pop { position: absolute; left: 50%; top: 4px; z-index: 9; opacity: 0; transform: translate(-50%, -12px); transition: .4s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.cd-pop.on { opacity: 1; transform: translate(-50%, 0); }
+.cd-ps { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; width: min(330px, 86vw); background: color-mix(in srgb, var(--sf) 94%, transparent); border: 1px solid var(--bd); border-radius: 18px; padding: 10px 12px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .4); text-align: start; font-size: 13.5px; line-height: 1.35; }
+.cd-ps img { width: 34px; height: 34px; border-radius: 9px; }
+.cd-ps-h { display: flex; justify-content: space-between; gap: 8px; color: var(--mut); font-size: 12px; }
+.cd-ps-t { display: block; font-weight: 700; color: var(--tx); }
+.cd-ps-b { display: block; font: 600 12px var(--mono); color: var(--mut); white-space: pre-wrap; text-align: left; }
+.cd-kn { display: grid; justify-items: center; gap: 6px; padding: 8px 16px 0; position: relative; z-index: 5; }
+.cd-r { display: flex; justify-content: center; }
+.cd-ig { display: inline-flex; align-items: center; gap: 2px; border: 1.5px solid var(--tx); border-radius: 999px; padding: 3px; background: var(--bg); }
+.cd-ig button { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: var(--tx); display: grid; place-items: center; cursor: pointer; font: 800 13px var(--mono); white-space: nowrap; }
+.cd-ig button[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+.cd-ig button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.cd-cap { margin: 0; font: 600 12.5px var(--mono); color: var(--mut); text-align: center; text-wrap: balance; }
+.cd-head { max-width: 860px; margin: 30px auto 0; text-align: center; }
+.cd-head h1 { font-size: clamp(32px, 4.2vw, 54px); text-wrap: balance; }
+:lang(ja) .cd-head h1, :lang(zh) .cd-head h1 { word-break: auto-phrase; }
+.cd-kick { font: 600 12px/1.6 var(--mono); color: var(--cat3); margin: 0 0 14px; }
+.cd-intro { color: var(--mut); font-size: 18px; margin: 16px auto 0; max-width: 720px; }
+/* kurallar */
+.cd-rl h2 { margin-bottom: 18px; }
+.cd-rl4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 30px; }
+.cd-rl4 b { font: 800 14px var(--mono); color: var(--pri); }
+.cd-rl4 p { color: var(--mut); margin: 6px 0 0; font-size: 14.5px; }
+/* kurulum */
+.cd-ph { position: relative; width: 100%; border-radius: 30px; border: 7px solid var(--frame); overflow: hidden; background: var(--sf); box-shadow: var(--shadow); }
+.cd-ph img { display: block; width: 100%; height: auto; }
+.cd-c ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.cd-c li { position: relative; }
+.cd-n { font: 800 13px var(--mono); color: var(--pri); }
+.cd-c h3 { margin: 6px 0; font-size: 19px; }
+.cd-c p { color: var(--mut); margin: 0 0 18px; }
+.cd-rise { position: relative; width: 240px; transition: opacity .9s, transform .9s cubic-bezier(.2, 1.1, .3, 1); }
+.cd-js .cd-rise:not(.in) { opacity: 0; transform: translateY(40px); }
+.cd-rise .zb { position: absolute; --zs: 96px; inset-inline-end: -46px; bottom: -14px; }
+@media (max-width: 760px) {
+  .cd-st { height: 560px; }
+  .cd-ts { top: 108px; gap: 4px; }
+  .cd-t { width: 74px; } .cd-t.big { width: 150px; }
+  .cd-ts.two .cd-t.big { width: 100px; }
+  .cd-tube { height: 210px; width: 28px; } .cd-t.big .cd-tube { height: 230px; width: 38px; }
+  .cd-ts.two .cd-t.big .cd-tube s em { display: none; }
+  .cd-tube s em { font-size: 10.5px; }
+  .cd-pipe { width: 14px; } .cd-pipe b { display: none; }
+  .cd-lb { font-size: 11.5px; }
+  .cd-v { font-size: 15px; } .cd-d { font-size: 11px; }
+  .cd-lv { font-size: 11.5px; padding: 2px 8px; }
+  .cd-ze { --zs: 92px; left: 6px; top: 6px; }
+  .cd-za { --zs: 92px; left: auto; right: 6px; top: 6px; }
+  .cd-zo { --zs: 88px; left: 50%; margin-left: -44px; top: 2px; }
+  .cd-say { left: auto; right: 10px; top: 100px; max-width: 150px; font-size: 13.5px; }
+  .cd-pop { top: 60px; }
+  .cd-rl4 { grid-template-columns: 1fr; }
+  .cd-c ol { grid-template-columns: 1fr; gap: 44px; }
+  .cd-rise { margin-inline: auto; width: min(240px, 100%); }
+  .cd-rise .zb { inset-inline-end: -6px; }
+  .cd-head { margin-top: 22px; }
+  .cd-intro { font-size: 16.5px; }
+}
+@media (max-width: 420px) { .cd-kn { padding-inline: 0; } .cd-ig button { height: 34px; padding: 0 9px; font-size: 11.5px; } .cd-cap { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .cd-st *, .cd-rise { transition: none !important; animation: none !important; } }

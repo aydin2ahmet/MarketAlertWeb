@@ -1,0 +1,101 @@
+---
+/**
+ * İlk ekran, tasarım B "Sıcak–soğuk" (2026-12-01, Ahmet). Her koşul kareli zeminde mürekkeple çizilmiş bir termometre; çizgiler
+ * uygulamanın eşikleri: yarısında Yaklaşıyor, dörtte üçünde Çok yakın, tepede Şu an sağlanıyor. Değer yaklaştıkça turuncu cıva
+ * yükselir, Zilba "soğuk… ılık… sıcak!" der. VE/VEYA'da iki termometre kart termometresine bağlıdır: VE'de en soğuk, VEYA'da en
+ * sıcak olan kartı doldurur. Tepeye varınca Zilbo zili çalar; fiyat ve RSI'da sunucunun push'u düşer. Ayarlar tek satır.
+ * JS yoksa ya da hareket azaltma açıksa fiyat örneği son hâlinde durur.
+ */
+import Zb from '../eth/Zb.astro';
+import CdPush from './CdPush.astro';
+import { cdApp, cdLabel, cdPush, CD_COND, CD_SC } from '../../lib/cd-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/cd.css';
+interface Props { code: string; hreflang: string; cd: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, cd, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = cdApp(code), push = cdPush(code, loc);
+const lab = { btc: cdLabel(code, loc, 'btc'), rsi: cdLabel(code, loc, 'rsi'), r2: cdLabel(code, loc, 'r2'), p2: cdLabel(code, loc, 'p2') };
+const cfg = { A, lab, card: cd.card, pipe: cd.pipe, words: cd.words, caps: cd.caps, loc, C: CD_COND, SC: CD_SC };
+const n = (v: number, d = 0) => new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+---
+<section class="cd-h" data-cd-h data-cfg={JSON.stringify(cfg)}>
+  <div class="cd-bleed cd-st" role="img" aria-label={cd.alt}>
+    <div class="cd-ts" aria-hidden="true">
+      <div class="cd-t big met"><b class="cd-lb" dir="auto">{lab.btc}</b><div class="cd-tube"><i class="cd-m" style="height:100%"></i><s style="bottom:50%"><em>{A.mid}</em></s><s style="bottom:75%"><em>{A.near}</em></s><s class="top" style="bottom:100%"><em>{A.met}</em></s></div><span class="cd-bulb"></span><small class="cd-v" dir="ltr">{n(70120)}</small><small class="cd-d"><span class="cd-lv cd-lv-met"><i></i>{A.met}</span></small></div>
+    </div>
+    <div class="cd-pop on" aria-hidden="true"><CdPush push={push[0]} now={cd.now} /></div>
+    <Zb who="zilbe" class="cd-ze" /><Zb who="zilba" class="cd-za" /><Zb who="zilbo" class="cd-zo" />
+    <p class="cd-say" aria-hidden="true"></p>
+  </div>
+  <div class="cd-kn">
+    <div class="cd-r"><span class="cd-ig" role="group" aria-label={cd.aria}>{cd.sc.map((s: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === 0)}>{s}</button>)}</span></div>
+    <p class="cd-cap">{cd.caps[0]}</p>
+  </div>
+  <template class="cd-push-t">{push.map(p => <CdPush push={p} now={cd.now} />)}</template>
+  <div class="cd-head">
+    <p class="cd-kick">{cd.kicker}</p><h1>{h1}</h1>
+    <p class="cd-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { fill } from '../../lib/tp';
+  type Cond = { kind: string; coin: string; tgt: number; d: number; s: number[] };
+  for (const r of document.querySelectorAll<HTMLElement>('[data-cd-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}'), A = G.A as Record<string, string>, C = G.C as Record<string, Cond>;
+    const st = r.querySelector<HTMLElement>('.cd-st')!, ts = st.querySelector<HTMLElement>('.cd-ts')!, pop = st.querySelector<HTMLElement>('.cd-pop')!, sb = st.querySelector<HTMLElement>('.cd-say')!;
+    const pushes = [...(r.querySelector<HTMLTemplateElement>('.cd-push-t')!.content.children)].map(e => e.outerHTML);
+    const ze = st.querySelector<HTMLElement>('.cd-ze'), za = st.querySelector<HTMLElement>('.cd-za'), zo = st.querySelector<HTMLElement>('.cd-zo');
+    const nf = (v: number, d: number) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    const pct = (v: number) => new Intl.NumberFormat(G.loc, { style: 'percent', maximumFractionDigits: v < 1 ? 2 : 1 }).format(v / 100);
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const one = (c: Cond, i: number) => {
+      const v = c.s[i], met = v >= c.tgt, d = c.kind === 'price' ? (c.tgt - v) / v * 100 : c.tgt - v;
+      const n = met ? 1 : clamp(1 - d / (c.kind === 'price' ? 5 : 30));
+      const txt = met ? A.metLow : c.kind === 'price' ? fill(A.toTarget, { percent: pct(d) }) : fill(A.toPoints, { points: nf(d, 1) });
+      return { n, met, txt, val: nf(v, c.d) };
+    };
+    const lvl = (n: number) => n >= 1 ? 'met' : n >= .75 ? 'near' : n >= .5 ? 'mid' : 'far';
+    const chip = (l: string) => `<span class="cd-lv cd-lv-${l}"><i></i>${A[l]}</span>`;
+    const th = (lab: string, big: boolean) => `<div class="cd-t${big ? ' big' : ''}"><b class="cd-lb" dir="auto">${lab}</b><div class="cd-tube"><i class="cd-m"></i><s style="bottom:50%"><em>${A.mid}</em></s><s style="bottom:75%"><em>${A.near}</em></s><s class="top" style="bottom:100%"><em>${A.met}</em></s></div><span class="cd-bulb"></span><small class="cd-v" dir="ltr"></small><small class="cd-d"></small></div>`;
+    const S = { s: 0 }; let run = 0, vis = false, started = false, last = '';
+    const build = () => {
+      const sc = G.SC[S.s];
+      ts.classList.toggle('two', sc.cs.length > 1);
+      ts.innerHTML = sc.cs.length === 1 ? th(G.lab[sc.cs[0]], true)
+        : th(G.lab[sc.cs[0]], false) + `<div class="cd-pipe"><b>${sc.lg === 1 ? G.pipe[0] : G.pipe[1]}</b></div>` + th(G.card, true) + `<div class="cd-pipe r"></div>` + th(G.lab[sc.cs[1]], false);
+      pop.innerHTML = S.s < 2 ? pushes[S.s] : '';
+    };
+    const draw = (i: number) => {
+      const sc = G.SC[S.s], ss = sc.cs.map((k: string) => one(C[k], i)), ns = ss.map((s: any) => s.n);
+      const n = sc.lg === 2 ? Math.max(...ns) : Math.min(...ns), ready = ss.filter((s: any) => s.met).length, tt = [...ts.querySelectorAll<HTMLElement>('.cd-t')];
+      const set = (el: HTMLElement, f: number, v: string, d: string) => { el.querySelector<HTMLElement>('.cd-m')!.style.height = (f * 100) + '%'; el.classList.toggle('met', f >= 1); el.querySelector('.cd-v')!.textContent = v; el.querySelector('.cd-d')!.innerHTML = d; };
+      if (ss.length === 1) set(tt[0], ss[0].n, ss[0].val, chip(lvl(n)) + (ss[0].met ? '' : `<br>${ss[0].txt}`));
+      else { set(tt[0], ss[0].n, ss[0].val, ss[0].txt); set(tt[2], ss[1].n, ss[1].val, ss[1].txt); set(tt[1], n, '', chip(lvl(n)) + `<br>${fill(A.logicReady, { logic: sc.lg === 1 ? A.and : A.or, ready, total: ss.length })}`); }
+      const w = G.words[n >= 1 ? 3 : n >= .75 ? 2 : n >= .5 ? 1 : 0];
+      if (w !== last) { last = w; sb.textContent = w; sb.classList.add('on'); setTimeout(() => sb.classList.remove('on'), 1000); zbPlay(za, n >= .75 ? 'zilba-sasir' : 'zilba-el'); }
+      return n;
+    };
+    const go = async () => {
+      const k = ++run, ok = () => k === run;
+      r.querySelector('.cd-cap')!.textContent = G.caps[S.s];
+      build(); last = ''; pop.classList.remove('on'); sb.classList.remove('on');
+      if (zbReduce) { draw(6); sb.classList.remove('on'); pop.classList.toggle('on', S.s < 2); return; }
+      while (document.hidden || !vis) { await sleep(400); if (!ok()) return; }
+      zbPlay(ze, 'zilbe-el');
+      let n = 0;
+      for (let i = 0; i < 7; i++) { if (!ok()) return; n = draw(i); await sleep(i === 0 ? 600 : 1200); }
+      if (!ok()) return;
+      if (n >= 1) { zbPlay(zo, 'zilbo-zil'); if (S.s < 2) pop.classList.add('on'); }
+      await sleep(3600); if (ok()) go();
+    };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !started) { started = true; go(); } }, { threshold: .1 }).observe(st);
+    zbPrime(r);
+    r.querySelectorAll<HTMLElement>('[data-s]').forEach(b => b.onclick = () => {
+      S.s = +b.dataset.s!; r.querySelectorAll<HTMLElement>('[data-s]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); go();
+    });
+  }
+</script>

@@ -1,0 +1,7 @@
+---
+/** "Durum nasıl hesaplanır?": fiyat, RSI, VE/VEYA ve yenilenme; uygulamadaki hesabın kısa hâli, dört sütun. */
+import '../../styles/cd.css';
+interface Props { cd: any; html: string[] }
+const { cd, html } = Astro.props;
+---
+<section class="guide-section cd-rl"><h2>{cd.rules.title}</h2><div class="cd-rl4">{cd.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

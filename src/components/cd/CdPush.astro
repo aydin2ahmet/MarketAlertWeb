@@ -1,0 +1,6 @@
+---
+/** Sunucunun anlık bildirimi (kilit ekranı kartı). */
+interface Props { push: [string, string]; now: string; cls?: string }
+const { push, now, cls } = Astro.props;
+---
+<div class={`cd-ps${cls ? ' ' + cls : ''}`}><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><div class="cd-ps-h"><b>MarketAlert</b><span>{now}</span></div><b class="cd-ps-t" dir="auto">{push[0]}</b><span class="cd-ps-b" dir="ltr">{push[1]}</span></div></div>
