@@ -1,0 +1,7 @@
+---
+/** "İğne nasıl yakalanır?": her işlem, tam hedef, iki fiyat, kopan bağlantı, Spot/Vadeli; beş sütun. */
+import '../../styles/ib.css';
+interface Props { ib: any; html: string[] }
+const { ib, html } = Astro.props;
+---
+<section class="guide-section ib-rl"><h2>{ib.rules.title}</h2><div class="ib-rl5">{ib.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

@@ -1,0 +1,79 @@
+{
+ "en": {
+  "price": "Price",
+  "touch": "Touch",
+  "last": "Last",
+  "below": "{0} fell below {1}",
+  "above": "{0} rose above {1}"
+ },
+ "tr": {
+  "price": "Fiyat",
+  "touch": "Dokunuş",
+  "last": "Son",
+  "below": "{0} {1} altına indi",
+  "above": "{0} {1} üstüne çıktı"
+ },
+ "de": {
+  "price": "Preis",
+  "touch": "Berührung",
+  "last": "Zuletzt",
+  "below": "{0} ist unter {1} gefallen",
+  "above": "{0} ist über {1} gestiegen"
+ },
+ "es": {
+  "price": "Precio",
+  "touch": "Toque",
+  "last": "Último",
+  "below": "{0} bajó de {1}",
+  "above": "{0} subió de {1}"
+ },
+ "fr": {
+  "price": "Prix",
+  "touch": "Touché",
+  "last": "Dernier",
+  "below": "{0} est passé sous {1}",
+  "above": "{0} est passé au-dessus de {1}"
+ },
+ "pt-br": {
+  "price": "Preço",
+  "touch": "Toque",
+  "last": "Último",
+  "below": "{0} caiu abaixo de {1}",
+  "above": "{0} subiu acima de {1}"
+ },
+ "ru": {
+  "price": "Цена",
+  "touch": "Касание",
+  "last": "Последняя",
+  "below": "{0} опустился ниже {1}",
+  "above": "{0} поднялся выше {1}"
+ },
+ "zh": {
+  "price": "价格",
+  "touch": "触及",
+  "last": "最新",
+  "below": "{0} 跌破 {1}",
+  "above": "{0} 突破 {1}"
+ },
+ "ja": {
+  "price": "価格",
+  "touch": "タッチ",
+  "last": "直近",
+  "below": "{0} が {1} を下回りました",
+  "above": "{0} が {1} を上回りました"
+ },
+ "hi": {
+  "price": "कीमत",
+  "touch": "स्पर्श",
+  "last": "अंतिम",
+  "below": "{0} {1} से नीचे गया",
+  "above": "{0} {1} से ऊपर गया"
+ },
+ "ar": {
+  "price": "السعر",
+  "touch": "لمس",
+  "last": "الأخير",
+  "below": "{0} هبط دون {1}",
+  "above": "{0} صعد فوق {1}"
+ }
+}

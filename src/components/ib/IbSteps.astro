@@ -1,0 +1,29 @@
+---
+/** Kurulum: 1) fiyat koşulu formu (SCR-AFRM-02 S01), 2) uygulama açıkken gelen bildirim (SCR-NTF-03 S01, üst şerit), 3) bildirim detayı Dokunuş/Son çipleri (SCR-NTF-02 S03). */
+import Zb from '../eth/Zb.astro';
+import IbShot from './IbShot.astro';
+import '../../styles/ib.css';
+interface Props { code: string; ib: any; steps: string[][]; html: string[] }
+const { code, ib, steps, html } = Astro.props;
+const who = ['zilbe', 'zilbo', 'zilba'] as const, keys = ['frm', 'ban', 'det'];
+---
+<div class="ib-c" data-ib-c>
+  <ol>{steps.map((st, i) => <li>
+    <b class="ib-n">{String(i + 1).padStart(2, '0')}</b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class="ib-rise"><div class={`ib-ph${keys[i] === 'ban' ? ' ban' : ''}`}><IbShot code={code} k={keys[i]} alt={ib.stepAlts[i]} sizes="240px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-ib-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('ib-js');
+    for (const r of k.querySelectorAll<HTMLElement>('.ib-rise')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-el', zilba: 'zilba-sasir', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

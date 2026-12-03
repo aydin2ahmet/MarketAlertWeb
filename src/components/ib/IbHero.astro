@@ -1,0 +1,140 @@
+---
+/**
+ * İlk ekran, tasarım B "Balon" (2026-12-03, Ahmet). Fiyat kareli zeminde mürekkep çizgi olarak gerçek hızında akar; hedef fiyat
+ * çizgisinin hemen öte yanında turuncu bir balon durur. Fiyat birden sivri bir iğne atıp çizgiyi bir an geçer ve döner: iğne
+ * balonu patlatır, sahne sarsılır, Zilbo zili çalar, sunucunun push'u düşer; altta uygulamadaki Dokunuş ve Son çipleri belirir.
+ * "Tam hedefte" balona ulaşmaz (tam hedef çalmaz); "Bağlantı koptu"da kopan dakika sonradan okunur. JS yoksa ya da hareket
+ * azaltma açıksa ilk örneğin son karesi durur (sunucu SVG ile çizer).
+ */
+import Zb from '../eth/Zb.astro';
+import { ibApp, ibPush, IB_SC } from '../../lib/ib-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/ib.css';
+interface Props { code: string; hreflang: string; ib: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, ib, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = ibApp(code), push = ibPush(code, loc);
+const cfg = { A, line: ib.line, gap: ib.gap, say: ib.say, caps: ib.caps, loc, SC: IB_SC };
+const n = (v: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(v);
+const chips = (s: (typeof IB_SC)[number]) => `<span class="ib-tc ib-tc-t"><small>${A.touch}</small><b dir="ltr">${n(s.tv)} $</b></span>` + (s.lv != null ? `<span class="ib-tc"><small>${A.last}</small><b dir="ltr">${n(s.lv)} $</b></span>` : '');
+/* JS'siz son kare: ilk örnek, iğne çizgiyi geçmiş ve dönmüş (istemcideki priceAt ile aynı eğri, 1000×400 kutuda). */
+const s0 = IB_SC[0], SP = 2600, WIN = 4200, NOW = SP + 1500;
+const nz = (t: number) => Math.sin(t / 97) * .55 + Math.sin(t / 41 + 1) * .3 + Math.sin(t / 13 + 2) * .15;
+const pAt = (t: number) => { const d = 1, start = s0.tgt + d * 130, near = s0.tgt + d * 42, after = s0.tgt + d * 75; if (t < SP) return start + (near - start) * Math.min(1, t / SP) + nz(t) * 9; const dt = t - SP; if (dt < 60) return near + (s0.tv - near) * (1 - Math.pow(1 - dt / 60, 3)); if (dt < 150) return s0.tv + (s0.lv - s0.tv) * ((dt - 60) / 90); return s0.lv + (after - s0.lv) * Math.min(1, (dt - 150) / 900) + nz(t) * 7 * Math.min(1, (dt - 150) / 300); };
+const lo = s0.tv - 60, hi = s0.tgt + 150, Y = (p: number) => 20 + (hi - p) / (hi - lo) * 360, X = (t: number) => 800 - (NOW - t) / WIN * 800;
+let d0 = ''; for (let t = NOW - WIN; t <= NOW; t += 12) d0 += (d0 ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(pAt(t)).toFixed(1);
+---
+<section class="ib-h" data-ib-h data-cfg={JSON.stringify(cfg)}>
+  <div class="ib-bleed ib-st" role="img" aria-label={ib.alt}>
+    <div class="ib-top" aria-hidden="true"><b>BTC/USDT</b><span class="ib-rule" dir="auto">{A.price} &lt; {n(85000)} $</span><i class="ib-live">● {ib.live}</i></div>
+    <div class="ib-cv" aria-hidden="true">
+      <svg class="ib-fb" viewBox="0 0 1000 400" preserveAspectRatio="none"><path d={`M0 ${Y(s0.tgt)}H1000`} class="ib-fb-t" /><path d={d0} class="ib-fb-p" /><circle cx={X(SP + 60)} cy={Y(s0.tv)} r="7" class="ib-fb-m" /></svg>
+    </div>
+    <b class="ib-pat" aria-hidden="true">{ib.pat}</b>
+    <div class="ib-ch" aria-hidden="true" set:html={chips(s0)} />
+    <div class="ib-pop on" aria-hidden="true"><div class="ib-ps"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><div class="ib-ps-h"><b>MarketAlert</b><span>{ib.now}</span></div><b class="ib-ps-t" dir="auto">{push[0]![0]}</b><span class="ib-ps-b" dir="ltr">{push[0]![1]}</span></div></div></div>
+    <Zb who="zilbe" class="ib-ze" /><Zb who="zilbo" class="ib-zo" /><Zb who="zilba" class="ib-za" />
+    <p class="ib-say" aria-hidden="true"></p>
+  </div>
+  <div class="ib-kn">
+    <div class="ib-r"><span class="ib-ig" role="group" aria-label={ib.aria}>{ib.sc.map((s: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === 0)}>{s}</button>)}</span></div>
+    <p class="ib-cap">{ib.caps[0]}</p>
+  </div>
+  <template class="ib-t">{IB_SC.map((s, i) => <div data-push={push[i] ? JSON.stringify(push[i]) : ''} data-chips={chips(s)} />)}</template>
+  <div class="ib-head">
+    <p class="ib-kick">{ib.kicker}</p><h1>{h1}</h1>
+    <p class="ib-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  type Sc = { dir: number; tgt: number; tv: number; lv: number | null; fire: boolean; gap: boolean };
+  const SP = 2600, CYC = 7600, GAP0 = SP - 650, GAP1 = SP + 900, WIN = 4200;
+  const nz = (t: number) => Math.sin(t / 97) * .55 + Math.sin(t / 41 + 1) * .3 + Math.sin(t / 13 + 2) * .15;
+  const ease = (x: number) => 1 - Math.pow(1 - x, 3);
+  /* Fiyat akışı: hedefe yavaşça yaklaşır, SP anında iğne (60 ms'de dokunuşa, 90 ms'de son fiyata), sonra geri çekilir. */
+  const priceAt = (s: Sc, t: number) => {
+    const d = -s.dir, start = s.tgt + d * 130, near = s.tgt + d * 42, after = s.tgt + d * 75;
+    if (t < SP) return start + (near - start) * Math.min(1, t / SP) + nz(t) * 9;
+    const dt = t - SP; if (dt < 60) return near + (s.tv - near) * ease(dt / 60);
+    const lv = s.lv ?? near; if (dt < 150) return s.tv + (lv - s.tv) * ((dt - 60) / 90);
+    return lv + (after - lv) * Math.min(1, (dt - 150) / 900) + nz(t) * 7 * Math.min(1, (dt - 150) / 300);
+  };
+  for (const r of document.querySelectorAll<HTMLElement>('[data-ib-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}'), A = G.A as Record<string, string>, SCS = G.SC as Sc[];
+    const st = r.querySelector<HTMLElement>('.ib-st')!, box = st.querySelector<HTMLElement>('.ib-cv')!, pop = st.querySelector<HTMLElement>('.ib-pop')!;
+    const ch = st.querySelector<HTMLElement>('.ib-ch')!, sb = st.querySelector<HTMLElement>('.ib-say')!, pat = st.querySelector<HTMLElement>('.ib-pat')!, rule = st.querySelector<HTMLElement>('.ib-rule')!;
+    const ze = st.querySelector<HTMLElement>('.ib-ze'), zo = st.querySelector<HTMLElement>('.ib-zo'), za = st.querySelector<HTMLElement>('.ib-za');
+    const T = [...r.querySelector<HTMLTemplateElement>('.ib-t')!.content.children] as HTMLElement[];
+    const nf = (v: number) => new Intl.NumberFormat(G.loc, { maximumFractionDigits: 0 }).format(Math.round(v));
+    zbPrime(r);
+    if (zbReduce) continue;
+    const cv = document.createElement('canvas'), x = cv.getContext('2d')!;
+    let W = 0, H = 0;
+    const fit = () => { const b = box.getBoundingClientRect(), dp = devicePixelRatio || 1; W = b.width; H = b.height; cv.width = W * dp; cv.height = H * dp; cv.style.width = W + 'px'; cv.style.height = H + 'px'; x.setTransform(dp, 0, 0, dp, 0, 0); };
+    const S = { s: 0 }; let run = 0, vis = false, started = false, popped = 0;
+    const col = () => { const cs = getComputedStyle(st); return { tx: cs.getPropertyValue('--tx').trim(), pri: cs.getPropertyValue('--pri').trim(), mut: cs.getPropertyValue('--mut').trim(), ok: cs.getPropertyValue('--ok').trim(), bg: cs.getPropertyValue('--bg').trim() }; };
+    const frame = (s: Sc, now: number, fa: number) => {
+      const c = col(), top = 30, h = H - 64, lo = Math.min(s.tgt, s.tv) - (s.dir < 0 ? 60 : 110), hi = Math.max(s.tgt, s.tv) + (s.dir < 0 ? 150 : 60);
+      const Y = (p: number) => top + (hi - p) / (hi - lo) * h, hx = W * .8, X = (t: number) => hx - (now - t) / WIN * hx;
+      x.clearRect(0, 0, W, H);
+      x.strokeStyle = c.tx; x.lineWidth = 3; x.setLineDash([]); x.beginPath(); x.moveTo(0, Y(s.tgt)); x.lineTo(W, Y(s.tgt)); x.stroke();
+      x.font = '800 12.5px "JetBrains Mono",monospace'; x.fillStyle = c.tx; x.textAlign = 'left'; x.fillText(`${nf(s.tgt)} · ${G.line[s.dir < 0 ? 0 : 1]}`, 0, Y(s.tgt) + (s.dir < 0 ? -9 : 20));
+      const cut = (t: number) => s.gap && t > GAP0 && t < GAP1 && now < GAP1 + 380;
+      x.lineWidth = 2.6; x.lineJoin = 'round'; x.beginPath(); let pen = false;
+      for (let t = Math.max(0, now - WIN); t <= now; t += 6) { if (cut(t)) { pen = false; continue; } const p = priceAt(s, t); pen ? x.lineTo(X(t), Y(p)) : x.moveTo(X(t), Y(p)); pen = true; }
+      x.stroke();
+      if (s.gap && now > GAP0) { const a = X(GAP0), b = X(Math.min(now, GAP1)); x.setLineDash([6, 6]); x.strokeStyle = c.mut; x.lineWidth = 2; x.strokeRect(a, top, b - a, h); x.setLineDash([]); x.fillStyle = now < GAP1 ? c.mut : c.pri; x.font = '700 11.5px "JetBrains Mono",monospace'; x.textAlign = 'center'; x.fillText(G.gap[now < GAP1 ? 0 : 1], (a + b) / 2, top - 8); }
+      const live = !(s.gap && now > GAP0 && now < GAP1), hxx = live ? hx : X(GAP0), hp = priceAt(s, live ? now : GAP0);
+      /* balon: hedef çizgisinin alarm tarafında, baş noktanın hizasında */
+      const R = Math.min(30, W * .07), by = Y(s.tgt) + (s.dir < 0 ? R * 1.25 + 4 : -(R * 1.25 + 4));
+      const gone = popped && now >= popped, k = gone ? (now - popped) / 420 : 0;
+      if (gone && k < 1) { x.strokeStyle = c.tx; x.lineWidth = 2.5; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, r1 = R * .6 + k * R * 1.6; x.beginPath(); x.moveTo(hx + Math.cos(a) * r1, by + Math.sin(a) * r1); x.lineTo(hx + Math.cos(a) * (r1 + 10), by + Math.sin(a) * (r1 + 10)); x.stroke(); } }
+      const sc2 = !gone ? 1 : now - popped < 2600 ? 0 : Math.min(1, (now - popped - 2600) / 700);
+      if (sc2 > 0) {
+        const wob = s.fire ? 0 : Math.max(0, 1 - Math.abs(now - SP - 80) / 500) * Math.sin(now / 30) * 4;
+        x.save(); x.translate(hx + wob, by); x.scale(sc2, sc2); x.fillStyle = c.pri; x.strokeStyle = c.tx; x.lineWidth = 2.5; x.beginPath(); x.ellipse(0, 0, R * .85, R, 0, 0, 7); x.fill(); x.stroke(); x.restore();
+        const sy = by + R * sc2; x.strokeStyle = c.tx; x.lineWidth = 1.8; x.beginPath(); x.moveTo(hx, sy); x.bezierCurveTo(hx - 14, sy + 30, hx + 18, sy + 50, hx + 30, sy + (s.dir < 0 ? 78 : 60)); x.stroke();
+      }
+      x.fillStyle = c.bg; x.strokeStyle = c.tx; x.lineWidth = 2.5; x.beginPath(); x.arc(hxx, Y(hp), 6, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = c.tx; x.font = '800 14px "JetBrains Mono",monospace'; x.textAlign = 'left'; x.fillText(nf(hp), hxx + 12, Y(hp) + (s.dir < 0 ? -10 : 20));
+      if (s.fire && now >= fa) {
+        const px = X(SP + 60), py = Y(s.tv), q = Math.min(1, (now - fa) / 350);
+        if (q < 1) { x.strokeStyle = c.pri; x.lineWidth = 3; x.globalAlpha = 1 - q; x.beginPath(); x.arc(px, py, 8 + q * 46, 0, 7); x.stroke(); x.globalAlpha = 1; }
+        x.fillStyle = c.pri; x.strokeStyle = c.tx; x.lineWidth = 2.5; x.beginPath(); x.arc(px, py, 7, 0, 7); x.fill(); x.stroke();
+        x.font = '800 13px "JetBrains Mono",monospace'; x.textAlign = 'center'; x.fillStyle = c.ok; x.fillText(`${A.touch} ${nf(s.tv)}`, px, py + (s.dir < 0 ? 28 : -18));
+      }
+    };
+    const go = () => {
+      const k = ++run, ok = () => k === run, s = SCS[S.s], t0 = performance.now(), fa = s.gap ? GAP1 + 380 : SP + 40; let fired = false;
+      r.querySelector('.ib-cap')!.textContent = G.caps[S.s];
+      rule.textContent = `${A.price} ${s.dir < 0 ? '<' : '>'} ${nf(s.tgt)} $`;
+      pop.classList.remove('on'); sb.classList.remove('on'); pat.classList.remove('on'); ch.innerHTML = ''; popped = 0;
+      const p = T[S.s].dataset.push; if (p) { const [tt, bb] = JSON.parse(p); pop.querySelector('.ib-ps-t')!.textContent = tt; pop.querySelector('.ib-ps-b')!.textContent = bb; }
+      const fire = () => {
+        if (!s.fire) { sb.textContent = G.say[2]; sb.classList.add('on'); zbPlay(za, 'zilba-sasir'); return; }
+        popped = fa; pat.classList.add('on'); setTimeout(() => pat.classList.remove('on'), 700);
+        pop.classList.add('on'); ch.innerHTML = T[S.s].dataset.chips || '';
+        st.classList.remove('shk'); void st.offsetWidth; st.classList.add('shk');
+        zbPlay(zo, 'zilbo-zil'); zbPlay(ze, 'zilbe-sevin'); zbPlay(za, 'zilba-sasir');
+        sb.textContent = G.say[s.gap ? 1 : 0]; sb.classList.add('on');
+      };
+      const step = () => {
+        if (!ok()) return;
+        if (!vis || document.hidden) { started = false; return; }
+        const now = performance.now() - t0; frame(s, now, fa);
+        if (!fired && now >= fa) { fired = true; fire(); }
+        if (now < CYC) requestAnimationFrame(step); else go();
+      };
+      requestAnimationFrame(step);
+    };
+    const start = () => { if (started) return; started = true; if (!cv.isConnected) { box.replaceChildren(cv); fit(); addEventListener('resize', fit); } go(); };
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); }, { threshold: .1 }).observe(st);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && vis) start(); });
+    r.querySelectorAll<HTMLElement>('[data-s]').forEach(b => b.onclick = () => {
+      S.s = +b.dataset.s!; r.querySelectorAll<HTMLElement>('[data-s]').forEach(y => y.setAttribute('aria-pressed', String(y === b))); started = true; if (!cv.isConnected) { box.replaceChildren(cv); fit(); } go();
+    });
+  }
+</script>
