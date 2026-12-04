@@ -1,0 +1,12 @@
+---
+/** Nasıl yapılır / sorun giderme rehberleri (guides/). İlk sayfa 25. gün: alert-not-triggering. */
+import GuidePage from '../../../components/GuidePage.astro';
+import guides from '../../../i18n/guides.json';
+import { LOCALES } from '../../../config';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap(locale => Object.keys(guides.en).map(guide => ({ params: { lang: locale.code, guide }, props: { locale, guide } })));
+}
+const { locale, guide } = Astro.props;
+---
+<GuidePage locale={locale} section="guides" slug={guide} />

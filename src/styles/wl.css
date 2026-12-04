@@ -1,0 +1,112 @@
+/* Alarm neden çalmadı sayfası (25. gün): C "Uyarı lambaları". Kareli zeminde mürekkep gösterge ve beş lamba, tek vurgu turuncu. Önek: wl- */
+.wl-bleed { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden; }
+.wl-st { height: 560px; --dn2: #C2410C; }
+:root[data-theme=dark] .wl-st { --dn2: #FF9F66; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .wl-st { --dn2: #FF9F66; } }
+.wl-st .zb { position: absolute; z-index: 4; }
+.wl-st.shk { animation: wl-shk .35s cubic-bezier(.3, .9, .3, 1); }
+@keyframes wl-shk { 15% { transform: translate(-7px, 4px); } 35% { transform: translate(6px, -4px); } 55% { transform: translate(-4px, 2px); } 75% { transform: translate(2px, -1px); } }
+.wl-top { direction: ltr; position: absolute; left: 50%; top: 84px; transform: translateX(-50%); display: flex; gap: 10px; align-items: baseline; white-space: nowrap; z-index: 3; }
+.wl-top b { font: 700 18px var(--disp); }
+.wl-rule { font: 700 13px var(--mono); color: var(--mut); }
+.wl-live { font: 700 12px var(--mono); font-style: normal; color: #1C7A4B; animation: wl-blink 1.2s steps(2) infinite; }
+:root[data-theme=dark] .wl-live { color: #4ADE80; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .wl-live { color: #4ADE80; } }
+@keyframes wl-blink { 50% { opacity: .35; } }
+.wl-g { position: absolute; left: 50%; top: 116px; width: 340px; transform: translateX(-50%); overflow: visible; }
+.wl-arc { fill: none; stroke: var(--tx); stroke-width: 3; }
+.wl-tg { stroke: var(--pri); stroke-width: 4; stroke-dasharray: 7 5; }
+.wl-nd line { stroke: var(--tx); stroke-width: 4; stroke-linecap: round; }
+.wl-nd circle { fill: var(--pri); stroke: var(--tx); stroke-width: 2.5; }
+.wl-v { font: 800 22px var(--mono); fill: var(--tx); }
+.wl-row { position: absolute; left: 50%; top: 356px; transform: translateX(-50%); display: flex; gap: 14px; direction: ltr; }
+.wl-l { display: grid; justify-items: center; gap: 4px; width: 72px; }
+.wl-l i { width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid var(--tx); display: grid; place-items: center; background: var(--bg); color: var(--tx); transition: background .06s, color .06s; }
+.wl-l svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wl-l small { font: 700 11.5px var(--mono); color: var(--mut); text-align: center; line-height: 1.2; }
+.wl-l.on i, .wl-l.blk i { background: var(--pri); color: var(--priText); box-shadow: 0 0 18px color-mix(in srgb, var(--pri) 70%, transparent); }
+.wl-l.blk small { color: var(--tx); }
+.wl-l.blk i { animation: wl-lamp .5s steps(2) infinite; }
+@keyframes wl-lamp { 50% { background: var(--bg); color: var(--tx); box-shadow: none; } }
+.wl-spw { position: absolute; left: 50%; top: 446px; z-index: 6; transform: translate(-50%, 8px); opacity: 0; transition: .3s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; max-width: calc(100% - 24px); }
+.wl-spw.on { opacity: 1; transform: translate(-50%, 0); }
+.wl-sp { display: inline-flex; gap: 8px; align-items: center; border: 1.5px solid var(--tx); border-radius: 12px; background: var(--bg); padding: 8px 12px; font: 600 13.5px var(--f, inherit); box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .4); max-width: 100%; }
+.wl-sp > span { min-width: 0; }
+.wl-sp svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wl-sp i { font-style: normal; color: var(--mut); }
+.wl-sp-pend { border-color: var(--pri); }
+.wl-sp-pend svg { color: var(--pri); }
+.wl-sp-warn { border-color: var(--dn2); background: color-mix(in srgb, var(--dn2) 9%, var(--bg)); }
+.wl-sp-warn svg { color: var(--dn2); }
+.wl-fx { position: absolute; left: 50%; top: 500px; z-index: 7; transform: translate(-50%, 8px) scale(.9); opacity: 0; pointer-events: none; transition: .3s cubic-bezier(.2, 1.4, .4, 1); background: var(--pri); color: var(--priText); border: 1.5px solid var(--tx); border-radius: 999px; padding: 9px 16px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+.wl-fx.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; animation: wl-pulse 1.1s ease-in-out .3s infinite; }
+.wl-fx:focus-visible { outline: 2px solid var(--tx); outline-offset: 3px; }
+@keyframes wl-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--pri) 30%, transparent); } }
+.wl-key { position: absolute; left: calc(50% - 290px); top: 292px; line-height: 0; z-index: 5; transition: transform .2s; }
+.wl-key svg { width: 40px; height: 40px; fill: none; stroke: var(--tx); stroke-width: 2.2; stroke-linecap: round; }
+.wl-key.on { transform: rotate(90deg); }
+.wl-zo { --zs: 130px; left: calc(50% - 440px); top: 250px; }
+.wl-ze { --zs: 130px; left: calc(50% + 300px); top: 240px; transform: scaleX(-1); }
+.wl-za { --zs: 130px; left: calc(50% - 600px); bottom: 14px; }
+.wl-say { position: absolute; z-index: 7; left: calc(50% - 470px); bottom: 40px; max-width: 230px; margin: 0; background: var(--sf); color: var(--tx); border: 1.5px solid var(--tx); border-radius: 16px; padding: 7px 12px; font: 700 15px var(--disp); opacity: 0; transform: translateY(6px) scale(.96); transition: .35s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.wl-say.on { opacity: 1; transform: none; }
+.wl-pop { position: absolute; left: 50%; top: 4px; z-index: 9; opacity: 0; transform: translate(-50%, -12px); transition: .4s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.wl-pop.on { opacity: 1; transform: translate(-50%, 0); }
+.wl-ps { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; width: min(330px, 86vw); background: color-mix(in srgb, var(--sf) 94%, transparent); border: 1px solid var(--bd); border-radius: 18px; padding: 10px 12px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .4); text-align: start; font-size: 13.5px; line-height: 1.35; }
+.wl-ps img { width: 34px; height: 34px; border-radius: 9px; }
+.wl-ps-h { display: flex; justify-content: space-between; gap: 8px; color: var(--mut); font-size: 12px; }
+.wl-ps-t { display: block; font-weight: 700; color: var(--tx); }
+.wl-ps-b { display: block; font: 600 12px var(--mono); color: var(--mut); white-space: pre-wrap; text-align: left; }
+.wl-kn { display: grid; justify-items: center; gap: 6px; padding: 8px 16px 0; position: relative; z-index: 5; }
+.wl-r { display: flex; justify-content: center; }
+.wl-ig { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px; border: 1.5px solid var(--tx); border-radius: 22px; padding: 3px; background: var(--bg); }
+.wl-ig button { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: var(--tx); display: grid; place-items: center; cursor: pointer; font: 800 13px var(--mono); white-space: nowrap; }
+.wl-ig button[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+.wl-ig button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.wl-cap { margin: 0; font: 600 12.5px var(--mono); color: var(--mut); text-align: center; text-wrap: balance; }
+.wl-head { max-width: 860px; margin: 30px auto 0; text-align: center; }
+.wl-head h1 { font-size: clamp(32px, 4.2vw, 54px); text-wrap: balance; }
+:lang(ja) .wl-head h1, :lang(zh) .wl-head h1 { word-break: auto-phrase; }
+.wl-kick { font: 600 12px/1.6 var(--mono); color: var(--cat3); margin: 0 0 14px; }
+.wl-claim { display: inline-block; margin: 16px auto 0; font: 700 18px/1.4 var(--disp); color: var(--tx); background: var(--priSoft); border: 1.5px solid var(--pri); border-radius: 14px; padding: 8px 16px; text-wrap: balance; }
+.wl-intro { color: var(--mut); font-size: 18px; margin: 16px auto 0; max-width: 720px; }
+/* kurallar */
+.wl-rl h2 { margin-bottom: 18px; }
+.wl-rl6 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 28px; }
+.wl-rl6 b { font: 800 14px var(--mono); color: var(--pri); }
+.wl-rl6 p { color: var(--mut); margin: 6px 0 0; font-size: 14.5px; }
+/* adımlar */
+.wl-ph { position: relative; width: 100%; border-radius: 30px; border: 7px solid var(--frame); overflow: hidden; background: var(--sf); box-shadow: var(--shadow); }
+.wl-ph img { display: block; width: 100%; height: auto; }
+.wl-c ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.wl-c li { position: relative; }
+.wl-n { font: 800 13px var(--mono); color: var(--pri); }
+.wl-c h3 { margin: 6px 0; font-size: 19px; }
+.wl-c p { color: var(--mut); margin: 0 0 18px; }
+.wl-rise { position: relative; width: 240px; transition: opacity .9s, transform .9s cubic-bezier(.2, 1.1, .3, 1); }
+.wl-js .wl-rise:not(.in) { opacity: 0; transform: translateY(40px); }
+.wl-rise .zb { position: absolute; --zs: 96px; inset-inline-end: -46px; bottom: -14px; }
+@media (max-width: 1100px) { .wl-za { left: 12px; } .wl-say { left: 140px; } }
+@media (max-width: 760px) {
+  .wl-st { height: 540px; }
+  .wl-top { top: 84px; } .wl-top b { font-size: 16px; }
+  .wl-g { top: 108px; width: 260px; }
+  .wl-row { top: 278px; gap: 4px; }
+  .wl-l { width: 64px; } .wl-l i { width: 42px; height: 42px; } .wl-l svg { width: 21px; height: 21px; } .wl-l small { font-size: 10.5px; }
+  .wl-spw { top: 352px; } .wl-sp { font-size: 12.5px; padding: 6px 10px; }
+  .wl-fx { top: 400px; font-size: 13px; }
+  .wl-key { left: 16px; top: 140px; } .wl-key svg { width: 32px; height: 32px; }
+  .wl-zo { --zs: 84px; left: 4px; top: auto; bottom: 14px; }
+  .wl-ze { --zs: 84px; left: auto; right: 6px; top: auto; bottom: 14px; }
+  .wl-za { --zs: 78px; left: calc(50% - 39px); bottom: 10px; }
+  .wl-say { left: 12px; right: 12px; bottom: auto; top: 36px; max-width: none; text-align: center; font-size: 13px; }
+  .wl-rl6 { grid-template-columns: 1fr; }
+  .wl-c ol { grid-template-columns: 1fr; gap: 44px; }
+  .wl-rise { margin-inline: auto; width: min(240px, 100%); }
+  .wl-rise .zb { inset-inline-end: -6px; }
+  .wl-head { margin-top: 22px; }
+  .wl-claim { font-size: 16px; }
+  .wl-intro { font-size: 16.5px; }
+}
+@media (max-width: 420px) { .wl-kn { padding-inline: 6px; } .wl-ig { flex-wrap: nowrap; max-width: 100%; } .wl-ig button { min-width: 0; height: 34px; padding: 0 7px; font-size: 11px; letter-spacing: -.02em; } .wl-cap { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .wl-st *, .wl-rise { transition: none !important; animation: none !important; } }

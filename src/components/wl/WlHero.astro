@@ -1,0 +1,116 @@
+---
+/**
+ * İlk ekran, tasarım C "Uyarı lambaları" (2026-12-04, Ahmet). Kareli zeminde büyük bir mürekkep gösterge: ibre canlı değeri gösterir ve
+ * gerçek hızında titrer, turuncu kesik çizgi hedeftir. Altında beş lamba (hedef, mum, deneme, bekleme, izin). Zilbo anahtarı çevirir;
+ * lambalar bir anda yanar, şak şak söner, sebebi olan lamba yanık kalıp yanıp söner. Altında uygulamanın durum satırı ve çözüm düğmesi
+ * çıkar; dokununca (ya da biraz sonra kendiliğinden) lamba söner, ibre hedefi geçer, Zilbe zili çalar, sunucunun push'u düşer.
+ * JS yoksa ya da hareket azaltma açıksa ilk sebebin kilitli hâli durur (lamba, durum satırı, Zilba'nın cümlesi).
+ */
+import Zb from '../eth/Zb.astro';
+import { wlCases } from '../../lib/wl-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/wl.css';
+interface Props { code: string; hreflang: string; wl: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, wl, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const C = wlCases(code, loc, wl);
+const cfg = { loc, say: wl.say, caps: wl.caps, C };
+const ICON = [
+  '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+  '<path d="M12 3v4M12 17v4"/><rect x="8" y="7" width="8" height="10" rx="1"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  '<path d="M6 3h12M6 21h12M7 3c0 5 10 7 10 18M17 3c0 5-10 7-10 18"/>',
+  '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2z"/><path d="M10 21h4"/>',
+];
+const TONE: Record<string, string> = { calm: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pend: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', warn: '<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>' };
+const strip = (c: (typeof C)[number]) => `<span class="wl-sp wl-sp-${c.tone}"><svg viewBox="0 0 24 24" aria-hidden="true">${TONE[c.tone]}</svg><span dir="auto">${c.strip}</span><i aria-hidden="true">›</i></span>`;
+const n0 = (v: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(v);
+/* JS'siz kare: ilk sebep, ibre hedefin hemen önünde (koşul tarafının dışında). */
+const ang0 = -6;
+---
+<section class="wl-h" data-wl-h data-cfg={JSON.stringify(cfg)}>
+  <div class="wl-bleed wl-st" role="img" aria-label={wl.alt}>
+    <div class="wl-top" aria-hidden="true"><b>{C[0].sym}</b><span class="wl-rule" dir="ltr">{C[0].rule}</span><i class="wl-live">● {wl.live}</i></div>
+    <svg class="wl-g" viewBox="0 0 300 200" aria-hidden="true"><path class="wl-arc" d="M30 150 A120 120 0 0 1 270 150" /><line class="wl-tg" x1="150" y1="150" x2="150" y2="30" /><g class="wl-nd" transform={`rotate(${ang0} 150 150)`}><line x1="150" y1="150" x2="150" y2="44" /><circle cx="150" cy="150" r="9" /></g><text class="wl-v" x="150" y="188" text-anchor="middle" direction="ltr">{n0(85012)} $</text></svg>
+    <div class="wl-row" aria-hidden="true">{wl.sc.map((s: string, i: number) => <span class={`wl-l${i === 0 ? ' blk' : ''}`}><i><svg viewBox="0 0 24 24" set:html={ICON[i]} /></i><small>{s}</small></span>)}</div>
+    <div class="wl-spw on" aria-hidden="true" set:html={strip(C[0])} />
+    <button class="wl-fx" type="button" tabindex="-1" aria-hidden="true"></button>
+    <span class="wl-key" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4" /><path d="M11 12h10M17 12v3M20 12v2" /></svg></span>
+    <div class="wl-pop" aria-hidden="true"><div class="wl-ps"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><div class="wl-ps-h"><b>MarketAlert</b><span>{wl.now}</span></div><b class="wl-ps-t" dir="auto"></b><span class="wl-ps-b" dir="ltr"></span></div></div></div>
+    <Zb who="zilbo" class="wl-zo" /><Zb who="zilbe" class="wl-ze" /><Zb who="zilba" class="wl-za" />
+    <p class="wl-say on" aria-hidden="true">{wl.say[0]}</p>
+  </div>
+  <div class="wl-kn">
+    <div class="wl-r"><span class="wl-ig" role="group" aria-label={wl.aria}>{wl.sc.map((s: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === 0)}>{s}</button>)}</span></div>
+    <p class="wl-cap">{wl.caps[0]}</p>
+  </div>
+  <template class="wl-t">{C.map(c => <div data-strip={strip(c)} />)}</template>
+  <div class="wl-head">
+    <p class="wl-kick">{wl.kicker}</p><h1>{h1}</h1>
+    <p class="wl-claim">{wl.claim}</p>
+    <p class="wl-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  type Case = { sym: string; rsi: boolean; side: number; tgt: number; base: number; amp: number; tone: string; pass: number; rule: string; strip: string; fix: string; push: string[] };
+  const nz = (t: number) => Math.sin(t / 97) * .55 + Math.sin(t / 41 + 1) * .3 + Math.sin(t / 13 + 2) * .15;
+  for (const r of document.querySelectorAll<HTMLElement>('[data-wl-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}'), CS = G.C as Case[];
+    const st = r.querySelector<HTMLElement>('.wl-st')!, q = <T extends HTMLElement = HTMLElement>(s: string) => st.querySelector<T>(s)!;
+    const ls = [...st.querySelectorAll<HTMLElement>('.wl-l')], sp = q('.wl-spw'), fx = q<HTMLButtonElement>('.wl-fx'), pop = q('.wl-pop'), sb = q('.wl-say'), key = q('.wl-key');
+    const nd = st.querySelector<SVGGElement>('.wl-nd')!, tv = st.querySelector<SVGTextElement>('.wl-v')!;
+    const zo = st.querySelector<HTMLElement>('.wl-zo'), ze = st.querySelector<HTMLElement>('.wl-ze'), za = st.querySelector<HTMLElement>('.wl-za');
+    const T = [...r.querySelector<HTMLTemplateElement>('.wl-t')!.content.children] as HTMLElement[];
+    const f0 = new Intl.NumberFormat(G.loc, { maximumFractionDigits: 0 }), f1 = new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    zbPrime(r);
+    if (zbReduce) continue;
+    const S = { s: 0 }; let pass = false, run = 0, vis = false, raf = 0;
+    /* ibre: hedef ortada; sağ = koşulun gerçekleştiği taraf. Hedef ve mum sebeplerinde ibre hedefi geçmez. */
+    const needle = () => {
+      raf = 0; if (!vis || document.hidden) return;
+      const c = CS[S.s], now = performance.now(); let v = c.base + nz(now) * c.amp;
+      if (pass) v = c.pass + nz(now) * c.amp * .3;
+      let d = c.side * (v - c.tgt) / (c.amp * 3.2);
+      if (!pass && S.s === 0) d = Math.min(d, -.05);
+      if (!pass && c.rsi) d = -.4 + nz(now) * .06;
+      if (pass && d < .3) d = .3 + nz(now) * .05;
+      nd.setAttribute('transform', `rotate(${Math.max(-78, Math.min(78, d * 80)).toFixed(2)} 150 150)`);
+      tv.textContent = (c.rsi ? 'RSI ' + f1.format(pass ? c.pass : v) : f0.format(Math.round(v)) + ' $');
+      raf = requestAnimationFrame(needle);
+    };
+    const kick = () => { if (!raf && vis) raf = requestAnimationFrame(needle); };
+    const go = async () => {
+      const k = ++run, ok = () => k === run;
+      while (ok()) {
+        const i = S.s, c = CS[i]; pass = false;
+        q('.wl-top b').textContent = c.sym; q('.wl-rule').textContent = c.rule;
+        ls.forEach(x => x.className = 'wl-l'); sp.classList.remove('on'); fx.classList.remove('on'); pop.classList.remove('on'); sb.classList.remove('on'); key.classList.remove('on');
+        sp.innerHTML = T[i].dataset.strip || ''; fx.textContent = c.fix; sb.textContent = G.say[i];
+        q('.wl-ps-t').textContent = c.push[0]; q('.wl-ps-b').textContent = c.push[1];
+        await sleep(500); if (!ok()) return;
+        key.classList.add('on'); zbPlay(zo, 'zilbo-el'); await sleep(220);
+        ls.forEach(x => x.classList.add('on')); await sleep(420);
+        for (let j = 0; j < 5; j++) { if (!ok()) return; if (j !== i) { ls[j].classList.remove('on'); await sleep(80); } }
+        ls[i].classList.add('blk'); sp.classList.add('on'); sb.classList.add('on'); zbPlay(za, 'zilba-sasir');
+        await sleep(800); if (!ok()) return;
+        fx.classList.add('on'); fx.tabIndex = 0; fx.removeAttribute('aria-hidden');
+        await new Promise<void>(res => { let done = false; const f = () => { if (done) return; done = true; fx.onclick = null; res(); }; fx.onclick = f; setTimeout(f, 3200); });
+        fx.tabIndex = -1; fx.setAttribute('aria-hidden', 'true'); if (!ok()) return;
+        fx.classList.remove('on'); sp.classList.remove('on'); sb.classList.remove('on'); ls[i].className = 'wl-l'; pass = true; await sleep(140);
+        st.classList.remove('shk'); void st.offsetWidth; st.classList.add('shk');
+        pop.classList.add('on'); zbPlay(ze, 'zilbe-zil'); zbPlay(zo, 'zilbo-sevin');
+        await sleep(2600); if (!ok()) return; await sleep(2400);
+      }
+    };
+    let started = false;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { kick(); if (!started) { started = true; go(); } } }, { threshold: .1 }).observe(st);
+    document.addEventListener('visibilitychange', kick);
+    r.querySelectorAll<HTMLElement>('[data-s]').forEach(b => b.onclick = () => {
+      S.s = +b.dataset.s!; r.querySelectorAll<HTMLElement>('[data-s]').forEach(y => y.setAttribute('aria-pressed', String(y === b)));
+      r.querySelector('.wl-cap')!.textContent = G.caps[S.s]; started = true; go(); kick();
+    });
+  }
+</script>

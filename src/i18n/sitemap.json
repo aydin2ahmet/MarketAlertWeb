@@ -15,7 +15,8 @@
     "empty": "Sonuç bulunamadı.",
     "pages": "sayfa",
     "xml": "XML site haritası",
-    "theme": "Temayı değiştir"
+    "theme": "Temayı değiştir",
+    "guides": "Nasıl yapılır rehberleri"
   },
   "en": {
     "title": "All pages",
@@ -33,7 +34,8 @@
     "empty": "No results found.",
     "pages": "pages",
     "xml": "XML sitemap",
-    "theme": "Switch theme"
+    "theme": "Switch theme",
+    "guides": "How-to guides"
   },
   "zh": {
     "title": "所有页面",
@@ -51,7 +53,8 @@
     "empty": "未找到结果。",
     "pages": "个页面",
     "xml": "XML 网站地图",
-    "theme": "切换主题"
+    "theme": "切换主题",
+    "guides": "使用指南"
   },
   "es": {
     "title": "Todas las páginas",
@@ -69,7 +72,8 @@
     "empty": "No se encontraron resultados.",
     "pages": "páginas",
     "xml": "Mapa del sitio XML",
-    "theme": "Cambiar tema"
+    "theme": "Cambiar tema",
+    "guides": "Guías prácticas"
   },
   "hi": {
     "title": "सभी पेज",
@@ -87,7 +91,8 @@
     "empty": "कोई परिणाम नहीं मिला।",
     "pages": "पेज",
     "xml": "XML साइटमैप",
-    "theme": "थीम बदलें"
+    "theme": "थीम बदलें",
+    "guides": "कैसे करें गाइड"
   },
   "ar": {
     "title": "جميع الصفحات",
@@ -105,7 +110,8 @@
     "empty": "لم يتم العثور على نتائج.",
     "pages": "صفحة",
     "xml": "خريطة الموقع XML",
-    "theme": "تغيير المظهر"
+    "theme": "تغيير المظهر",
+    "guides": "أدلة الاستخدام"
   },
   "pt-br": {
     "title": "Todas as páginas",
@@ -123,7 +129,8 @@
     "empty": "Nenhum resultado encontrado.",
     "pages": "páginas",
     "xml": "Mapa do site XML",
-    "theme": "Alterar tema"
+    "theme": "Alterar tema",
+    "guides": "Guias práticos"
   },
   "fr": {
     "title": "Toutes les pages",
@@ -141,7 +148,8 @@
     "empty": "Aucun résultat.",
     "pages": "pages",
     "xml": "Plan du site XML",
-    "theme": "Changer de thème"
+    "theme": "Changer de thème",
+    "guides": "Guides pratiques"
   },
   "ru": {
     "title": "Все страницы",
@@ -159,7 +167,8 @@
     "empty": "Ничего не найдено.",
     "pages": "страниц",
     "xml": "Карта сайта XML",
-    "theme": "Сменить тему"
+    "theme": "Сменить тему",
+    "guides": "Инструкции"
   },
   "de": {
     "title": "Alle Seiten",
@@ -177,7 +186,8 @@
     "empty": "Keine Ergebnisse gefunden.",
     "pages": "Seiten",
     "xml": "XML-Sitemap",
-    "theme": "Design wechseln"
+    "theme": "Design wechseln",
+    "guides": "Anleitungen"
   },
   "ja": {
     "title": "すべてのページ",
@@ -195,6 +205,7 @@
     "empty": "結果が見つかりません。",
     "pages": "ページ",
     "xml": "XMLサイトマップ",
-    "theme": "テーマを切り替える"
+    "theme": "テーマを切り替える",
+    "guides": "使い方ガイド"
   }
 }

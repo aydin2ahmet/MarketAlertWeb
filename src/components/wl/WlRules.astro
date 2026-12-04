@@ -1,0 +1,7 @@
+---
+/** "Beş sebep, beş çözüm": hedef, mum kapanışı, beklemede alarm, bekleme süresi, telefon ayarları, Spot/Vadeli; altı kutu. */
+import '../../styles/wl.css';
+interface Props { wl: any; html: string[] }
+const { wl, html } = Astro.props;
+---
+<section class="guide-section wl-rl"><h2>{wl.rules.title}</h2><div class="wl-rl6">{wl.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

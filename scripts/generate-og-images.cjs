@@ -57,10 +57,11 @@ const RULER = (() => {
 })();
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const pages = [];
-const AG = read('src/i18n/alert-guides.json'), CG = read('src/i18n/coin-guides.json'), RG = read('src/i18n/rsi-alerts.json'), TR = read('src/i18n/threshold-report.json');
+const AG = read('src/i18n/alert-guides.json'), CG = read('src/i18n/coin-guides.json'), HG = read('src/i18n/guides.json'), RG = read('src/i18n/rsi-alerts.json'), TR = read('src/i18n/threshold-report.json');
 for (const l of Object.keys(AG)) {
   for (const s of Object.keys(AG[l])) pages.push(['features', s, l, AG[l][s].h1]);
   for (const s of Object.keys(CG[l] || {})) pages.push(['coins', s, l, CG[l][s].h1]);
+  for (const s of Object.keys(HG[l] || {})) pages.push(['guides', s, l, HG[l][s].h1]);
   if (RG[l]) pages.push(['features', 'rsi-alerts', l, RG[l].h1]);
   if (TR[l]) pages.push(['tools', 'threshold-report', l, TR[l].h1]);
 }

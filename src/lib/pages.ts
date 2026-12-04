@@ -5,10 +5,11 @@
  */
 import guides from '../i18n/alert-guides.json';
 import coinGuides from '../i18n/coin-guides.json';
+import howGuides from '../i18n/guides.json';
 import rsiGuides from '../i18n/rsi-alerts.json';
 import thresholdReport from '../i18n/threshold-report.json';
 
-export const SECTIONS: Record<string, any> = { features: guides, coins: coinGuides };
+export const SECTIONS: Record<string, any> = { features: guides, coins: coinGuides, guides: howGuides };
 
 /** Sayfanın bağlantı adı (ilgili sayfalar kutusu ve arama için). */
 export function pageLink(code: string, path: string): string | undefined {

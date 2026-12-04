@@ -20,7 +20,7 @@ const { locale } = Astro.props;
 const code = locale.code as keyof typeof labels;
 const t = labels[code];
 const c = (content as any)[code];
-const groups = ['home', 'coins', 'features', 'legal'] as const;
+const groups = ['home', 'guides', 'coins', 'features', 'legal'] as const;
 const catalog = LOCALES.map(l => {
   const c = l.code;
   const home = `/${c}/`;
