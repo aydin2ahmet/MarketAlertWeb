@@ -1,0 +1,88 @@
+---
+/**
+ * İlk ekran, tasarım A "Zil kulesi" (2026-12-05, Ahmet). Kareli zeminde mürekkep bir kiriş, altında uygulamanın 8 sesi sekiz çan;
+ * çanın altında hangi olaya atandığı turuncu yazar. Üstte değer gerçek hızında akar; koşul gerçekleşince o olayın çanından ip
+ * iner, yükselişte Zilbe, düşüşte Zilba, diğerlerinde Zilbo çeker: çan sallanır, halkalar yayılır, sunucunun push'u düşer.
+ * "Sesi aç" uygulamanın gerçek seslerini açar; her çana dokununca o ses çalar. JS yoksa ya da hareket azaltma açıksa ilk olayın
+ * push'u ve çan etiketleri durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { snCfg } from '../../lib/sn-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/sn.css';
+interface Props { code: string; hreflang: string; sn: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, sn, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const C = snCfg(code, loc);
+const cfg = { loc, say: sn.say, ev: C.ev, snd: C.snd };
+const tag = (k: string) => [...C.ev.filter(e => e.snd === k).map(e => e.name), ...(k === 'crystal' ? [C.A.general] : [])].join(' · ');
+const BELL = '<svg viewBox="-30 -4 60 62" aria-hidden="true"><path class="bd" d="M0 0c-13 0-20 10-20 24v10c0 6-5 10-9 13h58c-4-3-9-7-9-13V24C20 10 13 0 0 0z"/><circle cx="0" cy="52" r="5.5"/></svg>';
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const e0 = C.ev[0];
+---
+<section class="sn-h" data-sn-h data-cfg={JSON.stringify(cfg)}>
+  <div class="sn-bleed sn-st" role="img" aria-label={sn.alt}>
+    <button class="sn-snd" type="button" aria-pressed="false" data-on={sn.sndOn} data-off={sn.sndOff}><Fragment set:html={SPK} /><span>{sn.sndOff}</span></button>
+    <div class="sn-top" aria-hidden="true"><b class="sn-sym">{e0.sym}</b><b class="sn-v" dir="ltr"></b><span class="sn-rule" dir="auto">{e0.rule}</span><i class="sn-live">● {sn.live}</i></div>
+    <div class="sn-bells">{C.snd.map(s => <button class={`sn-b${tag(s.k) ? ' as' : ''}`} type="button" data-k={s.k} aria-label={`${C.A.play}: ${s.name}`}><i></i><Fragment set:html={BELL} /><b>{s.name}</b><small>{tag(s.k)}</small></button>)}</div>
+    <svg class="sn-rope" aria-hidden="true"><path /></svg>
+    <div class="sn-pop on" aria-hidden="true"><div class="sn-ps"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><div class="sn-ps-h"><b>MarketAlert</b><span>{sn.now}</span></div><b class="sn-ps-t" dir="auto">{e0.push[0]}</b><span class="sn-ps-b" dir="ltr">{e0.push[1]}</span></div></div></div>
+    <Zb who="zilbe" class="sn-ze" /><Zb who="zilbo" class="sn-zo" /><Zb who="zilba" class="sn-za sn-fl" />
+    <p class="sn-say" aria-hidden="true"></p>
+  </div>
+  <div class="sn-kn">
+    <div class="sn-r"><span class="sn-ig" role="group" aria-label={sn.aria}>{C.ev.map((e, i) => <button type="button" data-s={i} aria-pressed={String(i === 0)}>{e.name}</button>)}</span></div>
+    <p class="sn-cap">{e0.cap}</p>
+  </div>
+  <div class="sn-head">
+    <p class="sn-kick">{sn.kicker}</p><h1>{h1}</h1>
+    <p class="sn-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  type Ev = { ev: string; snd: string; who: string; sym: string; a: number; b: number; dp: number; name: string; rule: string; push: string[]; cap: string };
+  const nz = (t: number) => Math.sin(t / 97) * .55 + Math.sin(t / 41 + 1) * .3 + Math.sin(t / 13 + 2) * .15;
+  for (const r of document.querySelectorAll<HTMLElement>('[data-sn-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}'), E = G.ev as Ev[], SN = G.snd as { k: string; name: string; card: string }[];
+    const st = r.querySelector<HTMLElement>('.sn-st')!, q = (s: string) => st.querySelector<HTMLElement>(s)!;
+    const bs = [...st.querySelectorAll<HTMLButtonElement>('.sn-b')], rp = st.querySelector<SVGPathElement>('.sn-rope path')!, pop = q('.sn-pop'), sb = q('.sn-say'), v = q('.sn-v');
+    const Z: Record<string, HTMLElement> = { zilbe: q('.sn-ze'), zilbo: q('.sn-zo'), zilba: q('.sn-za') };
+    const f0 = new Intl.NumberFormat(G.loc, { maximumFractionDigits: 0 }), f1 = new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    snBind(q('.sn-snd') as HTMLButtonElement);
+    const rel = (el: Element) => { const a = el.getBoundingClientRect(), s = st.getBoundingClientRect(); return { x: a.left - s.left + a.width / 2, y: a.top - s.top + a.height / 2, t: a.top - s.top, b: a.bottom - s.top, h: a.height }; };
+    const ring = (x: number, y: number) => { if (zbReduce) return; for (let i = 0; i < 3; i++) setTimeout(() => { const w = document.createElement('i'); w.className = 'sn-wv'; w.style.left = x + 'px'; w.style.top = y + 'px'; st.append(w); setTimeout(() => w.remove(), 1200); }, i * 260); };
+    const swing = (b: HTMLElement) => { b.classList.remove('sw'); void b.offsetWidth; b.classList.add('sw'); const p = rel(b.querySelector('svg')!); ring(p.x, p.y + 10); };
+    let tSay = 0;
+    const say = (t: string, ms = 2400) => { sb.textContent = t; sb.classList.add('on'); clearTimeout(tSay); tSay = window.setTimeout(() => sb.classList.remove('on'), ms); };
+    bs.forEach((b, i) => b.onclick = () => { swing(b); snHear(b.dataset.k!, { force: true }); say(`${SN[i].name} · ${SN[i].card}`, 2200); });
+    zbPrime(r);
+    if (zbReduce) continue;
+    let S = 0, ph = 0, t0 = performance.now(), k = 0, vis = false;
+    const rope = (b: HTMLElement | null, z?: HTMLElement) => { if (!b || !z) { rp.setAttribute('d', ''); rp.classList.remove('on'); return; } const a = rel(b.querySelector('svg')!), c = rel(z); const y2 = c.t + c.h * .28; rp.setAttribute('d', `M${a.x} ${a.b} Q ${(a.x + c.x) / 2} ${Math.max(a.b, y2) + 30} ${c.x} ${y2}`); };
+    const tick = () => { if (!vis) return; const e = E[S], now = performance.now(), p = ph ? 1 : Math.min(1, (now - t0) / 1800);
+      const val = e.a + (e.b - e.a) * p + nz(now) * (e.dp ? .05 : Math.abs(e.b - e.a) * .04);
+      v.textContent = e.ev === 'batch' ? '' : e.ev === 'volume' ? '×' + f1.format(val) : e.dp ? f1.format(val) : f0.format(val) + ' $';
+      requestAnimationFrame(tick); };
+    const run = async (n: number) => {
+      const ok = () => n === k, e = E[S], b = bs[SN.findIndex(s => s.k === e.snd)], z = Z[e.who];
+      q('.sn-sym').textContent = e.sym; q('.sn-rule').textContent = e.rule; r.querySelector('.sn-cap')!.textContent = e.cap;
+      pop.classList.remove('on'); sb.classList.remove('on'); Object.values(Z).forEach(x => x.classList.remove('pull')); ph = 0; t0 = performance.now();
+      q('.sn-ps-t').textContent = e.push[0]; q('.sn-ps-b').textContent = e.push[1];
+      rope(b, z); await sleep(1800); if (!ok()) return;
+      ph = 1; rp.classList.add('on'); zbPlay(z, `${e.who}-zil`); await sleep(260); if (!ok()) return;
+      swing(b); snHear(e.snd); st.classList.remove('shk'); void st.offsetWidth; st.classList.add('shk'); pop.classList.add('on'); say(G.say[S], 2800);
+      zbPlay(e.who === 'zilbe' ? Z.zilbo : Z.zilbe, e.who === 'zilbe' ? 'zilbo-sevin' : 'zilbe-sevin');
+      await sleep(2800); if (!ok()) return; rp.classList.remove('on'); await sleep(1200);
+    };
+    const press = () => r.querySelectorAll<HTMLElement>('[data-s]').forEach((x, i) => x.setAttribute('aria-pressed', String(i === S)));
+    const loop = async () => { const n = ++k; while (n === k) { await run(n); if (n !== k) return; S = (S + 1) % E.length; press(); } };
+    r.querySelectorAll<HTMLElement>('[data-s]').forEach(b => b.onclick = () => { S = +b.dataset.s!; press(); loop(); });
+    addEventListener('resize', () => rope(bs[SN.findIndex(s => s.k === E[S].snd)], Z[E[S].who]));
+    pop.classList.remove('on');
+    new IntersectionObserver(es => { const was = vis; vis = es[0].isIntersecting; if (vis && !was) { requestAnimationFrame(tick); loop(); } if (!vis) k++; }, { threshold: .1 }).observe(st);
+  }
+</script>

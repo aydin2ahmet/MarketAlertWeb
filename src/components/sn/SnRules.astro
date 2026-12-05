@@ -1,0 +1,7 @@
+---
+/** Ses kuralları: altı kutu (iki plan, olaya göre ses, sessiz saatler, çakışma, iPhone/Android, kendi dosyan yok). */
+import '../../styles/sn.css';
+interface Props { sn: any; html: string[] }
+const { sn, html } = Astro.props;
+---
+<section class="guide-section sn-rl"><h2>{sn.rules.title}</h2><div class="sn-rl6">{sn.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

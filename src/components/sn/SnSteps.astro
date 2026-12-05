@@ -1,0 +1,29 @@
+---
+/** Adımlar: 1) Bildirim sesi (SCR-PUSH-02 S02 ses seçici), 2) Olaya göre ses (SCR-PUSH-03 S02), 3) Alarm formunda "Bu alarmın sesi" (SCR-AFRM-05 S02). */
+import Zb from '../eth/Zb.astro';
+import SnShot from './SnShot.astro';
+import '../../styles/sn.css';
+interface Props { code: string; sn: any; steps: string[][]; html: string[] }
+const { code, sn, steps, html } = Astro.props;
+const who = ['zilbe', 'zilbo', 'zilba'] as const, keys = ['pic', 'evt', 'one'];
+---
+<div class="sn-c" data-sn-c>
+  <ol>{steps.map((st, i) => <li>
+    <b class="sn-n">{String(i + 1).padStart(2, '0')}</b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class="sn-rise"><div class={`sn-sh`}><SnShot code={code} k={keys[i]} alt={sn.stepAlts[i]} sizes="240px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-sn-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('sn-js');
+    for (const r of k.querySelectorAll<HTMLElement>('.sn-rise')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-el', zilba: 'zilba-sasir', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

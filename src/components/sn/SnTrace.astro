@@ -1,0 +1,99 @@
+---
+/**
+ * İkinci sahne, tasarım B "Ses izi" (2026-12-05, Ahmet: ikisi tek sayfada). Uygulamanın Klasik zil sesinin gerçek dalga biçimi
+ * (SN_PEAKS.bell) kareli zemine mürekkeple, gerçek hızında çizilir; turuncu çizgi "şimdi"dir. Düğmeler çalma süresini seçer
+ * (Kısa bir kez, Normal 5 kez, Israrlı 30 sn, Alarm durdurana kadar; Android'de sessizde de). Ses düzeyi dalganın boyunu,
+ * "Yükselen ses" ilk 1 saniyeyi değiştirir. Alarm'da push'taki "Sesi durdur"a ziyaretçi ya da Zilbo basar.
+ */
+import Zb from '../eth/Zb.astro';
+import { snCfg, SN_PEAKS } from '../../lib/sn-data';
+import { dateLocale } from '../../lib/gc';
+import { fill } from '../../lib/tp';
+import '../../styles/sn.css';
+interface Props { code: string; hreflang: string; sn: any; leadHtml: string }
+const { code, hreflang, sn, leadHtml } = Astro.props;
+const loc = dateLocale(hreflang);
+const C = snCfg(code, loc), A = C.A;
+const n0 = (v: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(v);
+const push = [fill(A.above, { 0: 'BTC', 1: n0(100000) }), `↑ ${n0(100040)} $  │  > ${n0(100000)} $  ✓`];
+const cfg = { loc, sec: C.sec0, say: sn.traceSay, stopped: sn.stopped, rp: C.rp.map(x => x.cap), p: SN_PEAKS.bell.p, d: SN_PEAKS.bell.d };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="sn-tr" data-sn-t data-cfg={JSON.stringify(cfg)}>
+  <h2>{sn.traceTitle}</h2>
+  <p class="sn-tr-l" set:html={leadHtml} />
+  <div class="sn-bleed sn-st" role="img" aria-label={sn.traceAlt}>
+    <button class="sn-snd" type="button" aria-pressed="false" data-on={sn.sndOn} data-off={sn.sndOff}><Fragment set:html={SPK} /><span>{sn.sndOff}</span></button>
+    <div class="sn-top" aria-hidden="true"><b dir="auto">{A.n_bell}</b><span class="sn-rule" dir="auto">{C.bell}</span></div>
+    <canvas class="sn-cv" aria-hidden="true"></canvas><div class="sn-ph" aria-hidden="true"></div><b class="sn-tm" aria-hidden="true">{fill(C.sec0, { seconds: '0' })}</b>
+    <div class="sn-ct">
+      <label>{A.volume} <input type="range" min="20" max="100" value="80" class="sn-vol" /><output dir="ltr">80%</output></label>
+      <label><input type="checkbox" class="sn-cr" /> {A.cres}</label>
+    </div>
+    <p class="sn-sil" aria-hidden="true">🔕 {sn.silent}</p>
+    <div class="sn-pop" aria-hidden="true"><div class="sn-ps"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><div class="sn-ps-h"><b>MarketAlert</b><span>{sn.now}</span></div><b class="sn-ps-t" dir="auto">{push[0]}</b><span class="sn-ps-b" dir="ltr">{push[1]}</span><button class="sn-stop" type="button" hidden>{A.stop}</button></div></div></div>
+    <Zb who="zilbe" class="sn-te" /><Zb who="zilbo" class="sn-to" /><Zb who="zilba" class="sn-ta sn-fl" />
+    <p class="sn-say" aria-hidden="true"></p>
+  </div>
+  <div class="sn-kn">
+    <div class="sn-r"><span class="sn-ig" role="group" aria-label={sn.traceAria}>{C.rp.map((x, i) => <button type="button" data-s={i} aria-pressed={String(i === 1)}>{x.k}</button>)}</span></div>
+    <p class="sn-cap">{C.rp[1].cap}</p>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear, snHush, snVolume } from '../../lib/sn-audio';
+  const css = (n: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || '#222';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-sn-t]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const st = r.querySelector<HTMLElement>('.sn-st')!, q = <T extends HTMLElement>(s: string) => st.querySelector<T>(s)!;
+    const cv = q<HTMLCanvasElement>('.sn-cv'), tm = q('.sn-tm'), pop = q('.sn-pop'), stop = q<HTMLButtonElement>('.sn-stop'), sil = q('.sn-sil'), sb = q('.sn-say');
+    const vol = q<HTMLInputElement>('.sn-vol'), cr = q<HTMLInputElement>('.sn-cr'), out = q('output'), cap = r.querySelector<HTMLElement>('.sn-cap')!;
+    const ze = q('.sn-te'), zo = q('.sn-to'), za = q('.sn-ta');
+    const btn = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    const f1 = new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const secT = (s: number) => String(G.sec).replace('{seconds}', f1.format(s));
+    snBind(q<HTMLButtonElement>('.sn-snd'));
+    vol.oninput = () => { out.textContent = vol.value + '%'; snVolume(+vol.value / 100); };
+    zbPrime(r);
+    const P: number[] = G.p, D = G.d * 1000;
+    // n = kaç kez (Infinity: süreye göre); ms = süre sınırı (Israrlı 30 sn; Alarm durdurana kadar)
+    const RP = [{ n: 1 }, { n: 5 }, { n: Infinity, ms: 30000 }, { n: Infinity, ms: Infinity }];
+    let S = 1, k = 0, start = 0, end = 0, on = false, rep = 0, vis = false;
+    const amp = (ms: number) => { if (ms < start || ms > end) return 0; const into = ms - start, i = Math.min(P.length - 1, Math.floor((into % D) / D * P.length)); let a = P[i] * (+vol.value / 100); if (cr.checked && into < 1000) a *= .15 + .85 * into / 1000; return a; };
+    const draw = () => {
+      if (!vis) return;
+      const w = cv.clientWidth, h = cv.clientHeight, dp = devicePixelRatio || 1;
+      if (cv.width !== Math.round(w * dp)) { cv.width = Math.round(w * dp); cv.height = Math.round(h * dp); }
+      const x = cv.getContext('2d')!; x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
+      const now = performance.now(), phx = q('.sn-ph').getBoundingClientRect().left - st.getBoundingClientRect().left, win = 7000, mid = h / 2;
+      x.strokeStyle = css('--mut'); x.lineWidth = 1; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(phx, mid); x.lineTo(w, mid); x.stroke(); x.setLineDash([]);
+      x.strokeStyle = css('--tx'); x.lineWidth = 2.4; x.lineCap = 'round'; x.beginPath();
+      for (let px = 0; px <= phx; px += 5) { const ms = now - (phx - px) / phx * win, a = amp(ms); if (a < .01) continue; const y = Math.max(2, a * (mid - 8) * (.75 + .25 * Math.abs(Math.sin(ms / 37)))); x.moveTo(px, mid - y); x.lineTo(px, mid + y); }
+      x.stroke(); x.lineWidth = 2; x.beginPath(); x.moveTo(0, mid); x.lineTo(phx, mid); x.stroke();
+      if (start && now >= start) tm.textContent = secT((Math.min(now, end) - start) / 1000);
+      requestAnimationFrame(draw);
+    };
+    const loopSnd = () => { clearTimeout(rep); if (!on) return; const now = performance.now(); if (now >= end) return; snHear('bell', { vol: +vol.value / 100, cres: cr.checked && now - start < 50 }); rep = window.setTimeout(loopSnd, D); };
+    const halt = () => { if (on) end = performance.now(); on = false; clearTimeout(rep); snHush(); };
+    const say = (t: string) => { sb.textContent = t; sb.classList.add('on'); };
+    stop.onclick = () => { halt(); pop.classList.remove('on'); say(G.stopped); zbPlay(ze, 'zilbe-sevin'); };
+    const press = () => btn.forEach((b, i) => b.setAttribute('aria-pressed', String(i === S)));
+    const run = async (n: number) => {
+      const ok = () => n === k, m = RP[S];
+      cap.textContent = G.rp[S]; halt(); pop.classList.remove('on'); sb.classList.remove('on'); sil.classList.toggle('on', S === 3); stop.hidden = S !== 3; tm.textContent = secT(0);
+      await sleep(700); if (!ok()) return;
+      start = performance.now(); end = m.n === Infinity ? start + (m.ms === Infinity ? 1e9 : m.ms!) : start + D * m.n; on = true; loopSnd();
+      st.classList.remove('shk'); void st.offsetWidth; st.classList.add('shk'); pop.classList.add('on');
+      zbPlay(ze, 'zilbe-zil'); zbPlay(S === 3 ? za : zo, S === 3 ? 'zilba-sasir' : 'zilbo-el'); say(G.say[S]);
+      if (S === 3) { await sleep(7000); if (!ok()) return; zbPlay(zo, 'zilbo-zipla'); await sleep(500); if (!ok()) return; stop.click(); await sleep(2400); }
+      else { while (ok() && performance.now() < end) await sleep(200); if (!ok()) return; on = false; pop.classList.remove('on'); sb.classList.remove('on'); await sleep(1600); }
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    btn.forEach((b, i) => b.onclick = () => { S = i; press(); if (zbReduce) { cap.textContent = G.rp[S]; sil.classList.toggle('on', S === 3); return; } loop(); });
+    if (zbReduce) { pop.classList.add('on'); continue; }
+    let started = false;
+    new IntersectionObserver(es => { const was = vis; vis = es[0].isIntersecting; if (vis && !was) requestAnimationFrame(draw); if (!vis) { k++; halt(); } else if (!started || !was) { started = true; loop(); } }, { threshold: .15 }).observe(st);
+  }
+</script>
