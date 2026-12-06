@@ -51,15 +51,15 @@
     },
     "volume-spike-alerts": {
       "link": "Binance hacim artışı alarmı",
-      "title": "Binance hacim artışı alarmı nasıl kurulur? | MarketAlert",
+      "title": "Binance hacim artışı alarmı: hacmi patlayan coini kaçırma | MarketAlert",
       "h1": "Binance’te hacmi artan coinlerden nasıl haberdar olurum?",
-      "description": "Binance coinlerinde hacim artışı alarmı kur: zaman dilimini, hacim ortalamasını ve çarpanı seç. Konuşarak veya yazarak oluştur, Telegram’dan bildirim al.",
+      "description": "Bir coinin hacmi ortalamasının örneğin 3 katını geçince bildirim al. Tek coinde ya da Binance’teki tüm coinlerde tarar; zaman dilimini ve çarpanı sen seçersin.",
       "intro": "Hacim listelerini sürekli yenilemek yerine kendi eşiğini belirle. MarketAlert, seçtiğin Binance piyasasındaki coinleri tarar; mum hacmi belirlediğin ortalama çarpanını aştığında bildirim gönderir.",
       "prompt": "Binance Spot USDT’de hacmi en yüksek 100 coini tara. 15 dakikalık mum hacmi 20 dönemlik hacim ortalamasının 3 katını aşınca Telegram’dan bir kez bildir.",
       "caption": "Uygulama içi örnek · Komut, hacim koşulu ve bildirim kanalı birlikte.",
       "steps": [["Piyasayı ve kapsamı söyle", "Spot veya Futures, USDT veya USDC; tek coin ya da tüm coinler kapsamını belirt."], ["Hacim koşulunu tanımla", "Örnekte zaman dilimi 15m, SMA dönemi 20 ve çarpan 3. Bunları ihtiyacına göre değiştir."], ["Sesli kur veya sohbetten onayla", "Komutu konuşarak ver veya AI sohbete yaz. Yazılı sohbette oluşan taslağı kontrol edip onayla."], ["Kanalı ve tekrar biçimini kontrol et", "Telegram hesabını uygulamadan bağla. Alarmın kapsamını, kanalını ve bir kez/tekrar tercihini kontrol et."]],
       "details": [["3 kat hacim ne demek?", "Koşul, mum hacmini seçilen SMA hacim ortalamasıyla karşılaştırır. Ortalama 100 birimse 300’ü aşan hacim örnekteki eşiği sağlar. Bu, fiyatın %3 arttığı anlamına gelmez."], ["Hacim artışı ve fiyat yükselişi aynı şey değil", "Hacim yükselirken fiyat düşebilir. İstersen fiyatın EMA üzerinde olması gibi ikinci bir koşul ekle; VE seçildiğinde iki koşul da aynı coin için sağlanmalıdır."], ["Tarama hangi coinleri kapsar?", "Seçilen Binance piyasasındaki uygun USDT/USDC coinleri taranır; stablecoinler hariçtir. İlk 50/100/200 veya tümü seçenekleri plan sınırlarına bağlıdır."]],
-      "faq": [["Hacim alarmı mum kapanışında mı değerlendirilir?", "Evet. Hacim indikatörü seçtiğin zaman diliminin kapanmış mum verileriyle değerlendirilir. Açık mumda anlık hacim artışı bildirimi değildir."], ["Bütün coinlere tek alarm kurabilir miyim?", "Tüm coinler kapsamını seçerek tek tanımı uygun coinlere uygularsın. Plus en fazla ilk 100 coini, Pro tüm uygun coinleri destekler."], ["Bu bir alım satım sinyali mi?", "Kendi belirlediğin hacim koşulunun gerçekleştiğini bildirir. Emir açmaz; fiyat yönü veya kazanç garantisi vermez."]]
+      "faq": [["Hacim alarmı mum kapanışında mı değerlendirilir?", "Evet. Hacim indikatörü seçtiğin zaman diliminin kapanmış mum verileriyle değerlendirilir. Açık mumda anlık hacim artışı bildirimi değildir."], ["Bütün coinlere tek alarm kurabilir miyim?", "Tüm coinler kapsamını seçerek tek tanımı uygun coinlere uygularsın. Plus en fazla ilk 100 coini, Pro tüm uygun coinleri destekler."], ["Bu bir alım satım sinyali mi?", "Kendi belirlediğin hacim koşulunun gerçekleştiğini bildirir. Emir açmaz; fiyat yönü veya kazanç garantisi vermez."], ["Binance TR’de alarm kurulur mu?", "MarketAlert Binance’in Spot ve Vadeli piyasalarındaki USDT ve USDC fiyatlarını izler; Binance TR’deki TRY paritelerini izlemez. Binance TR’de işlem yapıyorsan aynı coinin Binance’teki USDT paritesine alarm kurabilirsin; fiyatlar genelde yakındır ama birebir aynı değildir."]]
     },
     "multi-condition-alerts": {
       "link": "RSI + EMA koşullu alarm",
@@ -197,9 +197,9 @@
     },
     "24h-high-low-alerts": {
       "link": "24 saatlik zirve/dip alarmı",
-      "title": "24 saatlik zirve ve dip alarmı nasıl kurulur? | MarketAlert",
+      "title": "24 saatlik zirve/dip alarmı: coin yeni tepe yapınca haber al | MarketAlert",
       "h1": "Bir coin son 24 saatin zirvesini kırınca nasıl haber alırım?",
-      "description": "Binance coini son 24 saatin en yüksek ya da en düşük fiyatını kırdığında push ve Telegram bildirimi al. Yapay zekâya yazarak ya da söyleyerek kur.",
+      "description": "Bir Binance coini son 24 saatin en yüksek ya da en düşük fiyatını kırınca telefonuna bildirim gelir. Tek coinde ya da tüm coinlerde tek alarmla kurulur; Telegram’a da gider.",
       "intro": "“Bugün” değil, her an geriye doğru son 24 saat. Coini ve hareketi seçersin: yeni tepe, yeni dip ya da ikisi. Fiyat bu pencerenin zirvesini geçtiği ya da dibinin altına indiği dakikanın kapanışında MarketAlert telefonuna push gönderir; mesaj [Telegram](features/telegram-crypto-alerts)'a da gidebilir. Aynı alarmı [tüm coinlerde](features/all-coins-alerts) de kurabilirsin.",
       "prompt": "İlk 100 coinden 24 saatin zirvesini kıran olursa haber ver, saatte bir yeter.",
       "exampleTitle": "“Son 24 saat” ne demek?",
@@ -975,9 +975,9 @@
     },
     "notification-history": {
       "link": "Bildirim geçmişi",
-      "title": "Kaçırdığım alarm bildirimlerini nereden görürüm? | MarketAlert",
+      "title": "Kaçırdığım alarm bildirimlerini nereden görürüm? Bildirim geçmişi | MarketAlert",
       "h1": "Kaçırdığım alarm bildirimlerini nereden görürüm?",
-      "description": "Alarmlar ekranındaki zile dokun: Bildirimler sayfası çalan her alarmı saatiyle sıralar. Telefon sessizdeyken ya da bildirim izni kapalıyken de kayıt durur; karta dokununca olay akışını görürsün.",
+      "description": "Telefon sessizdeyken çalan alarmlar kaybolmaz. Alarmlarım ekranındaki zile dokun, çalan her alarm saatiyle listelenir; karta dokununca olay akışını görürsün.",
       "intro": "Alarmlarım ekranının sağ üstündeki zile dokun. Bildirimler sayfası çalan her alarmı saatiyle sıralar. Telefon sessizdeyken, bildirim izni kapalıyken ya da Telegram’a ulaşılamadığında da kayıt burada durur. Yukarıdaki ayarlarla bir gecede neler biriktiğini dene. Aynı alarmı hem telefona hem Telegram’a almak için [Telegram kripto alarmı](features/telegram-crypto-alerts) sayfasına bak.",
       "prompt": "Dün gece hangi alarmlarım çaldı?",
       "exampleTitle": "Telegram’a gitmediyse ne olur?",
@@ -1164,8 +1164,8 @@
       "hook": ["AVAX ist in 5 Minuten um {x} gestiegen!", "Top 100 im Scan · Schwelle {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Binance-Volumenalarme", "title": "Binance-Volumenalarme einrichten | MarketAlert", "h1": "Wie erhalte ich Alarme bei Volumenspitzen auf Binance?",
-      "description": "Binance-Volumenalarme mit eigenem Zeitrahmen, Durchschnitt und Multiplikator. Per Sprache oder KI-Chat erstellen und über Telegram benachrichtigen lassen.",
+      "link": "Binance-Volumenalarme", "title": "Binance-Volumenalarm: verpasse keinen Coin, dessen Volumen explodiert | MarketAlert", "h1": "Wie erhalte ich Alarme bei Volumenspitzen auf Binance?",
+      "description": "Werde benachrichtigt, wenn das Volumen eines Coins z. B. das 3-Fache seines Durchschnitts übersteigt. Ein Coin oder alle Coins auf Binance; Zeitrahmen und Multiplikator wählst du.",
       "intro": "Lege einen Schwellenwert fest, statt ständig Volumenlisten zu prüfen. MarketAlert durchsucht Coins im gewählten Binance-Markt und meldet, wenn das Kerzenvolumen das gewählte Vielfache seines Durchschnitts überschreitet.",
       "prompt": "Überwache die 100 volumenstärksten Coins auf Binance Spot USDT. Benachrichtige mich einmal über Telegram, wenn das 15-Minuten-Kerzenvolumen das Dreifache seines 20-Perioden-Durchschnitts überschreitet.",
       "caption": "Beispiel aus der App · Anfrage, Volumenbedingung und Benachrichtigungskanal zusammen.",
@@ -1307,9 +1307,9 @@
     },
     "24h-high-low-alerts": {
       "link": "24h-Hoch/Tief-Alarme",
-      "title": "So richtest du einen 24-Stunden-Hoch- und Tief-Alarm ein | MarketAlert",
+      "title": "24-Stunden-Hoch/Tief-Alarm: erfahre, wenn ein Coin ein neues Hoch macht | MarketAlert",
       "h1": "Wie werde ich benachrichtigt, wenn ein Coin sein 24-Stunden-Hoch bricht?",
-      "description": "Erhalte eine Push- und Telegram-Nachricht, wenn ein Binance-Coin seinen höchsten oder tiefsten Preis der letzten 24 Stunden bricht. Per Text oder Sprache mit der KI einrichten.",
+      "description": "Dein Handy meldet sich, wenn ein Binance-Coin sein Hoch oder Tief der letzten 24 Stunden bricht. Für einen Coin oder mit einem Alarm für alle Coins; auch per Telegram.",
       "intro": "Nicht „heute“, sondern die letzten 24 Stunden, von jedem Moment aus zurückgerechnet. Du wählst den Coin und die Bewegung: neues Hoch, neues Tief oder beides. Zum Schluss der Minute, in der der Preis das Hoch des Fensters übersteigt oder unter sein Tief fällt, schickt MarketAlert einen Push auf dein Handy; die Nachricht kann auch an [Telegram](features/telegram-crypto-alerts) gehen. Denselben Alarm kannst du auch für [alle Coins](features/all-coins-alerts) einrichten.",
       "prompt": "Sag mir, wenn ein Top-100-Coin sein 24-Stunden-Hoch bricht, einmal pro Stunde reicht.",
       "exampleTitle": "Was heißt „die letzten 24 Stunden“?",
@@ -2085,9 +2085,9 @@
     },
     "notification-history": {
       "link": "Benachrichtigungsverlauf",
-      "title": "Wo sehe ich Alarm-Benachrichtigungen, die ich verpasst habe? | MarketAlert",
+      "title": "Verpasste Alarm-Benachrichtigungen ansehen: Benachrichtigungsverlauf | MarketAlert",
       "h1": "Wo sehe ich Alarm-Benachrichtigungen, die ich verpasst habe?",
-      "description": "Tippe auf die Glocke im Bildschirm Meine Alarme: Die Seite Benachrichtigungen listet jeden ausgelösten Alarm mit Uhrzeit. Der Eintrag bleibt auch, wenn das Handy stumm war oder Benachrichtigungen aus waren; ein Tipp auf die Karte zeigt den Ablauf.",
+      "description": "Alarme, die auslösen, während dein Handy stumm ist, gehen nicht verloren. Tippe in Meine Alarme auf die Glocke: Jeder ausgelöste Alarm steht dort mit Uhrzeit; ein Tipp auf die Karte zeigt den Ablauf.",
       "intro": "Tippe oben rechts im Bildschirm Meine Alarme auf die Glocke. Die Seite Benachrichtigungen listet jeden ausgelösten Alarm mit Uhrzeit. Der Eintrag bleibt dort auch, wenn dein Handy stumm war, Benachrichtigungen ausgeschaltet waren oder Telegram nicht erreichbar war. Probier mit den Einstellungen oben aus, was sich über Nacht ansammelt. Wie du denselben Alarm aufs Handy und in Telegram bekommst, steht auf der Seite [Telegram-Krypto-Alarm](features/telegram-crypto-alerts).",
       "prompt": "Welche meiner Alarme haben letzte Nacht ausgelöst?",
       "exampleTitle": "Was, wenn Telegram ihn nicht bekommen hat?",
@@ -2274,8 +2274,8 @@
       "hook": ["AVAX a pris {x} en 5 minutes !", "Top 100 scanné · seuil {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Alertes de volume Binance", "title": "Créer une alerte de pic de volume Binance | MarketAlert", "h1": "Comment être averti des pics de volume sur Binance ?",
-      "description": "Créez une alerte de volume Binance : unité de temps, moyenne et multiplicateur au choix. Configuration vocale ou par chat IA et notification Telegram.",
+      "link": "Alertes de volume Binance", "title": "Alerte pic de volume Binance : ne ratez pas la crypto dont le volume explose | MarketAlert", "h1": "Comment être averti des pics de volume sur Binance ?",
+      "description": "Recevez une notification quand le volume d’une crypto dépasse, par exemple, 3 fois sa moyenne. Surveillez une crypto ou toutes celles de Binance ; vous choisissez l’unité de temps et le multiplicateur.",
       "intro": "Définissez votre seuil au lieu de consulter les classements de volume. MarketAlert surveille les cryptos du marché Binance choisi et vous avertit quand le volume d’une bougie dépasse le multiple choisi de sa moyenne.",
       "prompt": "Surveille les 100 cryptos au plus fort volume sur Binance Spot USDT. Préviens-moi une fois sur Telegram quand le volume d’une bougie de 15 minutes dépasse 3 fois sa moyenne sur 20 périodes.",
       "caption": "Exemple dans l’application · Votre demande, la condition de volume et le canal de notification réunis.",
@@ -2417,9 +2417,9 @@
     },
     "24h-high-low-alerts": {
       "link": "Alertes plus haut/plus bas 24 h",
-      "title": "Créer une alerte plus haut et plus bas sur 24 heures | MarketAlert",
+      "title": "Alerte plus haut/plus bas 24 h : sachez quand une crypto fait un nouveau sommet | MarketAlert",
       "h1": "Comment être alerté quand une crypto casse son plus haut sur 24 heures ?",
-      "description": "Recevez une notification push et Telegram quand une crypto Binance casse son prix le plus haut ou le plus bas des dernières 24 heures. À créer en écrivant ou en parlant à l’IA.",
+      "description": "Votre téléphone reçoit une notification quand une crypto Binance casse son plus haut ou son plus bas des dernières 24 heures. Sur une crypto ou sur toutes avec une seule alerte ; aussi sur Telegram.",
       "intro": "Pas « aujourd’hui », mais les dernières 24 heures comptées à rebours depuis chaque instant. Vous choisissez la crypto et le mouvement : nouveau plus haut, nouveau plus bas ou les deux. À la clôture de la minute où le prix dépasse le plus haut de la fenêtre ou passe sous son plus bas, MarketAlert envoie un push sur votre téléphone ; le message peut aussi partir sur [Telegram](features/telegram-crypto-alerts). La même alerte se crée aussi sur [toutes les cryptos](features/all-coins-alerts).",
       "prompt": "Préviens-moi si une crypto du top 100 casse son plus haut sur 24 heures, une fois par heure suffit.",
       "exampleTitle": "Que veut dire « les dernières 24 heures » ?",
@@ -3195,9 +3195,9 @@
     },
     "notification-history": {
       "link": "Historique des notifications",
-      "title": "Où voir les notifications d’alerte que j’ai manquées ? | MarketAlert",
+      "title": "Où voir les notifications d’alertes manquées ? Historique | MarketAlert",
       "h1": "Où voir les notifications d’alerte que j’ai manquées ?",
-      "description": "Touchez la cloche de l’écran Mes alertes : la page Notifications liste chaque alerte déclenchée avec son heure. L’enregistrement reste même si le téléphone était en silencieux ou les notifications désactivées ; touchez une carte pour voir sa chronologie.",
+      "description": "Les alertes déclenchées téléphone en silencieux ne sont pas perdues. Touchez la cloche dans Mes alertes pour voir chaque alerte déclenchée avec son heure ; touchez une carte pour sa chronologie.",
       "intro": "Touchez la cloche en haut à droite de l’écran Mes alertes. La page Notifications liste chaque alerte déclenchée avec son heure. L’enregistrement y reste même si votre téléphone était en silencieux, si les notifications étaient désactivées ou si Telegram était injoignable. Essayez avec les réglages ci-dessus ce qui s’accumule en une nuit. Pour recevoir la même alerte sur le téléphone et dans Telegram, voyez la page [alerte crypto Telegram](features/telegram-crypto-alerts).",
       "prompt": "Quelles alertes se sont déclenchées cette nuit ?",
       "exampleTitle": "Et si Telegram ne l’a pas reçue ?",
@@ -3384,8 +3384,8 @@
       "hook": ["¡AVAX subió {x} en 5 minutos!", "Escaneando el top 100 · umbral {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Alertas de volumen en Binance", "title": "Cómo crear alertas de aumento de volumen en Binance | MarketAlert", "h1": "¿Cómo recibir alertas cuando aumenta el volumen en Binance?",
-      "description": "Configura alertas de volumen de Binance con tu intervalo, media y multiplicador. Créala por voz o chat con IA y recibe notificaciones en Telegram.",
+      "link": "Alertas de volumen en Binance", "title": "Alerta de pico de volumen en Binance: no te pierdas la moneda que se dispara | MarketAlert", "h1": "¿Cómo recibir alertas cuando aumenta el volumen en Binance?",
+      "description": "Recibe un aviso cuando el volumen de una moneda supera, por ejemplo, 3 veces su media. Vigila una moneda o todas las de Binance; tú eliges el marco temporal y el multiplicador.",
       "intro": "Define un umbral en lugar de actualizar listas de volumen. MarketAlert analiza las monedas del mercado Binance elegido y avisa cuando el volumen de una vela supera el múltiplo elegido de su media.",
       "prompt": "Analiza las 100 monedas con mayor volumen de Binance Spot USDT. Avísame una vez por Telegram cuando el volumen de una vela de 15 minutos supere 3 veces su media de 20 períodos.",
       "caption": "Ejemplo en la app · Tu petición, condición de volumen y canal de notificación juntos.",
@@ -3527,9 +3527,9 @@
     },
     "24h-high-low-alerts": {
       "link": "Alertas de máximo/mínimo de 24 h",
-      "title": "Cómo crear una alerta de máximo y mínimo de 24 horas | MarketAlert",
+      "title": "Alerta de máximo/mínimo de 24 h: entérate cuando una moneda marca un nuevo máximo | MarketAlert",
       "h1": "¿Cómo recibo un aviso cuando una moneda rompe su máximo de 24 horas?",
-      "description": "Recibe una notificación push y de Telegram cuando una moneda de Binance rompe su precio más alto o más bajo de las últimas 24 horas. Créala escribiendo o hablando con la IA.",
+      "description": "Tu teléfono recibe un aviso cuando una moneda de Binance rompe su precio más alto o más bajo de las últimas 24 horas. En una moneda o en todas con una sola alerta; también por Telegram.",
       "intro": "No “hoy”, sino las últimas 24 horas contadas hacia atrás desde cada momento. Eliges la moneda y el movimiento: nuevo máximo, nuevo mínimo o cualquiera. Al cierre del minuto en que el precio supera el máximo de la ventana o baja de su mínimo, MarketAlert envía un push a tu teléfono; el mensaje también puede ir a [Telegram](features/telegram-crypto-alerts). La misma alerta se puede crear en [todas las monedas](features/all-coins-alerts).",
       "prompt": "Avísame si alguna moneda del top 100 rompe su máximo de 24 horas, con una vez por hora basta.",
       "exampleTitle": "¿Qué significa “las últimas 24 horas”?",
@@ -4305,9 +4305,9 @@
     },
     "notification-history": {
       "link": "Historial de notificaciones",
-      "title": "¿Dónde veo las notificaciones de alertas que me perdí? | MarketAlert",
+      "title": "¿Dónde veo las notificaciones de alertas que me perdí? Historial | MarketAlert",
       "h1": "¿Dónde veo las notificaciones de alertas que me perdí?",
-      "description": "Toca la campana en la pantalla Mis alertas: la página Notificaciones muestra cada alerta que saltó, con su hora. El registro queda aunque el móvil estuviera en silencio o las notificaciones desactivadas; toca una tarjeta para ver su cronología.",
+      "description": "Las alertas que saltan con el teléfono en silencio no se pierden. Toca la campana en Mis alertas para ver cada alerta que saltó con su hora; toca una tarjeta para ver su cronología.",
       "intro": "Toca la campana arriba a la derecha de la pantalla Mis alertas. La página Notificaciones muestra cada alerta que saltó, con su hora. El registro queda ahí aunque el móvil estuviera en silencio, las notificaciones desactivadas o Telegram no respondiera. Prueba con los ajustes de arriba lo que se acumula en una noche. Para recibir la misma alerta en el móvil y en Telegram, mira la página [alerta cripto por Telegram](features/telegram-crypto-alerts).",
       "prompt": "¿Qué alertas saltaron anoche?",
       "exampleTitle": "¿Y si no llegó a Telegram?",
@@ -4494,8 +4494,8 @@
       "hook": ["AVAX subiu {x} em 5 minutos!", "Escaneando o top 100 · limite {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Alertas de volume na Binance", "title": "Como criar alertas de aumento de volume na Binance | MarketAlert", "h1": "Como receber avisos de aumento de volume na Binance?",
-      "description": "Configure alertas de volume na Binance com período, média e multiplicador próprios. Crie por voz ou chat com IA e receba notificações no Telegram.",
+      "link": "Alertas de volume na Binance", "title": "Alerta de pico de volume na Binance: não perca a moeda que dispara | MarketAlert", "h1": "Como receber avisos de aumento de volume na Binance?",
+      "description": "Receba um aviso quando o volume de uma moeda passa de, por exemplo, 3 vezes a média. Monitore uma moeda ou todas da Binance; você escolhe o tempo gráfico e o multiplicador.",
       "intro": "Defina seu limite em vez de atualizar listas de volume. O MarketAlert monitora moedas do mercado Binance escolhido e avisa quando o volume da vela supera o múltiplo escolhido da sua média.",
       "prompt": "Monitore as 100 moedas com maior volume na Binance Spot USDT. Avise uma vez pelo Telegram quando o volume da vela de 15 minutos superar 3 vezes a média de 20 períodos.",
       "caption": "Exemplo no app · Pedido, condição de volume e canal de notificação juntos.",
@@ -4637,9 +4637,9 @@
     },
     "24h-high-low-alerts": {
       "link": "Alertas de máxima/mínima de 24 h",
-      "title": "Como criar um alerta de máxima e mínima de 24 horas | MarketAlert",
+      "title": "Alerta de máxima/mínima de 24 h: saiba quando uma moeda faz nova máxima | MarketAlert",
       "h1": "Como recebo um aviso quando uma moeda rompe a máxima de 24 horas?",
-      "description": "Receba uma notificação push e no Telegram quando uma moeda da Binance rompe o maior ou o menor preço das últimas 24 horas. Crie digitando ou falando com a IA.",
+      "description": "Seu celular recebe um aviso quando uma moeda da Binance rompe o preço mais alto ou mais baixo das últimas 24 horas. Em uma moeda ou em todas com um só alerta; também pelo Telegram.",
       "intro": "Não “hoje”, e sim as últimas 24 horas contadas para trás a partir de cada momento. Você escolhe a moeda e o movimento: nova máxima, nova mínima ou qualquer um. No fechamento do minuto em que o preço passa da máxima da janela ou cai abaixo da mínima, o MarketAlert envia um push para o seu celular; a mensagem também pode ir para o [Telegram](features/telegram-crypto-alerts). O mesmo alerta pode ser criado em [todas as moedas](features/all-coins-alerts).",
       "prompt": "Me avise se alguma moeda do top 100 romper a máxima de 24 horas, uma vez por hora já basta.",
       "exampleTitle": "O que significa “as últimas 24 horas”?",
@@ -5415,9 +5415,9 @@
     },
     "notification-history": {
       "link": "Histórico de notificações",
-      "title": "Onde vejo as notificações de alerta que perdi? | MarketAlert",
+      "title": "Onde vejo as notificações de alertas que perdi? Histórico | MarketAlert",
       "h1": "Onde vejo as notificações de alerta que perdi?",
-      "description": "Toque no sino da tela Meus alertas: a página Notificações lista cada alerta disparado, com o horário. O registro fica mesmo com o celular no silencioso ou as notificações desativadas; toque num cartão para ver a linha do tempo.",
+      "description": "Alertas que disparam com o celular no silencioso não se perdem. Toque no sino em Meus alertas para ver cada alerta disparado com o horário; toque num cartão para ver a linha do tempo.",
       "intro": "Toque no sino no canto superior direito da tela Meus alertas. A página Notificações lista cada alerta disparado, com o horário. O registro fica lá mesmo se o celular estava no silencioso, as notificações estavam desativadas ou o Telegram não respondeu. Teste com os ajustes acima o que se acumula numa noite. Para receber o mesmo alerta no celular e no Telegram, veja a página [alerta cripto no Telegram](features/telegram-crypto-alerts).",
       "prompt": "Quais alertas dispararam ontem à noite?",
       "exampleTitle": "E se não chegou no Telegram?",
@@ -5604,8 +5604,8 @@
       "hook": ["AVAX вырос на {x} за 5 минут!", "Сканируется топ-100 · порог {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Алерты объёма Binance", "title": "Как настроить алерт на всплеск объёма Binance | MarketAlert", "h1": "Как получать уведомления о всплесках объёма на Binance?",
-      "description": "Настройте алерт объёма Binance: таймфрейм, среднее и множитель. Создайте голосом или в ИИ-чате и получайте уведомления в Telegram.",
+      "link": "Алерты объёма Binance", "title": "Алерт на всплеск объёма Binance: не пропустите монету с резким ростом объёма | MarketAlert", "h1": "Как получать уведомления о всплесках объёма на Binance?",
+      "description": "Получайте уведомление, когда объём монеты превышает, например, 3 своих средних. Следите за одной монетой или за всеми на Binance; таймфрейм и множитель выбираете вы.",
       "intro": "Задайте порог вместо постоянного обновления списков объёма. MarketAlert отслеживает монеты выбранного рынка Binance и уведомляет, когда объём свечи превышает заданный множитель среднего.",
       "prompt": "Отслеживай 100 монет с наибольшим объёмом на Binance Spot USDT. Уведоми один раз в Telegram, когда объём 15-минутной свечи превысит средний объём за 20 периодов в 3 раза.",
       "caption": "Пример из приложения · Запрос, условие объёма и канал уведомления вместе.",
@@ -5747,9 +5747,9 @@
     },
     "24h-high-low-alerts": {
       "link": "Оповещения о максимуме/минимуме за 24 ч",
-      "title": "Как настроить оповещение о максимуме и минимуме за 24 часа | MarketAlert",
+      "title": "Алерт на 24-часовой максимум/минимум: узнайте, когда монета обновит хай | MarketAlert",
       "h1": "Как получить оповещение, когда монета обновляет максимум за 24 часа?",
-      "description": "Получайте push и сообщение в Telegram, когда монета на Binance пробивает самую высокую или самую низкую цену за последние 24 часа. Настраивается текстом или голосом через ИИ.",
+      "description": "Телефон получает уведомление, когда монета на Binance пробивает максимум или минимум последних 24 часов. Для одной монеты или для всех одним алертом; можно и в Telegram.",
       "intro": "Не «сегодня», а последние 24 часа, отсчитанные назад от каждого момента. Вы выбираете монету и движение: новый максимум, новый минимум или любое. При закрытии минуты, в которую цена прошла выше максимума окна или ниже его минимума, MarketAlert отправляет push на телефон; сообщение может прийти и в [Telegram](features/telegram-crypto-alerts). Такое же оповещение можно настроить [по всем монетам](features/all-coins-alerts).",
       "prompt": "Сообщи, если какая-нибудь монета из топ-100 пробьёт максимум за 24 часа, раза в час хватит.",
       "exampleTitle": "Что значит «последние 24 часа»?",
@@ -6525,9 +6525,9 @@
     },
     "notification-history": {
       "link": "История уведомлений",
-      "title": "Где посмотреть пропущенные уведомления об оповещениях? | MarketAlert",
+      "title": "Где посмотреть пропущенные уведомления алертов? История уведомлений | MarketAlert",
       "h1": "Где посмотреть пропущенные уведомления об оповещениях?",
-      "description": "Нажмите на колокольчик на экране Мои оповещения: страница Уведомления показывает каждое сработавшее оповещение со временем. Запись остаётся, даже если телефон был на беззвучном или уведомления выключены; нажмите на карточку, чтобы увидеть хронологию.",
+      "description": "Алерты, сработавшие при беззвучном режиме, не теряются. Нажмите колокольчик в «Мои алерты», чтобы увидеть каждый сработавший алерт со временем; нажмите карточку, чтобы увидеть хронологию.",
       "intro": "Нажмите на колокольчик в правом верхнем углу экрана Мои оповещения. Страница Уведомления показывает каждое сработавшее оповещение со временем. Запись остаётся там, даже если телефон был на беззвучном, уведомления были выключены или Telegram был недоступен. Попробуйте настройки выше и посмотрите, что накопится за ночь. Чтобы получать то же оповещение и на телефон, и в Telegram, загляните на страницу [крипто-оповещения в Telegram](features/telegram-crypto-alerts).",
       "prompt": "Какие мои оповещения сработали этой ночью?",
       "exampleTitle": "А если в Telegram не дошло?",
@@ -6714,8 +6714,8 @@
       "hook": ["AVAXが5分で{x}上昇！", "上位100をスキャン中 · しきい値 {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Binance出来高急増アラート", "title": "Binanceの出来高急増アラートを設定する方法 | MarketAlert", "h1": "Binanceの出来高が急増したら通知を受け取るには？",
-      "description": "時間足・出来高平均・倍率を指定してBinanceの出来高アラートを設定。音声やAIチャットで作成し、Telegramで通知を受信できます。",
+      "link": "Binance出来高急増アラート", "title": "Binance出来高急増アラート：出来高が跳ねたコインを見逃さない | MarketAlert", "h1": "Binanceの出来高が急増したら通知を受け取るには？",
+      "description": "コインの出来高が平均の例えば3倍を超えると通知が届きます。1つのコインでも、Binanceの全コインでも監視でき、時間足と倍率は自分で選べます。",
       "intro": "出来高ランキングを更新し続ける代わりに、自分の基準を設定。MarketAlertは選択したBinance市場の銘柄を監視し、ローソク足の出来高が平均の指定倍率を超えると通知します。",
       "prompt": "Binance Spot USDTの出来高上位100銘柄を監視して。15分足の出来高が20期間平均の3倍を超えたら、Telegramで1回通知して。",
       "caption": "アプリ内の例 · 指示、出来高条件、通知先をまとめて確認。",
@@ -6857,9 +6857,9 @@
     },
     "24h-high-low-alerts": {
       "link": "24時間高値/安値アラート",
-      "title": "24時間高値・安値アラートの設定方法 | MarketAlert",
+      "title": "24時間高値・安値アラート：コインが高値を更新したらすぐ分かる | MarketAlert",
       "h1": "コインが24時間高値を更新したら通知を受けるには？",
-      "description": "Binanceのコインが直近24時間の最高値または最安値を更新したら、プッシュとTelegramで通知。AIに入力するか話しかけるだけで設定できます。",
+      "description": "Binanceのコインが過去24時間の最高値または最安値を更新すると、スマホに通知が届きます。1つのコインでも、1つのアラートで全コインでも設定でき、Telegramにも送れます。",
       "intro": "「今日」ではなく、いつの時点から見ても直近の24時間です。コインと動きを選びます。新高値、新安値、またはどちらでも。価格がこの期間の高値を上回るか安値を下回った1分足が確定すると、MarketAlertがスマホにプッシュを送ります。メッセージは[Telegram](features/telegram-crypto-alerts)にも届きます。同じアラートを[全コイン](features/all-coins-alerts)に設定することもできます。",
       "prompt": "上位100コインのどれかが24時間高値を更新したら教えて。1時間に1回で十分。",
       "exampleTitle": "「直近24時間」とは？",
@@ -7635,9 +7635,9 @@
     },
     "notification-history": {
       "link": "通知履歴",
-      "title": "見逃したアラート通知はどこで見られる？ | MarketAlert",
+      "title": "見逃したアラート通知はどこで見られる？通知履歴 | MarketAlert",
       "h1": "見逃したアラート通知はどこで見られる？",
-      "description": "アラート一覧画面のベルをタップ。通知ページに発動したアラートが時刻つきで並びます。スマホがマナーモードでも通知がオフでも記録は残り、カードをタップすると経過が見られます。",
+      "description": "マナーモード中に鳴ったアラートも消えません。マイアラートのベルをタップすると、鳴ったアラートが時刻付きで並びます。カードをタップすると経過を確認できます。",
       "intro": "アラート一覧画面の右上にあるベルをタップします。通知ページに、発動したアラートが時刻つきで並びます。スマホがマナーモードのときも、通知がオフのときも、Telegram に届かなかったときも、記録はここに残ります。上の設定で、ひと晩にどれだけたまるか試してみてください。同じアラートをスマホと Telegram の両方で受け取るには[Telegram 暗号資産アラート](features/telegram-crypto-alerts)のページをどうぞ。",
       "prompt": "昨夜どのアラートが鳴った？",
       "exampleTitle": "Telegram に届かなかったら？",
@@ -7824,8 +7824,8 @@
       "hook": ["AVAX 5 分钟上涨 {x}！", "正在扫描前 100 · 阈值 {t}"]
     },
     "volume-spike-alerts": {
-      "link": "币安成交量激增提醒", "title": "如何设置币安成交量激增提醒 | MarketAlert", "h1": "币安币种成交量激增时，如何收到提醒？",
-      "description": "自选时间周期、成交量均值和倍数，设置币安成交量提醒。通过语音或AI聊天创建，并在Telegram接收通知。",
+      "link": "币安成交量激增提醒", "title": "币安成交量激增提醒：不错过成交量暴涨的币种 | MarketAlert", "h1": "币安币种成交量激增时，如何收到提醒？",
+      "description": "当某个币种的成交量超过均值的例如 3 倍时收到通知。可监控单个币种或币安所有币种；时间周期和倍数由你选择。",
       "intro": "无需不断刷新成交量排行榜，直接设定自己的阈值。MarketAlert扫描所选币安市场的币种，当K线成交量超过均值的指定倍数时通知你。",
       "prompt": "扫描币安Spot USDT成交量前100的币种。15分钟K线成交量超过20周期成交量均值的3倍时，通过Telegram通知我一次。",
       "caption": "应用内示例 · 同时查看指令、成交量条件和通知渠道。",
@@ -7967,9 +7967,9 @@
     },
     "24h-high-low-alerts": {
       "link": "24 小时高点/低点提醒",
-      "title": "如何设置 24 小时最高价和最低价提醒 | MarketAlert",
+      "title": "24 小时新高/新低提醒：币种创新高时收到通知 | MarketAlert",
       "h1": "币种突破 24 小时最高价时，怎样收到提醒？",
-      "description": "Binance 币种突破过去 24 小时的最高价或最低价时，通过推送和 Telegram 通知你。打字或对 AI 说一句话就能设置。",
+      "description": "币安币种突破过去 24 小时最高价或最低价时，手机会收到通知。可以为单个币种设置，也可以一条提醒覆盖所有币种；也能发到 Telegram。",
       "intro": "不是“今天”，而是从任何时刻往回数的 24 小时。你选择币种和走势：新高、新低或任一。价格在某一分钟内突破这段时间的最高价或跌破最低价，这一分钟收盘时 MarketAlert 就会向你的手机发送推送；消息也可以发到 [Telegram](features/telegram-crypto-alerts)。同样的提醒也可以设置在[全部币种](features/all-coins-alerts)上。",
       "prompt": "前 100 的币种里有谁突破 24 小时最高价就告诉我，一小时一次就够了。",
       "exampleTitle": "“过去 24 小时”是什么意思？",
@@ -8745,9 +8745,9 @@
     },
     "notification-history": {
       "link": "通知历史",
-      "title": "错过的提醒通知在哪里查看？ | MarketAlert",
+      "title": "错过的提醒通知在哪里查看？通知历史 | MarketAlert",
       "h1": "错过的提醒通知在哪里查看？",
-      "description": "点按“我的提醒”页面上的铃铛：通知页面按时间列出每一条已触发的提醒。即使手机静音或通知被关闭，记录也会保留；点按卡片即可查看时间线。",
+      "description": "手机静音时触发的提醒也不会丢失。点按“我的提醒”上的铃铛，即可按时间查看每一条已触发的提醒；点按卡片可查看时间线。",
       "intro": "点按“我的提醒”页面右上角的铃铛。通知页面按时间列出每一条已触发的提醒。即使手机静音、通知被关闭或 Telegram 无法送达，记录也会留在这里。用上面的设置试试一晚会积累多少。想在手机和 Telegram 上同时收到同一条提醒，请看[Telegram 加密货币提醒](features/telegram-crypto-alerts)页面。",
       "prompt": "昨晚我的哪些提醒触发了？",
       "exampleTitle": "没有送达 Telegram 怎么办？",
@@ -8934,8 +8934,8 @@
       "hook": ["AVAX 5 मिनट में {x} बढ़ा!", "टॉप 100 स्कैन हो रहे हैं · सीमा {t}"]
     },
     "volume-spike-alerts": {
-      "link": "Binance वॉल्यूम स्पाइक अलर्ट", "title": "Binance वॉल्यूम स्पाइक अलर्ट कैसे लगाएँ | MarketAlert", "h1": "Binance पर किसी कॉइन का वॉल्यूम बढ़ने की सूचना कैसे पाएँ?",
-      "description": "अपनी समयावधि, औसत और गुणक के साथ Binance वॉल्यूम अलर्ट लगाएँ। बोलकर या AI चैट से बनाएँ और Telegram पर सूचना पाएँ।",
+      "link": "Binance वॉल्यूम स्पाइक अलर्ट", "title": "Binance वॉल्यूम स्पाइक अलर्ट: जिस कॉइन का वॉल्यूम उछले, उसे न चूकें | MarketAlert", "h1": "Binance पर किसी कॉइन का वॉल्यूम बढ़ने की सूचना कैसे पाएँ?",
+      "description": "किसी कॉइन का वॉल्यूम अपने औसत के, मान लें 3 गुना से ऊपर जाए तो सूचना पाएँ। एक कॉइन या Binance के सभी कॉइन स्कैन करें; टाइमफ़्रेम और गुणक आप चुनते हैं।",
       "intro": "वॉल्यूम की सूची बार-बार देखने के बजाय अपनी सीमा तय करें। MarketAlert चुने गए Binance बाज़ार के कॉइन स्कैन करता है और कैंडल वॉल्यूम औसत के तय गुणक से अधिक होने पर सूचना देता है।",
       "prompt": "Binance Spot USDT पर वॉल्यूम के हिसाब से शीर्ष 100 कॉइन स्कैन करो। 15 मिनट की कैंडल का वॉल्यूम 20 अवधि के औसत से 3 गुना अधिक होने पर Telegram पर एक बार बताओ।",
       "caption": "ऐप का उदाहरण · आपका अनुरोध, वॉल्यूम शर्त और सूचना चैनल एक साथ।",
@@ -9077,9 +9077,9 @@
     },
     "24h-high-low-alerts": {
       "link": "24 घंटे हाई/लो अलर्ट",
-      "title": "24 घंटे के हाई और लो का अलर्ट कैसे सेट करें | MarketAlert",
+      "title": "24 घंटे हाई/लो अलर्ट: कॉइन नया हाई बनाए तो तुरंत जानें | MarketAlert",
       "h1": "कोई कॉइन 24 घंटे का हाई तोड़े तो अलर्ट कैसे पाऊँ?",
-      "description": "जब Binance का कोई कॉइन पिछले 24 घंटे का सबसे ऊँचा या सबसे नीचा भाव तोड़े, तो पुश और Telegram पर सूचना पाएँ। AI को लिखकर या बोलकर सेट करें।",
+      "description": "जब कोई Binance कॉइन पिछले 24 घंटे की सबसे ऊँची या सबसे नीची कीमत तोड़े, आपके फ़ोन पर सूचना आती है। एक कॉइन पर या एक ही अलर्ट से सभी कॉइन पर; Telegram पर भी।",
       "intro": "“आज” नहीं, बल्कि हर पल से पीछे गिने गए पिछले 24 घंटे। आप कॉइन और चाल चुनते हैं: नया उच्च, नया निम्न या कोई भी। जिस मिनट में भाव इस अवधि के हाई से ऊपर जाए या लो से नीचे आए, उस मिनट के बंद होने पर MarketAlert आपके फ़ोन पर पुश भेजता है; संदेश [Telegram](features/telegram-crypto-alerts) पर भी जा सकता है। यही अलर्ट [सभी कॉइन](features/all-coins-alerts) पर भी सेट कर सकते हैं।",
       "prompt": "टॉप 100 में से कोई कॉइन 24 घंटे का हाई तोड़े तो बताना, घंटे में एक बार काफ़ी है।",
       "exampleTitle": "“पिछले 24 घंटे” का क्या मतलब है?",
@@ -9855,9 +9855,9 @@
     },
     "notification-history": {
       "link": "सूचना इतिहास",
-      "title": "छूटी हुई अलर्ट सूचनाएँ कहाँ देखूँ? | MarketAlert",
+      "title": "छूटे हुए अलर्ट नोटिफ़िकेशन कहाँ देखें? नोटिफ़िकेशन इतिहास | MarketAlert",
       "h1": "छूटी हुई अलर्ट सूचनाएँ कहाँ देखूँ?",
-      "description": "मेरे अलर्ट स्क्रीन पर घंटी पर टैप करें: सूचनाएँ पेज हर ट्रिगर हुए अलर्ट को समय के साथ दिखाता है। फ़ोन साइलेंट हो या सूचनाएँ बंद हों, रिकॉर्ड बना रहता है; कार्ड पर टैप करके घटनाक्रम देखें।",
+      "description": "फ़ोन साइलेंट पर हो तब बजे अलर्ट भी खोते नहीं। मेरे अलर्ट पर घंटी दबाएँ, हर बजा अलर्ट समय के साथ दिखेगा; कार्ड दबाकर उसकी टाइमलाइन देखें।",
       "intro": "मेरे अलर्ट स्क्रीन के ऊपर दाईं ओर की घंटी पर टैप करें। सूचनाएँ पेज हर ट्रिगर हुए अलर्ट को समय के साथ दिखाता है। फ़ोन साइलेंट हो, सूचनाएँ बंद हों या Telegram तक संदेश न पहुँचे, रिकॉर्ड यहीं रहता है। ऊपर की सेटिंग्स से देखें कि एक रात में क्या-क्या जमा होता है। वही अलर्ट फ़ोन और Telegram दोनों पर पाने के लिए [Telegram क्रिप्टो अलर्ट](features/telegram-crypto-alerts) पेज देखें।",
       "prompt": "कल रात मेरे कौन-से अलर्ट बजे?",
       "exampleTitle": "Telegram तक न पहुँचे तो क्या होगा?",
@@ -10044,8 +10044,8 @@
       "hook": ["ارتفع AVAX بنسبة {x} خلال 5 دقائق!", "جارٍ فحص أعلى 100 · الحد {t}"]
     },
     "volume-spike-alerts": {
-      "link": "تنبيهات حجم التداول في Binance", "title": "كيفية إعداد تنبيه ارتفاع حجم التداول في Binance | MarketAlert", "h1": "كيف أتلقى تنبيهًا عند ارتفاع حجم تداول العملات في Binance؟",
-      "description": "اضبط تنبيه حجم تداول Binance بالفاصل الزمني والمتوسط والمضاعف الذي تختاره. أنشئه بالصوت أو محادثة الذكاء الاصطناعي وتلقَّ إشعار Telegram.",
+      "link": "تنبيهات حجم التداول في Binance", "title": "تنبيه ارتفاع حجم التداول في Binance: لا تفوّت العملة التي ينفجر حجمها | MarketAlert", "h1": "كيف أتلقى تنبيهًا عند ارتفاع حجم تداول العملات في Binance؟",
+      "description": "يصلك إشعار عندما يتجاوز حجم تداول عملة متوسطه بمقدار 3 أضعاف مثلًا. راقب عملة واحدة أو كل عملات Binance؛ وأنت تختار الإطار الزمني والمضاعف.",
       "intro": "حدّد عتبتك بدل تحديث قوائم أحجام التداول باستمرار. يفحص MarketAlert عملات سوق Binance الذي تختاره ويُشعرك عندما يتجاوز حجم الشمعة المضاعف المحدد لمتوسطه.",
       "prompt": "راقب أعلى 100 عملة من حيث الحجم في Binance Spot USDT. أبلغني مرة واحدة عبر Telegram عندما يتجاوز حجم شمعة 15 دقيقة ثلاثة أضعاف متوسط الحجم لـ20 فترة.",
       "caption": "مثال من التطبيق · الطلب وشرط حجم التداول وقناة الإشعار معًا.",
@@ -10187,9 +10187,9 @@
     },
     "24h-high-low-alerts": {
       "link": "تنبيهات أعلى/أدنى سعر خلال 24 ساعة",
-      "title": "كيف تضبط تنبيه أعلى وأدنى سعر خلال 24 ساعة | MarketAlert",
+      "title": "تنبيه أعلى/أدنى سعر خلال 24 ساعة: اعرف عندما تسجّل العملة قمة جديدة | MarketAlert",
       "h1": "كيف أتلقى تنبيهًا عندما تكسر عملة أعلى سعر لها خلال 24 ساعة؟",
-      "description": "تلقَّ إشعارًا فوريًا ورسالة Telegram عندما تكسر عملة على Binance أعلى أو أدنى سعر لها خلال آخر 24 ساعة. اضبطه بالكتابة أو بالتحدث إلى الذكاء الاصطناعي.",
+      "description": "يصلك إشعار على هاتفك عندما تكسر عملة على Binance أعلى أو أدنى سعر لها في آخر 24 ساعة. على عملة واحدة أو على كل العملات بتنبيه واحد؛ ويصل إلى Telegram أيضًا.",
       "intro": "ليس «اليوم»، بل آخر 24 ساعة محسوبة إلى الوراء من كل لحظة. تختار العملة والحركة: قمة جديدة أو قاع جديد أو أيّهما. عند إغلاق الدقيقة التي يتجاوز فيها السعر أعلى سعر في هذه الفترة أو ينزل تحت أدناه، يرسل MarketAlert إشعارًا إلى هاتفك، ويمكن أن تصل الرسالة إلى [Telegram](features/telegram-crypto-alerts) أيضًا. ويمكنك ضبط التنبيه نفسه على [كل العملات](features/all-coins-alerts).",
       "prompt": "نبّهني إذا كسرت أي عملة من أفضل 100 أعلى سعر لها خلال 24 ساعة، مرة كل ساعة تكفي.",
       "exampleTitle": "ماذا تعني «آخر 24 ساعة»؟",
@@ -10965,9 +10965,9 @@
     },
     "notification-history": {
       "link": "سجل الإشعارات",
-      "title": "أين أرى إشعارات التنبيهات التي فاتتني؟ | MarketAlert",
+      "title": "أين أرى إشعارات التنبيهات التي فاتتني؟ سجل الإشعارات | MarketAlert",
       "h1": "أين أرى إشعارات التنبيهات التي فاتتني؟",
-      "description": "المس الجرس في شاشة تنبيهاتي: صفحة الإشعارات تعرض كل تنبيه انطلق مع وقته. يبقى السجل حتى لو كان الهاتف صامتًا أو الإشعارات متوقفة؛ المس البطاقة لترى التسلسل الزمني.",
+      "description": "التنبيهات التي تنطلق وهاتفك صامت لا تضيع. اضغط الجرس في شاشة تنبيهاتي لترى كل تنبيه انطلق مع وقته؛ واضغط البطاقة لترى تسلسل الأحداث.",
       "intro": "المس الجرس أعلى يمين شاشة تنبيهاتي. صفحة الإشعارات تعرض كل تنبيه انطلق مع وقته. يبقى السجل هناك حتى لو كان هاتفك صامتًا أو كانت الإشعارات متوقفة أو تعذّر الوصول إلى Telegram. جرّب بالإعدادات أعلاه ما يتجمع خلال ليلة. لتصلك التنبيهات نفسها على الهاتف وفي Telegram معًا، راجع صفحة [تنبيه العملات الرقمية على Telegram](features/telegram-crypto-alerts).",
       "prompt": "أي تنبيهاتي انطلقت الليلة الماضية؟",
       "exampleTitle": "ماذا لو لم يصل إلى Telegram؟",
@@ -11155,9 +11155,9 @@
     },
     "volume-spike-alerts": {
       "link": "Binance volume spike alerts",
-      "title": "How to set Binance volume spike alerts | MarketAlert",
+      "title": "Binance volume spike alert: don’t miss a coin whose volume explodes | MarketAlert",
       "h1": "How do I get alerts when Binance coin volume spikes?",
-      "description": "Set Binance volume spike alerts with your timeframe, volume average and multiplier. Create by voice or AI chat and receive Telegram notifications.",
+      "description": "Get a notification when a coin’s volume passes, say, 3 times its average. Scan one coin or every coin on Binance; you choose the timeframe and the multiplier.",
       "intro": "Set your own threshold instead of refreshing volume rankings. MarketAlert scans coins on your selected Binance market and notifies you when candle volume exceeds your chosen multiple of its volume average.",
       "prompt": "Scan the top 100 coins by volume on Binance Spot USDT. Notify me once on Telegram when 15-minute candle volume exceeds 3 times its 20-period volume average.",
       "caption": "In-app example · Your request, volume condition and notification channel together.",
@@ -11301,9 +11301,9 @@
     },
     "24h-high-low-alerts": {
       "link": "24h high/low alerts",
-      "title": "How to set a 24-hour high and low alert | MarketAlert",
+      "title": "24-hour high/low alert: know when a coin makes a new high | MarketAlert",
       "h1": "How do I get an alert when a coin breaks its 24-hour high?",
-      "description": "Get a push and Telegram notification when a Binance coin breaks its highest or lowest price of the last 24 hours. Set it up by typing or talking to the AI.",
+      "description": "Your phone gets a notification when a Binance coin breaks its highest or lowest price of the last 24 hours. Set it on one coin or on all coins with one alert; Telegram works too.",
       "intro": "Not “today”, but the last 24 hours counted back from every moment. You pick the coin and the move: new high, new low or either. At the close of the minute in which the price passes the window’s high or drops below its low, MarketAlert sends a push to your phone, and the message can also go to [Telegram](features/telegram-crypto-alerts). You can set the same alert on [all coins](features/all-coins-alerts) too.",
       "prompt": "Tell me if any top 100 coin breaks its 24-hour high, once an hour is enough.",
       "exampleTitle": "What does “the last 24 hours” mean?",
@@ -12079,9 +12079,9 @@
     },
     "notification-history": {
       "link": "Notification history",
-      "title": "Where can I see the alert notifications I missed? | MarketAlert",
+      "title": "Where can I see the alert notifications I missed? Notification history | MarketAlert",
       "h1": "Where can I see the alert notifications I missed?",
-      "description": "Tap the bell on the My alerts screen: the Notifications page lists every alert that fired, with its time. The record stays even when your phone was on silent or notifications were off; tap a card to see its timeline.",
+      "description": "Alerts that fire while your phone is on silent are not lost. Tap the bell on My alerts to see every alert that fired, with its time; tap a card to see its timeline.",
       "intro": "Tap the bell at the top right of the My alerts screen. The Notifications page lists every alert that fired, with its time. The record stays there even when your phone was on silent, notifications were turned off or Telegram could not be reached. Use the settings above to see what piles up overnight. To get the same alert on your phone and in Telegram, see the [Telegram crypto alerts](features/telegram-crypto-alerts) page.",
       "prompt": "Which of my alerts fired last night?",
       "exampleTitle": "What if it did not reach Telegram?",
