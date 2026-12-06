@@ -146,7 +146,7 @@ const heroBackImages = isLanding ? Object.fromEntries(['light', 'dark'].map(them
     )}
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
     {isRootHome && VERIFY.yandex && <meta name="yandex-verification" content={VERIFY.yandex} />}
     {isRootHome && VERIFY.bing && <meta name="msvalidate.01" content={VERIFY.bing} />}

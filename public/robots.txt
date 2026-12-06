@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
+# Bulanık yükleme önizlemeleri (160 px) görsel aramaya girmesin; keskin dosyalar açık
+Disallow: /*.preview.webp
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /*.preview.webp
 
 # Yapay zekâ arama ve cevap motorları açıkça izinli
 User-agent: GPTBot
