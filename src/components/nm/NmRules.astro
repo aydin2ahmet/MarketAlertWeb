@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı kutu (yalnız tüm coinler, grup süresi, 15 dk sessiz devam, saat katı, özet metni, hiçbir eşleşme silinmez). */
+import '../../styles/nm.css';
+interface Props { nm: any; html: string[] }
+const { nm, html } = Astro.props;
+---
+<section class="guide-section nm-rl"><h2>{nm.rules.title}</h2><div class="nm-rl6">{nm.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

@@ -1,0 +1,103 @@
+---
+/**
+ * İlk ekran, tasarım C "Üç telefon" (2026-12-07, Ahmet). Kareli zeminde mürekkeple üç telefon: Anlık, Dengeli, Özet. Aynı piyasa
+ * anı ("Pump 5 dk %3", 25 saniyede 12 coin) üçüne birden gerçek hızında düşer: Anlık her eşleşmede çalar ve kart dizer, Dengeli
+ * ilkinde çalar, devamını saatin 5 sn katlarında sessiz grupla aynı kartta günceller, Özet 14:15'e kadar bekler (saat hızlanır)
+ * ve tek bildirim alır. Düğme hangi telefonun sesini duyacağını seçer. Altta Bildirimler sayfası: her modda aynı 12 kayıt.
+ * JS yoksa ya da hareket azaltma açıksa son hâl durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { nmCfg } from '../../lib/nm-data';
+import { fill } from '../../lib/tp';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/nm.css';
+interface Props { code: string; hreflang: string; nm: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, nm, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const C = nmCfg(code, loc, nm.alarm);
+const cfg = { rl: C.rl, hints: C.hints, modes: C.modes, alarm: C.alarm, sumTitle: C.sumTitle, sumMore: C.sumMore, now: nm.now, uSnd: nm.uSnd, uCard: nm.uCard, tail: nm.tail, say: nm.say };
+const summ = (g: typeof C.rl) => { const o = [...g].sort((a, b) => b.v - a.v); const p = o.slice(0, 3).map(c => c.line); if (o.length > 3) p.push(fill(C.sumMore, { 0: o.length - 3 })); return [fill(C.sumTitle, { 0: C.alarm, 1: o.length }), p.join(' · ')]; };
+/* son hâl (JS yokken): Anlık son 5 kart, Dengeli ilk kart + son grup kartı, Özet tek özet */
+const last = C.rl.filter(c => c.t > 20);
+const S0 = [C.rl.slice(-5).reverse().map(c => ({ p: c.push, loud: true })), [{ p: summ(last), loud: false }, { p: C.rl[0].push, loud: true }], [{ p: summ(C.rl), loud: true }]];
+const CNT = [[12, 12], [1, 2], [1, 1]];
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const who = ['zilba', 'zilbe', 'zilbo'] as const;
+---
+<section class="nm-h" data-nm-h data-cfg={JSON.stringify(cfg)}>
+  <div class="nm-bleed nm-st" role="img" aria-label={nm.alt}>
+    <button class="nm-snd" type="button" aria-pressed="false" data-on={nm.sndOn} data-off={nm.sndOff}><Fragment set:html={SPK} /><span>{nm.sndOff}</span></button>
+    <b class="nm-clk" aria-hidden="true">14:15:00</b><b class="nm-ff" aria-hidden="true">⏩ {nm.ff}</b><p class="nm-say" aria-hidden="true"></p>
+    <div class="nm-row" aria-hidden="true">{C.modes.map((m, i) => <div class={`nm-l${i === 1 ? ' sel' : ' dim'}`} data-l={i}>
+      <Zb who={who[i]} />
+      <div class="nm-mp"><div class="nm-lt">14:15</div><div class="nm-cards">{S0[i].map(x => <div class={`nm-cd${x.loud ? ' loud' : ''}`}><small>{nm.now}</small><b dir="auto">{x.p[0]}</b><span dir="ltr">{x.p[1]}</span></div>)}</div></div>
+      <h3>{m}</h3>
+      <div class="nm-cnt"><span>🔔 <b>{CNT[i][0]}</b> <i class="u">{nm.uSnd}</i></span><span>▭ <b>{CNT[i][1]}</b> <i class="u">{nm.uCard}</i></span></div>
+    </div>)}</div>
+    <div class="nm-inb" aria-hidden="true"><span class="lab">{nm.inbox}</span>{C.rl.map(c => <i>{c.line}</i>)}</div>
+  </div>
+  <div class="nm-kn">
+    <div class="nm-r"><span class="nm-ig" role="group" aria-label={nm.aria}>{C.modes.map((m, i) => <button type="button" data-s={i} aria-pressed={String(i === 1)}>{m}</button>)}</span></div>
+    <p class="nm-cap">{C.hints[1]}</p>
+  </div>
+  <div class="nm-head">
+    <p class="nm-kick">{nm.kicker}</p><h1>{h1}</h1>
+    <p class="nm-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  type R = { c: string; v: number; t: number; line: string; push: string[] };
+  type P = { t: number; g: R[]; p: string[]; loud: boolean; nw: boolean };
+  const fill = (s: string, o: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? String(o[k]) : m));
+  const C0 = 14 * 3600 + 7 * 60 + 40, DIG = 14 * 3600 + 15 * 60;
+  const hms = (s: number) => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}`; };
+  for (const r of document.querySelectorAll<HTMLElement>('[data-nm-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}'), RL = G.rl as R[];
+    const st = r.querySelector<HTMLElement>('.nm-st')!, q = (s: string, e: Element = st) => e.querySelector<HTMLElement>(s)!;
+    const L = [...st.querySelectorAll<HTMLElement>('.nm-l')], cl = q('.nm-clk'), ib = q('.nm-inb'), ff = q('.nm-ff'), sb = q('.nm-say'), cap = q('.nm-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q('.nm-snd') as HTMLButtonElement);
+    let SEL = 1, k = 0;
+    const sel = () => { L.forEach((l, i) => { l.classList.toggle('sel', i === SEL); l.classList.toggle('dim', i !== SEL); }); bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === SEL))); cap.textContent = G.hints[SEL]; };
+    bs.forEach((b, i) => b.onclick = () => { SEL = i; sel(); });
+    zbPrime(r);
+    if (zbReduce) continue;
+    const summ = (g: R[]) => { const o = [...g].sort((a, b) => b.v - a.v); const p = o.slice(0, 3).map(c => c.line); if (o.length > 3) p.push(fill(G.sumMore, { 0: o.length - 3 })); return [fill(G.sumTitle, { 0: G.alarm, 1: o.length }), p.join(' · ')]; };
+    /* sunucunun kuralı: Anlık her eşleşme; Dengeli ilki hemen, devamı saatin 5 sn katında sessiz grup; Özet 14:15:00'te tek bildirim */
+    const plan = (m: number): P[] => {
+      if (m === 0) return RL.map(c => ({ t: c.t + .5, g: [c], p: c.push, loud: true, nw: true }));
+      if (m === 1) { const out: P[] = [{ t: RL[0].t + .5, g: [RL[0]], p: RL[0].push, loud: true, nw: true }]; const by: Record<number, R[]> = {}; RL.slice(1).forEach(c => { const b = Math.ceil(c.t / 5) * 5; (by[b] ||= []).push(c); }); Object.keys(by).map(Number).sort((a, b) => a - b).forEach(b => out.push({ t: b + .3, g: by[b], p: summ(by[b]), loud: false, nw: false })); return out; }
+      return [{ t: -1, g: RL, p: summ(RL), loud: true, nw: true }];
+    };
+    /* yeni push yeni kart; Dengeli devamı (Android) aynı kartı günceller. Kart açıldıysa true. */
+    const card = (box: HTMLElement, p: P, max = 5) => { let made = false; let d = p.nw ? null : box.querySelector<HTMLElement>('.nm-cd.grp');
+      if (!d) { d = document.createElement('div'); d.className = 'nm-cd' + (p.loud ? ' loud' : '') + (p.nw ? '' : ' grp'); d.innerHTML = '<small></small><b dir="auto"></b><span dir="ltr"></span>'; q('small', d).textContent = G.now; box.prepend(d); made = true; }
+      q('b', d).textContent = p.p[0]; q('span', d).textContent = p.p[1]; if (!made) { d.classList.remove('upd'); void d.offsetWidth; d.classList.add('upd'); }
+      while (box.children.length > max) box.lastElementChild!.remove(); return made; };
+    const fast = async (a: number, b: number, ok: () => boolean, ms = 2600) => { const t0 = performance.now(); while (ok()) { const p = Math.min(1, (performance.now() - t0) / ms), v = a + (b - a) * (p * p * (3 - 2 * p)); cl.textContent = hms(v); L.forEach(l => q('.nm-lt', l).textContent = hms(v).slice(0, 5)); if (p >= 1) break; await sleep(30); } };
+    const run = async (n: number) => {
+      const ok = () => n === k;
+      L.forEach(l => { q('.nm-cards', l).innerHTML = ''; q('.nm-lt', l).textContent = '14:07'; }); cl.textContent = hms(C0); ib.querySelectorAll('i').forEach(x => x.remove()); sb.classList.remove('on');
+      const S = [0, 0, 0], K = [0, 0, 0]; const upd = (i: number) => { const b = L[i].querySelectorAll('.nm-cnt b'); b[0].textContent = String(S[i]); b[1].textContent = String(K[i]); }; [0, 1, 2].forEach(upd);
+      await sleep(900); if (!ok()) return;
+      const PL = [plan(0), plan(1), plan(2)], t0 = performance.now();
+      const ev: { t: number; c?: R; p?: P; i?: number }[] = [...RL.map(c => ({ t: c.t, c })), ...[0, 1].flatMap(i => PL[i].map(p => ({ t: p.t, p, i })))].sort((a, b) => a.t - b.t);
+      const tick = () => { if (!ok()) return; const s = (performance.now() - t0) / 1000; if (s < 27) { cl.textContent = hms(C0 + s); requestAnimationFrame(tick); } }; tick();
+      const hit = (i: number, p: P) => { const l = L[i]; if (card(q('.nm-cards', l), p)) K[i]++; if (p.loud) { S[i]++; const ph = q('.nm-mp', l); ph.classList.remove('bz'); void ph.offsetWidth; ph.classList.add('bz'); if (SEL === i) snHear('crystal'); } upd(i); };
+      for (const e of ev) { const w = t0 + e.t * 1000 - performance.now(); if (w > 0) await sleep(w); if (!ok()) return;
+        if (e.c) { const x = document.createElement('i'); x.textContent = e.c.line; ib.append(x); }
+        else { hit(e.i!, e.p!); if (e.i === 0 && S[0] === 5) zbPlay(q('.zb', L[0]), 'zilba-sasir'); if (e.i === 1 && e.p!.nw) zbPlay(q('.zb', L[1]), 'zilbe-zil'); } }
+      await sleep(1200); if (!ok()) return;
+      zbPlay(q('.zb', L[1]), 'zilbe-sevin'); ff.classList.add('on'); await fast(C0 + 27, DIG, ok); ff.classList.remove('on'); if (!ok()) return;
+      hit(2, PL[2][0]); zbPlay(q('.zb', L[2]), 'zilbo-zil');
+      sb.textContent = G.modes.map((m: string, i: number) => `${m} ${S[i]} ${G.uSnd}`).join(' · ') + ' · ' + fill(G.tail, { 0: RL.length }); sb.classList.add('on');
+      await sleep(5200);
+    };
+    const loop = async () => { const n = ++k; while (n === k) { await run(n); } };
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!st.dataset.on) { st.dataset.on = '1'; loop(); } } else { st.dataset.on = ''; k++; } }, { threshold: .1 }).observe(st);
+  }
+</script>
