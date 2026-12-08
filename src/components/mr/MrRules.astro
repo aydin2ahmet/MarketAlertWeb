@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı kutu (aynı kapanmış mum, açık mum sayılmaz, RSI eşiği, ayrı zaman dilimleri, VE yerine VEYA, bildirim metni). */
+import '../../styles/mr.css';
+interface Props { mr: any; html: string[] }
+const { mr, html } = Astro.props;
+---
+<section class="guide-section mr-rl"><h2>{mr.rules.title}</h2><div class="mr-rl6">{mr.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

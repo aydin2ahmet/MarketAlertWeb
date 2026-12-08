@@ -1,0 +1,29 @@
+---
+/** Adımlar: 1) MACD düzenleyici, yukarı kesişim 1 saat (AFRM-02 S09), 2) RSI düzenleyici, altında 35 (AFRM-02 S05), 3) Alarm formu MACD + RSI, VE (AFRM-01 S43). */
+import Zb from '../eth/Zb.astro';
+import MrShot from './MrShot.astro';
+import '../../styles/mr.css';
+interface Props { code: string; mr: any; steps: string[][]; html: string[] }
+const { code, mr, steps, html } = Astro.props;
+const who = ['zilbe', 'zilba', 'zilbo'] as const, keys = ['mac', 'rsi', 'form'];
+---
+<div class="mr-c" data-mr-c>
+  <ol>{steps.map((st, i) => <li>
+    <b class="mr-n">{String(i + 1).padStart(2, '0')}</b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class="mr-rise"><div class={`mr-sh`}><MrShot code={code} k={keys[i]} alt={mr.stepAlts[i]} sizes="240px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-mr-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('mr-js');
+    for (const r of k.querySelectorAll<HTMLElement>('.mr-rise')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-el', zilba: 'zilba-el', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

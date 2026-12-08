@@ -1,0 +1,108 @@
+---
+/**
+ * İlk ekran, tasarım A "Çift anahtar" (2026-12-08, Ahmet). Kareli zeminde mürekkep bir kasa, iki anahtar deliği: solda Zilbe'nin
+ * MACD anahtarı, sağda Zilba'nın RSI anahtarı. Üstte BTC'nin 1 saatlik grafiği mum mum çizilir (48 saat hızlandırılmış; MACD ve RSI
+ * bu kapanışlardan gerçekten hesaplandı, lib/mr-data). MACD sinyali kestiği mumda sol anahtar döner; RSI eşiğin ötesindeyse sağ anahtar
+ * döner. İkisi aynı kapanmış mumda dönerse kapı açılır, Zilbo zili çalar, push gelir. Düğmeler yön ve RSI eşiğini seçer.
+ * JS yoksa ya da hareket azaltma açıksa son hâl (44. mum, alarm çaldı) durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { MR_D, MR_V, MR_HIT, mrCross, mrZone, mrApp } from '../../lib/mr-data';
+import { fill } from '../../lib/tp';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/mr.css';
+interface Props { code: string; hreflang: string; mr: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, mr, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = mrApp(code);
+const KN = MR_V.map(v => `${v.d > 0 ? '↗' : '↘'} RSI${v.d > 0 ? '<' : '>'}${v.t}`);
+const cfg = { loc, up: A.up, down: A.down, sig: A.signal, hints: mr.hints, cx: mr.cx, zn: mr.zn, unit: mr.unit, al: mr.al, sayBoth: mr.sayBoth, sayNear: mr.sayNear, now: mr.now };
+/* son hâl: ilk düğme, 44. mum */
+const nf = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const wf = new Intl.DateTimeFormat(loc, { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
+const when = (i: number) => wf.format(new Date(Date.UTC(2026, 10, 30, i + 1)));
+const i = MR_HIT, v = MR_V[0], [, m, s, r] = MR_D[i];
+const lo = Math.min(...MR_D.map(x => x[0])), hi = Math.max(...MR_D.map(x => x[0]));
+const X = (j: number) => (j * 620 / 47).toFixed(1), Y = (p: number) => (78 - (p - lo) / (hi - lo) * 72).toFixed(1);
+const path = MR_D.slice(0, i + 1).map((x, j) => (j ? 'L' : 'M') + X(j) + ' ' + Y(x[0])).join('');
+const pts = MR_D.slice(0, i + 1).map((x, j) => ({ j, x })).filter(o => mrCross(o.j, v.d));
+let zc = 0; for (let j = 0; j <= i; j++) if (mrZone(j, v)) zc++;
+const pushT = fill(A.up, { 0: 'BTC' }), pushB = `MACD(12,26,9) ${nf.format(m)} ↗ ${A.signal} ${nf.format(s)} ∧ RSI(14) ${nf.format(r)} < ${v.t}`;
+const KEY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="20" r="7"/><path d="M19 20h17M30 20v6M35 20v4"/></svg>';
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="mr-h" data-mr-h data-cfg={JSON.stringify(cfg)}>
+  <div class="mr-bleed mr-st" role="img" aria-label={mr.alt}>
+    <button class="mr-snd" type="button" aria-pressed="false" data-on={mr.sndOn} data-off={mr.sndOff}><Fragment set:html={SPK} /><span>{mr.sndOff}</span></button>
+    <b class="mr-ff" aria-hidden="true">⏩ {mr.ff}</b>
+    <div class="mr-rd" aria-hidden="true"><span class="t">BTC · 1h · {when(i)}</span><span class="x">MACD {nf.format(m)} / {A.signal} {nf.format(s)} ↗</span><span class="z">RSI {nf.format(r)}</span></div>
+    <svg class="mr-ch" viewBox="0 0 620 84" preserveAspectRatio="none" aria-hidden="true"><path d={path} /><g>{pts.map(o => <circle cx={X(o.j)} cy={Y(o.x[0])} r="5.5" class={mrZone(o.j, v) ? 'h' : ''} />)}</g></svg>
+    <b class="mr-tg m on" aria-hidden="true">MACD ↗</b><b class="mr-tg r on" aria-hidden="true">RSI {nf.format(r)}</b>
+    <Zb who="zilbe" class="mr-ze" /><Zb who="zilba" class="mr-za mr-fl" />
+    <div class="mr-v open" aria-hidden="true"><div class="rim"></div><div class="in"><Zb who="zilbo" /></div><div class="dw"><div class="dl"></div><div class="dr"></div></div><div class="mr-k l on"><Fragment set:html={KEY} /></div><div class="mr-k r on"><Fragment set:html={KEY} /></div></div>
+    <p class="mr-say on" aria-hidden="true">{mr.sayBoth}</p>
+    <div class="mr-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{mr.now}</span></div><strong dir="auto">{pushT}</strong><span class="b" dir="ltr">{pushB}</span></div></div>
+    <div class="mr-ct" aria-hidden="true"><span>{mr.cx} <b>{pts.length}</b></span><span>{mr.zn} <b>{zc}</b> {mr.unit}</span><span>{mr.al} <b>1</b></span></div>
+  </div>
+  <div class="mr-kn">
+    <span class="mr-ig" role="group" aria-label={mr.aria}>{KN.map((k, j) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="mr-cap">{mr.hints[0]}</p>
+  </div>
+  <div class="mr-head">
+    <p class="mr-kick">{mr.kicker}</p><h1>{h1}</h1>
+    <p class="mr-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { MR_D, MR_V, mrCross, mrZone } from '../../lib/mr-data';
+  const fill = (s: string, o: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? String(o[k]) : m));
+  const STEP = 430;
+  for (const r of document.querySelectorAll<HTMLElement>('[data-mr-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.mr-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const pa = q('.mr-ch path'), g = q('.mr-ch g'), vt = q('.mr-v'), kl = q('.mr-k.l'), kr = q('.mr-k.r'), ze = q('.mr-ze'), za = q('.mr-za'), zo = q('.zb', vt);
+    const pp = q('.mr-pp'), sy = q('.mr-say'), rd = q('.mr-rd'), ct = q('.mr-ct'), t1 = q('.mr-tg.m'), t2 = q('.mr-tg.r'), cap = q('.mr-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q('.mr-snd') as HTMLButtonElement);
+    const nf = new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), f1 = (x: number) => nf.format(x);
+    const wf = new Intl.DateTimeFormat(G.loc, { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
+    const when = (i: number) => wf.format(new Date(Date.UTC(2026, 10, 30, i + 1)));
+    const lo = Math.min(...MR_D.map(x => x[0])), hi = Math.max(...MR_D.map(x => x[0]));
+    const X = (j: number) => j * 620 / 47, Y = (p: number) => 78 - (p - lo) / (hi - lo) * 72;
+    const sp = (c: string, t: string) => { const e = document.createElement('span'); if (c) e.className = c; e.textContent = t; return e; };
+    let VI = 0, k = 0;
+    zbPrime(r);
+    const pick = () => { bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === VI))); cap.textContent = G.hints[VI]; };
+    if (zbReduce) continue;
+    const run = async (n: number) => {
+      const ok = () => n === k, v = MR_V[VI], ar = v.d > 0 ? '↗' : '↘';
+      let a = 0, b = 0, c = 0;
+      pa.setAttribute('d', ''); g.innerHTML = ''; vt.classList.remove('open'); pp.classList.remove('on'); sy.classList.remove('on');
+      for (let i = 0; i < MR_D.length; i++) {
+        if (!ok()) return;
+        const [, m, s, rs] = MR_D[i], x = mrCross(i, v.d), z = mrZone(i, v), hit = x && z, near = x && !z;
+        if (x) a++; if (z) b++; if (hit) c++;
+        pa.setAttribute('d', MR_D.slice(0, i + 1).map((d, j) => (j ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(d[0]).toFixed(1)).join(''));
+        rd.replaceChildren(sp('t', `BTC · 1h · ${when(i)}`), sp(x ? 'x' : '', `MACD ${f1(m)} / ${G.sig} ${f1(s)}${x ? ' ' + ar : ''}`), sp(z ? 'z' : near ? 'n' : '', `RSI ${f1(rs)}`));
+        ct.replaceChildren(...[[G.cx, a, ''], [G.zn, b, G.unit], [G.al, c, '']].map(([l, nn, u]) => { const e = document.createElement('span'); e.append(l + ' '); const bb = document.createElement('b'); bb.textContent = String(nn); e.append(bb); if (u) e.append(' ' + u); return e; }));
+        kl.classList.toggle('on', x); kr.classList.toggle('on', z); kr.classList.toggle('no', near);
+        t1.textContent = 'MACD' + (x ? ' ' + ar : ''); t2.textContent = 'RSI ' + f1(rs);
+        t1.classList.toggle('on', x); t2.classList.toggle('on', z); t2.classList.toggle('no', near);
+        vt.classList.toggle('open', hit); pp.classList.toggle('on', hit); sy.classList.remove('on');
+        if (x) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); e.setAttribute('cx', String(X(i))); e.setAttribute('cy', String(Y(MR_D[i][0]))); e.setAttribute('r', '5.5'); if (hit) e.setAttribute('class', 'h'); g.append(e); zbPlay(ze, 'zilbe-zil'); }
+        if (z && !x) zbPlay(za, 'zilba-el');
+        if (hit) { q('strong', pp).textContent = fill(v.d > 0 ? G.up : G.down, { 0: 'BTC' }); q('.b', pp).textContent = `MACD(12,26,9) ${f1(m)} ${ar} ${G.sig} ${f1(s)} ∧ RSI(14) ${f1(rs)} ${v.d > 0 ? '<' : '>'} ${v.t}`; zbPlay(zo, 'zilbo-zil'); zbPlay(za, 'zilba-zil'); snHear('crystal'); sy.textContent = G.sayBoth; sy.classList.add('on'); }
+        if (near) { zbPlay(za, 'zilba-sasir'); sy.textContent = fill(G.sayNear, { 0: f1(rs) }); sy.classList.add('on'); }
+        await sleep(hit ? 2600 : near ? 1500 : STEP);
+      }
+      await sleep(1800);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { VI = i; pick(); if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>

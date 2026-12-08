@@ -1,0 +1,57 @@
+{
+ "tr": {
+  "up": "{0} MACD sinyali yukarı kesti",
+  "down": "{0} MACD sinyali aşağı kesti",
+  "signal": "sinyal"
+ },
+ "en": {
+  "up": "{0} MACD crossed above signal",
+  "down": "{0} MACD crossed below signal",
+  "signal": "signal"
+ },
+ "de": {
+  "up": "{0} MACD hat das Signal nach oben gekreuzt",
+  "down": "{0} MACD hat das Signal nach unten gekreuzt",
+  "signal": "Signal"
+ },
+ "es": {
+  "up": "{0} MACD cruzó la señal al alza",
+  "down": "{0} MACD cruzó la señal a la baja",
+  "signal": "señal"
+ },
+ "fr": {
+  "up": "{0} MACD a croisé le signal à la hausse",
+  "down": "{0} MACD a croisé le signal à la baisse",
+  "signal": "signal"
+ },
+ "pt-br": {
+  "up": "{0} MACD cruzou o sinal para cima",
+  "down": "{0} MACD cruzou o sinal para baixo",
+  "signal": "sinal"
+ },
+ "ru": {
+  "up": "{0} MACD пересёк сигнальную линию вверх",
+  "down": "{0} MACD пересёк сигнальную линию вниз",
+  "signal": "сигнал"
+ },
+ "zh": {
+  "up": "{0} MACD 向上穿越信号线",
+  "down": "{0} MACD 向下穿越信号线",
+  "signal": "信号线"
+ },
+ "ja": {
+  "up": "{0} の MACD がシグナルを上抜けしました",
+  "down": "{0} の MACD がシグナルを下抜けしました",
+  "signal": "シグナル"
+ },
+ "hi": {
+  "up": "{0} MACD ने सिग्नल को ऊपर की ओर पार किया",
+  "down": "{0} MACD ने सिग्नल को नीचे की ओर पार किया",
+  "signal": "सिग्नल"
+ },
+ "ar": {
+  "up": "{0} MACD تقاطع مع خط الإشارة صعودًا",
+  "down": "{0} MACD تقاطع مع خط الإشارة هبوطًا",
+  "signal": "الإشارة"
+ }
+}
