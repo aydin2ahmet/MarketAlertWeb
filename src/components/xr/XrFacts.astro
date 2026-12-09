@@ -1,0 +1,11 @@
+---
+/** "XRP hakkında 6 hap bilgi": defterin yapraklarındaki bilgilerin tamamı, defter satırı gibi çizgili iki sütun; kaynaklar altta. */
+import '../../styles/xr.css';
+interface Props { xr: any; srcHtml: string }
+const { xr, srcHtml } = Astro.props;
+---
+<section class="xr-f guide-section" id="facts">
+  <h2>{xr.factsT}</h2>
+  <ol class="xr-f6">{xr.facts.map((f: string[], i: number) => <li><span class="no">{String(i + 1).padStart(2, '0')}</span><div><b>{f[0]}</b><small>{f[1]}</small><p>{f[2]}</p></div></li>)}</ol>
+  <p class="xr-src" set:html={srcHtml} />
+</section>

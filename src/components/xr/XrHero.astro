@@ -1,0 +1,98 @@
+---
+/**
+ * İlk ekran, tasarım A "Defter" (2026-12-09, Ahmet). Kareli zeminde mürekkeple açık bir defter: XRP Ledger bir defterdir, her
+ * satır bir fiyat. Sağ sayfaya Zilbe her dakika XRP/USDT fiyatını bir satır yazar (örnek yol, lib/xr-data); turuncu kesik çizgi
+ * hedef. Sayfa dolunca yaprak döner, sol sayfada XRP hakkında sıradaki hap bilgi çıkar. Fiyat hedefi geçtiği satıra damga vurulur,
+ * Zilbo zili çalar, push gelir. Düğmeler: 2,20 $ üstü, 2,00 $ altı, 15 dakikada %2. JS yoksa ya da hareket azaltma açıksa son hâl
+ * (ilk düğme, 27. adım, damga ve push) durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { XR_P, XR_V, XR_ROWS, xrHit, xrTime, xrApp, xrPush } from '../../lib/xr-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/xr.css';
+interface Props { code: string; hreflang: string; xr: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, xr, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = xrApp(code);
+const f4 = (x: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(x);
+const f2 = (x: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+const v = XR_V[0], hit = xrHit(v), from = hit - (hit % XR_ROWS);
+const rows = XR_P.slice(from, hit + 1).map((p, j) => { const i = from + j; return { i, p, up: !i || p >= XR_P[i - 1], hit: i === hit }; });
+const [pt, pb] = xrPush(A, loc, hit, v);
+const f0 = xr.facts[0];
+const pushes = XR_V.map(w => xrPush(A, loc, xrHit(w), w));
+const cfg = { loc, facts: xr.facts, hints: xr.hints, say: xr.say, pushes };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="xr-h" data-xr-h data-cfg={JSON.stringify(cfg)}>
+  <div class="xr-bleed xr-st" role="img" aria-label={xr.alt}>
+    <button class="xr-snd" type="button" aria-pressed="false" data-on={xr.sndOn} data-off={xr.sndOff}><Fragment set:html={SPK} /><span>{xr.sndOff}</span></button>
+    <b class="xr-ff" aria-hidden="true">⏩ {xr.ff}</b>
+    <div class="xr-bk" aria-hidden="true">
+      <div class="pg l"><div class="xr-fc"><small>{f0[1]}</small><b>{f0[0]}</b><p>{f0[2]}</p></div><i class="pn">1</i></div>
+      <div class="sp"></div>
+      <div class="pg r"><div class="xr-rw" dir="ltr">{rows.map(r => <div class={'ln' + (r.hit ? ' hit' : '')}><i>{xrTime(r.i)}</i><b class={r.up ? 'u' : 'd'}>{f4(r.p)}</b><em>{r.up ? '↑' : '↓'}</em>{r.hit && <s>✓</s>}</div>)}</div><div class="xr-tl pass" dir="ltr"><span>&gt; {f2(v.t)} $</span></div><i class="pn">{Math.floor(hit / XR_ROWS) + 1}</i></div>
+      <div class="lf"></div>
+    </div>
+    <Zb who="zilbe" class="xr-ze" /><Zb who="zilba" class="xr-za xr-fl" /><Zb who="zilbo" class="xr-zo" />
+    <p class="xr-say on" aria-hidden="true">{xr.say}</p>
+    <div class="xr-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{xr.now}</span></div><strong dir="auto">{pt}</strong><span class="b" dir="ltr">{pb}</span></div></div>
+  </div>
+  <div class="xr-kn">
+    <span class="xr-ig" role="group" aria-label={xr.aria}>{xr.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="xr-cap">{xr.hints[0]}</p>
+  </div>
+  <div class="xr-head">
+    <p class="xr-kick">{xr.kicker}</p><h1>{h1}</h1>
+    <p class="xr-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { XR_P, XR_V, XR_ROWS, xrMet, xrTime } from '../../lib/xr-data';
+  const STEP = 330;
+  for (const r of document.querySelectorAll<HTMLElement>('[data-xr-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.xr-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const rw = q('.xr-rw'), tl = q('.xr-tl'), fc = q('.xr-fc'), lf = q('.lf'), pnL = q('.pg.l .pn'), pnR = q('.pg.r .pn');
+    const ze = q('.xr-ze'), za = q('.xr-za'), zo = q('.xr-zo'), pp = q('.xr-pp'), sy = q('.xr-say'), cap = q('.xr-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q('.xr-snd') as HTMLButtonElement);
+    const f4 = (x: number) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(x);
+    const fT = (x: number) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+    let VI = 0, k = 0, fi = 0;
+    zbPrime(r);
+    const pick = () => { bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === VI))); cap.textContent = G.hints[VI]; };
+    if (zbReduce) continue;
+    const fact = () => { const f = G.facts[fi % G.facts.length]; q('small', fc).textContent = f[1]; q('b', fc).textContent = f[0]; q('p', fc).textContent = f[2]; fi++; pnL.textContent = String(fi); };
+    const run = async (n: number) => {
+      const ok = () => n === k, v = XR_V[VI];
+      let fired = false, cnt = 0;
+      rw.replaceChildren(); fi = 0; fact(); pp.classList.remove('on'); sy.classList.remove('on');
+      tl.style.display = v.d ? '' : 'none'; tl.classList.remove('pass'); q('span', tl).textContent = (v.d > 0 ? '> ' : '< ') + fT(v.t) + ' $';
+      for (let i = 0; i < XR_P.length; i++) {
+        if (!ok()) return;
+        if (cnt >= XR_ROWS) { lf.classList.remove('go'); void lf.offsetWidth; lf.classList.add('go'); await sleep(260); if (!ok()) return; rw.replaceChildren(); cnt = 0; fact(); zbPlay(za, 'zilba-el'); }
+        const hit = !fired && xrMet(i, v); if (hit) fired = true;
+        const up = !i || XR_P[i] >= XR_P[i - 1];
+        const e = document.createElement('div'); e.className = 'ln' + (hit ? ' hit' : '') + (fired && !hit ? ' af' : '');
+        const t = document.createElement('i'); t.textContent = xrTime(i);
+        const b = document.createElement('b'); b.className = up ? 'u' : 'd'; b.textContent = f4(XR_P[i]);
+        const a = document.createElement('em'); a.textContent = up ? '↑' : '↓';
+        e.append(t, b, a); if (hit) { const s = document.createElement('s'); s.textContent = '✓'; e.append(s); }
+        rw.append(e); cnt++; pnR.textContent = String(Math.floor(i / XR_ROWS) + 1);
+        if (i % 3 === 0) zbPlay(ze, 'zilbe-el');
+        tl.classList.toggle('pass', fired); pp.classList.toggle('on', hit); sy.classList.remove('on');
+        if (hit) { const [pt, pb] = G.pushes[VI]; q('strong', pp).textContent = pt; q('.b', pp).textContent = pb; zbPlay(zo, 'zilbo-zil'); zbPlay(za, 'zilba-sasir'); snHear('crystal'); sy.textContent = G.say; sy.classList.add('on'); }
+        await sleep(hit ? 2800 : STEP);
+      }
+      await sleep(1600);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { VI = i; pick(); if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>
