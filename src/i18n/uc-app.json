@@ -1,0 +1,68 @@
+{
+ "tr": {
+  "above": "{0} {1} üstüne çıktı",
+  "fut": "Vadeli",
+  "spotName": "Spot {quote}",
+  "futuresName": "Vadeli {quote}"
+ },
+ "en": {
+  "above": "{0} rose above {1}",
+  "fut": "Futures",
+  "spotName": "Spot {quote}",
+  "futuresName": "Futures {quote}"
+ },
+ "de": {
+  "above": "{0} ist über {1} gestiegen",
+  "fut": "Futures",
+  "spotName": "Spot {quote}",
+  "futuresName": "Futures {quote}"
+ },
+ "es": {
+  "above": "{0} subió de {1}",
+  "fut": "Futuros",
+  "spotName": "Spot {quote}",
+  "futuresName": "Futuros {quote}"
+ },
+ "fr": {
+  "above": "{0} est passé au-dessus de {1}",
+  "fut": "Futures",
+  "spotName": "Spot {quote}",
+  "futuresName": "Futures {quote}"
+ },
+ "pt-br": {
+  "above": "{0} subiu acima de {1}",
+  "fut": "Futuros",
+  "spotName": "Spot {quote}",
+  "futuresName": "Futuros {quote}"
+ },
+ "ru": {
+  "above": "{0} поднялся выше {1}",
+  "fut": "Фьючерсы",
+  "spotName": "Спот {quote}",
+  "futuresName": "Фьючерсы {quote}"
+ },
+ "zh": {
+  "above": "{0} 突破 {1}",
+  "fut": "合约",
+  "spotName": "现货 {quote}",
+  "futuresName": "合约 {quote}"
+ },
+ "ja": {
+  "above": "{0} が {1} を上回りました",
+  "fut": "先物",
+  "spotName": "現物 {quote}",
+  "futuresName": "先物 {quote}"
+ },
+ "hi": {
+  "above": "{0} {1} से ऊपर गया",
+  "fut": "फ़्यूचर्स",
+  "spotName": "स्पॉट {quote}",
+  "futuresName": "फ़्यूचर्स {quote}"
+ },
+ "ar": {
+  "above": "{0} صعد فوق {1}",
+  "fut": "العقود الآجلة",
+  "spotName": "فوري {quote}",
+  "futuresName": "العقود الآجلة {quote}"
+ }
+}

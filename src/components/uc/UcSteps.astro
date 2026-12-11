@@ -1,0 +1,29 @@
+---
+/** Adımlar: 1) Piyasa penceresi, Spot USDC seçili (AFRM-01 S35), 2) Alarm formu ETH/USDC 3.500 üstü, 3) Bildirim detayı "ETH Spot USDC 3.500 üstüne çıktı" (NTF-02, F4). */
+import Zb from '../eth/Zb.astro';
+import UcShot from './UcShot.astro';
+import '../../styles/uc.css';
+interface Props { code: string; uc: any; steps: string[][]; html: string[] }
+const { code, uc, steps, html } = Astro.props;
+const who = ['zilbe', 'zilba', 'zilbo'] as const, keys = ['sheet', 'form', 'ntf'];
+---
+<div class="uc-c" data-uc-c>
+  <ol>{steps.map((st, i) => <li>
+    <b class="uc-n">{String(i + 1).padStart(2, '0')}</b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class="uc-rise"><div class="uc-sh"><UcShot code={code} k={keys[i]} alt={uc.stepAlts[i]} sizes="240px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-uc-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('uc-js');
+    for (const r of k.querySelectorAll<HTMLElement>('.uc-rise')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-el', zilba: 'zilba-el', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

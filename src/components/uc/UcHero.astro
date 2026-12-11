@@ -1,0 +1,130 @@
+---
+/**
+ * İlk ekran, tasarım A "Makas / ray sistemi" (2026-12-10, Ahmet: "tren ray sistemi gibi olabilir"; 12-11 yayınla). Kareli zeminde
+ * mürekkeple traversli bir demiryolu: soldan gelen tek hat üç makasla dört hatta ayrılır (Spot USDT, Spot USDC, Vadeli USDT,
+ * Vadeli USDC). Düğme bir hattı seçer, makas dilleri ve kollar döner, ETH treni o hatta ilerler; fiyat 3.500'e yaklaştıkça
+ * istasyona yaklaşır. Her istasyonun kendi fiyat tabelası ve sinyali var: başka hatta fiyat geçerse "alarm yok", seçili hatta
+ * geçince sinyal yeşil, bariyer kalkar, push gelir. Örnek fiyat yolu lib/uc-data. JS yoksa ya da hareket azaltma açıksa son hâl
+ * (Spot USDC, alarm çaldı) durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { UC_PX, UC_TG, ucHit, ucName, ucPush } from '../../lib/uc-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/uc.css';
+interface Props { code: string; hreflang: string; uc: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, uc, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const names = [0, 1, 2, 3].map(j => ucName(code, j));
+const f1 = (x: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
+const f0 = (x: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(x);
+const pushes = [0, 1, 2, 3].map(j => ucPush(code, loc, j, ucHit(j)));
+const tag = `${uc.al} > ${f0(UC_TG)}`;
+const cfg = { loc, names, hints: uc.hints, tag, quiet: uc.quiet, sayHit: uc.sayHit, sayQuiet: uc.sayQuiet, pushes };
+/* son hâl: Spot USDC hattı, alarmın çaldığı adım */
+const J = 1, I = ucHit(J);
+const YS = [56, 140, 224, 308], Y0 = [98, 98, 266, 266], STX = 650;
+const route = (j: number) => `M-40 182 H150 C215 182 225 ${Y0[j]} 290 ${Y0[j]} C345 ${Y0[j]} 355 ${YS[j]} 420 ${YS[j]} H${STX - 14}`;
+const SW: [number, number, string, number][] = [[150, 182, 'a', -24], [290, 98, 'b', 30], [290, 266, 'c', 30]];
+const LV: [string, string, number][] = [['a', 'translate(118 222)', -30], ['b', 'translate(262 140) scale(.8)', 30], ['c', 'translate(262 310) scale(.8)', 30]];
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="uc-h" data-uc-h data-cfg={JSON.stringify(cfg)}>
+  <div class="uc-bleed uc-st" role="img" aria-label={uc.alt}>
+    <button class="uc-snd" type="button" aria-pressed="false" data-on={uc.sndOn} data-off={uc.sndOff}><Fragment set:html={SPK} /><span>{uc.sndOff}</span></button>
+    <b class="uc-ff" aria-hidden="true">⏩ {uc.ff}</b>
+    <svg class="uc-rr" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid meet" aria-hidden="true" direction="ltr">
+      <g>{[0, 1, 2, 3].map(j => <g class={`ln l${j}${j === J ? ' on' : ''}`}><path class="sl" d={route(j)} /><path class="rl1" d={route(j)} /><path class="rl2" d={route(j)} /></g>)}</g>
+      {SW.map(([x, y, k, r]) => <g class={`sw sw-${k}${k !== 'c' ? ' on' : ''}`} transform={`translate(${x} ${y})`}><path class="bl" d="M0 0 L34 0" transform={`rotate(${r})`} /><circle r="5" /></g>)}
+      {LV.map(([k, t, r]) => <g class={`lev lv-${k}`} transform={t}><path class="bs" d="M-12 0 H12" /><path class="ar" d="M0 0 V-34" transform={`rotate(${r})`} /><circle cx="0" cy="-36" r="6" /></g>)}
+      {[0, 1, 2, 3].map(j => <g class={`stn s${j}${j === J ? ' on hit' : ''}`} transform={`translate(${STX} ${YS[j]})`}>
+        <path class="pf" d="M-6 14 H236" />
+        <rect class="bd" x="78" y="-20" width="160" height="34" rx="6" /><text class="nm" x="86" y="-25">{names[j]}</text><text class="px" x="88" y="4">{f1(UC_PX[j][I])}</text><text class="qt" x="232" y="30" text-anchor="end">{j === J ? tag : ''}</text>
+        <g class="sg" transform="translate(60 0)"><path d="M0 14 V-26" /><rect x="-7" y="-42" width="14" height="22" rx="7" /><circle class="lr" cy="-36" r="3.6" /><circle class="lg" cy="-26" r="3.6" /></g>
+        <g class="br" transform="translate(-4 4)"><circle r="3" /><path d="M0 0 H54" /></g>
+      </g>)}
+      <g class="trn" transform={`translate(${STX - 30} ${YS[J] - 4})`}><g class="wg"><rect x="-74" y="-13" width="40" height="24" rx="4" /><text x="-54" y="4" text-anchor="middle">ETH</text><circle cx="-66" cy="13" r="4" /><circle cx="-42" cy="13" r="4" /></g>
+        <path class="cp" d="M-34 0 H-28" /><g><path class="bo" d="M-28 -10 H12 Q22 -10 22 0 Q22 11 12 11 H-28 Z" /><rect class="cb" x="-28" y="-22" width="18" height="12" rx="2" /><path class="ch" d="M8 -10 V-20 H14 V-10" /><circle cx="-20" cy="13" r="5" /><circle cx="-2" cy="13" r="4" /><circle cx="12" cy="13" r="4" /></g></g>
+      <g class="stm"></g>
+    </svg>
+    <Zb who="zilbe" class="uc-ze" /><Zb who="zilbo" class="uc-zo" /><Zb who="zilba" class="uc-za uc-fl" />
+    <p class="uc-say on" aria-hidden="true">{uc.sayHit}</p>
+    <div class="uc-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{uc.now}</span></div><strong dir="auto">{pushes[J][0]}</strong><span class="b" dir="ltr">{pushes[J][1]}</span></div></div>
+  </div>
+  <div class="uc-kn">
+    <span class="uc-ig" role="group" aria-label={uc.aria}>{names.map((k, j) => <button type="button" data-s={j} aria-pressed={String(j === J)}>{k}</button>)}</span>
+    <p class="uc-cap">{uc.hints[J]}</p>
+  </div>
+  <div class="uc-head">
+    <p class="uc-kick">{uc.kicker}</p><h1>{h1}</h1>
+    <p class="uc-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { UC_PX, UC_N, UC_TG } from '../../lib/uc-data';
+  const STEP = 360, NS = 'http://www.w3.org/2000/svg';
+  const fill = (s: string, o: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+  for (const r of document.querySelectorAll<HTMLElement>('[data-uc-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.uc-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!, qa = (s: string, e: Element = S) => [...e.querySelectorAll<SVGElement>(s)];
+    const sv = q('.uc-rr'), trn = q('.trn'), stm = q('.stm'), ze = q('.uc-ze'), zo = q('.uc-zo'), za = q('.uc-za'), pp = q('.uc-pp'), sy = q('.uc-say'), cap = q('.uc-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q('.uc-snd') as HTMLButtonElement);
+    const f1 = (x: number) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x);
+    const mq = matchMedia('(max-width: 760px)');
+    const vb = () => sv.setAttribute('viewBox', mq.matches ? '230 10 670 340' : '0 0 900 360');
+    vb(); mq.addEventListener('change', vb);
+    let VI = 1, k = 0;
+    zbPrime(r);
+    const pick = () => { bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === VI))); cap.textContent = G.hints[VI]; };
+    if (zbReduce) continue;
+    const P = [0, 1, 2, 3].map(j => q(`.l${j} .rl2`) as unknown as SVGPathElement);
+    let RJ = 1, prog = 0, tgt = 0, last = 0, live = false;
+    const place = (f: number) => { const p = P[RJ], L = p.getTotalLength(), d = Math.max(0, Math.min(1, f)) * L, a = p.getPointAtLength(d), b = p.getPointAtLength(Math.min(L, d + 1)); trn.setAttribute('transform', `translate(${a.x} ${a.y - 4}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`); return a; };
+    const tick = (ts: number) => {
+      if (!live) return;
+      prog += (tgt - prog) * Math.min(1, (ts - last) / 400); last = ts;
+      const a = place(prog);
+      if (Math.random() < .08 && prog < tgt - .002) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', String(a.x + 10)); c.setAttribute('cy', String(a.y - 28)); c.setAttribute('r', '4'); stm.append(c); setTimeout(() => c.remove(), 1400); }
+      requestAnimationFrame(tick);
+    };
+    const rot = (s: string, d: number) => q(s).setAttribute('transform', `rotate(${d})`);
+    const setSw = (j: number) => {
+      const up = j < 2;
+      rot('.sw-a .bl', up ? -24 : 24); rot('.sw-b .bl', j === 0 ? -30 : 30); rot('.sw-c .bl', j === 2 ? -30 : 30);
+      rot('.lv-a .ar', up ? -30 : 30); rot('.lv-b .ar', j === 0 ? -30 : 30); rot('.lv-c .ar', j === 2 ? -30 : 30);
+      qa('.sw').forEach(e => e.classList.remove('on')); q('.sw-a').classList.add('on'); q(up ? '.sw-b' : '.sw-c').classList.add('on');
+    };
+    const run = async (n: number) => {
+      const ok = () => n === k, j = VI, pass = [0, 0, 0, 0];
+      let fired = false;
+      RJ = j; prog = 0; tgt = 0; pp.classList.remove('on'); sy.classList.remove('on'); setSw(j);
+      qa('.ln').forEach((e, m) => e.classList.toggle('on', m === j));
+      qa('.stn').forEach((e, m) => { e.classList.toggle('on', m === j); e.classList.remove('hit', 'q'); q('.qt', e).textContent = m === j ? G.tag : ''; });
+      zbPlay(ze, 'zilbe-el');
+      for (let i = 0; i < UC_N; i++) {
+        if (!ok()) return;
+        const hit = !fired && UC_PX[j][i] > UC_TG; if (hit) fired = true;
+        qa('.stn').forEach((e, m) => { q('.px', e).textContent = f1(UC_PX[m][i]); });
+        tgt = fired ? 1 : Math.min(.93, .08 + .85 * Math.max(0, (UC_PX[j][i] - 3470) / (UC_TG - 3470)));
+        for (let m = 0; m < 4; m++) if (m !== j && !pass[m] && UC_PX[m][i] > UC_TG) {
+          pass[m] = 1; const e = q('.s' + m); e.classList.add('q'); q('.qt', e).textContent = G.quiet;
+          zbPlay(za, 'zilba-sasir'); sy.textContent = fill(G.sayQuiet, { 0: G.names[m] }); sy.classList.add('on');
+        }
+        pp.classList.toggle('on', hit); if (i % 5 === 0) zbPlay(ze, 'zilbe-el');
+        if (hit) { q('.s' + j).classList.add('hit'); const [pt, pb] = G.pushes[j]; q('strong', pp).textContent = pt; q('.b', pp).textContent = pb; zbPlay(zo, 'zilbo-zil'); snHear('crystal'); sy.textContent = G.sayHit; sy.classList.add('on'); }
+        await sleep(hit ? 2800 : STEP);
+      }
+      await sleep(1600);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { VI = i; pick(); if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; live = true; requestAnimationFrame(ts => { last = ts; tick(ts); }); loop(); } }
+      else { S.dataset.on = ''; live = false; k++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>

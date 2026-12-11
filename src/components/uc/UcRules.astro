@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı kutu (tek piyasa, ayrı fiyat, bildirim başlığı, coin korunur, plan, tüm koşul türleri). */
+import '../../styles/uc.css';
+interface Props { uc: any; html: string[] }
+const { uc, html } = Astro.props;
+---
+<section class="guide-section uc-rl"><h2>{uc.rules.title}</h2><div class="uc-rl6">{uc.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>
