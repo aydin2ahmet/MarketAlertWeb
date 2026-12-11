@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı kart (numara son listeden, kartsız değişmez, neler değişir, sesle hemen, kapanan çalmaz, hesapla). */
+import '../../styles/ma.css';
+interface Props { ma: any; html: string[] }
+const { ma, html } = Astro.props;
+---
+<section class="guide-section ma-rl"><h2>{ma.rules.title}</h2><div class="ma-rl6">{ma.rules.rows.map((row: string[], i: number) => <div><span class="ma-tg" aria-hidden="true">{i + 1}</span><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

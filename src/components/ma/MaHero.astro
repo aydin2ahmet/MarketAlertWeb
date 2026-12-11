@@ -1,0 +1,109 @@
+---
+/**
+ * İlk ekran, tasarım C "Mandal ipi" (2026-12-11 Ahmet seçti). Kareli zeminde iki direk arasına gerilmiş bir ip; üç örnek alarm kartı
+ * mandallı. Üstte sohbet şeridi: kullanıcının cümlesi, yapay zekânın gerçek cevabı (sunucu metni) ve kart düğmesi (uygulama metni).
+ * Listele: Zilba kartları sırayla ipe mandallar, köşelerinde numara. Değiştir: 2 numaralı kart döner, arkasında 90.000 yazar;
+ * "Değişikliği kaydet"e basılınca mandal sıkışır. Kapat: ETH kartının mandalı titrer, "Alarmı kapat / Vazgeç" gelir; onaylanınca
+ * mandal açılır, kart sepete düşer. JS yoksa ya da hareket azaltma açıksa Değiştir'in son hâli durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { maApp, maFill, maNums, maUser } from '../../lib/ma-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/ma.css';
+interface Props { code: string; hreflang: string; ma: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, ma, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = maApp(code), N = maNums(loc), U = maUser(code, loc);
+const hints = ma.hints.map((h: string) => maFill(h, { 0: U[0], 1: U[1], 2: U[2] }));
+const say = ma.say.map((s: string) => maFill(s, N));
+const CD = [
+  { t: A.t[0], s: 'ETHUSDT', r: 'RSI(14) · 1h', v: 'RSI < 30' },
+  { t: A.t[1], s: 'BTCUSDT', r: '', v: `< ${N.p85}`, v2: `< ${N.p90}` },
+  { t: A.t[2], s: 'SOLUSDT', r: '', v: `> ${N.p200}` },
+];
+const cfg = { u: U, srv: A.srv, hint: A.hint, save: A.save, saved: A.saved, close: A.close, cancel: A.cancel, closed: A.closed, hints, say };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+/* son hâl: Değiştir (2. kart döndü, değişiklik kaydedildi) */
+const VI = 1;
+---
+<section class="ma-h" data-ma-h data-cfg={JSON.stringify(cfg)}>
+  <div class="ma-bleed ma-st" role="img" aria-label={ma.alt}>
+    <button class="ma-snd" type="button" aria-pressed="false" data-on={ma.sndOn} data-off={ma.sndOff}><Fragment set:html={SPK} /><span>{ma.sndOff}</span></button>
+    <b class="ma-ff" aria-hidden="true">{ma.ff}</b>
+    <div class="ma-cv on" aria-hidden="true"><p class="u" dir="auto">{U[VI]}</p><div class="a"><b>AI</b><span dir="auto">{A.srv[VI]}</span><i class="hn"></i><span class="bt"><em class="ok">✓ {A.saved}</em></span></div></div>
+    <div class="ma-mi" aria-hidden="true">
+      <i class="pole l"></i><i class="pole r"></i>
+      <svg class="rope" viewBox="0 0 600 60" preserveAspectRatio="none"><path d="M0 8 Q300 52 600 8" /></svg>
+      {CD.map((c, j) => <div class={`mhc h${j} on${j === 1 ? ' flp' : ''}`}><i class="mpn"></i><div class="fc">
+        <div class="fa"><span class="no">{j + 1}</span><b dir="auto">{c.t}</b><small>{c.s}{c.r && <i>{` · ${c.r}`}</i>}</small><span class="vv" dir="ltr">{c.v}</span></div>
+        {c.v2 && <div class="fb"><span class="no">{j + 1}</span><b dir="auto">{c.t}</b><small>{c.s}</small><span class="vv" dir="ltr"><em>{c.v2}</em></span></div>}
+      </div></div>)}
+      <div class="bk"></div>
+    </div>
+    <Zb who="zilbe" class="ma-ze" /><Zb who="zilba" class="ma-za ma-fl" /><Zb who="zilbo" class="ma-zo" />
+    <p class="ma-say on" aria-hidden="true" dir="auto">{say[1]}</p>
+  </div>
+  <div class="ma-kn">
+    <span class="ma-ig" role="group" aria-label={ma.aria}>{ma.k.map((k: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === VI)}>{k}</button>)}</span>
+    <p class="ma-cap" dir="auto">{hints[VI]}</p>
+  </div>
+  <div class="ma-head">
+    <p class="ma-kick">{ma.kicker}</p><h1>{h1}</h1>
+    <p class="ma-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-ma-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.ma-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!, qa = (s: string, e: Element = S) => [...e.querySelectorAll<HTMLElement>(s)];
+    const C = q('.ma-cv'), U = q('.u', C), A = q('.a span', C), HN = q('.hn', C), BT = q('.bt', C);
+    const ze = q('.ma-ze'), za = q('.ma-za'), zo = q('.ma-zo'), sy = q('.ma-say'), cap = q('.ma-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    const hc = (j: number) => q('.h' + j);
+    snBind(q('.ma-snd') as HTMLButtonElement);
+    zbPrime(r);
+    if (zbReduce) continue;
+    let k = 0;
+    const pick = (i: number) => { bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); cap.textContent = G.hints[i]; };
+    const say = (t: string) => { sy.textContent = t; sy.classList.add('on'); };
+    const reset = () => { qa(".mhc").forEach((e, j) => (e.className = `mhc h${j}`)); sy.classList.remove('on'); C.classList.remove('on'); };
+    const fast = (i: number) => { if (i === 0) qa(".mhc").forEach(e => e.classList.add('on')); if (i === 1) hc(1).classList.add('flp'); if (i === 2) hc(0).classList.add('drop'); };
+    const typeIn = async (t: string, ok: () => boolean) => { const ch = [...t]; U.textContent = ''; for (let i = 1; i <= ch.length; i++) { if (!ok()) return; U.textContent = ch.slice(0, i).join(''); await sleep(30); } };
+    const run = async (n: number, from: number) => {
+      const ok = () => n === k;
+      reset();
+      for (let i = 0; i < from; i++) fast(i);
+      for (let i = from; i < 3; i++) {
+        if (!ok()) return false;
+        pick(i); C.classList.add('on'); A.textContent = ''; HN.textContent = ''; BT.innerHTML = ''; sy.classList.remove('on');
+        zbPlay(ze, 'zilbe-el');
+        await typeIn(G.u[i], ok); await sleep(500); if (!ok()) return false;
+        A.textContent = G.srv[i];
+        if (i === 0) { for (let j = 0; j < 3; j++) { zbPlay(za, 'zilba-el'); await sleep(420); if (!ok()) return false; hc(j).classList.add('on'); } HN.textContent = G.hint; say(G.say[0]); }
+        if (i === 1) { hc(1).classList.add('sel'); await sleep(400); hc(1).classList.add('flp'); zbPlay(za, 'zilba-el'); }
+        if (i === 2) { hc(0).classList.add('sel', 'wob'); zbPlay(zo, 'zilbo-zipla'); say(G.say[2]); }
+        if (i > 0) {
+          BT.innerHTML = ''; const y = document.createElement('em'); y.className = 'y'; y.textContent = i === 1 ? G.save : G.close; BT.append(y);
+          if (i === 2) { const c = document.createElement('em'); c.textContent = G.cancel; BT.append(c); }
+          await sleep(1400); if (!ok()) return false;
+          y.classList.add('tap'); await sleep(380); if (!ok()) return false;
+          BT.innerHTML = ''; const d = document.createElement('em'); d.className = 'ok'; d.textContent = '✓ ' + (i === 1 ? G.saved : G.closed); BT.append(d);
+          if (i === 1) { hc(1).classList.remove('sel'); zbPlay(zo, 'zilbo-zil'); snHear('crystal'); say(G.say[1]); }
+          if (i === 2) { hc(0).classList.remove('wob'); hc(0).classList.add('drop'); zbPlay(za, 'zilba-sasir'); snHear('crystal'); say(G.say[3]); }
+        }
+        await sleep(2800);
+      }
+      await sleep(1200); return ok();
+    };
+    const loop = async (from: number) => { const n = ++k; let f = from; while (n === k) { if (!await run(n, f)) break; f = 0; } };
+    bs.forEach((b, i) => b.onclick = () => { pick(i); if (S.dataset.on) loop(i); else S.dataset.from = String(i); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(+(S.dataset.from || 0)); } }
+      else { S.dataset.on = ''; k++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>

@@ -1,0 +1,30 @@
+---
+/** Adımlar ipe mandallı üç ekran: 1) Alarm listesi (SCR-AI-01 S19), 2) Değişiklik kartı "Değişikliği kaydet" (S15), 3) Kapatma onayı "Alarmı kapat / Vazgeç". */
+import Zb from '../eth/Zb.astro';
+import MaShot from './MaShot.astro';
+import '../../styles/ma.css';
+interface Props { code: string; ma: any; steps: string[][]; html: string[] }
+const { code, ma, steps, html } = Astro.props;
+const who = ['zilbe', 'zilba', 'zilbo'] as const, keys = ['list', 'upd', 'dea'];
+---
+<div class="ma-c" data-ma-c>
+  <ol>{steps.map((st, i) => <li>
+    <i class="ma-pg" aria-hidden="true"></i>
+    <b class="ma-n">{String(i + 1).padStart(2, '0')}</b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class="ma-sw"><div class="ma-sh"><MaShot code={code} k={keys[i]} alt={ma.stepAlts[i]} sizes="240px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-ma-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('ma-js');
+    for (const r of k.querySelectorAll<HTMLElement>('li')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-el', zilba: 'zilba-el', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

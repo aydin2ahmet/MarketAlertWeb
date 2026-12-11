@@ -1,0 +1,255 @@
+{
+ "tr": {
+  "u": [
+   "Alarmlarımı listele",
+   "İkincisini 90 bin yap",
+   "ETH alarmımı kapat"
+  ],
+  "t": [
+   "ETH aşırı satım",
+   "BTC alt sınır",
+   "SOL hedef"
+  ],
+  "srv": [
+   "Aktif alarmların bunlar.",
+   "Alarmındaki değişikliği hazırladım. Kontrol et, uygunsa kaydet.",
+   "Kapatılacak alarmı buldum. Kontrol et, uygunsa onayla."
+  ],
+  "hint": "Kapatmak için “2 numaralı alarmı kapat” yazabilirsin.",
+  "save": "Değişikliği kaydet",
+  "saved": "Alarm güncellendi",
+  "close": "Alarmı kapat",
+  "cancel": "Vazgeç",
+  "closed": "Alarm kapatıldı"
+ },
+ "en": {
+  "u": [
+   "List my alerts",
+   "Change the second one to {p90}",
+   "Close my ETH alert"
+  ],
+  "t": [
+   "ETH oversold",
+   "BTC floor",
+   "SOL target"
+  ],
+  "srv": [
+   "Here are your active alerts.",
+   "I prepared the change to your alert. Check it and save it if it looks right.",
+   "I found the alert to deactivate. Please review it and confirm before I close it."
+  ],
+  "hint": "You can write “close alert number 2” to close one.",
+  "save": "Save changes",
+  "saved": "Alert updated",
+  "close": "Close alert",
+  "cancel": "Cancel",
+  "closed": "Alert closed"
+ },
+ "de": {
+  "u": [
+   "Zeig meine Alarme",
+   "Setz den zweiten auf {p90}",
+   "Deaktiviere meinen ETH-Alarm"
+  ],
+  "t": [
+   "ETH überverkauft",
+   "BTC Untergrenze",
+   "SOL Ziel"
+  ],
+  "srv": [
+   "Hier sind deine aktiven Alarme.",
+   "Ich habe die Änderung an deinem Alarm vorbereitet. Prüf sie und speichere sie, wenn alles passt.",
+   "Ich habe den zu deaktivierenden Alarm gefunden. Prüfe und bestätige ihn vor dem Schließen."
+  ],
+  "hint": "Zum Deaktivieren kannst du „Alarm Nummer 2 deaktivieren“ schreiben.",
+  "save": "Änderung speichern",
+  "saved": "Alarm aktualisiert",
+  "close": "Alarm deaktivieren",
+  "cancel": "Abbrechen",
+  "closed": "Alarm deaktiviert"
+ },
+ "es": {
+  "u": [
+   "Muestra mis alertas",
+   "Pon la segunda en {p90}",
+   "Cierra mi alerta de ETH"
+  ],
+  "t": [
+   "ETH sobreventa",
+   "BTC suelo",
+   "SOL objetivo"
+  ],
+  "srv": [
+   "Estas son tus alertas activas.",
+   "He preparado el cambio en tu alerta. Revísalo y guárdalo si está bien.",
+   "He encontrado la alerta que quieres desactivar. Revísala y confirma antes de cerrarla."
+  ],
+  "hint": "Para cerrar una, puedes escribir «cierra la alerta número 2».",
+  "save": "Guardar cambios",
+  "saved": "Alerta actualizada",
+  "close": "Cerrar alerta",
+  "cancel": "Cancelar",
+  "closed": "Alerta cerrada"
+ },
+ "fr": {
+  "u": [
+   "Liste mes alertes",
+   "Passe la deuxième à {p90}",
+   "Désactive mon alerte ETH"
+  ],
+  "t": [
+   "ETH survente",
+   "BTC plancher",
+   "SOL objectif"
+  ],
+  "srv": [
+   "Voici vos alertes actives.",
+   "J'ai préparé la modification de votre alerte. Vérifiez-la et enregistrez-la si elle vous convient.",
+   "J'ai trouvé l'alerte à désactiver. Vérifiez-la et confirmez avant sa fermeture."
+  ],
+  "hint": "Pour en désactiver une, écrivez « désactive l’alerte numéro 2 ».",
+  "save": "Enregistrer",
+  "saved": "Alerte mise à jour",
+  "close": "Désactiver l’alerte",
+  "cancel": "Annuler",
+  "closed": "Alerte désactivée"
+ },
+ "pt-br": {
+  "u": [
+   "Liste meus alertas",
+   "Mude o segundo para {p90}",
+   "Desative meu alerta de ETH"
+  ],
+  "t": [
+   "ETH sobrevenda",
+   "BTC piso",
+   "SOL alvo"
+  ],
+  "srv": [
+   "Aqui estão seus alertas ativos.",
+   "Preparei a alteração do seu alerta. Confira e salve se estiver tudo certo.",
+   "Encontrei o alerta a desativar. Revise e confirme antes de encerrá-lo."
+  ],
+  "hint": "Para desativar um, escreva “desative o alerta número 2”.",
+  "save": "Salvar alteração",
+  "saved": "Alerta atualizado",
+  "close": "Desativar alerta",
+  "cancel": "Cancelar",
+  "closed": "Alerta desativado"
+ },
+ "ru": {
+  "u": [
+   "Покажи мои оповещения",
+   "Второе поменяй на {p90}",
+   "Отключи оповещение по ETH"
+  ],
+  "t": [
+   "ETH перепроданность",
+   "BTC нижняя граница",
+   "SOL цель"
+  ],
+  "srv": [
+   "Вот ваши активные оповещения.",
+   "Я подготовил изменение оповещения. Проверьте и сохраните, если всё верно.",
+   "Всё готово для отключения оповещения. Проверьте и подтвердите."
+  ],
+  "hint": "Чтобы отключить, напишите «отключи оповещение номер 2».",
+  "save": "Сохранить изменения",
+  "saved": "Оповещение обновлено",
+  "close": "Отключить оповещение",
+  "cancel": "Отмена",
+  "closed": "Оповещение отключено"
+ },
+ "zh": {
+  "u": [
+   "列出我的提醒",
+   "把第二个改成 {p90}",
+   "关闭我的 ETH 提醒"
+  ],
+  "t": [
+   "ETH 超卖",
+   "BTC 下限",
+   "SOL 目标"
+  ],
+  "srv": [
+   "以下是你的有效提醒。",
+   "我已准备好对你提醒的修改。请检查，没问题就保存。",
+   "已准备好停用该提醒。请检查并确认。"
+  ],
+  "hint": "要关闭某个提醒，可以写“关闭第 2 个提醒”。",
+  "save": "保存修改",
+  "saved": "提醒已更新",
+  "close": "关闭提醒",
+  "cancel": "取消",
+  "closed": "提醒已关闭"
+ },
+ "ja": {
+  "u": [
+   "アラートを一覧にして",
+   "2番目を{p90}にして",
+   "ETHのアラートを停止して"
+  ],
+  "t": [
+   "ETH 売られすぎ",
+   "BTC 下限",
+   "SOL 目標"
+  ],
+  "srv": [
+   "有効なアラートの一覧です。",
+   "アラートの変更内容を用意しました。確認して、よければ保存してください。",
+   "アラートを無効にする準備ができました。内容を確認して確定してください。"
+  ],
+  "hint": "停止するには「2 番のアラートを停止」と書けます。",
+  "save": "変更を保存",
+  "saved": "アラートを更新しました",
+  "close": "アラートを停止",
+  "cancel": "キャンセル",
+  "closed": "アラートを停止しました"
+ },
+ "hi": {
+  "u": [
+   "मेरे अलर्ट की सूची दिखाओ",
+   "दूसरे को {p90} कर दो",
+   "मेरा ETH अलर्ट बंद करो"
+  ],
+  "t": [
+   "ETH ओवरसोल्ड",
+   "BTC निचली सीमा",
+   "SOL लक्ष्य"
+  ],
+  "srv": [
+   "ये आपके सक्रिय अलर्ट हैं।",
+   "मैंने आपके अलर्ट में बदलाव तैयार कर दिया है। जाँच लें और सही लगे तो सेव करें।",
+   "अलर्ट बंद करने का अनुरोध तैयार है। जाँचकर पुष्टि करें।"
+  ],
+  "hint": "बंद करने के लिए “अलर्ट नंबर 2 बंद करो” लिख सकते हैं।",
+  "save": "बदलाव सेव करें",
+  "saved": "अलर्ट अपडेट हो गया",
+  "close": "अलर्ट बंद करें",
+  "cancel": "रद्द करें",
+  "closed": "अलर्ट बंद हो गया"
+ },
+ "ar": {
+  "u": [
+   "اعرض تنبيهاتي",
+   "اجعل الثاني {p90}",
+   "أوقف تنبيه ETH الخاص بي"
+  ],
+  "t": [
+   "ETH تشبع بيعي",
+   "BTC الحد الأدنى",
+   "SOL الهدف"
+  ],
+  "srv": [
+   "إليك تنبيهاتك النشطة.",
+   "جهّزت التعديل على تنبيهك. راجعه واحفظه إن كان مناسبًا.",
+   "طلب تعطيل التنبيه جاهز. راجعه ثم أكده."
+  ],
+  "hint": "لإيقاف تنبيه اكتب «أوقف التنبيه رقم 2».",
+  "save": "حفظ التعديل",
+  "saved": "تم تحديث التنبيه",
+  "close": "إيقاف التنبيه",
+  "cancel": "إلغاء",
+  "closed": "تم إيقاف التنبيه"
+ }
+}
