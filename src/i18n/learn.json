@@ -1,0 +1,1454 @@
+{
+  "tr": {
+    "what-is-rsi": {
+      "link": "RSI nedir?",
+      "title": "RSI nedir? 70/30, periyot 14 ve RSI alarmı | MarketAlert",
+      "h1": "RSI nedir, alarmda hangi değerler kullanılır?",
+      "description": "RSI, son 14 kapanmış mumda yükselişin düşüşe göre gücünü 0–100 arasında gösterir. 70 üstü aşırı alım, 30 altı aşırı satım okunur. MarketAlert’te periyodu, seviyeyi ve grafiği sen seçersin.",
+      "intro": "RSI (Göreceli Güç Endeksi), son 14 kapanmış mumda fiyatın ortalama yükselişini ortalama düşüşüyle tartar ve sonucu 0 ile 100 arasında bir sayıyla gösterir. 70 üstü “aşırı alım”, 30 altı “aşırı satım” diye okunur. Yukarıdaki terazi bunu örnek bir ETH serisinde canlı hesaplıyor; düğmeyle periyodu değiştir. MarketAlert’te [RSI alarmı](features/rsi-overbought-oversold-alerts), mum kapanınca RSI seçtiğin seviyeyi geçtiyse haber verir.",
+      "setupTitle": "RSI alarmında hangi değerleri seçersin?",
+      "steps": [
+        [
+          "Şablonla başla",
+          "Alarmlar’da Hazır şablonlar’ı aç, “Aşırı satım” ya da “Aşırı alım”ı seç. Şablon RSI(14), 30 ya da 70 seviyesi ve 1h grafikle gelir; “RSI şunun altında” ve “Grafik” düğmeleriyle değiştirirsin. Diğerleri: [hazır şablonlar](features/alert-templates)."
+        ],
+        [
+          "Periyodu ve seviyeyi kendin yaz",
+          "Alarm oluştur’da koşul türünü RSI seç. Periyot 2 ile 200 arasında bir tam sayı olabilir. RSI seviyesini yaz, “Üzerine çıkarsa” ya da “Altına inerse”yi seç ve zaman dilimini 1m, 5m, 15m, 1h, 4h ya da 1d yap."
+        ],
+        [
+          "Sınırlara dikkat et",
+          "“Üzerine çıkarsa” için RSI seviyesi en az 65, “Altına inerse” için en fazla 35 olabilir; değilse form uyarır ve koşulu kaydetmez. Yani 36 ile 64 arası seviyeler RSI alarmında kurulmaz."
+        ]
+      ],
+      "details": [
+        [
+          "RSI nasıl hesaplanır?",
+          "Her kapanmış mumda kapanış fiyatı bir öncekiyle karşılaştırılır: fark artıysa yükseliş, eksiyse düşüş sayılır. İlk 14 değişimin ortalaması alınır, sonra her yeni mum ortalamaya 1/14 ağırlıkla katılır (Wilder yöntemi). RSI = 100 − 100 ÷ (1 + ortalama yükseliş ÷ ortalama düşüş). Hiç düşüş yoksa RSI 100 olur."
+        ],
+        [
+          "70 ve 30 ne anlatır?",
+          "70 üstü, son mumlarda yükselişin düşüşten çok daha güçlü olduğunu; 30 altı, düşüşün ağır bastığını gösterir. Bu bir durum tespitidir, fiyatın döneceğini söylemez: güçlü bir yükselişte RSI uzun süre 70 üstünde kalabilir. Alarm “şu an böyle” diye haber verir; ne yapacağına sen karar verirsin."
+        ],
+        [
+          "Grafik ve periyot RSI’yı nasıl değiştirir?",
+          "Kısa grafik (1m, 5m) ve kısa periyot RSI’yı oynak yapar, seviyelere sık değer; uzun grafik (4h, 1d) ve uzun periyot daha seyrek ama daha büyük hareketleri gösterir. Tek coinde altı grafiğin hepsi var; [tüm coinlerde RSI](features/rsi-alerts) 15m ve üstünde çalışır. RSI’yı başka koşulla birleştirmek için [çoklu koşul](features/multi-condition-alerts) ya da [MACD ve RSI](features/macd-rsi-alerts) sayfalarına bak."
+        ]
+      ],
+      "faq": [
+        [
+          "RSI alarmı ücretli mi?",
+          "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. RSI alarmı iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+        ],
+        [
+          "RSI açık mumda mı hesaplanır?",
+          "Hayır. MarketAlert RSI’yı mum kapanınca hesaplar. Mum açıkken RSI bir an 30’un altına inip kapanışta geri çıkarsa alarm çalmaz; kapanışta seviyenin ötesindeyse çalar."
+        ],
+        [
+          "RSI 30 altında kaldıkça her mumda bildirim gelir mi?",
+          "Tetikleme ayarına bağlı: “Bir kez”, “Mum başına bir kez” ya da “Tekrarla” (seçtiğin aralıkta en fazla bir kez). RSI şablonları “Tekrarla · 1 saat” ile gelir. Ayrıntılar [tekrarlayan alarmlar](features/repeating-alerts) sayfasında."
+        ],
+        [
+          "Periyot 14’ten farklı olmalı mı?",
+          "14, RSI’yı tanımlayan J. Welles Wilder’ın kullandığı ve en yaygın değerdir; şablonlar da 14 ile gelir. Uygulamada 2 ile 200 arası yazabilirsin: küçük sayı RSI’yı hızlandırır ve oynatır, büyük sayı yavaşlatır. Yukarıdaki terazide 7, 14 ve 21’i karşılaştırabilirsin."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alarm; RSI alarmı, alarm başına 3 koşul. Push ve Telegram."
+        ],
+        [
+          "Pro",
+          "100 alarm; RSI alarmı, alarm başına 5 koşul. Push, Telegram ve imzalı webhook."
+        ]
+      ],
+      "rz": {
+        "kicker": "ÖĞREN · RSI · PERİYOT · 70 / 30",
+        "alt": "İki kefeli terazi: sol kefede son 14 mumun ortalama yükselişi, sağ kefede ortalama düşüşü. Kol ağır basan tarafa yatar; üstteki kadranın ibresi RSI’yı 0–100 arasında gösterir, 30 ve 70 işaretli.",
+        "aria": "Periyot",
+        "gain": "YÜKSELİŞ",
+        "loss": "DÜŞÜŞ",
+        "zone": [
+          "aşırı satım",
+          "normal",
+          "aşırı alım"
+        ],
+        "strip": "son {p} kapanmış mum",
+        "caps": [
+          "7 mum: kısa periyot, RSI oynak; seviyelere sık değer",
+          "14 mum: uygulamanın varsayılanı, en yaygın ayar",
+          "21 mum: uzun periyot, RSI sakin; seviyeye zor ulaşır"
+        ],
+        "say": [
+          "Mum kapandı, RSI 30’un altında",
+          "Mum kapandı, RSI 70’in üstünde"
+        ],
+        "sndOn": "Ses açık",
+        "sndOff": "Sesi aç",
+        "stepAlts": [
+          "Hazır şablon Aşırı satım: BTC için 1h grafikte RSI(14) 30 altına inerse bildirim",
+          "RSI koşulu: Periyot 14, RSI seviyesi 70, Üzerine çıkarsa, zaman dilimi 1h",
+          "Form uyarısı: “Üzerine çıkarsa” için RSI seviyesi en az 65 olmalı"
+        ],
+        "rules": {
+          "title": "RSI’yı okurken bilmen gerekenler",
+          "rows": [
+            [
+              "0 ile 100 arası",
+              "RSI fiyat değil, orandır. Coin ne kadar pahalı olursa olsun 0 ile 100 arasında kalır; aynı seviye her coinde kullanılabilir."
+            ],
+            [
+              "50 ortadır",
+              "RSI 50 ise ortalama yükseliş ve düşüş eşittir. 50 üstünde yükseliş, altında düşüş ağır basar."
+            ],
+            [
+              "Kapanmış mum",
+              "Hesap kapanış fiyatlarıyla yapılır. Açık mumdaki iniş çıkış RSI’yı ve alarmı etkilemez."
+            ],
+            [
+              "Grafik değişince RSI değişir",
+              "Aynı coinde 15m RSI 25 iken 4h RSI 55 olabilir. Alarmda hangi grafiği seçtiysen onun RSI’sı izlenir."
+            ],
+            [
+              "Yeni coinde bekler",
+              "RSI için en az periyot + 1 kapanmış mum gerekir. Yeni listelenen coinde yeterli mum oluşana kadar değer çıkmaz."
+            ],
+            [
+              "Bildirimde değer yazar",
+              "Bildirim RSI’nın o anki değerini ve seviyeni gösterir, örneğin “RSI(14)·1h 26,8 │ < 30 ✓”."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "en": {
+    "what-is-rsi": {
+      "link": "What is RSI?",
+      "title": "What is RSI? 70/30, period 14 and RSI alerts | MarketAlert",
+      "h1": "What is RSI, and which values do alerts use?",
+      "description": "RSI shows, from 0 to 100, how strong gains were against losses over the last 14 closed candles. Above 70 reads overbought, below 30 oversold. In MarketAlert you pick the period, level and chart.",
+      "intro": "RSI (Relative Strength Index) weighs the average gain against the average loss over the last 14 closed candles and turns the result into a number from 0 to 100. Above 70 reads “overbought”, below 30 “oversold”. The scale above calculates it live on a sample ETH series; use the buttons to change the period. In MarketAlert, an [RSI alert](features/rsi-overbought-oversold-alerts) tells you when a candle closes with RSI past the level you chose.",
+      "setupTitle": "Which values do you pick for an RSI alert?",
+      "steps": [
+        [
+          "Start from a template",
+          "In Alerts, open Ready-made templates and pick “Oversold” or “Overbought”. The template comes with RSI(14), level 30 or 70 and the 1h chart; change them with the “RSI below” and “Chart” buttons. More: [alert templates](features/alert-templates)."
+        ],
+        [
+          "Type the period and level yourself",
+          "In Create an alert, choose RSI as the condition type. The period can be any whole number from 2 to 200. Type the RSI level, pick “If it rises above” or “If it falls below”, and set the timeframe to 1m, 5m, 15m, 1h, 4h or 1d."
+        ],
+        [
+          "Mind the limits",
+          "For “If it rises above” the RSI level must be at least 65; for “If it falls below” it can be at most 35. Otherwise the form warns you and does not save the condition, so levels from 36 to 64 cannot be used in an RSI alert."
+        ]
+      ],
+      "details": [
+        [
+          "How is RSI calculated?",
+          "At each closed candle the close is compared with the previous one: a positive difference counts as a gain, a negative one as a loss. The first 14 changes are averaged, then each new candle joins the average with a 1/14 weight (Wilder’s method). RSI = 100 − 100 ÷ (1 + average gain ÷ average loss). With no losses at all, RSI is 100."
+        ],
+        [
+          "What do 70 and 30 tell you?",
+          "Above 70 means gains have been much stronger than losses in recent candles; below 30 means losses have dominated. It describes a state; it does not say the price will turn. In a strong rally RSI can stay above 70 for a long time. The alert tells you “this is where it is now”; what you do is your call."
+        ],
+        [
+          "How do the chart and period change RSI?",
+          "A short chart (1m, 5m) and a short period make RSI jumpy, so it touches the levels often; a long chart (4h, 1d) and a long period show rarer but bigger moves. A single coin offers all six charts; [RSI across all coins](features/rsi-alerts) works on 15m and above. To combine RSI with another condition, see [multi-condition](features/multi-condition-alerts) or [MACD and RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "Do RSI alerts cost money?",
+          "MarketAlert works with a subscription; Plus and Pro both come with a 7-day free trial. RSI alerts are included in both plans. You can prepare your alert without subscribing; it starts working when you start the trial."
+        ],
+        [
+          "Is RSI calculated on the open candle?",
+          "No. MarketAlert calculates RSI when the candle closes. If RSI dips below 30 for a moment while the candle is open and comes back by the close, the alert does not fire; if it is past the level at the close, it fires."
+        ],
+        [
+          "Will I get a notification on every candle while RSI stays below 30?",
+          "It depends on the trigger setting: “Once”, “Once per candle” or “Repeat” (at most once in the interval you choose). RSI templates come with “Repeat · 1 hour”. Details on the [repeating alerts](features/repeating-alerts) page."
+        ],
+        [
+          "Should the period be something other than 14?",
+          "14 is the value used by J. Welles Wilder, who defined RSI, and it is the most common one; the templates use 14 too. In the app you can enter 2 to 200: a small number makes RSI faster and jumpier, a large one slows it down. Compare 7, 14 and 21 on the scale above."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alerts; RSI alerts, up to 3 conditions per alert. Push and Telegram."
+        ],
+        [
+          "Pro",
+          "100 alerts; RSI alerts, up to 5 conditions per alert. Push, Telegram and signed webhook."
+        ]
+      ],
+      "rz": {
+        "kicker": "LEARN · RSI · PERIOD · 70 / 30",
+        "alt": "A balance scale: the left pan holds the average gain of the last 14 candles, the right pan the average loss. The beam tips toward the heavier side; the dial above shows RSI from 0 to 100 with 30 and 70 marked.",
+        "aria": "Period",
+        "gain": "GAINS",
+        "loss": "LOSSES",
+        "zone": [
+          "oversold",
+          "neutral",
+          "overbought"
+        ],
+        "strip": "last {p} closed candles",
+        "caps": [
+          "7 candles: short period, jumpy RSI; touches the levels often",
+          "14 candles: the app default and the most common setting",
+          "21 candles: long period, calm RSI; rarely reaches a level"
+        ],
+        "say": [
+          "Candle closed, RSI below 30",
+          "Candle closed, RSI above 70"
+        ],
+        "sndOn": "Sound on",
+        "sndOff": "Turn sound on",
+        "stepAlts": [
+          "Ready-made template Oversold: notify when BTC RSI(14) falls below 30 on the 1h chart",
+          "RSI condition: Period 14, RSI level 70, If it rises above, timeframe 1h",
+          "Form warning: for “If it rises above” the RSI level must be at least 65"
+        ],
+        "rules": {
+          "title": "What to know when reading RSI",
+          "rows": [
+            [
+              "From 0 to 100",
+              "RSI is a ratio, not a price. However expensive the coin, it stays between 0 and 100, so the same level works on every coin."
+            ],
+            [
+              "50 is the middle",
+              "At RSI 50 the average gain and loss are equal. Above 50 gains weigh more, below 50 losses do."
+            ],
+            [
+              "Closed candles",
+              "It is calculated from closing prices. Swings inside the open candle do not move RSI or the alert."
+            ],
+            [
+              "Another chart, another RSI",
+              "On the same coin, 15m RSI can be 25 while 4h RSI is 55. The alert watches the RSI of the chart you chose."
+            ],
+            [
+              "New coins wait",
+              "RSI needs at least period + 1 closed candles. On a newly listed coin there is no value until enough candles exist."
+            ],
+            [
+              "The value is in the push",
+              "The notification shows the current RSI and your level, for example “RSI(14)·1h 26.8 │ < 30 ✓”."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "de": {
+    "what-is-rsi": {
+      "link": "Was ist der RSI?",
+      "title": "Was ist der RSI? 70/30, Periode 14 und RSI-Alarm | MarketAlert",
+      "h1": "Was ist der RSI, und welche Werte nutzt ein Alarm?",
+      "description": "Der RSI zeigt von 0 bis 100, wie stark die Gewinne gegenüber den Verlusten der letzten 14 geschlossenen Kerzen waren. Über 70 gilt als überkauft, unter 30 als überverkauft. In MarketAlert wählst du Periode, Wert und Chart.",
+      "intro": "Der RSI (Relative Strength Index) wiegt den durchschnittlichen Gewinn gegen den durchschnittlichen Verlust der letzten 14 geschlossenen Kerzen und macht daraus eine Zahl von 0 bis 100. Über 70 heißt „überkauft“, unter 30 „überverkauft“. Die Waage oben rechnet das live an einer Beispielreihe für ETH; mit den Knöpfen änderst du die Periode. In MarketAlert meldet ein [RSI-Alarm](features/rsi-overbought-oversold-alerts) sich, wenn eine Kerze schließt und der RSI deinen Wert überschritten hat.",
+      "setupTitle": "Welche Werte wählst du für einen RSI-Alarm?",
+      "steps": [
+        [
+          "Mit einer Vorlage starten",
+          "Öffne unter Alarme die Fertigen Vorlagen und wähle „Überverkauft“ oder „Überkauft“. Die Vorlage kommt mit RSI(14), Wert 30 oder 70 und dem 1h-Chart; ändere sie mit den Knöpfen „RSI unter“ und „Chart“. Mehr: [Alarmvorlagen](features/alert-templates)."
+        ],
+        [
+          "Periode und Wert selbst eingeben",
+          "Wähle unter Alarm erstellen RSI als Bedingungsart. Die Periode kann jede ganze Zahl von 2 bis 200 sein. Gib den RSI-Wert ein, wähle „Wenn er darüber steigt“ oder „Wenn er darunter fällt“ und stelle das Zeitintervall auf 1m, 5m, 15m, 1h, 4h oder 1d."
+        ],
+        [
+          "Grenzen beachten",
+          "Bei „Wenn er darüber steigt“ muss der RSI-Wert mindestens 65 sein, bei „Wenn er darunter fällt“ höchstens 35. Sonst warnt das Formular und speichert die Bedingung nicht; Werte von 36 bis 64 gibt es im RSI-Alarm also nicht."
+        ]
+      ],
+      "details": [
+        [
+          "Wie wird der RSI berechnet?",
+          "Bei jeder geschlossenen Kerze wird der Schlusskurs mit dem vorherigen verglichen: Eine positive Differenz zählt als Gewinn, eine negative als Verlust. Die ersten 14 Änderungen werden gemittelt, danach fließt jede neue Kerze mit 1/14 Gewicht ein (Methode nach Wilder). RSI = 100 − 100 ÷ (1 + Durchschnittsgewinn ÷ Durchschnittsverlust). Gibt es gar keine Verluste, ist der RSI 100."
+        ],
+        [
+          "Was sagen 70 und 30?",
+          "Über 70 waren die Gewinne der letzten Kerzen deutlich stärker als die Verluste; unter 30 überwogen die Verluste. Das beschreibt einen Zustand und sagt keine Wende voraus: In einem starken Anstieg kann der RSI lange über 70 bleiben. Der Alarm meldet „so ist es gerade“; was du tust, entscheidest du."
+        ],
+        [
+          "Wie ändern Chart und Periode den RSI?",
+          "Ein kurzer Chart (1m, 5m) und eine kurze Periode machen den RSI sprunghaft, er erreicht die Werte oft; ein langer Chart (4h, 1d) und eine lange Periode zeigen seltenere, größere Bewegungen. Für einen Coin gibt es alle sechs Charts; [RSI für alle Coins](features/rsi-alerts) läuft ab 15m. RSI mit einer weiteren Bedingung kombinieren: [Mehrfachbedingungen](features/multi-condition-alerts) oder [MACD und RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "Kostet der RSI-Alarm etwas?",
+          "MarketAlert funktioniert im Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Der RSI-Alarm ist in beiden Plänen enthalten. Du kannst deinen Alarm auch ohne Abo vorbereiten; er läuft, sobald du den Test startest."
+        ],
+        [
+          "Wird der RSI auf der offenen Kerze berechnet?",
+          "Nein. MarketAlert berechnet den RSI, wenn die Kerze schließt. Fällt der RSI bei offener Kerze kurz unter 30 und ist zum Schluss wieder darüber, löst der Alarm nicht aus; liegt er beim Schluss jenseits des Werts, löst er aus."
+        ],
+        [
+          "Kommt bei jeder Kerze eine Meldung, solange der RSI unter 30 bleibt?",
+          "Das hängt von der Auslösung ab: „Einmal“, „Einmal pro Kerze“ oder „Wiederholen“ (höchstens einmal im gewählten Abstand). RSI-Vorlagen kommen mit „Wiederholen · 1 Stunde“. Mehr auf der Seite [wiederholende Alarme](features/repeating-alerts)."
+        ],
+        [
+          "Sollte die Periode anders als 14 sein?",
+          "14 ist der Wert von J. Welles Wilder, der den RSI definiert hat, und der gebräuchlichste; auch die Vorlagen nutzen 14. In der App kannst du 2 bis 200 eingeben: Eine kleine Zahl macht den RSI schneller und sprunghafter, eine große langsamer. Vergleiche 7, 14 und 21 an der Waage oben."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 Alarme; RSI-Alarm, bis zu 3 Bedingungen pro Alarm. Push und Telegram."
+        ],
+        [
+          "Pro",
+          "100 Alarme; RSI-Alarm, bis zu 5 Bedingungen pro Alarm. Push, Telegram und signierter Webhook."
+        ]
+      ],
+      "rz": {
+        "kicker": "LERNEN · RSI · PERIODE · 70 / 30",
+        "alt": "Eine Waage: In der linken Schale liegt der durchschnittliche Gewinn der letzten 14 Kerzen, in der rechten der durchschnittliche Verlust. Der Balken neigt sich zur schwereren Seite; die Skala oben zeigt den RSI von 0 bis 100 mit 30 und 70.",
+        "aria": "Periode",
+        "gain": "GEWINNE",
+        "loss": "VERLUSTE",
+        "zone": [
+          "überverkauft",
+          "neutral",
+          "überkauft"
+        ],
+        "strip": "letzte {p} geschlossene Kerzen",
+        "caps": [
+          "7 Kerzen: kurze Periode, sprunghafter RSI; erreicht die Werte oft",
+          "14 Kerzen: Standard der App, die üblichste Einstellung",
+          "21 Kerzen: lange Periode, ruhiger RSI; erreicht einen Wert selten"
+        ],
+        "say": [
+          "Kerze geschlossen, RSI unter 30",
+          "Kerze geschlossen, RSI über 70"
+        ],
+        "sndOn": "Ton an",
+        "sndOff": "Ton einschalten",
+        "stepAlts": [
+          "Fertige Vorlage Überverkauft: Meldung, wenn der RSI(14) von BTC im 1h-Chart unter 30 fällt",
+          "RSI-Bedingung: Periode 14, RSI-Wert 70, Wenn er darüber steigt, Zeitintervall 1h",
+          "Hinweis im Formular: Bei „steigt über“ muss der RSI-Wert mindestens 65 sein"
+        ],
+        "rules": {
+          "title": "Was du beim Lesen des RSI wissen solltest",
+          "rows": [
+            [
+              "Von 0 bis 100",
+              "Der RSI ist ein Verhältnis, kein Preis. Egal wie teuer der Coin ist, er bleibt zwischen 0 und 100; derselbe Wert passt für jeden Coin."
+            ],
+            [
+              "50 ist die Mitte",
+              "Bei RSI 50 sind Durchschnittsgewinn und -verlust gleich. Über 50 wiegen die Gewinne mehr, darunter die Verluste."
+            ],
+            [
+              "Geschlossene Kerzen",
+              "Gerechnet wird mit Schlusskursen. Schwankungen in der offenen Kerze bewegen weder RSI noch Alarm."
+            ],
+            [
+              "Anderer Chart, anderer RSI",
+              "Beim selben Coin kann der 15m-RSI 25 sein und der 4h-RSI 55. Der Alarm beobachtet den RSI des gewählten Charts."
+            ],
+            [
+              "Neue Coins warten",
+              "Der RSI braucht mindestens Periode + 1 geschlossene Kerzen. Bei frisch gelisteten Coins gibt es erst dann einen Wert."
+            ],
+            [
+              "Der Wert steht in der Meldung",
+              "Die Benachrichtigung zeigt den aktuellen RSI und deinen Wert, etwa „RSI(14)·1h 26,8 │ < 30 ✓“."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "fr": {
+    "what-is-rsi": {
+      "link": "Qu’est-ce que le RSI ?",
+      "title": "Qu’est-ce que le RSI ? 70/30, période 14 et alerte RSI | MarketAlert",
+      "h1": "Qu’est-ce que le RSI, et quelles valeurs utiliser dans une alerte ?",
+      "description": "Le RSI indique, de 0 à 100, la force des hausses face aux baisses sur les 14 dernières bougies clôturées. Au-dessus de 70 : surachat, sous 30 : survente. Dans MarketAlert, vous choisissez la période, le niveau et le graphique.",
+      "intro": "Le RSI (Relative Strength Index, indice de force relative) pèse la hausse moyenne contre la baisse moyenne des 14 dernières bougies clôturées et en tire un nombre de 0 à 100. Au-dessus de 70, on parle de « surachat » ; sous 30, de « survente ». La balance ci-dessus le calcule en direct sur une série ETH d’exemple ; changez la période avec les boutons. Dans MarketAlert, une [alerte RSI](features/rsi-overbought-oversold-alerts) vous prévient quand une bougie clôture avec un RSI au-delà du niveau choisi.",
+      "setupTitle": "Quelles valeurs choisir pour une alerte RSI ?",
+      "steps": [
+        [
+          "Partir d’un modèle",
+          "Dans Alertes, ouvrez les Modèles prêts à l’emploi et choisissez « Survente » ou « Surachat ». Le modèle arrive avec RSI(14), niveau 30 ou 70 et graphique 1h ; modifiez-les avec les boutons « RSI sous » et « Graphique ». Autres modèles : [modèles d’alerte](features/alert-templates)."
+        ],
+        [
+          "Saisir la période et le niveau",
+          "Dans Créer une alerte, choisissez RSI comme type de condition. La période peut être tout nombre entier de 2 à 200. Saisissez le niveau RSI, choisissez « S’il passe au-dessus » ou « S’il passe en dessous » et réglez l’intervalle sur 1m, 5m, 15m, 1h, 4h ou 1d."
+        ],
+        [
+          "Respecter les limites",
+          "Pour « S’il passe au-dessus », le niveau RSI doit être d’au moins 65 ; pour « S’il passe en dessous », de 35 au plus. Sinon le formulaire vous avertit et n’enregistre pas la condition : les niveaux de 36 à 64 ne sont pas possibles dans une alerte RSI."
+        ]
+      ],
+      "details": [
+        [
+          "Comment le RSI est-il calculé ?",
+          "À chaque bougie clôturée, la clôture est comparée à la précédente : un écart positif compte comme une hausse, un écart négatif comme une baisse. On fait la moyenne des 14 premières variations, puis chaque nouvelle bougie entre dans la moyenne avec un poids de 1/14 (méthode de Wilder). RSI = 100 − 100 ÷ (1 + hausse moyenne ÷ baisse moyenne). Sans aucune baisse, le RSI vaut 100."
+        ],
+        [
+          "Que disent 70 et 30 ?",
+          "Au-dessus de 70, les hausses des dernières bougies ont nettement dominé les baisses ; sous 30, ce sont les baisses. C’est un constat, pas une prévision de retournement : lors d’une forte hausse, le RSI peut rester longtemps au-dessus de 70. L’alerte vous dit « voilà où on en est » ; la décision vous appartient."
+        ],
+        [
+          "Comment le graphique et la période changent-ils le RSI ?",
+          "Un graphique court (1m, 5m) et une période courte rendent le RSI nerveux : il touche souvent les niveaux. Un graphique long (4h, 1d) et une période longue montrent des mouvements plus rares mais plus amples. Une crypto seule a les six graphiques ; le [RSI sur toutes les cryptos](features/rsi-alerts) fonctionne à partir de 15m. Pour combiner le RSI à une autre condition : [conditions multiples](features/multi-condition-alerts) ou [MACD et RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "L’alerte RSI est-elle payante ?",
+          "MarketAlert fonctionne par abonnement ; Plus et Pro incluent 7 jours d’essai gratuit. L’alerte RSI est incluse dans les deux offres. Vous pouvez préparer votre alerte sans vous abonner ; elle commence à fonctionner quand vous lancez l’essai."
+        ],
+        [
+          "Le RSI est-il calculé sur la bougie ouverte ?",
+          "Non. MarketAlert calcule le RSI à la clôture de la bougie. Si le RSI passe un instant sous 30 pendant la bougie puis remonte à la clôture, l’alerte ne se déclenche pas ; s’il est au-delà du niveau à la clôture, elle se déclenche."
+        ],
+        [
+          "Vais-je recevoir une notification à chaque bougie tant que le RSI reste sous 30 ?",
+          "Cela dépend du déclenchement : « Une fois », « Une fois par bougie » ou « Répéter » (au plus une fois dans l’intervalle choisi). Les modèles RSI arrivent avec « Répéter · 1 heure ». Détails sur la page [alertes répétées](features/repeating-alerts)."
+        ],
+        [
+          "Faut-il une autre période que 14 ?",
+          "14 est la valeur de J. Welles Wilder, qui a défini le RSI, et la plus courante ; les modèles utilisent aussi 14. Dans l’app, vous pouvez saisir de 2 à 200 : un petit nombre rend le RSI plus rapide et nerveux, un grand le ralentit. Comparez 7, 14 et 21 sur la balance ci-dessus."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertes ; alerte RSI, jusqu’à 3 conditions par alerte. Push et Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertes ; alerte RSI, jusqu’à 5 conditions par alerte. Push, Telegram et webhook signé."
+        ]
+      ],
+      "rz": {
+        "kicker": "APPRENDRE · RSI · PÉRIODE · 70 / 30",
+        "alt": "Une balance : le plateau gauche porte la hausse moyenne des 14 dernières bougies, le droit la baisse moyenne. Le fléau penche vers le côté le plus lourd ; le cadran du haut affiche le RSI de 0 à 100, avec 30 et 70 marqués.",
+        "aria": "Période",
+        "gain": "HAUSSES",
+        "loss": "BAISSES",
+        "zone": [
+          "survente",
+          "neutre",
+          "surachat"
+        ],
+        "strip": "{p} dernières bougies clôturées",
+        "caps": [
+          "7 bougies : période courte, RSI nerveux ; touche souvent les niveaux",
+          "14 bougies : réglage par défaut de l’app, le plus courant",
+          "21 bougies : période longue, RSI calme ; atteint rarement un niveau"
+        ],
+        "say": [
+          "Bougie clôturée, RSI sous 30",
+          "Bougie clôturée, RSI au-dessus de 70"
+        ],
+        "sndOn": "Son activé",
+        "sndOff": "Activer le son",
+        "stepAlts": [
+          "Modèle Survente : notification quand le RSI(14) de BTC passe sous 30 sur le graphique 1h",
+          "Condition RSI : période 14, niveau RSI 70, S’il passe au-dessus, intervalle 1h",
+          "Avertissement du formulaire : pour « passe au-dessus », le niveau RSI doit être d’au moins 65"
+        ],
+        "rules": {
+          "title": "À savoir pour lire le RSI",
+          "rows": [
+            [
+              "De 0 à 100",
+              "Le RSI est un ratio, pas un prix. Quel que soit le prix de la crypto, il reste entre 0 et 100 ; le même niveau vaut pour toutes."
+            ],
+            [
+              "50 au milieu",
+              "À 50, hausse et baisse moyennes sont égales. Au-dessus, les hausses pèsent plus ; en dessous, les baisses."
+            ],
+            [
+              "Bougies clôturées",
+              "Le calcul utilise les clôtures. Les variations dans la bougie ouverte ne bougent ni le RSI ni l’alerte."
+            ],
+            [
+              "Autre graphique, autre RSI",
+              "Sur la même crypto, le RSI 15m peut valoir 25 et le RSI 4h 55. L’alerte suit le RSI du graphique choisi."
+            ],
+            [
+              "Nouvelle crypto : patience",
+              "Le RSI demande au moins période + 1 bougies clôturées. Une crypto tout juste listée n’a pas de valeur avant cela."
+            ],
+            [
+              "La valeur dans la notification",
+              "La notification affiche le RSI du moment et votre niveau, par exemple « RSI(14)·1h 26,8 │ < 30 ✓ »."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "es": {
+    "what-is-rsi": {
+      "link": "¿Qué es el RSI?",
+      "title": "¿Qué es el RSI? 70/30, periodo 14 y alerta de RSI | MarketAlert",
+      "h1": "¿Qué es el RSI y qué valores se usan en una alerta?",
+      "description": "El RSI muestra de 0 a 100 la fuerza de las subidas frente a las bajadas en las últimas 14 velas cerradas. Sobre 70 se lee sobrecompra; bajo 30, sobreventa. En MarketAlert eliges el periodo, el nivel y el gráfico.",
+      "intro": "El RSI (Relative Strength Index, índice de fuerza relativa) pesa la subida media frente a la bajada media de las últimas 14 velas cerradas y lo convierte en un número de 0 a 100. Por encima de 70 se lee «sobrecompra»; por debajo de 30, «sobreventa». La balanza de arriba lo calcula en vivo con una serie de ETH de ejemplo; cambia el periodo con los botones. En MarketAlert, una [alerta de RSI](features/rsi-overbought-oversold-alerts) te avisa cuando una vela cierra con el RSI más allá del nivel que elegiste.",
+      "setupTitle": "¿Qué valores eliges en una alerta de RSI?",
+      "steps": [
+        [
+          "Empieza con una plantilla",
+          "En Alertas, abre Plantillas listas y elige «Sobreventa» o «Sobrecompra». La plantilla trae RSI(14), nivel 30 o 70 y gráfico de 1h; cámbialos con los botones «RSI por debajo de» y «Gráfico». Más: [plantillas de alertas](features/alert-templates)."
+        ],
+        [
+          "Escribe tú el periodo y el nivel",
+          "En Crear una alerta, elige RSI como tipo de condición. El periodo puede ser cualquier número entero de 2 a 200. Escribe el nivel de RSI, elige «Si sube por encima» o «Si baja por debajo» y pon el intervalo en 1m, 5m, 15m, 1h, 4h o 1d."
+        ],
+        [
+          "Ten en cuenta los límites",
+          "Con «Si sube por encima», el nivel de RSI debe ser al menos 65; con «Si baja por debajo», como máximo 35. Si no, el formulario avisa y no guarda la condición: los niveles de 36 a 64 no se usan en una alerta de RSI."
+        ]
+      ],
+      "details": [
+        [
+          "¿Cómo se calcula el RSI?",
+          "En cada vela cerrada se compara el cierre con el anterior: una diferencia positiva cuenta como subida y una negativa como bajada. Se promedian los primeros 14 cambios y luego cada vela nueva entra en el promedio con un peso de 1/14 (método de Wilder). RSI = 100 − 100 ÷ (1 + subida media ÷ bajada media). Si no hay ninguna bajada, el RSI es 100."
+        ],
+        [
+          "¿Qué dicen 70 y 30?",
+          "Por encima de 70, las subidas de las últimas velas han sido mucho más fuertes que las bajadas; por debajo de 30, han dominado las bajadas. Describe un estado, no anuncia un giro del precio: en una subida fuerte el RSI puede quedarse mucho tiempo sobre 70. La alerta te dice «así está ahora»; lo que hagas lo decides tú."
+        ],
+        [
+          "¿Cómo cambian el RSI el gráfico y el periodo?",
+          "Un gráfico corto (1m, 5m) y un periodo corto hacen el RSI nervioso: toca los niveles a menudo. Un gráfico largo (4h, 1d) y un periodo largo muestran movimientos más raros pero mayores. Una moneda tiene los seis gráficos; el [RSI en todas las monedas](features/rsi-alerts) funciona desde 15m. Para combinar el RSI con otra condición: [varias condiciones](features/multi-condition-alerts) o [MACD y RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "¿La alerta de RSI es de pago?",
+          "MarketAlert funciona con suscripción; Plus y Pro incluyen 7 días de prueba gratis. La alerta de RSI está en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+        ],
+        [
+          "¿El RSI se calcula con la vela abierta?",
+          "No. MarketAlert calcula el RSI cuando la vela cierra. Si el RSI baja un momento de 30 con la vela abierta y vuelve a subir al cierre, la alerta no salta; si al cierre está más allá del nivel, salta."
+        ],
+        [
+          "¿Recibiré un aviso en cada vela mientras el RSI siga bajo 30?",
+          "Depende del disparo: «Una vez», «Una vez por vela» o «Repetir» (como máximo una vez en el intervalo que elijas). Las plantillas de RSI vienen con «Repetir · 1 hora». Detalles en [alertas repetidas](features/repeating-alerts)."
+        ],
+        [
+          "¿Debería usar un periodo distinto de 14?",
+          "14 es el valor de J. Welles Wilder, que definió el RSI, y el más común; las plantillas también usan 14. En la app puedes escribir de 2 a 200: un número pequeño hace el RSI más rápido y nervioso, uno grande lo frena. Compara 7, 14 y 21 en la balanza de arriba."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alerta de RSI, hasta 3 condiciones por alerta. Push y Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alerta de RSI, hasta 5 condiciones por alerta. Push, Telegram y webhook firmado."
+        ]
+      ],
+      "rz": {
+        "kicker": "APRENDE · RSI · PERIODO · 70 / 30",
+        "alt": "Una balanza: el platillo izquierdo lleva la subida media de las últimas 14 velas y el derecho la bajada media. El brazo se inclina hacia el lado más pesado; el dial de arriba muestra el RSI de 0 a 100 con 30 y 70 marcados.",
+        "aria": "Periodo",
+        "gain": "SUBIDAS",
+        "loss": "BAJADAS",
+        "zone": [
+          "sobreventa",
+          "neutral",
+          "sobrecompra"
+        ],
+        "strip": "últimas {p} velas cerradas",
+        "caps": [
+          "7 velas: periodo corto, RSI nervioso; toca los niveles a menudo",
+          "14 velas: el valor por defecto de la app, el más común",
+          "21 velas: periodo largo, RSI tranquilo; rara vez llega a un nivel"
+        ],
+        "say": [
+          "Vela cerrada, RSI bajo 30",
+          "Vela cerrada, RSI sobre 70"
+        ],
+        "sndOn": "Sonido activado",
+        "sndOff": "Activar sonido",
+        "stepAlts": [
+          "Plantilla Sobreventa: aviso cuando el RSI(14) de BTC baja de 30 en el gráfico de 1h",
+          "Condición RSI: periodo 14, nivel de RSI 70, Si sube por encima, intervalo 1h",
+          "Aviso del formulario: con «sube por encima», el nivel de RSI debe ser al menos 65"
+        ],
+        "rules": {
+          "title": "Lo que conviene saber al leer el RSI",
+          "rows": [
+            [
+              "De 0 a 100",
+              "El RSI es una proporción, no un precio. Por cara que sea la moneda, queda entre 0 y 100; el mismo nivel sirve en todas."
+            ],
+            [
+              "50 es el centro",
+              "Con RSI 50, la subida y la bajada medias son iguales. Por encima pesan más las subidas; por debajo, las bajadas."
+            ],
+            [
+              "Velas cerradas",
+              "Se calcula con precios de cierre. Los vaivenes de la vela abierta no mueven el RSI ni la alerta."
+            ],
+            [
+              "Otro gráfico, otro RSI",
+              "En la misma moneda, el RSI de 15m puede ser 25 y el de 4h 55. La alerta sigue el RSI del gráfico elegido."
+            ],
+            [
+              "Moneda nueva: espera",
+              "El RSI necesita al menos periodo + 1 velas cerradas. Una moneda recién listada no tiene valor hasta entonces."
+            ],
+            [
+              "El valor llega en el aviso",
+              "La notificación muestra el RSI del momento y tu nivel, por ejemplo «RSI(14)·1h 26,8 │ < 30 ✓»."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "pt-br": {
+    "what-is-rsi": {
+      "link": "O que é RSI?",
+      "title": "O que é RSI? 70/30, período 14 e alerta de RSI | MarketAlert",
+      "h1": "O que é RSI e quais valores um alerta usa?",
+      "description": "O RSI mostra, de 0 a 100, a força das altas contra as quedas nos últimos 14 candles fechados. Acima de 70 é sobrecompra; abaixo de 30, sobrevenda. No MarketAlert você escolhe o período, o nível e o gráfico.",
+      "intro": "O RSI (Relative Strength Index, índice de força relativa) pesa a alta média contra a queda média dos últimos 14 candles fechados e transforma o resultado em um número de 0 a 100. Acima de 70 se lê “sobrecompra”; abaixo de 30, “sobrevenda”. A balança acima calcula isso ao vivo em uma série de ETH de exemplo; mude o período nos botões. No MarketAlert, um [alerta de RSI](features/rsi-overbought-oversold-alerts) avisa quando um candle fecha com o RSI além do nível escolhido.",
+      "setupTitle": "Quais valores você escolhe em um alerta de RSI?",
+      "steps": [
+        [
+          "Comece por um modelo",
+          "Em Alertas, abra Modelos prontos e escolha “Sobrevenda” ou “Sobrecompra”. O modelo vem com RSI(14), nível 30 ou 70 e gráfico de 1h; mude com os botões “RSI abaixo de” e “Gráfico”. Outros: [modelos de alerta](features/alert-templates)."
+        ],
+        [
+          "Digite o período e o nível",
+          "Em Criar um alerta, escolha RSI como tipo de condição. O período pode ser qualquer número inteiro de 2 a 200. Digite o nível de RSI, escolha “Se subir acima” ou “Se cair abaixo” e ajuste o intervalo para 1m, 5m, 15m, 1h, 4h ou 1d."
+        ],
+        [
+          "Respeite os limites",
+          "Em “Se subir acima”, o nível de RSI deve ser pelo menos 65; em “Se cair abaixo”, no máximo 35. Caso contrário o formulário avisa e não salva a condição: níveis de 36 a 64 não são usados em alerta de RSI."
+        ]
+      ],
+      "details": [
+        [
+          "Como o RSI é calculado?",
+          "A cada candle fechado, o fechamento é comparado com o anterior: diferença positiva conta como alta, negativa como queda. As primeiras 14 variações são tiradas na média; depois cada candle novo entra na média com peso de 1/14 (método de Wilder). RSI = 100 − 100 ÷ (1 + alta média ÷ queda média). Sem nenhuma queda, o RSI é 100."
+        ],
+        [
+          "O que 70 e 30 dizem?",
+          "Acima de 70, as altas dos últimos candles foram bem mais fortes que as quedas; abaixo de 30, as quedas dominaram. É um retrato do momento, não uma previsão de virada: numa alta forte o RSI pode ficar muito tempo acima de 70. O alerta diz “é assim agora”; a decisão é sua."
+        ],
+        [
+          "Como o gráfico e o período mudam o RSI?",
+          "Gráfico curto (1m, 5m) e período curto deixam o RSI agitado, tocando os níveis com frequência; gráfico longo (4h, 1d) e período longo mostram movimentos mais raros e maiores. Uma moeda tem os seis gráficos; o [RSI em todas as moedas](features/rsi-alerts) funciona a partir de 15m. Para combinar RSI com outra condição: [múltiplas condições](features/multi-condition-alerts) ou [MACD e RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "O alerta de RSI é pago?",
+          "O MarketAlert funciona por assinatura; Plus e Pro têm 7 dias de teste grátis. O alerta de RSI está nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
+        ],
+        [
+          "O RSI é calculado no candle aberto?",
+          "Não. O MarketAlert calcula o RSI quando o candle fecha. Se o RSI cai abaixo de 30 por um instante com o candle aberto e volta no fechamento, o alerta não dispara; se no fechamento estiver além do nível, dispara."
+        ],
+        [
+          "Vou receber aviso a cada candle enquanto o RSI ficar abaixo de 30?",
+          "Depende do disparo: “Uma vez”, “Uma vez por candle” ou “Repetir” (no máximo uma vez no intervalo escolhido). Os modelos de RSI vêm com “Repetir · 1 hora”. Detalhes em [alertas repetidos](features/repeating-alerts)."
+        ],
+        [
+          "O período deve ser diferente de 14?",
+          "14 é o valor usado por J. Welles Wilder, que definiu o RSI, e o mais comum; os modelos também usam 14. No app você pode digitar de 2 a 200: número pequeno deixa o RSI mais rápido e agitado, número grande o desacelera. Compare 7, 14 e 21 na balança acima."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alerta de RSI, até 3 condições por alerta. Push e Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alerta de RSI, até 5 condições por alerta. Push, Telegram e webhook assinado."
+        ]
+      ],
+      "rz": {
+        "kicker": "APRENDA · RSI · PERÍODO · 70 / 30",
+        "alt": "Uma balança: o prato esquerdo leva a alta média dos últimos 14 candles, o direito a queda média. O braço pende para o lado mais pesado; o mostrador acima indica o RSI de 0 a 100 com 30 e 70 marcados.",
+        "aria": "Período",
+        "gain": "ALTAS",
+        "loss": "QUEDAS",
+        "zone": [
+          "sobrevenda",
+          "neutro",
+          "sobrecompra"
+        ],
+        "strip": "últimos {p} candles fechados",
+        "caps": [
+          "7 candles: período curto, RSI agitado; toca os níveis com frequência",
+          "14 candles: padrão do app, o ajuste mais comum",
+          "21 candles: período longo, RSI calmo; raramente chega a um nível"
+        ],
+        "say": [
+          "Candle fechado, RSI abaixo de 30",
+          "Candle fechado, RSI acima de 70"
+        ],
+        "sndOn": "Som ligado",
+        "sndOff": "Ligar som",
+        "stepAlts": [
+          "Modelo Sobrevenda: aviso quando o RSI(14) do BTC cai abaixo de 30 no gráfico de 1h",
+          "Condição de RSI: período 14, nível de RSI 70, Se subir acima, intervalo 1h",
+          "Aviso do formulário: em “subir acima”, o nível de RSI deve ser pelo menos 65"
+        ],
+        "rules": {
+          "title": "O que saber ao ler o RSI",
+          "rows": [
+            [
+              "De 0 a 100",
+              "O RSI é uma proporção, não um preço. Por mais cara que seja a moeda, fica entre 0 e 100; o mesmo nível vale para todas."
+            ],
+            [
+              "50 é o meio",
+              "Com RSI 50, alta e queda médias são iguais. Acima de 50 as altas pesam mais; abaixo, as quedas."
+            ],
+            [
+              "Candles fechados",
+              "O cálculo usa preços de fechamento. As oscilações do candle aberto não mexem no RSI nem no alerta."
+            ],
+            [
+              "Outro gráfico, outro RSI",
+              "Na mesma moeda, o RSI de 15m pode ser 25 e o de 4h 55. O alerta acompanha o RSI do gráfico escolhido."
+            ],
+            [
+              "Moeda nova espera",
+              "O RSI precisa de pelo menos período + 1 candles fechados. Uma moeda recém-listada não tem valor antes disso."
+            ],
+            [
+              "O valor vem no aviso",
+              "A notificação mostra o RSI do momento e o seu nível, por exemplo “RSI(14)·1h 26,8 │ < 30 ✓”."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "ru": {
+    "what-is-rsi": {
+      "link": "Что такое RSI?",
+      "title": "Что такое RSI? 70/30, период 14 и оповещение по RSI | MarketAlert",
+      "h1": "Что такое RSI и какие значения используют в оповещении?",
+      "description": "RSI показывает от 0 до 100, насколько рост был сильнее падения за последние 14 закрытых свечей. Выше 70 — перекупленность, ниже 30 — перепроданность. В MarketAlert вы выбираете период, уровень и график.",
+      "intro": "RSI (Relative Strength Index, индекс относительной силы) взвешивает средний рост против среднего падения за последние 14 закрытых свечей и выражает результат числом от 0 до 100. Выше 70 читается как «перекупленность», ниже 30 — как «перепроданность». Весы выше считают это вживую на примерном ряде ETH; меняйте период кнопками. В MarketAlert [оповещение по RSI](features/rsi-overbought-oversold-alerts) сообщит, когда свеча закроется с RSI за выбранным уровнем.",
+      "setupTitle": "Какие значения выбрать для оповещения по RSI?",
+      "steps": [
+        [
+          "Начните с шаблона",
+          "В разделе «Оповещения» откройте «Готовые шаблоны» и выберите «Перепроданность» или «Перекупленность». Шаблон приходит с RSI(14), уровнем 30 или 70 и графиком 1h; меняйте их кнопками «RSI ниже» и «График». Другие: [шаблоны оповещений](features/alert-templates)."
+        ],
+        [
+          "Введите период и уровень сами",
+          "В «Создать оповещение» выберите тип условия RSI. Период — любое целое число от 2 до 200. Введите уровень RSI, выберите «Если поднимется выше» или «Если опустится ниже» и задайте таймфрейм 1m, 5m, 15m, 1h, 4h или 1d."
+        ],
+        [
+          "Учитывайте границы",
+          "Для «Если поднимется выше» уровень RSI должен быть не меньше 65, для «Если опустится ниже» — не больше 35. Иначе форма предупредит и не сохранит условие: уровни от 36 до 64 в оповещении по RSI не используются."
+        ]
+      ],
+      "details": [
+        [
+          "Как считается RSI?",
+          "На каждой закрытой свече цена закрытия сравнивается с предыдущей: положительная разница считается ростом, отрицательная — падением. Первые 14 изменений усредняются, затем каждая новая свеча входит в среднее с весом 1/14 (метод Уайлдера). RSI = 100 − 100 ÷ (1 + средний рост ÷ среднее падение). Если падений не было совсем, RSI равен 100."
+        ],
+        [
+          "О чём говорят 70 и 30?",
+          "Выше 70 — рост последних свечей был намного сильнее падения; ниже 30 — преобладало падение. Это описание состояния, а не прогноз разворота: в сильном росте RSI может долго держаться выше 70. Оповещение говорит «сейчас вот так»; решение за вами."
+        ],
+        [
+          "Как график и период меняют RSI?",
+          "Короткий график (1m, 5m) и короткий период делают RSI резким, он часто касается уровней; длинный график (4h, 1d) и длинный период показывают более редкие, но крупные движения. Для одной монеты доступны все шесть графиков; [RSI по всем монетам](features/rsi-alerts) работает от 15m. Чтобы объединить RSI с другим условием, смотрите [несколько условий](features/multi-condition-alerts) или [MACD и RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "Оповещение по RSI платное?",
+          "MarketAlert работает по подписке; Plus и Pro можно попробовать бесплатно 7 дней. Оповещение по RSI есть в обоих тарифах. Алерт можно подготовить и без подписки; он начнёт работать, когда вы запустите пробный период."
+        ],
+        [
+          "RSI считается по открытой свече?",
+          "Нет. MarketAlert считает RSI, когда свеча закрывается. Если при открытой свече RSI на миг опустился ниже 30, а к закрытию вернулся, оповещение не сработает; если на закрытии он за уровнем — сработает."
+        ],
+        [
+          "Будет ли уведомление на каждой свече, пока RSI ниже 30?",
+          "Зависит от режима срабатывания: «Один раз», «Один раз за свечу» или «Повторять» (не чаще одного раза за выбранный интервал). Шаблоны RSI приходят с «Повторять · 1 час». Подробнее — на странице [повторяющиеся оповещения](features/repeating-alerts)."
+        ],
+        [
+          "Нужен ли период, отличный от 14?",
+          "14 использовал Дж. Уэллс Уайлдер, автор RSI, и это самое распространённое значение; шаблоны тоже берут 14. В приложении можно ввести от 2 до 200: маленькое число делает RSI быстрее и резче, большое — медленнее. Сравните 7, 14 и 21 на весах выше."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 алертов; оповещение по RSI, до 3 условий в алерте. Push и Telegram."
+        ],
+        [
+          "Pro",
+          "100 алертов; оповещение по RSI, до 5 условий в алерте. Push, Telegram и подписанный вебхук."
+        ]
+      ],
+      "rz": {
+        "kicker": "УЧИМСЯ · RSI · ПЕРИОД · 70 / 30",
+        "alt": "Весы: на левой чаше средний рост последних 14 свечей, на правой — среднее падение. Коромысло наклоняется к более тяжёлой стороне; шкала сверху показывает RSI от 0 до 100 с отметками 30 и 70.",
+        "aria": "Период",
+        "gain": "РОСТ",
+        "loss": "ПАДЕНИЕ",
+        "zone": [
+          "перепроданность",
+          "нейтрально",
+          "перекупленность"
+        ],
+        "strip": "последние {p} закрытых свечей",
+        "caps": [
+          "7 свечей: короткий период, резкий RSI; часто касается уровней",
+          "14 свечей: значение приложения по умолчанию, самое распространённое",
+          "21 свеча: длинный период, спокойный RSI; редко доходит до уровня"
+        ],
+        "say": [
+          "Свеча закрылась, RSI ниже 30",
+          "Свеча закрылась, RSI выше 70"
+        ],
+        "sndOn": "Звук включён",
+        "sndOff": "Включить звук",
+        "stepAlts": [
+          "Готовый шаблон «Перепроданность»: уведомление, когда RSI(14) BTC на графике 1h опустится ниже 30",
+          "Условие RSI: период 14, уровень RSI 70, «Если поднимется выше», таймфрейм 1h",
+          "Предупреждение формы: для «поднимается выше» уровень RSI должен быть не меньше 65"
+        ],
+        "rules": {
+          "title": "Что важно знать, читая RSI",
+          "rows": [
+            [
+              "От 0 до 100",
+              "RSI — это соотношение, а не цена. Какой бы дорогой ни была монета, он остаётся между 0 и 100; один уровень подходит любой монете."
+            ],
+            [
+              "50 — середина",
+              "При RSI 50 средний рост и среднее падение равны. Выше 50 перевешивает рост, ниже — падение."
+            ],
+            [
+              "Закрытые свечи",
+              "Расчёт идёт по ценам закрытия. Колебания внутри открытой свечи не двигают ни RSI, ни оповещение."
+            ],
+            [
+              "Другой график — другой RSI",
+              "У одной монеты RSI на 15m может быть 25, а на 4h — 55. Оповещение следит за RSI выбранного графика."
+            ],
+            [
+              "Новая монета ждёт",
+              "RSI нужен минимум период + 1 закрытых свечей. У только что добавленной монеты значения до этого нет."
+            ],
+            [
+              "Значение в уведомлении",
+              "Уведомление показывает текущий RSI и ваш уровень, например «RSI(14)·1h 26,8 │ < 30 ✓»."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "zh": {
+    "what-is-rsi": {
+      "link": "RSI 是什么？",
+      "title": "RSI 是什么？70/30、周期 14 与 RSI 提醒 | MarketAlert",
+      "h1": "RSI 是什么，提醒里用哪些数值？",
+      "description": "RSI 用 0 到 100 的数字表示最近 14 根已收盘蜡烛中涨幅相对跌幅的强弱。高于 70 视为超买，低于 30 视为超卖。在 MarketAlert 中，周期、水平和图表都由你选择。",
+      "intro": "RSI（相对强弱指数）把最近 14 根已收盘蜡烛的平均涨幅与平均跌幅放在天平上比较，结果用 0 到 100 的数字表示。高于 70 读作“超买”，低于 30 读作“超卖”。上面的天平用一段 ETH 示例数据实时计算；用按钮切换周期。在 MarketAlert 中，[RSI 提醒](features/rsi-overbought-oversold-alerts) 会在蜡烛收盘、RSI 越过你选的水平时通知你。",
+      "setupTitle": "RSI 提醒要选哪些数值？",
+      "steps": [
+        [
+          "从模板开始",
+          "在“提醒”中打开“现成模板”，选择“超卖”或“超买”。模板自带 RSI(14)、30 或 70 的水平和 1h 图表；用“RSI 低于”和“图表”按钮修改。更多：[提醒模板](features/alert-templates)。"
+        ],
+        [
+          "自己填写周期和水平",
+          "在“创建提醒”中把条件类型选为 RSI。周期可以是 2 到 200 之间的任意整数。填写 RSI 水平，选择“涨破时”或“跌破时”，时间周期设为 1m、5m、15m、1h、4h 或 1d。"
+        ],
+        [
+          "注意界限",
+          "“涨破时”的 RSI 水平至少为 65，“跌破时”最多为 35。否则表单会提示且不保存条件：36 到 64 的水平不能用于 RSI 提醒。"
+        ]
+      ],
+      "details": [
+        [
+          "RSI 怎么计算？",
+          "每根已收盘蜡烛的收盘价都与上一根比较：差值为正记为上涨，为负记为下跌。先取前 14 次变化的平均值，之后每根新蜡烛以 1/14 的权重并入平均（Wilder 方法）。RSI = 100 − 100 ÷ (1 + 平均涨幅 ÷ 平均跌幅)。完全没有下跌时，RSI 为 100。"
+        ],
+        [
+          "70 和 30 说明什么？",
+          "高于 70 表示最近蜡烛的上涨明显强于下跌；低于 30 表示下跌占上风。这是对状态的描述，不代表价格会反转：强势上涨中 RSI 可能长时间停在 70 以上。提醒告诉你“现在是这样”，怎么做由你决定。"
+        ],
+        [
+          "图表和周期如何改变 RSI？",
+          "短图表（1m、5m）和短周期让 RSI 跳动更大，常常碰到水平；长图表（4h、1d）和长周期显示更少但更大的波动。单个币种可用全部六种图表；[全部币种 RSI](features/rsi-alerts) 在 15m 及以上运行。要把 RSI 与其他条件组合，请看[多条件](features/multi-condition-alerts)或 [MACD 与 RSI](features/macd-rsi-alerts)。"
+        ]
+      ],
+      "faq": [
+        [
+          "RSI 提醒收费吗？",
+          "MarketAlert 需要订阅使用；Plus 和 Pro 都可免费试用 7 天。RSI 提醒在两个方案中都有。不订阅也可以先准备好提醒；开始试用后提醒即开始工作。"
+        ],
+        [
+          "RSI 是按未收盘蜡烛计算的吗？",
+          "不是。MarketAlert 在蜡烛收盘时计算 RSI。如果蜡烛未收盘时 RSI 短暂跌破 30、收盘时又回到上方，提醒不会触发；收盘时越过水平才会触发。"
+        ],
+        [
+          "RSI 一直低于 30，每根蜡烛都会通知吗？",
+          "取决于触发方式：“仅一次”“每根蜡烛一次”或“重复”（在你选的间隔内最多一次）。RSI 模板默认“重复 · 1 小时”。详见[重复提醒](features/repeating-alerts)。"
+        ],
+        [
+          "周期需要改成 14 以外的值吗？",
+          "14 是 RSI 提出者 J. Welles Wilder 使用的数值，也最常见；模板同样用 14。应用中可以填 2 到 200：数字小，RSI 更快、更跳；数字大，RSI 更慢。可以在上面的天平上比较 7、14 和 21。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 个提醒；RSI 提醒，每个提醒最多 3 个条件。推送和 Telegram。"
+        ],
+        [
+          "Pro",
+          "100 个提醒；RSI 提醒，每个提醒最多 5 个条件。推送、Telegram 和签名 Webhook。"
+        ]
+      ],
+      "rz": {
+        "kicker": "学习 · RSI · 周期 · 70 / 30",
+        "alt": "一架天平：左盘是最近 14 根蜡烛的平均涨幅，右盘是平均跌幅。横梁向较重的一侧倾斜；上方表盘显示 0 到 100 的 RSI，标出 30 和 70。",
+        "aria": "周期",
+        "gain": "上涨",
+        "loss": "下跌",
+        "zone": [
+          "超卖",
+          "中性",
+          "超买"
+        ],
+        "strip": "最近 {p} 根已收盘蜡烛",
+        "caps": [
+          "7 根：短周期，RSI 跳动大，常碰到水平",
+          "14 根：应用默认值，最常用",
+          "21 根：长周期，RSI 平稳，很少到达水平"
+        ],
+        "say": [
+          "蜡烛收盘，RSI 低于 30",
+          "蜡烛收盘，RSI 高于 70"
+        ],
+        "sndOn": "声音已开",
+        "sndOff": "打开声音",
+        "stepAlts": [
+          "现成模板“超卖”：BTC 在 1h 图表上 RSI(14) 跌破 30 时通知",
+          "RSI 条件：周期 14，RSI 水平 70，涨破时，时间周期 1h",
+          "表单提示：“涨破时”的 RSI 水平至少为 65"
+        ],
+        "rules": {
+          "title": "看 RSI 时要知道的事",
+          "rows": [
+            [
+              "0 到 100",
+              "RSI 是比例，不是价格。币价再高，它也在 0 到 100 之间；同一水平适用于所有币种。"
+            ],
+            [
+              "50 是中间",
+              "RSI 为 50 时，平均涨幅与平均跌幅相等。高于 50 上涨占优，低于 50 下跌占优。"
+            ],
+            [
+              "已收盘蜡烛",
+              "计算使用收盘价。未收盘蜡烛内的波动不会改变 RSI，也不会触发提醒。"
+            ],
+            [
+              "换图表，RSI 也变",
+              "同一币种的 15m RSI 可能是 25，而 4h RSI 是 55。提醒跟踪你所选图表的 RSI。"
+            ],
+            [
+              "新币要等",
+              "RSI 至少需要“周期 + 1”根已收盘蜡烛。新上线的币种在此之前没有数值。"
+            ],
+            [
+              "通知里有数值",
+              "通知会显示当前 RSI 和你的水平，例如“RSI(14)·1h 26.8 │ < 30 ✓”。"
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "ja": {
+    "what-is-rsi": {
+      "link": "RSIとは？",
+      "title": "RSIとは？70/30・期間14とRSIアラート | MarketAlert",
+      "h1": "RSIとは？アラートではどの値を使う？",
+      "description": "RSIは、直近14本の確定したローソク足で上昇が下落に比べてどれだけ強かったかを0〜100で示します。70超は買われすぎ、30未満は売られすぎと読みます。MarketAlertでは期間・水準・チャートを選べます。",
+      "intro": "RSI（相対力指数）は、直近14本の確定したローソク足の平均上昇幅と平均下落幅を天秤にかけ、その結果を0〜100の数字で表します。70を超えると「買われすぎ」、30を下回ると「売られすぎ」と読みます。上の天秤はETHのサンプル系列でリアルタイムに計算しています。ボタンで期間を切り替えられます。MarketAlertの[RSIアラート](features/rsi-overbought-oversold-alerts)は、ローソク足が確定した時点でRSIが選んだ水準を超えていれば通知します。",
+      "setupTitle": "RSIアラートで選ぶ値",
+      "steps": [
+        [
+          "テンプレートから始める",
+          "「アラート」で「テンプレート」を開き、「売られすぎ」か「買われすぎ」を選びます。RSI(14)、水準30または70、1hチャートの設定で入っています。「RSIがこれ未満」と「チャート」のボタンで変更できます。ほかのテンプレート：[アラートテンプレート](features/alert-templates)。"
+        ],
+        [
+          "期間と水準を自分で入力",
+          "「アラートを作成」で条件の種類をRSIにします。期間は2〜200の整数です。RSI水準を入力し、「上回ったとき」か「下回ったとき」を選び、時間足を1m・5m・15m・1h・4h・1dから選びます。"
+        ],
+        [
+          "上限・下限に注意",
+          "「上回ったとき」のRSI水準は65以上、「下回ったとき」は35以下である必要があります。それ以外はフォームが警告し、条件を保存しません。つまり36〜64の水準はRSIアラートでは使えません。"
+        ]
+      ],
+      "details": [
+        [
+          "RSIの計算方法は？",
+          "確定したローソク足ごとに終値を前の終値と比べ、差がプラスなら上昇、マイナスなら下落として数えます。最初の14回の変化を平均し、その後は新しい足が1/14の重みで平均に加わります（ワイルダー方式）。RSI = 100 − 100 ÷ (1 + 平均上昇幅 ÷ 平均下落幅)。下落がまったくなければRSIは100です。"
+        ],
+        [
+          "70と30は何を示す？",
+          "70超は直近の足で上昇が下落よりかなり強かったこと、30未満は下落が優勢だったことを示します。これは状態の説明で、価格が反転するという予測ではありません。強い上昇ではRSIが長く70超にとどまることもあります。アラートは「いまこうなっている」と知らせるだけで、どうするかはあなたが決めます。"
+        ],
+        [
+          "チャートと期間でRSIはどう変わる？",
+          "短いチャート（1m、5m）と短い期間ではRSIが大きく動き、水準によく届きます。長いチャート（4h、1d）と長い期間では、回数は少なくても大きな動きが見えます。1銘柄なら6種類すべてのチャートが使え、[全銘柄のRSI](features/rsi-alerts)は15m以上で動きます。RSIをほかの条件と組み合わせるなら[複数条件](features/multi-condition-alerts)や[MACDとRSI](features/macd-rsi-alerts)をご覧ください。"
+        ]
+      ],
+      "faq": [
+        [
+          "RSIアラートは有料？",
+          "MarketAlert はサブスクリプションで利用します。Plus と Pro はどちらも7日間無料でお試しいただけます。RSIアラートはどちらのプランでも使えます。サブスクリプションなしでもアラートを用意でき、トライアルを開始すると動き始めます。"
+        ],
+        [
+          "RSIは未確定の足で計算される？",
+          "いいえ。MarketAlertはローソク足が確定したときにRSIを計算します。足の途中でRSIが一瞬30を下回っても、確定時に戻っていればアラートは鳴りません。確定時に水準を超えていれば鳴ります。"
+        ],
+        [
+          "RSIが30未満のあいだ、足ごとに通知が来る？",
+          "トリガー設定によります：「1回のみ」「ローソク足ごとに1回」「繰り返す」（選んだ間隔で最大1回）。RSIテンプレートは「繰り返す · 1時間」で入っています。詳しくは[繰り返しアラート](features/repeating-alerts)へ。"
+        ],
+        [
+          "期間は14以外にすべき？",
+          "14はRSIを考案したJ.ウエルズ・ワイルダーが使った値で、最も一般的です。テンプレートも14です。アプリでは2〜200を入力でき、小さい数ほどRSIは速く大きく動き、大きい数ほど穏やかになります。上の天秤で7・14・21を比べてみてください。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "アラート20件。RSIアラート、1アラートあたり最大3条件。プッシュとTelegram。"
+        ],
+        [
+          "Pro",
+          "アラート100件。RSIアラート、1アラートあたり最大5条件。プッシュ、Telegram、署名付きWebhook。"
+        ]
+      ],
+      "rz": {
+        "kicker": "学ぶ · RSI · 期間 · 70 / 30",
+        "alt": "天秤：左の皿には直近14本の平均上昇幅、右の皿には平均下落幅。竿は重い側に傾き、上の目盛りがRSIを0〜100で示します（30と70に印）。",
+        "aria": "期間",
+        "gain": "上昇",
+        "loss": "下落",
+        "zone": [
+          "売られすぎ",
+          "中立",
+          "買われすぎ"
+        ],
+        "strip": "直近{p}本の確定足",
+        "caps": [
+          "7本：短い期間、RSIは大きく動き水準によく届く",
+          "14本：アプリの初期値で最も一般的",
+          "21本：長い期間、RSIは穏やかで水準に届きにくい"
+        ],
+        "say": [
+          "足が確定、RSIが30未満",
+          "足が確定、RSIが70超"
+        ],
+        "sndOn": "サウンドオン",
+        "sndOff": "サウンドをオン",
+        "stepAlts": [
+          "テンプレート「売られすぎ」：BTCの1hチャートでRSI(14)が30を下回ったら通知",
+          "RSI条件：期間14、RSI水準70、上回ったとき、時間足1h",
+          "フォームの警告：「上回る」場合、RSI水準は65以上"
+        ],
+        "rules": {
+          "title": "RSIを読むときに知っておきたいこと",
+          "rows": [
+            [
+              "0〜100",
+              "RSIは価格ではなく比率です。銘柄の価格に関係なく0〜100に収まるため、同じ水準をどの銘柄にも使えます。"
+            ],
+            [
+              "50が真ん中",
+              "RSIが50なら平均上昇幅と平均下落幅は同じです。50超は上昇、50未満は下落が優勢です。"
+            ],
+            [
+              "確定した足",
+              "計算には終値を使います。未確定の足の中の上下はRSIにもアラートにも影響しません。"
+            ],
+            [
+              "チャートが違えばRSIも違う",
+              "同じ銘柄でも15mのRSIが25、4hのRSIが55ということがあります。アラートは選んだチャートのRSIを見ます。"
+            ],
+            [
+              "新規銘柄は待つ",
+              "RSIには少なくとも「期間＋1」本の確定足が必要です。上場直後の銘柄は、それまで値が出ません。"
+            ],
+            [
+              "通知に値が載る",
+              "通知には現在のRSIと設定した水準が表示されます。例：「RSI(14)·1h 26.8 │ < 30 ✓」。"
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "hi": {
+    "what-is-rsi": {
+      "link": "RSI क्या है?",
+      "title": "RSI क्या है? 70/30, अवधि 14 और RSI अलर्ट | MarketAlert",
+      "h1": "RSI क्या है, और अलर्ट में कौन-से मान इस्तेमाल होते हैं?",
+      "description": "RSI 0 से 100 तक बताता है कि पिछली 14 बंद कैंडलों में बढ़त, गिरावट के मुकाबले कितनी मज़बूत रही। 70 से ऊपर ओवरबॉट, 30 से नीचे ओवरसोल्ड पढ़ा जाता है। MarketAlert में अवधि, स्तर और चार्ट आप चुनते हैं।",
+      "intro": "RSI (Relative Strength Index, सापेक्ष शक्ति सूचकांक) पिछली 14 बंद कैंडलों की औसत बढ़त को औसत गिरावट के साथ तौलता है और नतीजा 0 से 100 के एक अंक में दिखाता है। 70 से ऊपर “ओवरबॉट” और 30 से नीचे “ओवरसोल्ड” पढ़ा जाता है। ऊपर का तराज़ू इसे ETH की एक उदाहरण सीरीज़ पर लाइव गिनता है; बटन से अवधि बदलें। MarketAlert में [RSI अलर्ट](features/rsi-overbought-oversold-alerts) तब बताता है जब कैंडल बंद होने पर RSI आपके चुने स्तर को पार कर चुका हो।",
+      "setupTitle": "RSI अलर्ट में कौन-से मान चुनें?",
+      "steps": [
+        [
+          "टेम्पलेट से शुरू करें",
+          "अलर्ट में तैयार टेम्पलेट खोलें और “ओवरसोल्ड” या “ओवरबॉट” चुनें। टेम्पलेट RSI(14), 30 या 70 स्तर और 1h चार्ट के साथ आता है; “RSI इससे नीचे” और “चार्ट” बटन से बदलें। और टेम्पलेट: [अलर्ट टेम्पलेट](features/alert-templates)।"
+        ],
+        [
+          "अवधि और स्तर ख़ुद लिखें",
+          "अलर्ट बनाएँ में शर्त का प्रकार RSI चुनें। अवधि 2 से 200 तक कोई भी पूर्ण संख्या हो सकती है। RSI स्तर लिखें, “इससे ऊपर जाने पर” या “इससे नीचे जाने पर” चुनें और टाइमफ़्रेम 1m, 5m, 15m, 1h, 4h या 1d रखें।"
+        ],
+        [
+          "सीमाओं का ध्यान रखें",
+          "“इससे ऊपर जाने पर” के लिए RSI स्तर कम से कम 65 और “इससे नीचे जाने पर” के लिए ज़्यादा से ज़्यादा 35 हो सकता है। वरना फ़ॉर्म चेतावनी देता है और शर्त सहेजता नहीं; यानी 36 से 64 तक के स्तर RSI अलर्ट में नहीं लगते।"
+        ]
+      ],
+      "details": [
+        [
+          "RSI कैसे गिना जाता है?",
+          "हर बंद कैंडल पर क्लोज़िंग कीमत की तुलना पिछली से होती है: अंतर धनात्मक हो तो बढ़त, ऋणात्मक हो तो गिरावट गिनी जाती है। पहले 14 बदलावों का औसत लिया जाता है, फिर हर नई कैंडल 1/14 भार के साथ औसत में जुड़ती है (वाइल्डर तरीका)। RSI = 100 − 100 ÷ (1 + औसत बढ़त ÷ औसत गिरावट)। कोई गिरावट न हो तो RSI 100 होता है।"
+        ],
+        [
+          "70 और 30 क्या बताते हैं?",
+          "70 से ऊपर का मतलब है कि हाल की कैंडलों में बढ़त गिरावट से काफ़ी ज़्यादा मज़बूत रही; 30 से नीचे का मतलब गिरावट हावी रही। यह स्थिति का बयान है, कीमत पलटने की भविष्यवाणी नहीं: तेज़ बढ़त में RSI लंबे समय तक 70 से ऊपर रह सकता है। अलर्ट बताता है “अभी ऐसा है”; आगे क्या करना है, यह आप तय करते हैं।"
+        ],
+        [
+          "चार्ट और अवधि RSI को कैसे बदलते हैं?",
+          "छोटा चार्ट (1m, 5m) और छोटी अवधि RSI को उछलने वाला बनाते हैं, वह स्तरों को बार-बार छूता है; लंबा चार्ट (4h, 1d) और लंबी अवधि कम लेकिन बड़ी चालें दिखाते हैं। एक कॉइन पर छहों चार्ट मिलते हैं; [सभी कॉइन पर RSI](features/rsi-alerts) 15m और उससे ऊपर चलता है। RSI को दूसरी शर्त से जोड़ने के लिए [कई शर्तें](features/multi-condition-alerts) या [MACD और RSI](features/macd-rsi-alerts) देखें।"
+        ]
+      ],
+      "faq": [
+        [
+          "क्या RSI अलर्ट के पैसे लगते हैं?",
+          "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro दोनों में 7 दिन का मुफ़्त ट्रायल है। RSI अलर्ट दोनों प्लान में है। सब्सक्राइब किए बिना भी आप अपना अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह काम करने लगता है।"
+        ],
+        [
+          "क्या RSI खुली कैंडल पर गिना जाता है?",
+          "नहीं। MarketAlert कैंडल बंद होने पर RSI गिनता है। अगर खुली कैंडल में RSI एक पल 30 से नीचे जाकर क्लोज़ पर वापस आ जाए, तो अलर्ट नहीं बजता; क्लोज़ पर स्तर के पार हो तो बजता है।"
+        ],
+        [
+          "RSI 30 से नीचे रहे तो क्या हर कैंडल पर सूचना आएगी?",
+          "यह ट्रिगर सेटिंग पर निर्भर है: “एक बार”, “हर कैंडल पर एक बार” या “दोहराएँ” (चुने अंतराल में ज़्यादा से ज़्यादा एक बार)। RSI टेम्पलेट “दोहराएँ · 1 घंटा” के साथ आते हैं। विवरण [दोहराए जाने वाले अलर्ट](features/repeating-alerts) पेज पर।"
+        ],
+        [
+          "क्या अवधि 14 से अलग होनी चाहिए?",
+          "14 वह मान है जो RSI बनाने वाले जे. वेल्स वाइल्डर ने इस्तेमाल किया, और यही सबसे आम है; टेम्पलेट भी 14 लेते हैं। ऐप में आप 2 से 200 तक लिख सकते हैं: छोटी संख्या RSI को तेज़ और उछालदार बनाती है, बड़ी संख्या धीमा। ऊपर के तराज़ू पर 7, 14 और 21 की तुलना करें।"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 अलर्ट; RSI अलर्ट, हर अलर्ट में 3 शर्तें तक। पुश और Telegram।"
+        ],
+        [
+          "Pro",
+          "100 अलर्ट; RSI अलर्ट, हर अलर्ट में 5 शर्तें तक। पुश, Telegram और साइन किया हुआ वेबहुक।"
+        ]
+      ],
+      "rz": {
+        "kicker": "सीखें · RSI · अवधि · 70 / 30",
+        "alt": "एक तराज़ू: बाएँ पलड़े में पिछली 14 कैंडलों की औसत बढ़त, दाएँ में औसत गिरावट। डंडी भारी तरफ़ झुकती है; ऊपर का डायल RSI को 0 से 100 तक दिखाता है, 30 और 70 पर निशान।",
+        "aria": "अवधि",
+        "gain": "बढ़त",
+        "loss": "गिरावट",
+        "zone": [
+          "ओवरसोल्ड",
+          "सामान्य",
+          "ओवरबॉट"
+        ],
+        "strip": "पिछली {p} बंद कैंडल",
+        "caps": [
+          "7 कैंडल: छोटी अवधि, RSI उछालदार; स्तरों को बार-बार छूता है",
+          "14 कैंडल: ऐप का डिफ़ॉल्ट, सबसे आम सेटिंग",
+          "21 कैंडल: लंबी अवधि, RSI शांत; स्तर तक मुश्किल से पहुँचता है"
+        ],
+        "say": [
+          "कैंडल बंद, RSI 30 से नीचे",
+          "कैंडल बंद, RSI 70 से ऊपर"
+        ],
+        "sndOn": "आवाज़ चालू",
+        "sndOff": "आवाज़ चालू करें",
+        "stepAlts": [
+          "तैयार टेम्पलेट ओवरसोल्ड: 1h चार्ट पर BTC का RSI(14) 30 से नीचे जाने पर सूचना",
+          "RSI शर्त: अवधि 14, RSI स्तर 70, इससे ऊपर जाने पर, टाइमफ़्रेम 1h",
+          "फ़ॉर्म चेतावनी: “ऊपर जाने पर” के लिए RSI स्तर कम से कम 65 होना चाहिए"
+        ],
+        "rules": {
+          "title": "RSI पढ़ते समय क्या जानना चाहिए",
+          "rows": [
+            [
+              "0 से 100 तक",
+              "RSI कीमत नहीं, अनुपात है। कॉइन कितना भी महँगा हो, यह 0 और 100 के बीच रहता है; एक ही स्तर हर कॉइन पर चलता है।"
+            ],
+            [
+              "50 बीच में है",
+              "RSI 50 पर औसत बढ़त और गिरावट बराबर होती हैं। 50 से ऊपर बढ़त, नीचे गिरावट भारी पड़ती है।"
+            ],
+            [
+              "बंद कैंडल",
+              "हिसाब क्लोज़िंग कीमतों से होता है। खुली कैंडल के उतार-चढ़ाव RSI और अलर्ट को नहीं हिलाते।"
+            ],
+            [
+              "चार्ट बदला, RSI बदला",
+              "एक ही कॉइन पर 15m RSI 25 और 4h RSI 55 हो सकता है। अलर्ट उसी चार्ट का RSI देखता है जो आपने चुना।"
+            ],
+            [
+              "नया कॉइन इंतज़ार करता है",
+              "RSI के लिए कम से कम अवधि + 1 बंद कैंडल चाहिए। नए लिस्ट हुए कॉइन का मान तब तक नहीं आता।"
+            ],
+            [
+              "सूचना में मान",
+              "सूचना मौजूदा RSI और आपका स्तर दिखाती है, जैसे “RSI(14)·1h 26.8 │ < 30 ✓”।"
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  },
+  "ar": {
+    "what-is-rsi": {
+      "link": "ما هو مؤشر RSI؟",
+      "title": "ما هو RSI؟ 70/30 والفترة 14 وتنبيه RSI | MarketAlert",
+      "h1": "ما هو مؤشر RSI، وما القيم المستخدمة في التنبيه؟",
+      "description": "يبيّن RSI من 0 إلى 100 قوة الصعود مقابل الهبوط في آخر 14 شمعة مغلقة. فوق 70 يُقرأ تشبعًا شرائيًا وتحت 30 تشبعًا بيعيًا. في MarketAlert تختار الفترة والمستوى والرسم البياني.",
+      "intro": "مؤشر RSI (مؤشر القوة النسبية) يزن متوسط الصعود مقابل متوسط الهبوط في آخر 14 شمعة مغلقة، ويعرض النتيجة رقمًا من 0 إلى 100. فوق 70 يُقرأ «تشبعًا شرائيًا»، وتحت 30 «تشبعًا بيعيًا». الميزان في الأعلى يحسبه مباشرة على سلسلة ETH تجريبية؛ غيّر الفترة بالأزرار. في MarketAlert، [تنبيه RSI](features/rsi-overbought-oversold-alerts) يخبرك عندما تُغلق الشمعة وقد تجاوز RSI المستوى الذي اخترته.",
+      "setupTitle": "ما القيم التي تختارها في تنبيه RSI؟",
+      "steps": [
+        [
+          "ابدأ بقالب",
+          "في التنبيهات افتح القوالب الجاهزة واختر «تشبع بيعي» أو «تشبع شرائي». يأتي القالب مع RSI(14) ومستوى 30 أو 70 والرسم البياني 1h؛ غيّرها بزرَّي «RSI أقل من» و«الرسم البياني». المزيد: [قوالب التنبيهات](features/alert-templates)."
+        ],
+        [
+          "اكتب الفترة والمستوى بنفسك",
+          "في إنشاء تنبيه اختر RSI نوعًا للشرط. الفترة أي عدد صحيح من 2 إلى 200. اكتب مستوى RSI، واختر «إذا تجاوز» أو «إذا انخفض دون»، واضبط الإطار الزمني على 1m أو 5m أو 15m أو 1h أو 4h أو 1d."
+        ],
+        [
+          "انتبه إلى الحدود",
+          "مع «إذا تجاوز» يجب ألا يقل مستوى RSI عن 65، ومع «إذا انخفض دون» ألا يزيد على 35. وإلا ينبّهك النموذج ولا يحفظ الشرط؛ أي أن المستويات من 36 إلى 64 لا تُستخدم في تنبيه RSI."
+        ]
+      ],
+      "details": [
+        [
+          "كيف يُحسب RSI؟",
+          "عند كل شمعة مغلقة يُقارن سعر الإغلاق بالسابق: الفرق الموجب يُحسب صعودًا والسالب هبوطًا. يؤخذ متوسط أول 14 تغيّرًا، ثم تدخل كل شمعة جديدة في المتوسط بوزن 1/14 (طريقة وايلدر). RSI = 100 − 100 ÷ (1 + متوسط الصعود ÷ متوسط الهبوط). إذا لم يحدث أي هبوط يكون RSI 100."
+        ],
+        [
+          "ماذا يعني 70 و30؟",
+          "فوق 70 يعني أن الصعود في الشموع الأخيرة كان أقوى بكثير من الهبوط؛ وتحت 30 أن الهبوط هو الغالب. هذا وصف للحالة وليس توقعًا لانعكاس السعر: في صعود قوي قد يبقى RSI فوق 70 طويلًا. التنبيه يخبرك «هكذا الوضع الآن»، والقرار لك."
+        ],
+        [
+          "كيف يغيّر الرسم البياني والفترة قيمة RSI؟",
+          "الرسم القصير (1m و5m) والفترة القصيرة يجعلان RSI متقلبًا يلمس المستويات كثيرًا؛ والرسم الطويل (4h و1d) والفترة الطويلة يظهران حركات أندر وأكبر. للعملة الواحدة كل الرسوم الستة؛ و[RSI على كل العملات](features/rsi-alerts) يعمل من 15m فما فوق. لدمج RSI مع شرط آخر راجع [الشروط المتعددة](features/multi-condition-alerts) أو [MACD وRSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "هل تنبيه RSI مدفوع؟",
+          "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيه RSI متاح في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عندما تبدأ التجربة."
+        ],
+        [
+          "هل يُحسب RSI على الشمعة المفتوحة؟",
+          "لا. يحسب MarketAlert مؤشر RSI عند إغلاق الشمعة. إذا هبط RSI لحظةً تحت 30 والشمعة مفتوحة ثم عاد عند الإغلاق فلا يعمل التنبيه؛ وإذا كان عند الإغلاق خلف المستوى فإنه يعمل."
+        ],
+        [
+          "هل يصلني إشعار مع كل شمعة ما دام RSI تحت 30؟",
+          "يعتمد ذلك على طريقة التشغيل: «مرة واحدة» أو «مرة لكل شمعة» أو «تكرار» (مرة واحدة على الأكثر في الفاصل الذي تختاره). قوالب RSI تأتي مع «تكرار · ساعة واحدة». التفاصيل في صفحة [التنبيهات المتكررة](features/repeating-alerts)."
+        ],
+        [
+          "هل يجب أن تختلف الفترة عن 14؟",
+          "14 هي القيمة التي استخدمها ج. ويلز وايلدر واضع مؤشر RSI، وهي الأكثر شيوعًا؛ والقوالب تستخدم 14 أيضًا. في التطبيق يمكنك كتابة 2 إلى 200: الرقم الصغير يجعل RSI أسرع وأكثر تقلبًا، والكبير يبطئه. قارن 7 و14 و21 على الميزان في الأعلى."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 تنبيهًا؛ تنبيه RSI، حتى 3 شروط لكل تنبيه. إشعارات فورية وTelegram."
+        ],
+        [
+          "Pro",
+          "100 تنبيه؛ تنبيه RSI، حتى 5 شروط لكل تنبيه. إشعارات فورية وTelegram وويب هوك موقّع."
+        ]
+      ],
+      "rz": {
+        "kicker": "تعلّم · RSI · الفترة · 70 / 30",
+        "alt": "ميزان بكفتين: في الكفة اليسرى متوسط صعود آخر 14 شمعة، وفي اليمنى متوسط الهبوط. يميل الذراع نحو الجهة الأثقل، ويعرض القرص في الأعلى RSI من 0 إلى 100 مع علامتي 30 و70.",
+        "aria": "الفترة",
+        "gain": "صعود",
+        "loss": "هبوط",
+        "zone": [
+          "تشبع بيعي",
+          "محايد",
+          "تشبع شرائي"
+        ],
+        "strip": "آخر {p} شمعة مغلقة",
+        "caps": [
+          "7 شموع: فترة قصيرة، RSI متقلب يلمس المستويات كثيرًا",
+          "14 شمعة: الإعداد الافتراضي في التطبيق والأكثر شيوعًا",
+          "21 شمعة: فترة طويلة، RSI هادئ نادرًا ما يبلغ المستوى"
+        ],
+        "say": [
+          "أُغلقت الشمعة، RSI تحت 30",
+          "أُغلقت الشمعة، RSI فوق 70"
+        ],
+        "sndOn": "الصوت مفعّل",
+        "sndOff": "تشغيل الصوت",
+        "stepAlts": [
+          "قالب جاهز «تشبع بيعي»: إشعار عندما ينخفض RSI(14) لعملة BTC دون 30 على الرسم 1h",
+          "شرط RSI: الفترة 14، مستوى RSI 70، إذا تجاوز، الإطار الزمني 1h",
+          "تنبيه النموذج: مع «يرتفع فوق» يجب ألا يقل مستوى RSI عن 65"
+        ],
+        "rules": {
+          "title": "ما يجب معرفته عند قراءة RSI",
+          "rows": [
+            [
+              "من 0 إلى 100",
+              "RSI نسبة وليس سعرًا. مهما كان سعر العملة يبقى بين 0 و100؛ لذلك يصلح المستوى نفسه لكل العملات."
+            ],
+            [
+              "50 هو المنتصف",
+              "عند RSI 50 يتساوى متوسط الصعود والهبوط. فوق 50 يرجح الصعود، وتحته يرجح الهبوط."
+            ],
+            [
+              "شموع مغلقة",
+              "يُحسب بأسعار الإغلاق. تقلبات الشمعة المفتوحة لا تحرّك RSI ولا التنبيه."
+            ],
+            [
+              "رسم آخر، RSI آخر",
+              "قد يكون RSI على 15m للعملة نفسها 25 وعلى 4h 55. يتابع التنبيه RSI الرسم الذي اخترته."
+            ],
+            [
+              "العملة الجديدة تنتظر",
+              "يحتاج RSI إلى الفترة + 1 شمعة مغلقة على الأقل. العملة المُدرجة حديثًا لا قيمة لها قبل ذلك."
+            ],
+            [
+              "القيمة في الإشعار",
+              "يعرض الإشعار قيمة RSI الحالية ومستواك، مثل «RSI(14)·1h 26.8 │ < 30 ✓»."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/rsi-overbought-oversold-alerts",
+        "features/rsi-alerts",
+        "features/macd-rsi-alerts",
+        "features/multi-condition-alerts",
+        "features/alert-templates",
+        "features/repeating-alerts"
+      ]
+    }
+  }
+}

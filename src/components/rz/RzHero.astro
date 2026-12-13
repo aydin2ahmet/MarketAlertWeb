@@ -1,0 +1,144 @@
+---
+/**
+ * İlk ekran, tasarım A "Terazi" (2026-12-13 Ahmet seçti). Kareli zeminde mürekkep çizgili iki kefeli terazi:
+ * sol kefe son P mumun ortalama yükselişi (Zilbe tarafı), sağ kefe ortalama düşüşü (Zilba tarafı). Kol ağır basan tarafa yatar,
+ * kefeler kolun ucunda dik asılı kalır (kol döner, kefe ters döner). Üstteki kadranın ibresi RSI'yı 0–100 arasında gösterir.
+ * Her kapanan mum bir ağırlık bırakır; RSI 30 altına iner ya da 70 üstüne çıkarsa Zilbo zili çalar, gerçek bildirim metni düşer.
+ * Düğmeler periyodu değiştirir (7 / 14 / 21). JS yoksa ya da hareket azaltma açıksa RSI(14) 30 altına indiği mum durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { RZ_CLOSES, RZ_PERIODS, rzApp, rzFill, rzWilder } from '../../lib/rz-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/rz.css';
+interface Props { code: string; hreflang: string; rz: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, rz, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = rzApp(code);
+const nf = (v: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
+/* durağan kare: RSI(14) ilk kez 30 altına indiği mum */
+const P0 = 14, W = rzWilder(P0);
+const i0 = W.r.findIndex((v, i) => i >= P0 && v < 30);
+const v0 = W.r[i0];
+const share = (i: number, w = W) => w.g[i] / ((w.g[i] + w.l[i]) || 1);
+const ng0 = Math.round(share(i0) * 12);
+const ang = (i: number, w = W) => (share(i, w) - .5) * -30;
+const zone = (v: number) => (v < 30 ? 0 : v > 70 ? 2 : 1);
+const strip = (i: number, P: number) => {
+  const n = Math.min(P + 4, 25), a = Math.max(1, i - n + 1); let mx = 0; const out: { h: number; d: boolean; o: boolean }[] = [];
+  for (let k = a; k <= i; k++) mx = Math.max(mx, Math.abs(RZ_CLOSES[k] - RZ_CLOSES[k - 1]));
+  for (let k = a; k <= i; k++) { const d = RZ_CLOSES[k] - RZ_CLOSES[k - 1]; out.push({ h: 6 + Math.abs(d) / mx * 38, d: d < 0, o: k <= i - P }); }
+  return out;
+};
+/* kadran: yarım daire, 0–100, 30 altı turuncu yay, 70 üstü yeşil yay */
+const pt = (v: number, r: number) => { const a = Math.PI * (1 - v / 100); return [150 + Math.cos(a) * r, 150 - Math.sin(a) * r].map(x => +x.toFixed(1)); };
+const ticks = Array.from({ length: 11 }, (_, j) => { const v = j * 10, [x1, y1] = pt(v, 138), [x2, y2] = pt(v, v % 50 ? 128 : 120); return { x1, y1, x2, y2, w: v % 50 ? 1.5 : 2.5 }; });
+const arc = (a0: number, a1: number) => { const [x0, y0] = pt(a0, 146), [x1, y1] = pt(a1, 146); return `M${x0} ${y0} A146 146 0 0 1 ${x1} ${y1}`; };
+const [t30x, t30y] = pt(30, 104), [t70x, t70y] = pt(70, 104);
+const push = { t: rzFill(A.below, { 0: 'ETH', 1: 30 }), b: `RSI(${P0})·1h  ${nf(v0)}  │  < 30  ✓` };
+const cfg = { closes: RZ_CLOSES, periods: RZ_PERIODS, caps: rz.caps, zone: rz.zone, strip: rz.strip, say: rz.say, below: A.below, above: A.above, loc };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="rz-h" data-rz-h data-cfg={JSON.stringify(cfg)}>
+  <div class="rz-bleed rz-st" role="img" aria-label={rz.alt}>
+    <button class="rz-snd" type="button" aria-pressed="false" data-on={rz.sndOn} data-off={rz.sndOff}><Fragment set:html={SPK} /><span>{rz.sndOff}</span></button>
+    <div class="rz-ps on" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="rz-ps-h">MarketAlert</b><b class="rz-ps-t" dir="auto">{push.t}</b><span class="rz-ps-b" dir="ltr">{push.b}</span></div></div>
+    <div class="rz-sc" aria-hidden="true" style={`--a:${ang(i0).toFixed(2)}deg`}>
+      <svg class="rz-dl" viewBox="0 0 300 160">
+        <path d={arc(0, 30)} class="lo" /><path d={arc(70, 100)} class="hi" />
+        <path d="M4 150 A146 146 0 0 1 296 150" class="rim" />
+        {ticks.map(t => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke-width={t.w} />)}
+        <text x={t30x} y={t30y} class="lo">30</text><text x={t70x} y={t70y} class="hi">70</text>
+        <g class="rz-nd" style={`transform:rotate(${((v0 - 50) * 1.8).toFixed(1)}deg)`}><line x1="150" y1="150" x2="150" y2="22" /></g>
+      </svg>
+      <div class={`rz-rd z${zone(v0)}`} dir="ltr"><small>ETH · 1h · RSI(<span class="rz-p">{P0}</span>)</small><b>{Math.round(v0)}</b><em dir="auto">{rz.zone[zone(v0)]}</em></div>
+      <i class="rz-post"></i><i class="rz-foot"></i>
+      <div class="rz-bm">
+        <div class="rz-pan g"><div class="rz-stk">{Array.from({ length: ng0 }, () => <i></i>)}</div><div class="rz-dish"></div><b>{rz.gain}</b></div>
+        <div class="rz-pan r"><div class="rz-stk">{Array.from({ length: 12 - ng0 }, () => <i></i>)}</div><div class="rz-dish"></div><b>{rz.loss}</b></div>
+      </div>
+      <i class="rz-piv"></i>
+    </div>
+    <p class="rz-csl" dir="auto">{rzFill(rz.strip, { p: P0 })}</p>
+    <div class="rz-cs" aria-hidden="true" dir="ltr">{strip(i0, P0).map(s => <i class={`${s.d ? 'd' : ''}${s.o ? ' o' : ''}`} style={`height:${s.h.toFixed(1)}px`}></i>)}</div>
+    <Zb who="zilbe" class="rz-ze" /><Zb who="zilba" class="rz-za rz-fl" /><Zb who="zilbo" class="rz-zo" />
+    <p class="rz-say on" aria-hidden="true" dir="auto">{rz.say[0]}</p>
+  </div>
+  <div class="rz-kn">
+    <span class="rz-ig" role="group" aria-label={rz.aria}>{RZ_PERIODS.map(p => <button type="button" data-p={p} aria-pressed={String(p === P0)} dir="ltr">RSI({p})</button>)}</span>
+    <p class="rz-cap" dir="auto">{rz.caps[1]}</p>
+  </div>
+  <div class="rz-head">
+    <p class="rz-kick">{rz.kicker}</p><h1>{h1}</h1>
+    <p class="rz-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { rzWilder, rzFill } from '../../lib/rz-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-rz-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.rz-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const sc = q('.rz-sc'), nd = q('.rz-nd'), rd = q('.rz-rd'), cs = q('.rz-cs'), csl = q('.rz-csl'), ps = q('.rz-ps'), sy = q('.rz-say'), cap = q('.rz-cap', r);
+    const sg = q('.rz-pan.g .rz-stk'), sr = q('.rz-pan.r .rz-stk'), bm = q('.rz-bm');
+    const ze = q('.rz-ze'), za = q('.rz-za'), zo = q('.rz-zo');
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-p]')];
+    const C: number[] = G.closes;
+    const nf = (v: number) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
+    snBind(q('.rz-snd') as HTMLButtonElement);
+    zbPrime(r);
+    if (zbReduce) continue;
+    let P = 14, k = 0, lastG = -1;
+    const fill = (el: HTMLElement, n: number) => { while (el.children.length < n) { const b = document.createElement('i'); b.className = 'nw'; el.append(b); } while (el.children.length > n) el.lastElementChild!.remove(); };
+    const strip = (i: number) => {
+      const n = Math.min(P + 4, 25), a = Math.max(1, i - n + 1); let mx = 0, h = '';
+      for (let j = a; j <= i; j++) mx = Math.max(mx, Math.abs(C[j] - C[j - 1]));
+      for (let j = a; j <= i; j++) { const d = C[j] - C[j - 1]; h += `<i class="${d < 0 ? 'd' : ''}${j <= i - P ? ' o' : ''}" style="height:${(6 + Math.abs(d) / mx * 38).toFixed(1)}px"></i>`; }
+      cs.innerHTML = h;
+    };
+    const step = (i: number, W: ReturnType<typeof rzWilder>) => {
+      const v = W.r[i], sh = W.g[i] / ((W.g[i] + W.l[i]) || 1), ng = Math.round(sh * 12);
+      sc.style.setProperty('--a', ((sh - .5) * -30).toFixed(2) + 'deg');
+      nd.style.transform = `rotate(${((v - 50) * 1.8).toFixed(1)}deg)`;
+      const z = v < 30 ? 0 : v > 70 ? 2 : 1;
+      rd.className = 'rz-rd z' + z; rd.querySelector('b')!.textContent = String(Math.round(v)); rd.querySelector('em')!.textContent = G.zone[z];
+      fill(sg, ng); fill(sr, 12 - ng);
+      if (lastG >= 0 && ng > lastG) zbPlay(ze, 'zilbe-el'); else if (lastG >= 0 && ng < lastG) zbPlay(za, 'zilba-el');
+      lastG = ng; strip(i);
+      return z;
+    };
+    const run = async (n: number) => {
+      const ok = () => n === k;
+      const W = rzWilder(P, C); let zone = 1; lastG = -1;
+      r.querySelectorAll('.rz-p').forEach(e => (e.textContent = String(P)));
+      csl.textContent = rzFill(G.strip, { p: P });
+      ps.classList.remove('on'); sy.classList.remove('on');
+      for (let i = P; i < C.length; i++) {
+        if (!ok()) return false;
+        const z = step(i, W);
+        if (z !== 1 && z !== zone) {
+          const lo = z === 0;
+          ps.querySelector('.rz-ps-t')!.textContent = rzFill(lo ? G.below : G.above, { 0: 'ETH', 1: lo ? 30 : 70 });
+          ps.querySelector('.rz-ps-b')!.textContent = `RSI(${P})·1h  ${nf(W.r[i])}  │  ${lo ? '< 30' : '> 70'}  ✓`;
+          ps.classList.add('on'); snHear('crystal'); zbPlay(zo, 'zilbo-zil'); zbPlay(lo ? za : ze, lo ? 'zilba-sasir' : 'zilbe-sevin');
+          bm.classList.remove('rz-shk'); void bm.offsetWidth; bm.classList.add('rz-shk');
+          sy.textContent = G.say[lo ? 0 : 1]; sy.classList.add('on');
+          await sleep(2800); if (!ok()) return false;
+          ps.classList.remove('on'); sy.classList.remove('on');
+        }
+        zone = z;
+        await sleep(450);
+      }
+      await sleep(1800); return ok();
+    };
+    const loop = async () => { const n = ++k; while (n === k) { if (!await run(n)) break; } };
+    const pick = (p: number) => { P = p; bs.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p! === p))); cap.textContent = G.caps[G.periods.indexOf(p)]; };
+    bs.forEach(b => b.onclick = () => { pick(+b.dataset.p!); if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } }
+      else { S.dataset.on = ''; k++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>

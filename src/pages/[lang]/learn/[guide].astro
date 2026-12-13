@@ -1,0 +1,12 @@
+---
+/** Öğrenme sayfaları (learn/): gösterge ve kavram anlatımı, sonunda kurulum. İlk sayfa 32. gün: what-is-rsi. */
+import GuidePage from '../../../components/GuidePage.astro';
+import learn from '../../../i18n/learn.json';
+import { LOCALES } from '../../../config';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap(locale => Object.keys(learn.en).map(guide => ({ params: { lang: locale.code, guide }, props: { locale, guide } })));
+}
+const { locale, guide } = Astro.props;
+---
+<GuidePage locale={locale} section="learn" slug={guide} />

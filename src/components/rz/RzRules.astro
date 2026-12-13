@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı satır, her biri numaralı küçük bir ağırlıkla (0–100, 50 orta, kapanmış mum, grafik, yeni coin, bildirimde değer). */
+import '../../styles/rz.css';
+interface Props { rz: any; html: string[] }
+const { rz, html } = Astro.props;
+---
+<section class="guide-section rz-rl"><h2>{rz.rules.title}</h2><div class="rz-rl6">{rz.rules.rows.map((row: string[], i: number) => <div><span class="rz-tg" aria-hidden="true">{i + 1}</span><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

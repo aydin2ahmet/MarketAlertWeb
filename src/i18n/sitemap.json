@@ -16,7 +16,8 @@
     "pages": "sayfa",
     "xml": "XML site haritası",
     "theme": "Temayı değiştir",
-    "guides": "Nasıl yapılır rehberleri"
+    "guides": "Nasıl yapılır rehberleri",
+    "learn": "Öğrenme rehberleri"
   },
   "en": {
     "title": "All pages",
@@ -35,7 +36,8 @@
     "pages": "pages",
     "xml": "XML sitemap",
     "theme": "Switch theme",
-    "guides": "How-to guides"
+    "guides": "How-to guides",
+    "learn": "Learn"
   },
   "zh": {
     "title": "所有页面",
@@ -54,7 +56,8 @@
     "pages": "个页面",
     "xml": "XML 网站地图",
     "theme": "切换主题",
-    "guides": "使用指南"
+    "guides": "使用指南",
+    "learn": "学习"
   },
   "es": {
     "title": "Todas las páginas",
@@ -73,7 +76,8 @@
     "pages": "páginas",
     "xml": "Mapa del sitio XML",
     "theme": "Cambiar tema",
-    "guides": "Guías prácticas"
+    "guides": "Guías prácticas",
+    "learn": "Aprende"
   },
   "hi": {
     "title": "सभी पेज",
@@ -92,7 +96,8 @@
     "pages": "पेज",
     "xml": "XML साइटमैप",
     "theme": "थीम बदलें",
-    "guides": "कैसे करें गाइड"
+    "guides": "कैसे करें गाइड",
+    "learn": "सीखें"
   },
   "ar": {
     "title": "جميع الصفحات",
@@ -111,7 +116,8 @@
     "pages": "صفحة",
     "xml": "خريطة الموقع XML",
     "theme": "تغيير المظهر",
-    "guides": "أدلة الاستخدام"
+    "guides": "أدلة الاستخدام",
+    "learn": "تعلّم"
   },
   "pt-br": {
     "title": "Todas as páginas",
@@ -130,7 +136,8 @@
     "pages": "páginas",
     "xml": "Mapa do site XML",
     "theme": "Alterar tema",
-    "guides": "Guias práticos"
+    "guides": "Guias práticos",
+    "learn": "Aprenda"
   },
   "fr": {
     "title": "Toutes les pages",
@@ -149,7 +156,8 @@
     "pages": "pages",
     "xml": "Plan du site XML",
     "theme": "Changer de thème",
-    "guides": "Guides pratiques"
+    "guides": "Guides pratiques",
+    "learn": "Apprendre"
   },
   "ru": {
     "title": "Все страницы",
@@ -168,7 +176,8 @@
     "pages": "страниц",
     "xml": "Карта сайта XML",
     "theme": "Сменить тему",
-    "guides": "Инструкции"
+    "guides": "Инструкции",
+    "learn": "Обучение"
   },
   "de": {
     "title": "Alle Seiten",
@@ -187,7 +196,8 @@
     "pages": "Seiten",
     "xml": "XML-Sitemap",
     "theme": "Design wechseln",
-    "guides": "Anleitungen"
+    "guides": "Anleitungen",
+    "learn": "Grundlagen"
   },
   "ja": {
     "title": "すべてのページ",
@@ -206,6 +216,7 @@
     "pages": "ページ",
     "xml": "XMLサイトマップ",
     "theme": "テーマを切り替える",
-    "guides": "使い方ガイド"
+    "guides": "使い方ガイド",
+    "learn": "学ぶ"
   }
 }

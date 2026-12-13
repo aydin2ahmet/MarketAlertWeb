@@ -1,6 +1,6 @@
 /**
  * Sayfaya özel paylaşım görseli (og:image), tasarım A: açık zemin, sayfa başlığı solda, Zilbo sağda.
- * Kaynaklar: alert-guides.json (features/*), coin-guides.json (coins/*), rsi-alerts.json (features/rsi-alerts), threshold-report.json
+ * Kaynaklar: alert-guides.json (features/*), coin-guides.json (coins/*), learn.json (learn/*), rsi-alerts.json (features/rsi-alerts), threshold-report.json
  * (tools/threshold-report), her dilin h1'i. Eşik raporu ciddi bir rapor sayfasıdır (Ahmet, 2026-11-18): Zilbo yerine sağda sayfanın
  * cetvel grafiği (30/70 çizgileri, eşiği geçen ve yaklaşan coinler) çizilir.
  * Çıktı: public/og/{section}/{slug}/{lang}.jpg (1200×630). GuidePage dosya varsa bunu, yoksa genel /og/{lang}.png'yi kullanır.
@@ -57,11 +57,12 @@ const RULER = (() => {
 })();
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const pages = [];
-const AG = read('src/i18n/alert-guides.json'), CG = read('src/i18n/coin-guides.json'), HG = read('src/i18n/guides.json'), RG = read('src/i18n/rsi-alerts.json'), TR = read('src/i18n/threshold-report.json');
+const AG = read('src/i18n/alert-guides.json'), CG = read('src/i18n/coin-guides.json'), HG = read('src/i18n/guides.json'), LG = read('src/i18n/learn.json'), RG = read('src/i18n/rsi-alerts.json'), TR = read('src/i18n/threshold-report.json');
 for (const l of Object.keys(AG)) {
   for (const s of Object.keys(AG[l])) pages.push(['features', s, l, AG[l][s].h1]);
   for (const s of Object.keys(CG[l] || {})) pages.push(['coins', s, l, CG[l][s].h1]);
   for (const s of Object.keys(HG[l] || {})) pages.push(['guides', s, l, HG[l][s].h1]);
+  for (const s of Object.keys(LG[l] || {})) pages.push(['learn', s, l, LG[l][s].h1]);
   if (RG[l]) pages.push(['features', 'rsi-alerts', l, RG[l].h1]);
   if (TR[l]) pages.push(['tools', 'threshold-report', l, TR[l].h1]);
 }
