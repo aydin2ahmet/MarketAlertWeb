@@ -33,7 +33,7 @@ export type LocaleCode = (typeof LOCALES)[number]['code'];
  * Boş adres "Yakında" rozeti gösterir. Play yayında (2026-11-19); App Store adresi onaydan sonra girilecek.
  */
 export const STORE = {
-  appStore: '',
+  appStore: 'https://apps.apple.com/app/id6828913929',
   play: 'https://play.google.com/store/apps/details?id=com.marketalertapp',
 };
 

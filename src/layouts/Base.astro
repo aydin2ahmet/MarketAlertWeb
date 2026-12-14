@@ -10,7 +10,7 @@ import headingLatin from '@fontsource-variable/space-grotesk/files/space-grotesk
 import arabicFont from '@fontsource-variable/noto-sans-arabic/files/noto-sans-arabic-arabic-wght-normal.woff2?url';
 import hindiFont from '@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2?url';
 import '../styles/site.css';
-import { GA_ID, LOCALES, SITE, SITE_NAME, shotSources, VERIFY } from '../config';
+import { GA_ID, LOCALES, SITE, SITE_NAME, shotSources, STORE, VERIFY } from '../config';
 import content from '../i18n/content.json';
 
 interface Props {
@@ -172,15 +172,18 @@ const heroBackImages = isLanding ? Object.fromEntries(['light', 'dark'].map(them
   </head>
   <body>
     <slot />
-    <script is:inline>
-      // Üstteki İndir düğmesi: Android'de doğrudan Google Play'e gider (UTM'li adres data-play'de); diğer cihazlarda sitenin indirme bölümüne.
+    <script is:inline define:vars={{ APP_STORE: STORE.appStore }}>
+      // Üstteki İndir düğmesi: Android'de doğrudan Google Play'e (UTM'li adres data-play'de), iPhone/iPad'de App Store'a gider; diğer cihazlarda sitenin indirme bölümüne.
       (function () {
-        if (!/Android/i.test(navigator.userAgent)) return;
+        var ua = navigator.userAgent;
+        var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var android = /Android/i.test(ua);
+        if (!android && !(ios && APP_STORE)) return;
         document.querySelectorAll('a[data-play]').forEach(function (a) {
-          var u = a.getAttribute('data-play');
+          var u = android ? a.getAttribute('data-play') : APP_STORE;
           if (!u) return;
           a.href = u; a.rel = 'noopener';
-          a.setAttribute('data-ev', 'store_click'); a.setAttribute('data-store', 'play'); a.setAttribute('data-place', 'header');
+          a.setAttribute('data-ev', 'store_click'); a.setAttribute('data-store', android ? 'play' : 'app'); a.setAttribute('data-place', 'header');
         });
       })();
     </script>
