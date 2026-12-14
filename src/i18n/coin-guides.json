@@ -570,7 +570,7 @@
     "bitcoin-price-alert": {
       "link": "Bitcoin-Preisalarm",
       "title": "Bitcoin-Alarm: Preisalarm, wenn BTC dein Niveau erreicht | MarketAlert",
-      "h1": "Wie werde ich benachrichtigt, wenn Bitcoin einen bestimmten Preis erreicht?",
+      "h1": "Bitcoin-Alarm: Wie werde ich benachrichtigt, wenn BTC einen bestimmten Preis erreicht?",
       "description": "Lege einen BTC-Preis fest, z. B. 100.000: Erreicht Bitcoin ihn, meldet sich dein Handy, auch bei kurzen Dochten. Binance Spot und Futures BTC/USDT und BTC/USDC.",
       "intro": "Erfahre ohne Chart, wann Bitcoin 100.000 überschreitet oder unter 85.000 fällt. MarketAlert verfolgt den BTC-Preis anhand der Trades auf Binance und benachrichtigt dein Handy, sobald dein Niveau erreicht ist. Die Einrichtung entspricht einem normalen [Krypto-Preisalarm](features/price-alerts); diese Seite erklärt die BTC-spezifischen Details.",
       "prompt": "Benachrichtige mich einmal, wenn BTC unter 85.000 USDT fällt.",
