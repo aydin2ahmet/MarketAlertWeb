@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı satır, her birinin başında numaralı küçük bir bariyer (ilki açık, turuncu). */
+import '../../styles/ky.css';
+interface Props { ky: any; html: string[] }
+const { ky, html } = Astro.props;
+---
+<section class="guide-section ky-rl"><h2>{ky.rules.title}</h2><div class="ky-rl6">{ky.rules.rows.map((row: string[], i: number) => <div><span class="ky-tg" aria-hidden="true"><i></i><b>{i + 1}</b></span><b class="ky-rt">{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

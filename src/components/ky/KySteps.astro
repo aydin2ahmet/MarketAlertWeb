@@ -1,0 +1,30 @@
+---
+/** Adımlar: üç ekran yolun duraklarıdır; numara turuncu bir zarfın üstünde, duraklar kesik çizgili yolla bağlı.
+ * 1) Bildirim sağlığı + Düzelt (SCR-SET-11-S02), 2) Otomatik başlatma satırı + Açtım (SCR-SET-11-S07), 3) Alarm seçince kılavuz (SCR-PUSH-07-S04). */
+import Zb from '../eth/Zb.astro';
+import KyShot from './KyShot.astro';
+import '../../styles/ky.css';
+interface Props { code: string; ky: any; steps: string[][]; html: string[] }
+const { code, ky, steps, html } = Astro.props;
+const who = ['zilbo', 'zilba', 'zilbe'] as const, keys = ['health', 'auto', 'guide'];
+---
+<div class="ky-c" data-ky-c>
+  <ol>{steps.map((st, i) => <li>
+    <b class="ky-nv" aria-hidden="true"><span>{String(i + 1).padStart(2, '0')}</span></b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class="ky-sw"><div class="ky-sh"><KyShot code={code} k={keys[i]} alt={ky.stepAlts[i]} sizes="240px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-ky-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('ky-js');
+    for (const r of k.querySelectorAll<HTMLElement>('li')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-sevin', zilba: 'zilba-el', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

@@ -1,0 +1,107 @@
+---
+/**
+ * İlk ekran, tasarım A "Kurye yolu" (2026-12-14 Ahmet seçti). Kareli zeminde mürekkep çizgili bir yol: solda sunucu, sağda telefon.
+ * Turuncu bildirim zarfı yolda dört bariyerden geçer; bariyer adları uygulamanın Bildirim sağlığı satırlarıdır
+ * (bildirim izni, alarm bildirim kanalı, pil optimizasyonu, otomatik başlatma). Kapalı bariyerde zarf bekler (saat işler, dakika yazmaz),
+ * "Düzelt" bariyeri açar, zarf telefona varır, gerçek bildirim metni düşer. Bariyere dokununca açılır/kapanır.
+ * Marka düğmeleri o telefonda yapılacak ayarı yazar; otomatik başlatma yalnız Xiaomi, OPPO, vivo ve Huawei ailesinde (Samsung ve Pixel'de soluk).
+ * JS yoksa ya da hareket azaltma açıksa: izin ve kanal açık, pil kapalı, zarf pil bariyerinde bekler.
+ */
+import Zb from '../eth/Zb.astro';
+import { KY_BRANDS, KY_GATES, kyApp, kyFill } from '../../lib/ky-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/ky.css';
+interface Props { code: string; hreflang: string; ky: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, ky, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = kyApp(code);
+const push = { t: kyFill(A.above, { 0: 'BTC', 1: new Intl.NumberFormat(loc).format(100000) }), b: 'BTC/USDT · Binance Spot' };
+const X = [24, 38, 52, 66];
+const cfg = { gates: KY_GATES, x: X, msg: ky.msg, fix: ky.fix, ok: ky.ok, brands: ky.brands };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const CLK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="ky-hd" d="M12 12V6.5"/><path d="M12 12l3.5 2"/></svg>';
+---
+<section class="ky-h" data-ky-h data-cfg={JSON.stringify(cfg)}>
+  <div class="ky-bleed ky-st" role="img" aria-label={ky.alt}>
+    <button class="ky-snd" type="button" aria-pressed="false" data-on={ky.sndOn} data-off={ky.sndOff}><Fragment set:html={SPK} /><span>{ky.sndOff}</span></button>
+    <div class="ky-ps" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="ky-ps-h">MarketAlert</b><b class="ky-ps-t" dir="auto">{push.t}</b><span class="ky-ps-b" dir="ltr">{push.b}</span></div></div>
+    <div class="ky-w" dir="ltr" aria-hidden="true">
+      <div class="ky-srv"><i></i><i></i><p>{ky.srv}</p></div>
+      <i class="ky-road"></i>
+      {KY_GATES.map((g, i) => <button class={`ky-gate${i < 2 ? ' open' : ''}`} data-g={g} type="button" tabindex="-1" style={`left:${X[i]}%`}><i class="ky-post"></i><i class="ky-arm"></i><p dir="auto"><span class="ky-l1">{ky.gates[i]}</span><span class="ky-l2">{ky.short[i]}</span></p></button>)}
+      <i class="ky-env" style={`left:${X[2] - 5}%`}></i>
+      <span class="ky-clk on" style={`left:${X[2]}%`}><Fragment set:html={CLK} /><b dir="auto">{ky.wait}</b></span>
+      <div class="ky-phn"><p>{ky.phn}</p></div>
+    </div>
+    <Zb who="zilbo" class="ky-zo" /><Zb who="zilba" class="ky-za" /><Zb who="zilbe" class="ky-ze ky-fl" />
+    <p class="ky-say on" aria-hidden="true" dir="auto">{ky.msg[2]}</p>
+  </div>
+  <div class="ky-kn">
+    <span class="ky-ig" role="group" aria-label={ky.aria}>{KY_BRANDS.map(([k, n]) => <button type="button" data-br={k} aria-pressed={String(k === 'xiaomi')}>{n}</button>)}</span>
+    <p class="ky-cap" dir="auto">{ky.brands.xiaomi}</p>
+  </div>
+  <div class="ky-head">
+    <p class="ky-kick">{ky.kicker}</p><h1>{h1}</h1>
+    <p class="ky-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { KY_AUTO } from '../../lib/ky-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-ky-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.ky-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const env = q('.ky-env'), clk = q('.ky-clk'), sy = q('.ky-say'), ps = q('.ky-ps'), cap = q('.ky-cap', r);
+    const zo = q('.ky-zo'), za = q('.ky-za'), ze = q('.ky-ze');
+    const G: HTMLElement[] = C.gates.map((g: string) => q(`[data-g="${g}"]`));
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-br]')];
+    snBind(q('.ky-snd') as HTMLButtonElement);
+    zbPrime(r);
+    if (zbReduce) continue;
+    S.classList.add('ky-js');
+    let k = 0;
+    const say = (s: string) => { sy.textContent = s; sy.classList.add('on'); };
+    const off = (i: number) => G[i].classList.contains('off');
+    const blocked = (i: number) => !off(i) && !G[i].classList.contains('open');
+    const go = (x: number) => { env.style.left = x + '%'; };
+    const reset = () => { G.forEach((g, i) => g.classList.toggle('open', i < 2)); };
+    const run = async (n: number) => {
+      const ok = () => n === k;
+      ps.classList.remove('on'); sy.classList.remove('on'); clk.classList.remove('on');
+      env.style.transition = 'none'; go(6); void env.offsetWidth; env.style.transition = '';
+      zbPlay(zo, 'zilbo-el'); await sleep(600); if (!ok()) return false;
+      for (let i = 0; i < G.length; i++) {
+        if (off(i)) continue;
+        go(C.x[i] - 5); await sleep(950); if (!ok()) return false;
+        if (blocked(i)) {
+          say(C.msg[i]); zbPlay(za, 'zilba-sasir');
+          clk.style.left = C.x[i] + '%'; clk.classList.add('on');
+          for (let t = 0; t < 8 && blocked(i); t++) { await sleep(400); if (!ok()) return false; }
+          if (blocked(i)) { G[i].classList.add('open'); zbPlay(ze, 'zilbe-el'); }
+          say(C.fix[i]); clk.classList.remove('on');
+          await sleep(1300); if (!ok()) return false;
+        }
+        go(C.x[i] + 5); await sleep(600); if (!ok()) return false;
+      }
+      go(91); await sleep(950); if (!ok()) return false;
+      ps.classList.add('on'); snHear('crystal'); zbPlay(ze, 'zilbe-sevin'); zbPlay(zo, 'zilbo-zil');
+      say(C.ok); await sleep(3400); if (!ok()) return false;
+      reset(); return true;
+    };
+    const loop = async () => { const n = ++k; reset(); while (n === k) { if (!await run(n)) break; } };
+    G.forEach(g => g.addEventListener('click', () => { if (g.classList.contains('off')) return; g.classList.toggle('open'); g.classList.remove('ky-shk'); void g.offsetWidth; g.classList.add('ky-shk'); }));
+    const pick = (b: string) => {
+      bs.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.br === b)));
+      cap.textContent = C.brands[b];
+      G[3].classList.toggle('off', !KY_AUTO.includes(b));
+    };
+    bs.forEach(x => x.onclick = () => { pick(x.dataset.br!); if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } }
+      else { S.dataset.on = ''; k++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>
