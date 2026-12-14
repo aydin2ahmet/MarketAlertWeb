@@ -1,0 +1,38 @@
+---
+/**
+ * Gruplar: solda numara + grup adı + tek cümle (masaüstünde yapışkan) ve grubun karakteri; sağda mürekkep çizgili satırlar.
+ * Satır başlığı sayfanın kendi bağlantı adıdır, altında ne zaman işe yaradığı. Grup ekrana girince karakteri bir kez oynar.
+ */
+import Zb from '../eth/Zb.astro';
+import { HB_CAST } from './hb';
+interface Props { groups: any[]; say: string[] }
+const { groups, say } = Astro.props;
+---
+<div class="hb-gs" data-hb-gs>
+  {groups.map((g, i) => <section class="hb-g" id={`g-${g.id}`} data-i={i}>
+    <div class="hb-gh">
+      <p class="hb-no">{String(i + 1).padStart(2, '0')}</p>
+      <h2>{g.title}</h2>
+      <p class="hb-gi">{g.intro}</p>
+      <span class="hb-gz"><Zb who={HB_CAST[i][0]} class={i % 2 ? 'hb-fl' : undefined} /><em aria-hidden="true" dir="auto">{say[i]}</em></span>
+    </div>
+    <ul class="hb-rows">{g.rows.map((x: any) => <li><a href={x.href}><b>{x.link}</b><span>{x.line}</span><i aria-hidden="true">→</i></a></li>)}</ul>
+  </section>)}
+</div>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  import { HB_CAST } from '../../components/hb/hb';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-hb-gs]')) {
+    zbPrime(r);
+    if (zbReduce) continue;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const s = e.target as HTMLElement, i = Number(s.dataset.i);
+      s.classList.add('seen');
+      zbPlay(s.querySelector<HTMLElement>('.zb'), HB_CAST[i][1]);
+      io.unobserve(s);
+    }), { threshold: .35 });
+    r.querySelectorAll('.hb-g').forEach(s => io.observe(s));
+  }
+</script>

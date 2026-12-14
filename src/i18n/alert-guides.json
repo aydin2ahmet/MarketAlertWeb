@@ -1168,7 +1168,7 @@
   "de": {
     "price-alerts": {
       "link": "Krypto-Preisalarm",
-      "title": "Krypto-Preisalarm einrichten | MarketAlert",
+      "title": "Krypto-Kursalarm (Preisalarm) einrichten | MarketAlert",
       "h1": "Wie richte ich einen Preisalarm für eine Kryptowährung ein?",
       "description": "Preisalarm für Binance-Coins: Zielpreis eingeben, Push-Benachrichtigung wählen. Auch eine kurze Berührung des Ziels wird gemeldet. Funktioniert bei geschlossener App.",
       "intro": "Du musst den Chart nicht den ganzen Tag offen halten. Wähle einen Coin und einen Zielpreis; MarketAlert überwacht den Preis auf seinen Servern und benachrichtigt dein Handy, sobald das Ziel erreicht ist. Auch wenn der Preis das Ziel nur kurz berührt und zurückfällt, entgeht dir diese Berührung nicht.",
@@ -1964,7 +1964,7 @@
     },
     "binance-futures-alerts": {
       "link": "Binance-Futures-Alarme",
-      "title": "Binance-Futures-Preisalarm: so richtest du ihn ein | MarketAlert",
+      "title": "Binance-Futures-Kursalarm: so richtest du ihn ein | MarketAlert",
       "h1": "Wie richtest du einen Preisalarm für Binance-Futures-Coins ein?",
       "description": "Setze den Alarm auf den Markt Binance Futures USDT oder Futures USDC: Der Kurs wird aus dem letzten Futures-Trade beobachtet, die Benachrichtigung sagt „BTC/USDT Futures“. Futures-Alarme haben einen eigenen Tab in der Liste.",
       "intro": "Im Alarmformular wählst du in der Zeile Markt Futures USDT oder Futures USDC; der Alarm beobachtet dann den Kurs dieses Marktes. Futures-Alarme stehen in der Liste in einem eigenen Tab, und im Titel der Benachrichtigung steht „BTC/USDT Futures“. [Preis](features/price-alerts)-, [RSI](features/rsi-alerts)-, [MACD](features/macd-crossover-alerts)- und [Alle-Coins](features/all-coins-alerts)-Alarme funktionieren auf allen vier Märkten.",
@@ -2089,7 +2089,7 @@
     },
     "pump-alerts": {
       "link": "Pump-Alarm",
-      "title": "Wie erfahre ich sofort, wenn ein Coin plötzlich pumpt? | MarketAlert",
+      "title": "Pump-Alarm: Wie erfahre ich sofort, wenn ein Coin plötzlich pumpt? | MarketAlert",
       "h1": "Wie erfahre ich sofort, wenn ein Coin plötzlich pumpt?",
       "description": "Richte die Vorlage Pump ein: Steigt einer der Top-100-Coins oder irgendein Coin in 5 Minuten um 5 %, kommt eine Benachrichtigung. Prozent und Zeit wählst du selbst. Plus und Pro.",
       "intro": "Pump ist eine fertige Vorlage für einen [Alle-Coins-Alarm](features/all-coins-alerts): Sie meldet sich, wenn einer der gewählten Coins in deinem Zeitfenster um deinen Prozentsatz steigt. Standard sind 5 % in 5 Minuten. Die zwei Einstellungen unten sind dieselben wie in der App, probier sie aus. Willst du nur einen Coin verfolgen, reicht ein [Prozent-Änderungsalarm](features/percent-change-alerts).",
@@ -2105,7 +2105,7 @@
     },
     "rsi-overbought-oversold-alerts": {
       "link": "RSI-70/30-Alarm",
-      "title": "Wie erfahre ich, wenn der RSI über 70 steigt oder unter 30 fällt? | MarketAlert",
+      "title": "RSI-Alarm: Wie erfahre ich, wenn der RSI über 70 steigt oder unter 30 fällt? | MarketAlert",
       "h1": "Wie erfahre ich, wenn der RSI über 70 steigt oder unter 30 fällt?",
       "description": "Richte die Vorlage Überverkauft oder Überkauft ein: Du bekommst eine Benachrichtigung, wenn der RSI(14) im gewählten Chart unter 30 fällt oder über 70 steigt. Plus und Pro.",
       "intro": "Wähle deinen Coin und richte die Vorlage Überverkauft oder Überkauft ein. Du bekommst eine Benachrichtigung, wenn der RSI(14) im gewählten Chart unter 30 fällt oder über 70 steigt. Die Einstellungen oben sind dieselben wie in der App, probier sie aus. Wenn du den ganzen Markt scannen willst, sieh dir [RSI-Alarm für alle Coins](features/rsi-alerts) an.",
@@ -2185,7 +2185,7 @@
     },
     "dump-alerts": {
       "link": "Dump-Alarm (starker Fall)",
-      "title": "Wie erfahre ich sofort, wenn Coins stark fallen? | MarketAlert",
+      "title": "Dump-Alarm: Wie erfahre ich sofort, wenn Coins stark fallen? | MarketAlert",
       "h1": "Wie erfahre ich sofort, wenn Coins stark fallen?",
       "description": "Die Vorlage Dump beobachtet jeden der Top-100-Coins einzeln; fällt einer in 5 Minuten um 5 % oder um deinen Wert, kommt sofort eine Benachrichtigung. Prozent und Minuten sind einstellbar. Plus und Pro.",
       "intro": "Tippe in Meine Alarme auf Alarm erstellen, dann auf Aus Vorlage einrichten und wähle Dump. Stelle die Kacheln Rückgang mindestens und In wie vielen Minuten? ein und tippe auf Alarm einrichten. Jeder der Top-100-Coins wird einzeln beobachtet; der Coin, der in dieser Zeit so stark fällt, meldet sich. Probier es mit den Einstellungen oben. Für Anstiege sieh dir die Seite [Pump-Alarm](features/pump-alerts) an.",
@@ -3251,7 +3251,7 @@
     },
     "pump-alerts": {
       "link": "Alerte pump",
-      "title": "Comment savoir tout de suite quand une crypto pump soudainement ? | MarketAlert",
+      "title": "Alerte pump crypto : comment savoir tout de suite quand une crypto s’envole ? | MarketAlert",
       "h1": "Comment savoir tout de suite quand une crypto pump soudainement ?",
       "description": "Crée le modèle Pump : quand une crypto du top 100, ou n’importe laquelle, monte de 5 % en 5 minutes, tu reçois une notification. Tu choisis le pourcentage et la durée. Plus et Pro.",
       "intro": "Pump est un modèle prêt à l’emploi d’[alerte toutes les cryptos](features/all-coins-alerts) : il te prévient quand une des cryptos choisies monte de ton pourcentage dans ta fenêtre de temps. Par défaut, 5 % en 5 minutes. Les deux réglages ci-dessous sont les mêmes que dans l’app, essaie-les. Pour suivre une seule crypto, une [alerte de variation en pourcentage](features/percent-change-alerts) suffit.",
@@ -3267,7 +3267,7 @@
     },
     "rsi-overbought-oversold-alerts": {
       "link": "Alerte RSI 70/30",
-      "title": "Comment être prévenu quand le RSI passe au-dessus de 70 ou sous 30 ? | MarketAlert",
+      "title": "Alerte RSI crypto : être prévenu quand le RSI passe au-dessus de 70 ou sous 30 | MarketAlert",
       "h1": "Comment être prévenu quand le RSI passe au-dessus de 70 ou sous 30 ?",
       "description": "Crée le modèle Survente ou Surachat : tu reçois une notification quand le RSI(14) passe sous 30 ou au-dessus de 70 sur le graphique choisi. Plus et Pro.",
       "intro": "Choisis ta crypto et crée le modèle Survente ou Surachat. Tu reçois une notification quand le RSI(14) passe sous 30 ou au-dessus de 70 sur le graphique choisi. Les réglages ci-dessus sont les mêmes que dans l’app, essaie-les. Pour scanner tout le marché, consulte [l’alerte RSI sur toutes les cryptos](features/rsi-alerts).",
@@ -3283,7 +3283,7 @@
     },
     "price-crosses-moving-average": {
       "link": "Alerte prix et EMA 200",
-      "title": "Comment être averti quand le prix passe au-dessus de l’EMA 200 ? | MarketAlert",
+      "title": "Alerte crypto EMA 200 : être averti quand le prix passe au-dessus | MarketAlert",
       "h1": "Comment être averti quand le prix passe au-dessus de l’EMA 200 ?",
       "description": "Configurez la condition Prix vs SMA/EMA : EMA 200 · Croise à la hausse · 4h. Vous êtes averti quand une bougie du graphique choisi clôture au-dessus de la moyenne. EMA ou SMA, période 2–200. Plus et Pro.",
       "intro": "Choisissez votre crypto et ajoutez la condition Prix vs SMA/EMA : EMA 200 · Croise à la hausse · 4h. Dès qu’une bougie du graphique choisi clôture au-dessus de la moyenne, la notification arrive. Les réglages ci-dessus sont les mêmes que dans l’app, essayez-les. Pour deux moyennes qui se croisent entre elles, consultez la page [alerte de croisement EMA](features/ema-crossover-alerts).",
@@ -3315,7 +3315,7 @@
     },
     "golden-cross-death-cross-alerts": {
       "link": "Alerte golden cross",
-      "title": "Comment créer une alerte golden cross et death cross ? | MarketAlert",
+      "title": "Alerte crypto golden cross et death cross : comment la créer ? | MarketAlert",
       "h1": "Comment créer une alerte golden cross et death cross ?",
       "description": "Réglez la condition Croisement SMA/EMA sur SMA 50 / SMA 200 en 1d. Choisissez Franchit à la hausse pour le golden cross ou Franchit à la baisse pour le death cross ; push et Telegram arrivent à la clôture de la bougie journalière. Plus et Pro.",
       "intro": "Choisissez votre crypto et ajoutez la condition Croisement SMA/EMA : Type de moyenne SMA, Période rapide 50, Période lente 200, intervalle 1d. Choisissez Franchit à la hausse pour le golden cross ou Franchit à la baisse pour le death cross. À la clôture de la bougie journalière, si la SMA 50 a croisé la SMA 200, vous êtes averti. Essayez avec les réglages ci-dessus. Pour des moyennes plus courtes, voyez la page [alerte de croisement EMA](features/ema-crossover-alerts).",
@@ -3331,7 +3331,7 @@
     },
     "alert-templates": {
       "link": "Modèles d’alerte prêts à l’emploi",
-      "title": "Comment créer une alerte en une minute avec un modèle prêt à l’emploi ? | MarketAlert",
+      "title": "Modèles d’alerte crypto : créer une alerte en une minute | MarketAlert",
       "h1": "Comment créer une alerte en une minute avec un modèle prêt à l’emploi ?",
       "description": "Dans Créer une alerte, touchez Créer depuis un modèle, choisissez un modèle dans l’onglet Mouvement rapide, Indicateurs ou Scan du marché, ajustez la valeur et touchez Créer l’alerte. Pump + volume, Survente, Croisement de tendance et d’autres sont prêts. Plus et Pro.",
       "intro": "Dans Mes alertes, touchez Créer une alerte puis Créer depuis un modèle. Choisissez un modèle dans les onglets Mouvement rapide, Indicateurs et Scan du marché ; changez le seuil, les minutes ou le graphique avec les tuiles et touchez Créer l’alerte. Les conditions, les cryptos suivies et le canal de notification sont déjà remplis. Essayez avec les réglages ci-dessus. Si vous préférez écrire les conditions vous-même, voyez la page [alerte à plusieurs conditions](features/multi-condition-alerts).",
@@ -3347,7 +3347,7 @@
     },
     "dump-alerts": {
       "link": "Alerte dump (forte baisse)",
-      "title": "Comment être prévenu tout de suite quand les cryptos chutent fort ? | MarketAlert",
+      "title": "Alerte dump crypto : être prévenu tout de suite quand les cryptos chutent fort | MarketAlert",
       "h1": "Comment être prévenu tout de suite quand les cryptos chutent fort ?",
       "description": "Le modèle Dump surveille séparément chacune des 100 premières cryptos ; si l’une baisse de 5 % en 5 minutes, ou du taux choisi, tu es prévenu tout de suite. Pourcentage et minutes réglables. Plus et Pro.",
       "intro": "Dans Mes alertes, touche Créer une alerte, puis Créer depuis un modèle, et choisis Dump. Règle les cases Baisse d’au moins et En combien de minutes ?, puis touche Créer l’alerte. Chacune des 100 premières cryptos est suivie séparément ; celle qui baisse autant dans ce délai envoie sa notification. Essaie avec les réglages ci-dessus. Pour les hausses, vois la page [alerte pump](features/pump-alerts).",
@@ -6978,7 +6978,7 @@
   "ja": {
     "price-alerts": {
       "link": "暗号資産の価格アラート",
-      "title": "暗号資産の価格アラートの設定方法 | MarketAlert",
+      "title": "仮想通貨の価格アラート・価格通知の設定方法 | MarketAlert",
       "h1": "暗号資産の価格アラートはどう設定する？",
       "description": "Binanceのコインに価格アラートを設定。目標価格を入力してプッシュ通知を選ぶだけ。価格が目標に一瞬触れただけでも通知し、アプリを閉じていても動作します。",
       "intro": "一日中チャートを開いておく必要はありません。コインと目標価格を選ぶと、MarketAlertがサーバーで価格を監視し、目標に達したらスマホに通知します。価格が目標に一瞬だけ触れてすぐ戻っても、そのタッチを見逃しません。",
@@ -6993,7 +6993,7 @@
     },
     "percent-change-alerts": {
       "link": "変動率アラート",
-      "title": "暗号資産の変動率アラート：コインが短時間で3%動いたら通知 | MarketAlert",
+      "title": "仮想通貨の変動率アラート：コインが短時間で3%動いたら通知 | MarketAlert",
       "h1": "コインが短時間で3%や5%動いたときに通知を受けるには？",
       "description": "5分や15分などの短い時間で、選んだ割合だけコインが上昇・下落したら通知。Binanceの現物と先物、USDTとUSDCに対応。",
       "intro": "大事なのは価格の水準ではなく、動きの速さということもあります。変動率アラートは、選んだ分数のうちにコインが例えば3%上昇・下落したときに知らせます。決まった価格を待ちたい場合は[暗号資産の価格アラート](features/price-alerts)が向いています。",
@@ -7037,7 +7037,7 @@
     },
     "multi-condition-alerts": {
       "link": "RSI＋EMAの複合アラート", "title": "RSIとEMAを組み合わせたアラートをコードなしで設定 | MarketAlert", "h1": "RSIとEMAの条件が両方成立したら通知を受け取るには？",
-      "description": "RSIと価格/EMAを1つの暗号資産アラートに統合。コードなしで音声設定し、Binance銘柄を監視してTelegramに通知します。",
+      "description": "RSIと価格/EMAを1つの仮想通貨アラートに統合。コードなしで音声設定し、Binance銘柄を監視してTelegramに通知します。",
       "intro": "RSIと価格のアラートを別々に追う必要はありません。ANDまたはORで条件をまとめ、音声やAIチャットで作成できます。",
       "prompt": "Binance Spot USDTの出来高上位100銘柄を監視して。1時間足のRSIが30未満で、価格がEMA20より上ならTelegramで1回通知して。",
       "caption": "アプリ内の例 · 入力メッセージ、2つの条件、通知先をまとめて表示。",
@@ -7047,7 +7047,7 @@
     },
     "voice-crypto-alerts": {
       "link": "音声で暗号資産アラート",
-      "title": "音声で暗号資産アラートを設定：音声アシスタントでRSI・出来高・価格 | MarketAlert",
+      "title": "音声で仮想通貨アラートを設定：音声アシスタントでRSI・出来高・価格 | MarketAlert",
       "h1": "音声で暗号資産アラートを設定するには？",
       "description": "アラートを話すだけで、MarketAlertの音声アシスタントが設定します。1コインの価格も、上位100コインのRSIと出来高も。アラートの変更・一覧・削除も音声で。",
       "intro": "マイクをタップして、人に頼むようにアラートを話してください。音声アシスタントが文を条件に変換し、内容がはっきりしていればすぐにアラートを作成します。足りない情報があれば質問します。同じようにアラートの変更、一覧表示、削除もできます。フォームで設定したい場合は[暗号資産の価格アラート](features/price-alerts)をご覧ください。",
@@ -7591,7 +7591,7 @@
     },
     "ai-crypto-alert-assistant": {
       "link": "AIアラートアシスタント",
-      "title": "AI暗号資産アラートアシスタント：書くだけでアラート設定 | MarketAlert",
+      "title": "AI仮想通貨アラートアシスタント：書くだけでアラート設定 | MarketAlert",
       "h1": "AIに書くだけでアラートを設定するには？",
       "description": "アラートを自分の言葉で書くだけ。「どれかのコインで RSI が 30 未満になって出来高が 2 倍になったら知らせて」。AIアシスタントが下書きを用意し、「アラートを設定」を押すと設定されます。プッシュとTelegramに対応。",
       "intro": "やりたいことを自分の言葉で書くと、アシスタントがコイン、条件、通知方法、通知タイミングを入れた下書きを用意します。アラートが設定されるのは、下書きの「アラートを設定」を押したときだけです。2つの条件を組み合わせたアラートや[全コイン](features/all-coins-alerts)のスキャン、ゴールデンクロスのような設定しにくいものも一文で済みます。[音声](features/voice-crypto-alerts)でも設定できます。",
@@ -7899,7 +7899,7 @@
     },
     "pump-alerts": {
       "link": "パンプアラート",
-      "title": "急騰（パンプ）したコインをすぐに知るには？ | MarketAlert",
+      "title": "仮想通貨の急騰通知：急騰（パンプ）したコインをすぐに知るには？ | MarketAlert",
       "h1": "急騰（パンプ）したコインをすぐに知るには？",
       "description": "パンプテンプレートを作成：上位100コイン、またはすべてのコインのどれかが5分以内に5%上がると通知が届きます。上昇率と時間は自分で選べます。PlusとPro。",
       "intro": "パンプは[すべてのコインのアラート](features/all-coins-alerts)のテンプレートです。選んだコインのどれかが、指定した時間内に指定した率だけ上がると知らせます。初期値は5分以内に5%。下の2つの設定はアプリと同じなので、試してみてください。1つのコインだけを見るなら[変動率アラート](features/percent-change-alerts)で十分です。",
@@ -8011,7 +8011,7 @@
     },
     "webhook-alerts": {
       "link": "Webhookアラート",
-      "title": "暗号資産アラートをWebhookで自分のサーバーに送るには？ | MarketAlert",
+      "title": "仮想通貨アラートをWebhookで自分のサーバーに送るには？ | MarketAlert",
       "h1": "暗号資産アラートをWebhookで自分のサーバーに送るには？",
       "description": "Proプランでは、アラートが作動するとMarketAlertがあなたのサーバーに署名付きのPOSTリクエストを送ります。JSON本文、HMAC-SHA256署名、エラー応答時は最大6回まで試行。設定方法と検証コード。",
       "intro": "設定 › 通知チャネル › Webhook でサーバーのURLと、必要ならシークレットキーを保存し、アラートのチャネルにWebhookを選びます。アラートが作動すると、JSON本文のPOSTリクエストがサーバーに届きます。キーがあればリクエストは署名付きです。上でサーバーの応答を切り替えて、どうなるか見てみましょう。WebhookはProプランの機能です。",
@@ -8027,7 +8027,7 @@
     },
     "repeating-alerts": {
       "link": "繰り返しアラート",
-      "title": "暗号資産アラートは1回だけ？毎回？繰り返しアラート | MarketAlert",
+      "title": "仮想通貨アラートは1回だけ？毎回？繰り返しアラート | MarketAlert",
       "h1": "アラートは1回だけ鳴らす？それとも毎回？",
       "description": "MarketAlert ではアラートの通知タイミングを「1回」か「繰り返す」から選べます。繰り返すでは2つの通知の最短間隔を15分・1時間・4時間・1日から選び、その間のクロスは通知されません。Plus と Pro で使えます。",
       "intro": "アラートフォームの「通知」セクションで「通知タイミング」の枠をタップします。「1回」なら、アラートは最初に鳴った時点で役目を終えます。「繰り返す」なら、条件が再び満たされるたびにお知らせします。「同じコインの再通知まで」は2つの通知の最短間隔です。その間のクロスは通知されず、後から送られることもありません。上の設定で1日を再生してみてください。",
@@ -8086,7 +8086,7 @@
     },
     "all-coins-notification-modes": {
       "link": "すべてのコインの通知モード",
-      "title": "暗号資産の通知が多すぎる？即時・バランス・まとめモード | MarketAlert",
+      "title": "仮想通貨の通知が多すぎる？即時・バランス・まとめモード | MarketAlert",
       "h1": "すべてのコインのアラートで通知の嵐を防ぐには",
       "description": "すべてのコインを見張るアラートが一度に何十ものコインを捉えたとき：即時は一致ごとに鳴り、バランスは一度だけ鳴って残りを無音でまとめ、まとめは15分ごとに1件の通知を送ります。",
       "intro": "相場が急に動くと、[すべてのコインを見張るアラート](features/all-coins-alerts)は数秒で何十ものコインを捉えることがあります。どう届くかはあなたが選びます。即時はコインごとにすぐ、それぞれの音で届けます。バランスは最初の1件をすぐ音付きで届け、続きは短い無音のグループにまとめます。まとめは15分ごとに1件の通知ですべてを届けます。どのモードでも一致は1件も失われません。上の3台のスマホは同じ相場の瞬間を実際の速さで再生しています。",
@@ -8099,7 +8099,7 @@
     },
     "macd-rsi-alerts": {
       "link": "MACD と RSI の組み合わせアラート",
-      "title": "MACD と RSI を組み合わせた暗号資産アラート：2 つのシグナルが同じローソク足で | MarketAlert",
+      "title": "MACD と RSI を組み合わせた仮想通貨アラート：2 つのシグナルが同じローソク足で | MarketAlert",
       "h1": "MACD と RSI が同時にシグナルを出したら通知を受け取るには？",
       "description": "MACD がシグナルラインをクロスし、同じローソク足で RSI が設定した水準を超えているときに 1 件の通知を受け取れます。2 つの条件を「かつ」でつなぐと、確定した同じ足で両方がそろったときにアラートが鳴ります。",
       "intro": "2 つの条件を[「かつ」で 1 つのアラートにまとめます](features/multi-condition-alerts)。MACD がシグナルラインをクロスした足で、RSI も選んだ水準を超えていれば通知が届きます。MACD のクロスは 1 本の足だけで起こるイベント、RSI は状態です。同じ確定足でそろわなければアラートは鳴りません。だからすべてのクロスではなく、RSI も裏付けたクロスだけを知らせます。上の金庫は BTC の 48 時間を早送りで再生しています。",
@@ -8112,7 +8112,7 @@
     },
     "usdc-pair-alerts": {
       "link": "USDCペアのアラート",
-      "title": "USDCペアの暗号資産アラート：現物と先物のETH/USDC | MarketAlert",
+      "title": "USDCペアの仮想通貨アラート：現物と先物のETH/USDC | MarketAlert",
       "h1": "USDCペアでアラートを設定するには？",
       "description": "アラートフォームの「市場」で現物 USDC か先物 USDC を選びます。アラートは ETH/USDC など USDC ペア自身の価格を見て、通知タイトルに市場が入ります。",
       "intro": "アラートフォームで「市場」の行をタップし、現物 USDC か先物 USDC を選びます。各アラートが見るのは1つの市場の価格だけです。ETH/USDC が 3,500 を超えると、ETH/USDT の動きに関係なく、その市場のアラートだけが鳴ります。上の鉄道は ETH の価格の例を早送りで再生しています。ボタンで線路を切り替えてください。",
@@ -8125,7 +8125,7 @@
     },
     "manage-alerts-with-ai": {
       "link": "AIでアラート管理",
-      "title": "AIで暗号資産アラートを一覧・変更・停止 | MarketAlert",
+      "title": "AIで仮想通貨アラートを一覧・変更・停止 | MarketAlert",
       "h1": "AIにアラートを一覧にして変更してもらえますか？",
       "description": "AIタブに「アラートを一覧にして」と書くと、有効なアラートが番号付きで届きます。「2番目を90,000にして」「ETHのアラートを停止して」と言えば、変更や停止がカードで届き、確定すると反映されます。",
       "intro": "できます。AIタブに「アラートを一覧にして」と書くと、有効なアラートが番号付きで届きます。続けて「2番目を90,000にして」や「ETHのアラートを停止して」と言うと、変更や停止がカードで届き、保存または確定したときだけ反映されます。上のロープに例のアラートが3つ下がっています。ボタンで指示を選んでください。",
@@ -9302,7 +9302,7 @@
   "hi": {
     "price-alerts": {
       "link": "क्रिप्टो प्राइस अलर्ट",
-      "title": "क्रिप्टो प्राइस अलर्ट कैसे सेट करें | MarketAlert",
+      "title": "Crypto price alert कैसे सेट करें: क्रिप्टो प्राइस अलर्ट | MarketAlert",
       "h1": "किसी क्रिप्टो कॉइन के लिए प्राइस अलर्ट कैसे सेट करें?",
       "description": "Binance कॉइन के लिए प्राइस अलर्ट सेट करें: लक्ष्य कीमत लिखें और पुश नोटिफ़िकेशन चुनें। कीमत लक्ष्य को बस छू ले तब भी सूचना मिलती है, ऐप बंद होने पर भी।",
       "intro": "पूरे दिन चार्ट खुला रखने की ज़रूरत नहीं। कॉइन और लक्ष्य कीमत चुनें; MarketAlert अपने सर्वर पर कीमत पर नज़र रखता है और लक्ष्य पूरा होते ही आपके फ़ोन पर सूचना भेजता है। अगर कीमत एक पल के लिए लक्ष्य को छूकर लौट भी जाए, तो भी वह छूना नहीं छूटता।",
@@ -10098,7 +10098,7 @@
     },
     "binance-futures-alerts": {
       "link": "Binance फ़्यूचर्स अलर्ट",
-      "title": "Binance फ़्यूचर्स प्राइस अलर्ट: फ़्यूचर्स कॉइन पर कैसे सेट करें | MarketAlert",
+      "title": "Binance futures price alert: फ़्यूचर्स कॉइन पर कैसे सेट करें | MarketAlert",
       "h1": "Binance फ़्यूचर्स कॉइन के लिए प्राइस अलर्ट कैसे सेट करें?",
       "description": "अलर्ट Binance फ़्यूचर्स USDT या फ़्यूचर्स USDC मार्केट में सेट करें: कीमत फ़्यूचर्स के आख़िरी ट्रेड से देखी जाती है और सूचना में “BTC/USDT फ़्यूचर्स” लिखा होता है। फ़्यूचर्स अलर्ट सूची में अपने टैब में रहते हैं।",
       "intro": "अलर्ट फ़ॉर्म की मार्केट पंक्ति में फ़्यूचर्स USDT या फ़्यूचर्स USDC चुनें; अलर्ट उसी मार्केट की कीमत देखता है। फ़्यूचर्स अलर्ट सूची में अपने टैब में रहते हैं और सूचना के शीर्षक में “BTC/USDT फ़्यूचर्स” लिखा होता है। [प्राइस](features/price-alerts), [RSI](features/rsi-alerts), [MACD](features/macd-crossover-alerts) और [सभी कॉइन](features/all-coins-alerts) अलर्ट चारों मार्केट में काम करते हैं।",
@@ -10223,7 +10223,7 @@
     },
     "pump-alerts": {
       "link": "पंप अलर्ट",
-      "title": "कोई कॉइन अचानक पंप हो तो तुरंत कैसे पता चले? | MarketAlert",
+      "title": "Crypto pump alert: कोई कॉइन अचानक पंप हो तो तुरंत कैसे पता चले? | MarketAlert",
       "h1": "कोई कॉइन अचानक पंप हो तो तुरंत कैसे पता चले?",
       "description": "पंप टेम्पलेट बनाएँ: शीर्ष 100 में से या किसी भी कॉइन के 5 मिनट में 5% बढ़ने पर सूचना आती है। प्रतिशत और समय आप चुनते हैं। Plus और Pro।",
       "intro": "पंप एक तैयार [सभी कॉइन अलर्ट](features/all-coins-alerts) टेम्पलेट है: आपके चुने कॉइन में से कोई भी आपके तय समय में आपके तय प्रतिशत जितना बढ़े, तो यह बताता है। डिफ़ॉल्ट 5 मिनट में 5% है। नीचे की दो सेटिंग ऐप जैसी ही हैं, आज़माकर देखें। सिर्फ़ एक कॉइन देखना है, तो [प्रतिशत बदलाव अलर्ट](features/percent-change-alerts) काफ़ी है।",
@@ -10239,7 +10239,7 @@
     },
     "rsi-overbought-oversold-alerts": {
       "link": "RSI 70/30 अलर्ट",
-      "title": "RSI 70 से ऊपर या 30 से नीचे जाने पर सूचना कैसे पाऊँ? | MarketAlert",
+      "title": "RSI alert: RSI 70 से ऊपर या 30 से नीचे जाने पर सूचना कैसे पाएँ? | MarketAlert",
       "h1": "RSI 70 से ऊपर या 30 से नीचे जाने पर सूचना कैसे पाऊँ?",
       "description": "ओवरसोल्ड या ओवरबॉट टेम्पलेट बनाएँ: चुने गए चार्ट पर RSI(14) 30 से नीचे या 70 से ऊपर जाते ही सूचना आती है। Plus और Pro।",
       "intro": "अपना कॉइन चुनें और ओवरसोल्ड या ओवरबॉट टेम्पलेट बनाएँ। चुने गए चार्ट पर RSI(14) 30 से नीचे या 70 से ऊपर जाने पर सूचना आती है। ऊपर की सेटिंग ऐप जैसी ही हैं, आज़माकर देखें। पूरे बाज़ार को स्कैन करना हो तो [सभी कॉइन पर RSI अलर्ट](features/rsi-alerts) देखें।",
@@ -10523,7 +10523,7 @@
     },
     "multi-condition-alerts": {
       "link": "تنبيه RSI + EMA مركّب", "title": "دمج RSI وEMA في تنبيه دون برمجة | MarketAlert", "h1": "كيف أتلقى تنبيهًا عند تحقق شرطي RSI وEMA معًا؟",
-      "description": "اجمع RSI والسعر/EMA في تنبيه عملات مشفرة واحد. أنشئه صوتيًا دون برمجة، وافحص عملات Binance وتلقَّ الإشعارات عبر Telegram.",
+      "description": "اجمع RSI والسعر/EMA في تنبيه واحد للعملات الرقمية. أنشئه صوتيًا دون برمجة، وافحص عملات Binance وتلقَّ الإشعارات عبر Telegram.",
       "intro": "لا تحتاج إلى متابعة تنبيه RSI وتنبيه سعر منفصلين. اجمع الشروط في تنبيه واحد باستخدام AND أو OR وأنشئه بالكلام أو بالكتابة في محادثة الذكاء الاصطناعي.",
       "prompt": "راقب أعلى 100 عملة من حيث الحجم في Binance Spot USDT. أبلغني مرة واحدة عبر Telegram عندما يكون RSI للساعة أقل من 30 والسعر فوق EMA20.",
       "caption": "مثال من التطبيق · رسالة المستخدم والشرطان وقناة الإشعار معًا.",
@@ -11077,7 +11077,7 @@
     },
     "ai-crypto-alert-assistant": {
       "link": "مساعد التنبيهات بالذكاء الاصطناعي",
-      "title": "مساعد تنبيهات العملات المشفرة بالذكاء الاصطناعي: أنشئ التنبيه بالكتابة | MarketAlert",
+      "title": "مساعد تنبيهات العملات الرقمية بالذكاء الاصطناعي: أنشئ التنبيه بالكتابة | MarketAlert",
       "h1": "كيف أنشئ تنبيهًا بالكتابة للذكاء الاصطناعي؟",
       "description": "اكتب التنبيه بكلماتك: «نبّهني عندما ينزل RSI لأي عملة تحت 30 ويتضاعف حجم التداول». يجهّز المساعد الذكي مسودة، ويُنشأ التنبيه عند الضغط على إنشاء التنبيه. إشعارات فورية وTelegram.",
       "intro": "تكتب ما تريده بكلماتك؛ فيجهّز المساعد مسودة فيها العملة والشروط والقناة وطريقة التفعيل. لا يُنشأ التنبيه إلا عندما تضغط إنشاء التنبيه في المسودة. التنبيهات بشرطين، والمسح على [كل العملات](features/all-coins-alerts)، والحالات الصعبة مثل التقاطع الذهبي، كلها تكفيها جملة واحدة. ويمكنك إنشاؤها [بالصوت](features/voice-crypto-alerts) أيضًا.",
@@ -11559,7 +11559,7 @@
     },
     "custom-alert-sound": {
       "link": "صوت التنبيه",
-      "title": "صوت تنبيه العملات المشفرة: صوت لكل حدث ومدة الرنين | MarketAlert",
+      "title": "صوت تنبيه العملات الرقمية: صوت لكل حدث ومدة الرنين | MarketAlert",
       "h1": "اختر صوت تنبيه العملات المشفرة واعرف الحدث من صوته",
       "description": "في MarketAlert ثمانية أصوات للتنبيه. خصّص صوتًا للارتفاع والانخفاض والمؤشر والحجم، واجعله يرن مرة أو 5 مرات أو 30 ثانية أو حتى توقفه.",
       "intro": "في MarketAlert يمكن أن يكون لكل حدث صوته: صوت للارتفاع، وآخر للانخفاض، وثالث لمؤشر مثل RSI. تعرف ما حدث دون أن تنظر إلى الهاتف. في التطبيق 8 أصوات، وتختار أيضًا مدة رنين التنبيه: مرة واحدة أو 5 مرات أو 30 ثانية أو حتى توقفه. الأجراس في الأعلى تُسمعك أصوات التطبيق الحقيقية؛ اضغط «شغّل الصوت» أو المس جرسًا.",
@@ -11585,7 +11585,7 @@
     },
     "macd-rsi-alerts": {
       "link": "تنبيه MACD وRSI معًا",
-      "title": "تنبيه كريبتو MACD وRSI معًا: الإشارتان على الشمعة نفسها | MarketAlert",
+      "title": "تنبيه العملات الرقمية MACD وRSI معًا: الإشارتان على الشمعة نفسها | MarketAlert",
       "h1": "كيف يصلني إشعار عندما يعطي MACD وRSI إشارة في الوقت نفسه؟",
       "description": "إشعار واحد عندما يتقاطع MACD مع خط الإشارة ويكون RSI في الشمعة نفسها بعد المستوى الذي اخترته: اربط الشرطين بـ«و»، فيعمل التنبيه حين يلتقيان على شمعة مغلقة واحدة.",
       "intro": "اربط شرطين [في تنبيه واحد بـ«و»](features/multi-condition-alerts): عندما يتقاطع MACD مع خط الإشارة ويكون RSI في الشمعة نفسها بعد المستوى الذي اخترته، يصلك إشعار. تقاطع MACD حدث يقع في شمعة واحدة، أما RSI فحالة؛ وإن لم يلتقيا على الشمعة المغلقة نفسها لا يعمل التنبيه. هكذا لا تسمع عن كل تقاطع، بل عن التقاطع الذي يؤكده RSI فقط. الخزنة في الأعلى تعيد 48 ساعة من BTC بسرعة.",
@@ -11598,7 +11598,7 @@
     },
     "usdc-pair-alerts": {
       "link": "تنبيه أزواج USDC",
-      "title": "تنبيه عملات مشفرة على أزواج USDC: ETH/USDC في الفوري والعقود الآجلة | MarketAlert",
+      "title": "تنبيه العملات الرقمية على أزواج USDC: ETH/USDC في الفوري والعقود الآجلة | MarketAlert",
       "h1": "كيف أضبط تنبيهًا على زوج USDC؟",
       "description": "اختر فوري USDC أو العقود الآجلة USDC من «السوق» في نموذج التنبيه: يراقب التنبيه سعر زوج USDC نفسه مثل ETH/USDC، ويظهر اسم السوق في عنوان الإشعار.",
       "intro": "في نموذج التنبيه، المس صف «السوق» واختر فوري USDC أو العقود الآجلة USDC. كل تنبيه يراقب سعر سوق واحد: عندما يتجاوز ETH/USDC مستوى 3,500 يرنّ تنبيه ذلك السوق وحده، مهما فعل ETH/USDT. السكة الحديدية في الأعلى تعيد بسرعة مسار سعر تجريبيًا لـ ETH؛ بدّل الخط بالأزرار.",

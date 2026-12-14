@@ -10,6 +10,7 @@ import learnGuides from '../i18n/learn.json';
 import { plain } from './pages';
 import rsiGuides from '../i18n/rsi-alerts.json';
 import thresholdReport from '../i18n/threshold-report.json';
+import hub from '../i18n/hub.json';
 import documents from '../legal/documents.json';
 import deletion from '../legal/account-deletion.json';
 
@@ -25,6 +26,8 @@ export function buildSearchIndex(code: string): SearchEntry[] {
   out.push({ t: 'MarketAlert', d: t.meta.desc, u: home, k: flat([t.heroTitle, t.heroTitleSecond, t.heroSub, t.markets]), g: 'feature' });
   const r = (rsiGuides as any)[code];
   out.push({ t: r.link, d: r.description, u: `${home}features/rsi-alerts/`, k: flat([r.title, r.h1, r.intro, r.faq?.map((q: string[]) => q[0]), r.steps]), g: 'page' });
+  const hb = (hub as any)[code];
+  out.push({ t: hb.link, d: hb.description, u: `${home}features/`, k: flat([hb.title, hb.h1, Object.values(hb.groups).map((x: any) => x[0]), hb.faq.map((q: string[]) => q[0])]), g: 'page' });
   const tq = (thresholdReport as any)[code];
   out.push({ t: tq.link, d: tq.description, u: `${home}tools/threshold-report/`, k: flat([tq.title, tq.h1, tq.sub, Object.values(tq.zones), tq.defs?.map((d: string[]) => d[0]), tq.faq?.map((q: string[]) => q[0])]), g: 'page' });
   for (const [section, src] of [['features', guides], ['coins', coinGuides], ['guides', howGuides], ['learn', learnGuides]] as [string, any][]) {

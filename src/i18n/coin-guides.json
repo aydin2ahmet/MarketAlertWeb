@@ -254,7 +254,7 @@
   "hi": {
     "bitcoin-price-alert": {
       "link": "बिटकॉइन प्राइस अलर्ट",
-      "title": "बिटकॉइन प्राइस अलर्ट: BTC आपके स्तर पर पहुँचे तो सूचना | MarketAlert",
+      "title": "Bitcoin price alert: BTC आपके स्तर पर पहुँचे तो सूचना | MarketAlert",
       "h1": "बिटकॉइन किसी कीमत पर पहुँचे तो सूचना कैसे पाएँ?",
       "description": "BTC की कोई कीमत चुनें, जैसे 1,00,000: बिटकॉइन वहाँ पहुँचते ही फ़ोन पर सूचना आती है, छोटी विक भी पकड़ी जाती है। Binance स्पॉट और फ़्यूचर्स BTC/USDT, BTC/USDC।",
       "intro": "चार्ट देखे बिना जानें कि बिटकॉइन कब 1,00,000 के पार गया या 85,000 से नीचे आया। MarketAlert Binance के ट्रेड से BTC कीमत पर नज़र रखता है और आपका स्तर आते ही फ़ोन पर सूचना भेजता है। सेटअप सामान्य [क्रिप्टो प्राइस अलर्ट](features/price-alerts) जैसा ही है; यह पेज BTC से जुड़ी ख़ास बातें बताता है।",
@@ -270,7 +270,7 @@
     },
     "ethereum-price-alert": {
       "link": "एथेरियम प्राइस अलर्ट",
-      "title": "एथेरियम प्राइस अलर्ट: ETH आपके स्तर पर पहुँचे तो सूचना पाएँ | MarketAlert",
+      "title": "Ethereum price alert: ETH आपके स्तर पर पहुँचे तो सूचना पाएँ | MarketAlert",
       "h1": "एथेरियम किसी कीमत पर पहुँचे तो सूचना कैसे पाएँ?",
       "description": "ETH किसी कीमत से नीचे या ऊपर जाए तो सूचना पाएँ। Binance स्पॉट और फ़्यूचर्स ETH/USDT, ETH/USDC; कीमत और RSI एक ही अलर्ट में।",
       "intro": "चार्ट देखे बिना जानें कि एथेरियम कब 3,000 से नीचे गया या 3,500 के पार हुआ। MarketAlert Binance के ट्रेड से ETH कीमत पर लगातार नज़र रखता है; आपका स्तर आते ही फ़ोन पर सूचना आती है, और चाहें तो Telegram संदेश भी। सेटअप सामान्य [क्रिप्टो प्राइस अलर्ट](features/price-alerts) जैसा ही है; यह पेज ETH से जुड़ी खास बातें बताता है।",
@@ -474,7 +474,7 @@
     },
     "solana-price-alert": {
       "link": "Alerte de prix Solana (SOL)",
-      "title": "Comment créer une alerte de prix Solana ? 6 infos express sur SOL | MarketAlert",
+      "title": "Alerte prix Solana (SOL) : comment la créer, plus 6 infos express | MarketAlert",
       "h1": "Comment créer une alerte de prix Solana ?",
       "description": "Crée une alerte de prix pour SOL / USDT en trois étapes : choisis le symbole, saisis le niveau, reçois l’avis. En plus, 6 infos express sur Solana : création, réseau principal, Proof of History, frais et Firedancer.",
       "intro": "Dans l’app, touche Créer une alerte, choisis SOL / USDT comme crypto et saisis un niveau de prix. Quand SOL franchit ce niveau, une notification arrive sur ton téléphone ; l’app n’a pas besoin de rester ouverte. Touche les pilules ci-dessus pour découvrir Solana en une minute.",
@@ -489,7 +489,7 @@
     },
     "xrp-price-alert": {
       "link": "Alerte de prix XRP",
-      "title": "Comment créer une alerte de prix XRP ? 6 infos express sur XRP | MarketAlert",
+      "title": "Alerte prix XRP : comment la créer, plus 6 infos express | MarketAlert",
       "h1": "Comment créer une alerte de prix XRP ?",
       "description": "Crée une alerte de prix ou de pourcentage pour XRP / USDT : sois prévenu quand XRP dépasse 2,20 $ ou monte de 2 % en 15 minutes. En plus, 6 infos express sur XRP : origine, 100 milliards, séquestre, frais brûlés, réserve.",
       "intro": "Dans l’app, choisis XRP / USDT comme crypto et saisis un prix cible ou un pourcentage. Quand XRP franchit ce niveau, une notification arrive sur ton téléphone ; l’app n’a pas besoin de rester ouverte. Le registre ci-dessus écrit le prix de XRP ligne par ligne, et chaque page porte une info express sur XRP.",
@@ -585,7 +585,7 @@
     },
     "ethereum-price-alert": {
       "link": "Ethereum-Preisalarm",
-      "title": "Ethereum-Preisalarm: Benachrichtigung, wenn ETH dein Level erreicht | MarketAlert",
+      "title": "Ethereum-Kursalarm: Benachrichtigung, wenn ETH dein Level erreicht | MarketAlert",
       "h1": "Wie werde ich benachrichtigt, wenn Ethereum einen Preis erreicht?",
       "description": "Erhalte eine Benachrichtigung, wenn ETH unter oder über einen Preis geht. Binance Spot und Futures ETH/USDT, ETH/USDC; Preis und RSI in einem Alarm.",
       "intro": "Erfahre, wann Ethereum unter 3.000 fällt oder über 3.500 steigt, ohne auf den Chart zu schauen. MarketAlert verfolgt den ETH-Preis rund um die Uhr anhand der Binance-Trades; erreicht er dein Level, bekommst du eine Benachrichtigung und auf Wunsch eine Telegram-Nachricht. Die Einrichtung ist wie beim [Krypto-Preisalarm](features/price-alerts); diese Seite zeigt, was bei ETH besonders ist.",
@@ -600,7 +600,7 @@
     },
     "solana-price-alert": {
       "link": "Solana (SOL) Preisalarm",
-      "title": "Wie stelle ich einen Solana-Preisalarm ein? 6 kurze Fakten zu SOL | MarketAlert",
+      "title": "Solana-Kursalarm einrichten: so geht’s, plus 6 kurze Fakten zu SOL | MarketAlert",
       "h1": "Wie stelle ich einen Solana-Preisalarm ein?",
       "description": "Stell einen Preisalarm für SOL / USDT in drei Schritten ein: Symbol wählen, Level eintippen, Meldung bekommen. Dazu 6 kurze Fakten zu Solana: Gründung, Mainnet, Proof of History, Gebühren und Firedancer.",
       "intro": "Tippe in der App auf Alarm erstellen, wähle SOL / USDT als Coin und gib ein Preislevel ein. Überschreitet SOL dieses Level, kommt eine Benachrichtigung auf dein Handy; die App muss nicht offen bleiben. Tippe oben auf die Pillen und lerne Solana in einer Minute kennen.",
@@ -615,7 +615,7 @@
     },
     "xrp-price-alert": {
       "link": "XRP-Preisalarm",
-      "title": "XRP-Preisalarm einrichten: so geht’s, plus 6 kurze Fakten zu XRP | MarketAlert",
+      "title": "XRP-Kursalarm einrichten: so geht’s, plus 6 kurze Fakten zu XRP | MarketAlert",
       "h1": "Wie richte ich einen XRP-Preisalarm ein?",
       "description": "Preis- oder Prozentalarm für XRP / USDT: Benachrichtigung, wenn XRP 2,20 $ überschreitet oder in 15 Minuten um 2 % steigt. Dazu 6 kurze Fakten zu XRP: Herkunft, 100 Milliarden, Treuhand, verbrannte Gebühr, Reserve.",
       "intro": "Wähle in der App XRP / USDT als Coin und gib einen Zielpreis oder Prozentwert ein. Überschreitet XRP diese Marke, kommt eine Benachrichtigung auf dein Handy; die App muss nicht offen bleiben. Das Kassenbuch oben schreibt den XRP-Preis Zeile für Zeile, und auf jeder Seite steht ein kurzer Fakt zu XRP.",

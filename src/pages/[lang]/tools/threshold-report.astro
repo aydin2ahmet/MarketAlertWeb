@@ -40,7 +40,7 @@ const strings = { ...r, title: undefined, description: undefined, faq: undefined
 <Base lang={code === 'pt-br' ? 'pt-BR' : code} dir={locale.dir} title={r.title} description={r.description} path={path} ogImage={ogImage} jsonLd={jsonLd} alternates={alternates}>
   <header class="hd">
     <a class="logo" href={`/${code}/`}><img src="/icons/logo-96.png" alt="" width="32" height="32" /><b>MarketAlert</b></a>
-    <nav aria-label="MarketAlert"><a href={`/${code}/#features`}>{t.nav[0]}</a><a href={`/${code}/#plans`}>{t.nav[2]}</a><a href="#faq">{t.nav[3]}</a></nav>
+    <nav aria-label="MarketAlert"><a href={`/${code}/features/`}>{t.nav[0]}</a><a href={`/${code}/#plans`}>{t.nav[2]}</a><a href="#faq">{t.nav[3]}</a></nav>
     <div class="hx">
       <SearchBox code={code} />
       <label class="lsel"><span class="skip">{t.ui.lang}</span><select id="lang" aria-label={t.ui.lang}>{LOCALES.map(l => <option value={l.code} selected={l.code === code} lang={l.hreflang}>{l.name}</option>)}</select></label>

@@ -1,0 +1,1198 @@
+{
+ "groups": [
+  {
+   "id": "price",
+   "pages": [
+    "features/price-alerts",
+    "features/percent-change-alerts",
+    "features/24h-high-low-alerts",
+    "features/wick-touch-price-alerts",
+    "features/binance-futures-alerts",
+    "features/usdc-pair-alerts"
+   ]
+  },
+  {
+   "id": "ind",
+   "pages": [
+    "features/rsi-alerts",
+    "features/rsi-overbought-oversold-alerts",
+    "features/macd-crossover-alerts",
+    "features/macd-rsi-alerts",
+    "features/ema-crossover-alerts",
+    "features/price-crosses-moving-average",
+    "features/golden-cross-death-cross-alerts",
+    "features/volume-spike-alerts",
+    "features/multi-condition-alerts"
+   ]
+  },
+  {
+   "id": "scan",
+   "pages": [
+    "features/all-coins-alerts",
+    "features/pump-alerts",
+    "features/dump-alerts",
+    "features/alert-templates",
+    "tools/threshold-report"
+   ]
+  },
+  {
+   "id": "coins",
+   "pages": [
+    "coins/bitcoin-price-alert",
+    "coins/ethereum-price-alert",
+    "coins/solana-price-alert",
+    "coins/xrp-price-alert"
+   ]
+  },
+  {
+   "id": "notify",
+   "pages": [
+    "features/telegram-crypto-alerts",
+    "features/webhook-alerts",
+    "features/custom-alert-sound",
+    "features/repeating-alerts",
+    "features/all-coins-notification-modes",
+    "features/live-alert-status",
+    "features/notification-history"
+   ]
+  },
+  {
+   "id": "ai",
+   "pages": [
+    "features/ai-crypto-alert-assistant",
+    "features/voice-crypto-alerts",
+    "features/manage-alerts-with-ai"
+   ]
+  },
+  {
+   "id": "help",
+   "pages": [
+    "guides/alert-not-triggering",
+    "guides/android-notifications-delayed",
+    "learn/what-is-rsi"
+   ]
+  }
+ ],
+ "tr": {
+  "link": "Tüm alarm türleri",
+  "title": "Kripto alarm türleri: fiyat, RSI, hacim, pump ve fazlası | MarketAlert",
+  "h1": "Kripto alarm türleri: hangisi ne zaman işe yarar?",
+  "description": "MarketAlert’in tüm kripto alarm türleri tek sayfada: fiyat, yüzde, RSI, MACD, EMA, hacim, pump/dump, tüm coinler taraması, Telegram ve webhook. Hangisini ne zaman kuracağını seç.",
+  "kicker": "MARKETALERT · TÜM ALARM TÜRLERİ",
+  "intro": "Binance’teki bir coin için ne bilmek istiyorsun? Fiyatın bir seviyeyi geçtiğini mi, RSI’nın 30’un altına indiğini mi, yoksa piyasada aniden yükselen coini mi? Aşağıda MarketAlert’teki her alarm türü, ne zaman işe yaradığı ve kurulum rehberiyle birlikte gruplanmış hâlde duruyor.",
+  "count": "{n} rehber · {g} grup",
+  "aria": "Alarm grupları",
+  "say": [
+   "Fiyatı mı izleyeceksin?",
+   "Gösterge mi?",
+   "Tüm piyasayı mı?",
+   "Hangi coin?",
+   "Bildirim nereye?",
+   "Yaz ya da söyle.",
+   "Takıldın mı?"
+  ],
+  "groups": {
+   "price": [
+    "Fiyat alarmları",
+    "Bir coinin fiyatı ya da kısa sürede ne kadar hareket ettiği önemliyse buradan başla."
+   ],
+   "ind": [
+    "Gösterge alarmları",
+    "RSI, MACD, EMA ve hacim kapanmış mumda hesaplanır; sinyal oluşunca bildirim gelir."
+   ],
+   "scan": [
+    "Tüm piyasayı tara",
+    "Tek alarm Binance’in ilk 100 coinini ya da hepsini izler; hangisi koşulu sağlarsa o haber verilir."
+   ],
+   "coins": [
+    "Coin rehberleri",
+    "En çok izlenen coinler için hazır örnekler ve kısa bilgiler."
+   ],
+   "notify": [
+    "Bildirim ve takip",
+    "Alarm nereye gelsin, nasıl çalsın, ne zaman tekrarlasın ve hedefe ne kadar kaldı."
+   ],
+   "ai": [
+    "Yazarak ve konuşarak",
+    "Alarmı form doldurmadan kendi cümlenle kur ya da yönet."
+   ],
+   "help": [
+    "Sorun çöz ve öğren",
+    "Alarm çalmadıysa, bildirim gecikiyorsa ya da RSI’yı anlamak istiyorsan."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Fiyat hedefini geçince haber al; kısa iğneler de yakalanır.",
+   "features/percent-change-alerts": "Coin 5 ya da 15 dakikada seçtiğin yüzde kadar oynayınca.",
+   "features/24h-high-low-alerts": "Son 24 saatin zirvesi ya da dibi kırılınca.",
+   "features/wick-touch-price-alerts": "Fiyat hedefe bir an değip dönse de alarm çalar.",
+   "features/binance-futures-alerts": "Vadeli USDT ve USDC piyasasında fiyat alarmı.",
+   "features/usdc-pair-alerts": "ETH/USDC gibi USDC paritelerinde Spot ve Vadeli.",
+   "features/rsi-alerts": "Tek coinde ya da tüm piyasada RSI koşulu.",
+   "features/rsi-overbought-oversold-alerts": "RSI(14) 70’in üstüne çıkınca ya da 30’un altına inince.",
+   "features/macd-crossover-alerts": "MACD çizgisi sinyal çizgisini kesince.",
+   "features/macd-rsi-alerts": "MACD kesişimi ve RSI eşiği aynı mumda olunca.",
+   "features/ema-crossover-alerts": "Hızlı EMA yavaş EMA’yı kesince (ör. 9 / 21).",
+   "features/price-crosses-moving-average": "Fiyat EMA 200 gibi bir ortalamanın üstüne çıkınca.",
+   "features/golden-cross-death-cross-alerts": "SMA 50 ile SMA 200 günlük grafikte kesişince.",
+   "features/volume-spike-alerts": "Hacim ortalamasının birkaç katına çıkınca.",
+   "features/multi-condition-alerts": "RSI, EMA, fiyat ve hacmi VE / VEYA ile birleştir.",
+   "features/all-coins-alerts": "Tek alarm ilk 50, 100, 200 ya da tüm coinleri tarar.",
+   "features/pump-alerts": "Herhangi bir coin kısa sürede sert yükselince.",
+   "features/dump-alerts": "Herhangi bir coin kısa sürede sert düşünce.",
+   "features/alert-templates": "Hazır şablonla bir dakikada alarm kur.",
+   "tools/threshold-report": "En çok işlem gören 30 coin eşiklere ne kadar yakın, canlı.",
+   "coins/bitcoin-price-alert": "BTC seviyeni geçince haber al.",
+   "coins/ethereum-price-alert": "ETH fiyatı ya da fiyat + RSI tek alarmda.",
+   "coins/solana-price-alert": "SOL seviyesi ve Solana hakkında kısa bilgiler.",
+   "coins/xrp-price-alert": "XRP fiyatı ya da 15 dakikada %2 hareket.",
+   "features/telegram-crypto-alerts": "Alarmlar Telegram sohbetine gelsin.",
+   "features/webhook-alerts": "Pro’da imzalı JSON kendi sunucuna gitsin.",
+   "features/custom-alert-sound": "Olaya ve alarma göre ses ve çalma süresi.",
+   "features/repeating-alerts": "Bir kez mi çalsın, aralıkla tekrar mı etsin.",
+   "features/all-coins-notification-modes": "Çok coin eşleşince Anlık, Dengeli ya da Özet.",
+   "features/live-alert-status": "Alarm hedefe ne kadar yakın: Uzak, Yaklaşıyor, Çok yakın.",
+   "features/notification-history": "Kaçırdığın bildirimler saat ve teslim adımlarıyla.",
+   "features/ai-crypto-alert-assistant": "Alarmı cümleyle yaz, yapay zekâ kursun.",
+   "features/voice-crypto-alerts": "Alarmı söyle, sesli asistan kursun.",
+   "features/manage-alerts-with-ai": "Alarmlarını yapay zekâya listelet, değiştir, kapat.",
+   "guides/alert-not-triggering": "Alarm çalmadıysa sebebi uygulamada yazar.",
+   "guides/android-notifications-delayed": "Xiaomi, Samsung ve diğer Android’lerde gecikmenin çözümü.",
+   "learn/what-is-rsi": "RSI nedir, nasıl hesaplanır, hangi değerler kullanılır."
+  },
+  "faq": [
+   [
+    "Hangi alarm türüyle başlamalıyım?",
+    "Tek bir coinin belli bir fiyatı geçmesini bekliyorsan fiyat alarmı yeterli. Fırsatı tüm piyasada arıyorsan tüm coinler alarmı ya da Pump şablonu, teknik sinyal arıyorsan RSI ya da MACD alarmı uygun. Kararsızsan hazır şablonlardan biriyle başla."
+   ],
+   [
+    "Alarmlar uygulama kapalıyken çalışır mı?",
+    "Evet. Alarmlar sunucuda izlenir; koşul gerçekleşince telefonuna push bildirimi, istersen Telegram mesajı gelir. Uygulamanın açık olması gerekmez."
+   ],
+   [
+    "Bu alarm türleri hangi planda var?",
+    "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. Alarm türlerinin hepsi iki planda da var; webhook yalnız Pro’da. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+   ]
+  ]
+ },
+ "en": {
+  "link": "All alert types",
+  "title": "Crypto alert types: price, RSI, volume, pump and more | MarketAlert",
+  "h1": "Crypto alert types: which one is right for what?",
+  "description": "Every MarketAlert crypto alert type on one page: price, percent, RSI, MACD, EMA, volume, pump/dump, all-coins scans, Telegram and webhooks. Pick the right one for the job.",
+  "kicker": "MARKETALERT · ALL ALERT TYPES",
+  "intro": "What do you want to know about a coin on Binance? That the price crossed a level, that RSI dropped under 30, or which coin is suddenly pumping across the market? Below, every alert type in MarketAlert is grouped with when it helps and its setup guide.",
+  "count": "{n} guides · {g} groups",
+  "aria": "Alert groups",
+  "say": [
+   "Watching the price?",
+   "An indicator?",
+   "The whole market?",
+   "Which coin?",
+   "Where should it ring?",
+   "Type it or say it.",
+   "Stuck?"
+  ],
+  "groups": {
+   "price": [
+    "Price alerts",
+    "Start here if a coin’s price, or how far it moves in a short time, is what matters."
+   ],
+   "ind": [
+    "Indicator alerts",
+    "RSI, MACD, EMA and volume are calculated on the closed candle; you’re notified when the signal forms."
+   ],
+   "scan": [
+    "Scan the whole market",
+    "One alert watches Binance’s top 100 coins or all of them and reports whichever one matches."
+   ],
+   "coins": [
+    "Coin guides",
+    "Ready examples and quick facts for the most watched coins."
+   ],
+   "notify": [
+    "Notifications and tracking",
+    "Where alerts arrive, how they ring, when they repeat and how close they are."
+   ],
+   "ai": [
+    "Type it or say it",
+    "Set up or manage alerts in your own words, without filling in a form."
+   ],
+   "help": [
+    "Fix and learn",
+    "If an alert didn’t fire, notifications are late, or you want to understand RSI."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Know when the price crosses your target; short wicks count too.",
+   "features/percent-change-alerts": "When a coin moves your chosen percent in 5 or 15 minutes.",
+   "features/24h-high-low-alerts": "When the 24-hour high or low breaks.",
+   "features/wick-touch-price-alerts": "Fires even if the price only touches the target for a moment.",
+   "features/binance-futures-alerts": "Price alerts on Futures USDT and USDC markets.",
+   "features/usdc-pair-alerts": "USDC pairs like ETH/USDC, spot and futures.",
+   "features/rsi-alerts": "An RSI rule on one coin or the whole market.",
+   "features/rsi-overbought-oversold-alerts": "When RSI(14) rises above 70 or falls below 30.",
+   "features/macd-crossover-alerts": "When the MACD line crosses the signal line.",
+   "features/macd-rsi-alerts": "When a MACD cross and an RSI level land on the same candle.",
+   "features/ema-crossover-alerts": "When the fast EMA crosses the slow EMA (e.g. 9 / 21).",
+   "features/price-crosses-moving-average": "When the price crosses a moving average like EMA 200.",
+   "features/golden-cross-death-cross-alerts": "When SMA 50 and SMA 200 cross on the daily chart.",
+   "features/volume-spike-alerts": "When volume jumps to a multiple of its average.",
+   "features/multi-condition-alerts": "Combine RSI, EMA, price and volume with AND / OR.",
+   "features/all-coins-alerts": "One alert scans the top 50, 100, 200 or every coin.",
+   "features/pump-alerts": "When any coin rises sharply in a short time.",
+   "features/dump-alerts": "When any coin drops sharply in a short time.",
+   "features/alert-templates": "Set up an alert in a minute from a ready template.",
+   "tools/threshold-report": "How close the 30 most traded coins are to common thresholds, live.",
+   "coins/bitcoin-price-alert": "Know when BTC crosses your level.",
+   "coins/ethereum-price-alert": "ETH price, or price + RSI in one alert.",
+   "coins/solana-price-alert": "Your SOL level plus quick Solana facts.",
+   "coins/xrp-price-alert": "XRP price or a 2% move in 15 minutes.",
+   "features/telegram-crypto-alerts": "Get alerts in your Telegram chat.",
+   "features/webhook-alerts": "Pro sends signed JSON to your own server.",
+   "features/custom-alert-sound": "Sound and ring length per event and per alert.",
+   "features/repeating-alerts": "Fire once, or repeat with a gap.",
+   "features/all-coins-notification-modes": "Instant, Balanced or Digest when many coins match.",
+   "features/live-alert-status": "How close an alert is: Far, Getting close, Very close.",
+   "features/notification-history": "Missed notifications with time and delivery steps.",
+   "features/ai-crypto-alert-assistant": "Write the alert as a sentence; the AI sets it up.",
+   "features/voice-crypto-alerts": "Say the alert; the voice assistant sets it up.",
+   "features/manage-alerts-with-ai": "Have the AI list, change or close your alerts.",
+   "guides/alert-not-triggering": "If an alert stayed silent, the app tells you why.",
+   "guides/android-notifications-delayed": "Fixing late notifications on Xiaomi, Samsung and other Androids.",
+   "learn/what-is-rsi": "What RSI is, how it’s calculated, which values to use."
+  },
+  "faq": [
+   [
+    "Which alert type should I start with?",
+    "If you are waiting for one coin to cross a price, a price alert is enough. To find moves across the whole market, use an all-coins alert or the Pump template; for technical signals, an RSI or MACD alert. If you’re unsure, start from one of the ready templates."
+   ],
+   [
+    "Do alerts work when the app is closed?",
+    "Yes. Alerts are watched on the server; when the condition is met you get a push notification and, if you like, a Telegram message. The app doesn’t need to be open."
+   ],
+   [
+    "Which plan includes these alert types?",
+    "MarketAlert works with a subscription; Plus and Pro come with a 7-day free trial. All alert types are in both plans; webhooks are Pro only. You can set up your alert before subscribing; it starts working when you start the trial."
+   ]
+  ]
+ },
+ "de": {
+  "link": "Alle Alarmtypen",
+  "title": "Krypto-Alarm-Typen: Kursalarm, RSI, Volumen, Pump und mehr | MarketAlert",
+  "h1": "Krypto-Alarme im Überblick: welcher passt wofür?",
+  "description": "Alle Krypto-Alarme von MarketAlert auf einer Seite: Kursalarm, Prozent, RSI, MACD, EMA, Volumen, Pump/Dump, Scan aller Coins, Telegram und Webhook. Finde den richtigen.",
+  "kicker": "MARKETALERT · ALLE ALARMTYPEN",
+  "intro": "Was willst du über einen Coin auf Binance wissen? Dass der Kurs eine Marke kreuzt, dass der RSI unter 30 fällt, oder welcher Coin gerade plötzlich steigt? Hier findest du jeden Alarmtyp von MarketAlert, gruppiert, mit Einsatzzweck und Anleitung.",
+  "count": "{n} Anleitungen · {g} Gruppen",
+  "aria": "Alarmgruppen",
+  "say": [
+   "Kurs im Blick?",
+   "Ein Indikator?",
+   "Der ganze Markt?",
+   "Welcher Coin?",
+   "Wohin soll’s klingeln?",
+   "Tippen oder sagen.",
+   "Hängst du fest?"
+  ],
+  "groups": {
+   "price": [
+    "Kursalarme",
+    "Fang hier an, wenn dir der Kurs eines Coins wichtig ist, oder wie weit er sich in kurzer Zeit bewegt."
+   ],
+   "ind": [
+    "Indikator-Alarme",
+    "RSI, MACD, EMA und Volumen werden auf der geschlossenen Kerze berechnet; du wirst benachrichtigt, sobald das Signal steht."
+   ],
+   "scan": [
+    "Den ganzen Markt scannen",
+    "Ein Alarm beobachtet die Top 100 von Binance oder alle Coins und meldet jeden, der passt."
+   ],
+   "coins": [
+    "Coin-Anleitungen",
+    "Fertige Beispiele und kurze Fakten zu den meistbeobachteten Coins."
+   ],
+   "notify": [
+    "Benachrichtigung und Verlauf",
+    "Wo Alarme ankommen, wie sie klingeln, wann sie wiederholen und wie nah sie am Ziel sind."
+   ],
+   "ai": [
+    "Schreiben und sprechen",
+    "Alarme in eigenen Worten einrichten oder verwalten, ganz ohne Formular."
+   ],
+   "help": [
+    "Probleme lösen und lernen",
+    "Wenn ein Alarm stumm blieb, Benachrichtigungen spät kommen oder du den RSI verstehen willst."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Erfahre, wann der Kurs dein Ziel kreuzt; auch kurze Dochte zählen.",
+   "features/percent-change-alerts": "Wenn ein Coin sich in 5 oder 15 Minuten um deinen Prozentwert bewegt.",
+   "features/24h-high-low-alerts": "Wenn das 24-Stunden-Hoch oder -Tief bricht.",
+   "features/wick-touch-price-alerts": "Klingelt, auch wenn der Kurs das Ziel nur kurz berührt.",
+   "features/binance-futures-alerts": "Kursalarme auf den Futures-Märkten USDT und USDC.",
+   "features/usdc-pair-alerts": "USDC-Paare wie ETH/USDC, Spot und Futures.",
+   "features/rsi-alerts": "Eine RSI-Regel für einen Coin oder den ganzen Markt.",
+   "features/rsi-overbought-oversold-alerts": "Wenn RSI(14) über 70 steigt oder unter 30 fällt.",
+   "features/macd-crossover-alerts": "Wenn die MACD-Linie die Signallinie kreuzt.",
+   "features/macd-rsi-alerts": "Wenn MACD-Kreuzung und RSI-Schwelle auf derselben Kerze liegen.",
+   "features/ema-crossover-alerts": "Wenn die schnelle EMA die langsame kreuzt (z. B. 9 / 21).",
+   "features/price-crosses-moving-average": "Wenn der Kurs einen Durchschnitt wie die EMA 200 kreuzt.",
+   "features/golden-cross-death-cross-alerts": "Wenn SMA 50 und SMA 200 sich im Tageschart kreuzen.",
+   "features/volume-spike-alerts": "Wenn das Volumen auf ein Vielfaches seines Schnitts springt.",
+   "features/multi-condition-alerts": "RSI, EMA, Kurs und Volumen mit UND / ODER verbinden.",
+   "features/all-coins-alerts": "Ein Alarm scannt die Top 50, 100, 200 oder alle Coins.",
+   "features/pump-alerts": "Wenn irgendein Coin in kurzer Zeit stark steigt.",
+   "features/dump-alerts": "Wenn irgendein Coin in kurzer Zeit stark fällt.",
+   "features/alert-templates": "Mit einer Vorlage in einer Minute einen Alarm einrichten.",
+   "tools/threshold-report": "Wie nah die 30 meistgehandelten Coins an gängigen Schwellen sind, live.",
+   "coins/bitcoin-price-alert": "Bitcoin-Kursalarm: erfahre, wann BTC deine Marke kreuzt.",
+   "coins/ethereum-price-alert": "ETH-Kurs oder Kurs + RSI in einem Alarm.",
+   "coins/solana-price-alert": "Deine SOL-Marke plus kurze Fakten zu Solana.",
+   "coins/xrp-price-alert": "XRP-Kurs oder 2 % Bewegung in 15 Minuten.",
+   "features/telegram-crypto-alerts": "Alarme direkt in deinen Telegram-Chat.",
+   "features/webhook-alerts": "Pro schickt signiertes JSON an deinen eigenen Server.",
+   "features/custom-alert-sound": "Ton und Klingeldauer pro Ereignis und pro Alarm.",
+   "features/repeating-alerts": "Einmal klingeln oder mit Pause wiederholen.",
+   "features/all-coins-notification-modes": "Sofort, Ausgewogen oder Zusammenfassung, wenn viele Coins treffen.",
+   "features/live-alert-status": "Wie nah ein Alarm ist: Noch weit, Nähert sich, Sehr nah.",
+   "features/notification-history": "Verpasste Benachrichtigungen mit Uhrzeit und Zustellschritten.",
+   "features/ai-crypto-alert-assistant": "Schreib den Alarm als Satz; die KI richtet ihn ein.",
+   "features/voice-crypto-alerts": "Sag den Alarm; der Sprachassistent richtet ihn ein.",
+   "features/manage-alerts-with-ai": "Lass die KI deine Alarme auflisten, ändern oder schließen.",
+   "guides/alert-not-triggering": "Wenn ein Alarm stumm blieb, zeigt die App den Grund.",
+   "guides/android-notifications-delayed": "Späte Benachrichtigungen auf Xiaomi, Samsung und anderen Androids beheben.",
+   "learn/what-is-rsi": "Was der RSI ist, wie er berechnet wird, welche Werte üblich sind."
+  },
+  "faq": [
+   [
+    "Mit welchem Alarmtyp fange ich an?",
+    "Wartest du darauf, dass ein Coin einen Kurs kreuzt, reicht ein Kursalarm. Für Bewegungen im ganzen Markt nimm einen Alarm für alle Coins oder die Pump-Vorlage, für technische Signale einen RSI- oder MACD-Alarm. Wenn du unsicher bist, starte mit einer fertigen Vorlage."
+   ],
+   [
+    "Funktionieren Alarme, wenn die App geschlossen ist?",
+    "Ja. Alarme werden auf dem Server überwacht; ist die Bedingung erfüllt, bekommst du eine Push-Benachrichtigung und auf Wunsch eine Telegram-Nachricht. Die App muss nicht offen sein."
+   ],
+   [
+    "In welchem Plan sind diese Alarmtypen?",
+    "MarketAlert funktioniert mit einem Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Alle Alarmtypen gibt es in beiden Plänen; Webhooks nur in Pro. Du kannst deinen Alarm schon vor dem Abo einrichten; er startet, sobald du den Test beginnst."
+   ]
+  ]
+ },
+ "es": {
+  "link": "Todos los tipos de alerta",
+  "title": "Tipos de alertas cripto: precio, RSI, volumen, pump y más | MarketAlert",
+  "h1": "Tipos de alertas cripto: ¿cuál sirve para qué?",
+  "description": "Todas las alertas cripto de MarketAlert en una página: precio, porcentaje, RSI, MACD, EMA, volumen, pump/dump, escaneo de todas las monedas, Telegram y webhook. Elige la tuya.",
+  "kicker": "MARKETALERT · TODOS LOS TIPOS DE ALERTA",
+  "intro": "¿Qué quieres saber de una moneda en Binance? ¿Que el precio cruzó un nivel, que el RSI bajó de 30, o qué moneda está subiendo de golpe en todo el mercado? Aquí tienes cada tipo de alerta de MarketAlert, agrupado, con para qué sirve y su guía.",
+  "count": "{n} guías · {g} grupos",
+  "aria": "Grupos de alertas",
+  "say": [
+   "¿Vigilas el precio?",
+   "¿Un indicador?",
+   "¿Todo el mercado?",
+   "¿Qué moneda?",
+   "¿Dónde suena?",
+   "Escríbelo o dilo.",
+   "¿Atascado?"
+  ],
+  "groups": {
+   "price": [
+    "Alertas de precio",
+    "Empieza aquí si lo que importa es el precio de una moneda o cuánto se mueve en poco tiempo."
+   ],
+   "ind": [
+    "Alertas de indicadores",
+    "RSI, MACD, EMA y volumen se calculan con la vela cerrada; te avisa cuando se forma la señal."
+   ],
+   "scan": [
+    "Escanear todo el mercado",
+    "Una alerta vigila las 100 primeras de Binance o todas, y avisa de la que cumpla."
+   ],
+   "coins": [
+    "Guías por moneda",
+    "Ejemplos listos y datos breves de las monedas más seguidas."
+   ],
+   "notify": [
+    "Notificaciones y seguimiento",
+    "Dónde llegan, cómo suenan, cuándo se repiten y lo cerca que están del objetivo."
+   ],
+   "ai": [
+    "Escribiendo o hablando",
+    "Crea o gestiona alertas con tus palabras, sin rellenar formularios."
+   ],
+   "help": [
+    "Resolver y aprender",
+    "Si una alerta no sonó, las notificaciones llegan tarde o quieres entender el RSI."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Entérate cuando el precio cruza tu objetivo; también cuentan las mechas cortas.",
+   "features/percent-change-alerts": "Cuando una moneda se mueve tu porcentaje en 5 o 15 minutos.",
+   "features/24h-high-low-alerts": "Cuando se rompe el máximo o mínimo de 24 horas.",
+   "features/wick-touch-price-alerts": "Suena aunque el precio solo toque el objetivo un instante.",
+   "features/binance-futures-alerts": "Alertas de precio en futuros USDT y USDC.",
+   "features/usdc-pair-alerts": "Pares USDC como ETH/USDC, spot y futuros.",
+   "features/rsi-alerts": "Una regla de RSI para una moneda o todo el mercado.",
+   "features/rsi-overbought-oversold-alerts": "Cuando el RSI(14) sube de 70 o baja de 30.",
+   "features/macd-crossover-alerts": "Cuando la línea MACD cruza la línea de señal.",
+   "features/macd-rsi-alerts": "Cuando el cruce MACD y el nivel de RSI coinciden en la misma vela.",
+   "features/ema-crossover-alerts": "Cuando la EMA rápida cruza la lenta (p. ej. 9 / 21).",
+   "features/price-crosses-moving-average": "Cuando el precio cruza una media como la EMA 200.",
+   "features/golden-cross-death-cross-alerts": "Cuando la SMA 50 y la SMA 200 se cruzan en el gráfico diario.",
+   "features/volume-spike-alerts": "Cuando el volumen salta a varias veces su media.",
+   "features/multi-condition-alerts": "Combina RSI, EMA, precio y volumen con Y / O.",
+   "features/all-coins-alerts": "Una alerta escanea las 50, 100, 200 primeras o todas.",
+   "features/pump-alerts": "Cuando cualquier moneda sube fuerte en poco tiempo.",
+   "features/dump-alerts": "Cuando cualquier moneda cae fuerte en poco tiempo.",
+   "features/alert-templates": "Crea una alerta en un minuto desde una plantilla.",
+   "tools/threshold-report": "Lo cerca que están las 30 monedas más negociadas de umbrales comunes, en vivo.",
+   "coins/bitcoin-price-alert": "Notificación de Bitcoin cuando BTC cruza tu nivel.",
+   "coins/ethereum-price-alert": "Precio de ETH, o precio + RSI en una alerta.",
+   "coins/solana-price-alert": "Tu nivel de SOL y datos breves de Solana.",
+   "coins/xrp-price-alert": "Precio de XRP o un movimiento del 2 % en 15 minutos.",
+   "features/telegram-crypto-alerts": "Recibe las alertas en tu chat de Telegram.",
+   "features/webhook-alerts": "Pro envía JSON firmado a tu propio servidor.",
+   "features/custom-alert-sound": "Sonido y duración por evento y por alerta.",
+   "features/repeating-alerts": "Que suene una vez o se repita con pausa.",
+   "features/all-coins-notification-modes": "Instantáneo, Equilibrado o Resumen cuando coinciden muchas monedas.",
+   "features/live-alert-status": "Lo cerca que está una alerta: Lejos, Acercándose, Muy cerca.",
+   "features/notification-history": "Notificaciones perdidas con hora y pasos de entrega.",
+   "features/ai-crypto-alert-assistant": "Escribe la alerta como una frase; la IA la crea.",
+   "features/voice-crypto-alerts": "Dila en voz alta; el asistente de voz la crea.",
+   "features/manage-alerts-with-ai": "Pide a la IA que liste, cambie o cierre tus alertas.",
+   "guides/alert-not-triggering": "Si una alerta no sonó, la app te dice por qué.",
+   "guides/android-notifications-delayed": "Arreglar notificaciones tardías en Xiaomi, Samsung y otros Android.",
+   "learn/what-is-rsi": "Qué es el RSI, cómo se calcula y qué valores se usan."
+  },
+  "faq": [
+   [
+    "¿Con qué tipo de alerta empiezo?",
+    "Si esperas que una moneda cruce un precio, basta una alerta de precio. Para buscar movimientos en todo el mercado, usa una alerta de todas las monedas o la plantilla Pump; para señales técnicas, una alerta de RSI o MACD. Si dudas, empieza con una plantilla lista."
+   ],
+   [
+    "¿Funcionan las alertas con la app cerrada?",
+    "Sí. Las alertas se vigilan en el servidor; cuando se cumple la condición recibes una notificación push y, si quieres, un mensaje de Telegram. No hace falta tener la app abierta."
+   ],
+   [
+    "¿En qué plan están estos tipos de alerta?",
+    "MarketAlert funciona con suscripción; Plus y Pro tienen 7 días de prueba gratis. Todos los tipos de alerta están en los dos planes; los webhooks solo en Pro. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+   ]
+  ]
+ },
+ "fr": {
+  "link": "Tous les types d’alertes",
+  "title": "Types d’alertes crypto : prix, RSI, volume, pump et plus | MarketAlert",
+  "h1": "Alertes crypto : quel type pour quel besoin ?",
+  "description": "Toutes les alertes crypto de MarketAlert sur une page : alerte prix crypto, pourcentage, RSI, MACD, EMA, volume, pump/dump, scan de toutes les cryptos, Telegram et webhook.",
+  "kicker": "MARKETALERT · TOUS LES TYPES D’ALERTES",
+  "intro": "Que voulez-vous savoir d’une crypto sur Binance ? Que le prix a franchi un niveau, que le RSI est passé sous 30, ou quelle crypto s’envole soudain sur tout le marché ? Voici chaque type d’alerte de MarketAlert, regroupé, avec son usage et son guide.",
+  "count": "{n} guides · {g} groupes",
+  "aria": "Groupes d’alertes",
+  "say": [
+   "Le prix ?",
+   "Un indicateur ?",
+   "Tout le marché ?",
+   "Quelle crypto ?",
+   "Où ça sonne ?",
+   "Écrivez ou dites-le.",
+   "Bloqué ?"
+  ],
+  "groups": {
+   "price": [
+    "Alertes de prix",
+    "Commencez ici si c’est le prix d’une crypto qui compte, ou son mouvement sur une courte durée."
+   ],
+   "ind": [
+    "Alertes d’indicateurs",
+    "RSI, MACD, EMA et volume sont calculés sur la bougie clôturée ; vous êtes prévenu quand le signal se forme."
+   ],
+   "scan": [
+    "Scanner tout le marché",
+    "Une seule alerte surveille le top 100 de Binance ou toutes les cryptos et signale celle qui correspond."
+   ],
+   "coins": [
+    "Guides par crypto",
+    "Exemples prêts et faits rapides sur les cryptos les plus suivies."
+   ],
+   "notify": [
+    "Notifications et suivi",
+    "Où arrivent les alertes, comment elles sonnent, quand elles se répètent et à quelle distance de la cible."
+   ],
+   "ai": [
+    "À l’écrit ou à la voix",
+    "Créez ou gérez vos alertes avec vos mots, sans formulaire."
+   ],
+   "help": [
+    "Dépanner et apprendre",
+    "Si une alerte n’a pas sonné, si les notifications arrivent en retard ou pour comprendre le RSI."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Soyez prévenu quand le prix franchit votre cible ; les mèches courtes comptent aussi.",
+   "features/percent-change-alerts": "Quand une crypto bouge de votre pourcentage en 5 ou 15 minutes.",
+   "features/24h-high-low-alerts": "Quand le plus haut ou le plus bas sur 24 h est cassé.",
+   "features/wick-touch-price-alerts": "Sonne même si le prix ne touche la cible qu’un instant.",
+   "features/binance-futures-alerts": "Alertes de prix sur les Futures USDT et USDC.",
+   "features/usdc-pair-alerts": "Paires USDC comme ETH/USDC, spot et futures.",
+   "features/rsi-alerts": "Une règle RSI sur une crypto ou tout le marché.",
+   "features/rsi-overbought-oversold-alerts": "Quand le RSI(14) passe au-dessus de 70 ou sous 30.",
+   "features/macd-crossover-alerts": "Quand la ligne MACD croise la ligne de signal.",
+   "features/macd-rsi-alerts": "Quand croisement MACD et seuil RSI tombent sur la même bougie.",
+   "features/ema-crossover-alerts": "Quand l’EMA rapide croise l’EMA lente (ex. 9 / 21).",
+   "features/price-crosses-moving-average": "Quand le prix croise une moyenne comme l’EMA 200.",
+   "features/golden-cross-death-cross-alerts": "Quand la SMA 50 et la SMA 200 se croisent en journalier.",
+   "features/volume-spike-alerts": "Quand le volume grimpe à plusieurs fois sa moyenne.",
+   "features/multi-condition-alerts": "Combinez RSI, EMA, prix et volume avec ET / OU.",
+   "features/all-coins-alerts": "Une alerte scanne le top 50, 100, 200 ou toutes les cryptos.",
+   "features/pump-alerts": "Quand une crypto monte fort en peu de temps.",
+   "features/dump-alerts": "Quand une crypto chute fort en peu de temps.",
+   "features/alert-templates": "Créez une alerte en une minute à partir d’un modèle.",
+   "tools/threshold-report": "À quelle distance des seuils courants sont les 30 cryptos les plus échangées, en direct.",
+   "coins/bitcoin-price-alert": "Alerte Bitcoin quand le BTC franchit votre niveau.",
+   "coins/ethereum-price-alert": "Prix de l’ETH, ou prix + RSI dans une seule alerte.",
+   "coins/solana-price-alert": "Votre niveau SOL et des faits rapides sur Solana.",
+   "coins/xrp-price-alert": "Prix du XRP ou mouvement de 2 % en 15 minutes.",
+   "features/telegram-crypto-alerts": "Recevez les alertes dans votre chat Telegram.",
+   "features/webhook-alerts": "Pro envoie un JSON signé à votre propre serveur.",
+   "features/custom-alert-sound": "Son et durée par événement et par alerte.",
+   "features/repeating-alerts": "Sonner une fois ou se répéter avec un intervalle.",
+   "features/all-coins-notification-modes": "Instantané, Équilibré ou Résumé quand beaucoup de cryptos correspondent.",
+   "features/live-alert-status": "À quelle distance est une alerte : Loin, Se rapproche, Très proche.",
+   "features/notification-history": "Notifications manquées avec l’heure et les étapes de livraison.",
+   "features/ai-crypto-alert-assistant": "Écrivez l’alerte en une phrase ; l’IA la crée.",
+   "features/voice-crypto-alerts": "Dites l’alerte ; l’assistant vocal la crée.",
+   "features/manage-alerts-with-ai": "Demandez à l’IA de lister, modifier ou fermer vos alertes.",
+   "guides/alert-not-triggering": "Si une alerte n’a pas sonné, l’app vous dit pourquoi.",
+   "guides/android-notifications-delayed": "Corriger les notifications en retard sur Xiaomi, Samsung et autres Android.",
+   "learn/what-is-rsi": "Ce qu’est le RSI, son calcul et les valeurs utilisées."
+  },
+  "faq": [
+   [
+    "Par quel type d’alerte commencer ?",
+    "Si vous attendez qu’une crypto franchisse un prix, une alerte de prix suffit. Pour repérer des mouvements sur tout le marché, prenez une alerte toutes cryptos ou le modèle Pump ; pour des signaux techniques, une alerte RSI ou MACD. En cas de doute, partez d’un modèle prêt."
+   ],
+   [
+    "Les alertes fonctionnent-elles app fermée ?",
+    "Oui. Les alertes sont surveillées sur le serveur ; quand la condition est remplie, vous recevez une notification push et, si vous voulez, un message Telegram. L’app n’a pas besoin d’être ouverte."
+   ],
+   [
+    "Dans quelle formule sont ces types d’alertes ?",
+    "MarketAlert fonctionne par abonnement ; Plus et Pro s’essaient gratuitement 7 jours. Tous les types d’alertes sont dans les deux formules ; les webhooks seulement en Pro. Vous pouvez préparer votre alerte avant de vous abonner ; elle commence à fonctionner quand vous lancez l’essai."
+   ]
+  ]
+ },
+ "pt-br": {
+  "link": "Todos os tipos de alerta",
+  "title": "Tipos de alerta cripto: preço, RSI, volume, pump e mais | MarketAlert",
+  "h1": "Tipos de alerta cripto: qual serve para quê?",
+  "description": "Todos os alertas cripto do MarketAlert numa página: preço, porcentagem, RSI, MACD, EMA, volume, pump/dump, varredura de todas as moedas, Telegram e webhook. Escolha o seu.",
+  "kicker": "MARKETALERT · TODOS OS TIPOS DE ALERTA",
+  "intro": "O que você quer saber de uma moeda na Binance? Que o preço cruzou um nível, que o RSI caiu abaixo de 30, ou qual moeda está subindo de repente no mercado todo? Aqui estão todos os tipos de alerta do MarketAlert, agrupados, com para que servem e o guia.",
+  "count": "{n} guias · {g} grupos",
+  "aria": "Grupos de alertas",
+  "say": [
+   "De olho no preço?",
+   "Um indicador?",
+   "O mercado todo?",
+   "Qual moeda?",
+   "Onde vai tocar?",
+   "Escreva ou fale.",
+   "Travou?"
+  ],
+  "groups": {
+   "price": [
+    "Alertas de preço",
+    "Comece aqui se o que importa é o preço de uma moeda ou quanto ela se move em pouco tempo."
+   ],
+   "ind": [
+    "Alertas de indicadores",
+    "RSI, MACD, EMA e volume são calculados no candle fechado; você é avisado quando o sinal se forma."
+   ],
+   "scan": [
+    "Varrer o mercado todo",
+    "Um alerta acompanha as 100 maiores da Binance ou todas e avisa a que bater a condição."
+   ],
+   "coins": [
+    "Guias por moeda",
+    "Exemplos prontos e fatos rápidos das moedas mais acompanhadas."
+   ],
+   "notify": [
+    "Notificações e acompanhamento",
+    "Onde os alertas chegam, como tocam, quando repetem e quão perto estão do alvo."
+   ],
+   "ai": [
+    "Escrevendo ou falando",
+    "Crie ou gerencie alertas com suas palavras, sem preencher formulário."
+   ],
+   "help": [
+    "Resolver e aprender",
+    "Se um alerta não tocou, se as notificações atrasam ou se quer entender o RSI."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Saiba quando o preço cruza seu alvo; pavios curtos também contam.",
+   "features/percent-change-alerts": "Quando uma moeda se move sua porcentagem em 5 ou 15 minutos.",
+   "features/24h-high-low-alerts": "Quando a máxima ou a mínima de 24 horas é rompida.",
+   "features/wick-touch-price-alerts": "Toca mesmo se o preço só encostar no alvo por um instante.",
+   "features/binance-futures-alerts": "Alertas de preço nos futuros USDT e USDC.",
+   "features/usdc-pair-alerts": "Pares USDC como ETH/USDC, spot e futuros.",
+   "features/rsi-alerts": "Uma regra de RSI para uma moeda ou o mercado todo.",
+   "features/rsi-overbought-oversold-alerts": "Quando o RSI(14) passa de 70 ou cai abaixo de 30.",
+   "features/macd-crossover-alerts": "Quando a linha MACD cruza a linha de sinal.",
+   "features/macd-rsi-alerts": "Quando cruzamento MACD e nível de RSI caem no mesmo candle.",
+   "features/ema-crossover-alerts": "Quando a EMA rápida cruza a lenta (ex. 9 / 21).",
+   "features/price-crosses-moving-average": "Quando o preço cruza uma média como a EMA 200.",
+   "features/golden-cross-death-cross-alerts": "Quando SMA 50 e SMA 200 se cruzam no gráfico diário.",
+   "features/volume-spike-alerts": "Quando o volume salta para várias vezes a média.",
+   "features/multi-condition-alerts": "Combine RSI, EMA, preço e volume com E / OU.",
+   "features/all-coins-alerts": "Um alerta varre as 50, 100, 200 maiores ou todas.",
+   "features/pump-alerts": "Quando qualquer moeda sobe forte em pouco tempo.",
+   "features/dump-alerts": "Quando qualquer moeda cai forte em pouco tempo.",
+   "features/alert-templates": "Crie um alerta em um minuto a partir de um modelo.",
+   "tools/threshold-report": "Quão perto as 30 moedas mais negociadas estão de limites comuns, ao vivo.",
+   "coins/bitcoin-price-alert": "Saiba quando o BTC cruza o seu nível.",
+   "coins/ethereum-price-alert": "Preço do ETH, ou preço + RSI num alerta só.",
+   "coins/solana-price-alert": "Seu nível de SOL e fatos rápidos sobre Solana.",
+   "coins/xrp-price-alert": "Preço do XRP ou movimento de 2% em 15 minutos.",
+   "features/telegram-crypto-alerts": "Receba os alertas no seu chat do Telegram.",
+   "features/webhook-alerts": "No Pro, JSON assinado vai para o seu servidor.",
+   "features/custom-alert-sound": "Som e duração por evento e por alerta.",
+   "features/repeating-alerts": "Tocar uma vez ou repetir com intervalo.",
+   "features/all-coins-notification-modes": "Instantâneo, Equilibrado ou Resumo quando muitas moedas batem.",
+   "features/live-alert-status": "Quão perto está um alerta: Longe, Aproximando, Muito perto.",
+   "features/notification-history": "Notificações perdidas com horário e etapas de entrega.",
+   "features/ai-crypto-alert-assistant": "Escreva o alerta numa frase; a IA cria.",
+   "features/voice-crypto-alerts": "Fale o alerta; o assistente de voz cria.",
+   "features/manage-alerts-with-ai": "Peça à IA para listar, mudar ou fechar seus alertas.",
+   "guides/alert-not-triggering": "Se um alerta não tocou, o app mostra o motivo.",
+   "guides/android-notifications-delayed": "Corrigir notificações atrasadas em Xiaomi, Samsung e outros Android.",
+   "learn/what-is-rsi": "O que é o RSI, como é calculado e quais valores usar."
+  },
+  "faq": [
+   [
+    "Com qual tipo de alerta eu começo?",
+    "Se você espera uma moeda cruzar um preço, um alerta de preço basta. Para achar movimentos no mercado todo, use um alerta de todas as moedas ou o modelo Pump; para sinais técnicos, um alerta de RSI ou MACD. Na dúvida, comece por um modelo pronto."
+   ],
+   [
+    "Os alertas funcionam com o app fechado?",
+    "Sim. Os alertas são acompanhados no servidor; quando a condição é atendida você recebe uma notificação push e, se quiser, uma mensagem no Telegram. O app não precisa estar aberto."
+   ],
+   [
+    "Em qual plano estão esses tipos de alerta?",
+    "O MarketAlert funciona por assinatura; Plus e Pro têm 7 dias de teste grátis. Todos os tipos de alerta estão nos dois planos; webhooks só no Pro. Você pode preparar seu alerta antes de assinar; ele começa a funcionar quando você inicia o teste."
+   ]
+  ]
+ },
+ "ru": {
+  "link": "Все типы оповещений",
+  "title": "Типы крипто-оповещений: цена, RSI, объём, памп и другие | MarketAlert",
+  "h1": "Крипто-оповещения: какое для чего подходит?",
+  "description": "Все крипто-оповещения MarketAlert на одной странице: цена, процент, RSI, MACD, EMA, объём, памп/дамп, сканирование всех монет, Telegram и вебхук. Выберите нужное.",
+  "kicker": "MARKETALERT · ВСЕ ТИПЫ ОПОВЕЩЕНИЙ",
+  "intro": "Что вы хотите знать о монете на Binance? Что цена пересекла уровень, что RSI опустился ниже 30, или какая монета внезапно растёт по всему рынку? Здесь собраны все типы оповещений MarketAlert по группам: когда они полезны и как их настроить.",
+  "count": "{n} руководств · {g} групп",
+  "aria": "Группы оповещений",
+  "say": [
+   "Следите за ценой?",
+   "Индикатор?",
+   "Весь рынок?",
+   "Какая монета?",
+   "Куда присылать?",
+   "Напишите или скажите.",
+   "Что-то не так?"
+  ],
+  "groups": {
+   "price": [
+    "Ценовые оповещения",
+    "Начните здесь, если важна цена монеты или то, насколько она сдвинулась за короткое время."
+   ],
+   "ind": [
+    "Оповещения по индикаторам",
+    "RSI, MACD, EMA и объём считаются по закрытой свече; уведомление приходит, когда сигнал сформирован."
+   ],
+   "scan": [
+    "Сканировать весь рынок",
+    "Одно оповещение следит за топ-100 Binance или всеми монетами и сообщает о той, что подошла."
+   ],
+   "coins": [
+    "Руководства по монетам",
+    "Готовые примеры и короткие факты о самых популярных монетах."
+   ],
+   "notify": [
+    "Уведомления и контроль",
+    "Куда приходят оповещения, как звучат, когда повторяются и насколько близко цель."
+   ],
+   "ai": [
+    "Текстом или голосом",
+    "Создавайте и меняйте оповещения своими словами, без форм."
+   ],
+   "help": [
+    "Решить проблему и разобраться",
+    "Если оповещение не сработало, уведомления опаздывают или хотите понять RSI."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "Узнайте, когда цена пересечёт цель; короткие тени тоже считаются.",
+   "features/percent-change-alerts": "Когда монета сдвинулась на ваш процент за 5 или 15 минут.",
+   "features/24h-high-low-alerts": "Когда пробит максимум или минимум за 24 часа.",
+   "features/wick-touch-price-alerts": "Срабатывает, даже если цена лишь на миг коснулась цели.",
+   "features/binance-futures-alerts": "Ценовые оповещения на фьючерсах USDT и USDC.",
+   "features/usdc-pair-alerts": "Пары USDC вроде ETH/USDC, спот и фьючерсы.",
+   "features/rsi-alerts": "Правило RSI для одной монеты или всего рынка.",
+   "features/rsi-overbought-oversold-alerts": "Когда RSI(14) поднимается выше 70 или опускается ниже 30.",
+   "features/macd-crossover-alerts": "Когда линия MACD пересекает сигнальную.",
+   "features/macd-rsi-alerts": "Когда пересечение MACD и уровень RSI совпали на одной свече.",
+   "features/ema-crossover-alerts": "Когда быстрая EMA пересекает медленную (например, 9 / 21).",
+   "features/price-crosses-moving-average": "Когда цена пересекает среднюю, например EMA 200.",
+   "features/golden-cross-death-cross-alerts": "Когда SMA 50 и SMA 200 пересекаются на дневном графике.",
+   "features/volume-spike-alerts": "Когда объём в разы превышает средний.",
+   "features/multi-condition-alerts": "Объединяйте RSI, EMA, цену и объём через И / ИЛИ.",
+   "features/all-coins-alerts": "Одно оповещение сканирует топ-50, 100, 200 или все монеты.",
+   "features/pump-alerts": "Когда любая монета резко растёт за короткое время.",
+   "features/dump-alerts": "Когда любая монета резко падает за короткое время.",
+   "features/alert-templates": "Оповещение за минуту из готового шаблона.",
+   "tools/threshold-report": "Насколько 30 самых торгуемых монет близки к частым порогам, онлайн.",
+   "coins/bitcoin-price-alert": "Узнайте, когда BTC пересечёт ваш уровень.",
+   "coins/ethereum-price-alert": "Цена ETH или цена + RSI в одном оповещении.",
+   "coins/solana-price-alert": "Ваш уровень SOL и короткие факты о Solana.",
+   "coins/xrp-price-alert": "Цена XRP или движение на 2 % за 15 минут.",
+   "features/telegram-crypto-alerts": "Оповещения прямо в ваш чат Telegram.",
+   "features/webhook-alerts": "В Pro подписанный JSON уходит на ваш сервер.",
+   "features/custom-alert-sound": "Звук и длительность для события и для оповещения.",
+   "features/repeating-alerts": "Сработать один раз или повторяться с паузой.",
+   "features/all-coins-notification-modes": "Мгновенно, Сбалансированно или Сводка, когда совпало много монет.",
+   "features/live-alert-status": "Насколько близко оповещение: Далеко, Приближается, Очень близко.",
+   "features/notification-history": "Пропущенные уведомления со временем и шагами доставки.",
+   "features/ai-crypto-alert-assistant": "Напишите оповещение фразой; ИИ его создаст.",
+   "features/voice-crypto-alerts": "Скажите оповещение; голосовой помощник его создаст.",
+   "features/manage-alerts-with-ai": "Попросите ИИ показать, изменить или закрыть оповещения.",
+   "guides/alert-not-triggering": "Если оповещение не сработало, приложение покажет причину.",
+   "guides/android-notifications-delayed": "Как убрать задержку уведомлений на Xiaomi, Samsung и других Android.",
+   "learn/what-is-rsi": "Что такое RSI, как он считается и какие значения используют."
+  },
+  "faq": [
+   [
+    "С какого типа оповещения начать?",
+    "Если ждёте, что монета пересечёт цену, хватит ценового оповещения. Чтобы ловить движения по всему рынку, возьмите оповещение по всем монетам или шаблон Памп; для технических сигналов подойдёт оповещение RSI или MACD. Если сомневаетесь, начните с готового шаблона."
+   ],
+   [
+    "Работают ли оповещения при закрытом приложении?",
+    "Да. Оповещения отслеживаются на сервере; когда условие выполнено, приходит push-уведомление и, по желанию, сообщение в Telegram. Держать приложение открытым не нужно."
+   ],
+   [
+    "В каком плане есть эти типы оповещений?",
+    "MarketAlert работает по подписке; Plus и Pro можно бесплатно попробовать 7 дней. Все типы оповещений есть в обоих планах; вебхуки только в Pro. Алерт можно настроить и без подписки; он начинает работать, когда вы запускаете пробный период."
+   ]
+  ]
+ },
+ "zh": {
+  "link": "全部提醒类型",
+  "title": "加密货币提醒类型：价格、RSI、成交量、拉升等 | MarketAlert",
+  "h1": "加密货币提醒类型：哪种适合做什么？",
+  "description": "MarketAlert 全部加密货币提醒一页看全：价格、涨跌幅、RSI、MACD、EMA、成交量、拉升/砸盘、全币种扫描、Telegram 和 Webhook。按用途挑选。",
+  "kicker": "MARKETALERT · 全部提醒类型",
+  "intro": "你想知道 Binance 上某个币的什么？价格突破某个位置、RSI 跌破 30，还是全市场哪个币突然拉升？下面按组列出 MarketAlert 的每种提醒类型，写明适用场景并附设置指南。",
+  "count": "{n} 篇指南 · {g} 组",
+  "aria": "提醒分组",
+  "say": [
+   "盯价格？",
+   "看指标？",
+   "扫全市场？",
+   "哪个币？",
+   "提醒发到哪？",
+   "打字或说话。",
+   "遇到问题？"
+  ],
+  "groups": {
+   "price": [
+    "价格提醒",
+    "如果你关心某个币的价格，或它短时间内涨跌多少，从这里开始。"
+   ],
+   "ind": [
+    "指标提醒",
+    "RSI、MACD、EMA 和成交量按已收盘 K 线计算，信号形成时通知你。"
+   ],
+   "scan": [
+    "扫描全市场",
+    "一个提醒监控 Binance 前 100 或全部币种，谁满足条件就通知谁。"
+   ],
+   "coins": [
+    "币种指南",
+    "最受关注币种的现成示例和简短知识。"
+   ],
+   "notify": [
+    "通知与跟踪",
+    "提醒发到哪里、怎么响、何时重复，以及离目标还有多远。"
+   ],
+   "ai": [
+    "打字或说话",
+    "用自己的话创建或管理提醒，无需填表。"
+   ],
+   "help": [
+    "排查与学习",
+    "提醒没响、通知延迟，或想弄懂 RSI。"
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "价格突破目标时通知你；短影线也算。",
+   "features/percent-change-alerts": "币价在 5 或 15 分钟内涨跌达到你设的百分比时。",
+   "features/24h-high-low-alerts": "突破 24 小时最高价或最低价时。",
+   "features/wick-touch-price-alerts": "价格只是瞬间碰到目标也会响。",
+   "features/binance-futures-alerts": "USDT 和 USDC 合约市场的价格提醒。",
+   "features/usdc-pair-alerts": "ETH/USDC 等 USDC 交易对，现货和合约。",
+   "features/rsi-alerts": "对单个币或全市场设置 RSI 条件。",
+   "features/rsi-overbought-oversold-alerts": "RSI(14) 升破 70 或跌破 30 时。",
+   "features/macd-crossover-alerts": "MACD 线与信号线交叉时。",
+   "features/macd-rsi-alerts": "MACD 交叉和 RSI 阈值出现在同一根 K 线时。",
+   "features/ema-crossover-alerts": "快 EMA 与慢 EMA 交叉时（如 9 / 21）。",
+   "features/price-crosses-moving-average": "价格穿越 EMA 200 等均线时。",
+   "features/golden-cross-death-cross-alerts": "日线 SMA 50 与 SMA 200 交叉时。",
+   "features/volume-spike-alerts": "成交量放大到均量的数倍时。",
+   "features/multi-condition-alerts": "用 且 / 或 组合 RSI、EMA、价格和成交量。",
+   "features/all-coins-alerts": "一个提醒扫描前 50、100、200 或全部币种。",
+   "features/pump-alerts": "任何币短时间内大幅拉升时。",
+   "features/dump-alerts": "任何币短时间内大幅下跌时。",
+   "features/alert-templates": "用现成模板一分钟设好提醒。",
+   "tools/threshold-report": "成交最活跃的 30 个币离常用阈值有多近，实时。",
+   "coins/bitcoin-price-alert": "BTC 突破你的价位时通知你。",
+   "coins/ethereum-price-alert": "ETH 价格，或价格 + RSI 合在一个提醒。",
+   "coins/solana-price-alert": "你的 SOL 价位和 Solana 小知识。",
+   "coins/xrp-price-alert": "XRP 价格或 15 分钟内 2% 波动。",
+   "features/telegram-crypto-alerts": "提醒直接发到你的 Telegram 聊天。",
+   "features/webhook-alerts": "Pro 把签名 JSON 发到你自己的服务器。",
+   "features/custom-alert-sound": "按事件和提醒设置铃声与响铃时长。",
+   "features/repeating-alerts": "只响一次，还是间隔重复。",
+   "features/all-coins-notification-modes": "多个币同时命中时：即时、均衡或摘要。",
+   "features/live-alert-status": "提醒离目标多近：较远、正在接近、非常接近。",
+   "features/notification-history": "错过的通知，含时间和送达步骤。",
+   "features/ai-crypto-alert-assistant": "用一句话写提醒，AI 帮你设好。",
+   "features/voice-crypto-alerts": "说出提醒，语音助手帮你设好。",
+   "features/manage-alerts-with-ai": "让 AI 列出、修改或关闭你的提醒。",
+   "guides/alert-not-triggering": "提醒没响时，应用会写明原因。",
+   "guides/android-notifications-delayed": "解决小米、三星等安卓手机通知延迟。",
+   "learn/what-is-rsi": "RSI 是什么、怎么算、常用哪些数值。"
+  },
+  "faq": [
+   [
+    "应该从哪种提醒开始？",
+    "如果你在等某个币突破某个价格，价格提醒就够了。想在全市场找异动，用全币种提醒或拉升模板；想要技术信号，用 RSI 或 MACD 提醒。拿不准就从现成模板开始。"
+   ],
+   [
+    "关闭应用后提醒还有效吗？",
+    "有效。提醒在服务器上监控，条件满足时你会收到推送通知，也可以选择收到 Telegram 消息。不需要打开应用。"
+   ],
+   [
+    "这些提醒类型在哪个方案里？",
+    "MarketAlert 采用订阅制；Plus 和 Pro 可免费试用 7 天。所有提醒类型两个方案都有；Webhook 仅 Pro。不订阅也可以先设置提醒；开始试用后它就会运行。"
+   ]
+  ]
+ },
+ "ja": {
+  "link": "すべてのアラートの種類",
+  "title": "仮想通貨アラートの種類：価格・RSI・出来高・急騰など | MarketAlert",
+  "h1": "仮想通貨アラートの種類：どれを何に使う？",
+  "description": "MarketAlertの仮想通貨アラートを1ページで一覧：価格通知、変動率、RSI、MACD、EMA、出来高、急騰/急落、全コインスキャン、Telegram、Webhook。用途で選べます。",
+  "kicker": "MARKETALERT · すべてのアラートの種類",
+  "intro": "Binanceのコインについて何を知りたいですか？価格がある水準を超えたこと、RSIが30を割ったこと、それとも市場全体で急に上がっているコイン？MarketAlertのアラートの種類を、使いどころと設定ガイド付きでグループごとにまとめました。",
+  "count": "ガイド {n} 本 · {g} グループ",
+  "aria": "アラートのグループ",
+  "say": [
+   "価格を見る？",
+   "指標？",
+   "市場全体？",
+   "どのコイン？",
+   "どこに届く？",
+   "書くか話すか。",
+   "困った？"
+  ],
+  "groups": {
+   "price": [
+    "価格アラート",
+    "コインの価格や、短時間でどれだけ動いたかが大事ならここから。"
+   ],
+   "ind": [
+    "指標アラート",
+    "RSI、MACD、EMA、出来高は確定した足で計算し、シグナルが出たら通知します。"
+   ],
+   "scan": [
+    "市場全体をスキャン",
+    "1つのアラートでBinance上位100またはすべてのコインを見張り、条件に合ったものを通知します。"
+   ],
+   "coins": [
+    "コイン別ガイド",
+    "よく見られているコインの設定例と短い豆知識。"
+   ],
+   "notify": [
+    "通知と追跡",
+    "アラートの届け先、鳴り方、繰り返し、目標までの近さ。"
+   ],
+   "ai": [
+    "書いて、話して",
+    "フォームを埋めずに、自分の言葉でアラートを作成・管理。"
+   ],
+   "help": [
+    "トラブル解決と学び",
+    "アラートが鳴らない、通知が遅れる、RSIを理解したいときに。"
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "価格が目標を超えたら通知。短いヒゲも拾います。",
+   "features/percent-change-alerts": "コインが5分または15分で指定の%動いたとき。",
+   "features/24h-high-low-alerts": "24時間の高値または安値を更新したとき。",
+   "features/wick-touch-price-alerts": "価格が一瞬目標に触れただけでも鳴ります。",
+   "features/binance-futures-alerts": "先物のUSDT・USDC市場で価格アラート。",
+   "features/usdc-pair-alerts": "ETH/USDCなどUSDCペア、現物と先物。",
+   "features/rsi-alerts": "1つのコインか市場全体にRSIの条件。",
+   "features/rsi-overbought-oversold-alerts": "RSI(14)が70を超えたとき、30を割ったとき。",
+   "features/macd-crossover-alerts": "MACDラインがシグナルラインと交差したとき。",
+   "features/macd-rsi-alerts": "MACDの交差とRSIの水準が同じ足でそろったとき。",
+   "features/ema-crossover-alerts": "短期EMAが長期EMAと交差したとき（例：9 / 21）。",
+   "features/price-crosses-moving-average": "価格がEMA 200などの移動平均を超えたとき。",
+   "features/golden-cross-death-cross-alerts": "日足でSMA 50とSMA 200が交差したとき。",
+   "features/volume-spike-alerts": "出来高が平均の何倍にも増えたとき。",
+   "features/multi-condition-alerts": "RSI、EMA、価格、出来高を AND / OR で組み合わせ。",
+   "features/all-coins-alerts": "1つのアラートで上位50・100・200またはすべてをスキャン。",
+   "features/pump-alerts": "どれかのコインが短時間で急騰したとき。",
+   "features/dump-alerts": "どれかのコインが短時間で急落したとき。",
+   "features/alert-templates": "テンプレートで1分でアラートを作成。",
+   "tools/threshold-report": "取引量上位30コインがよく使う水準にどれだけ近いか、ライブで。",
+   "coins/bitcoin-price-alert": "ビットコインが指定価格を超えたら通知。",
+   "coins/ethereum-price-alert": "ETHの価格、または価格＋RSIを1つのアラートで。",
+   "coins/solana-price-alert": "SOLの価格水準とSolanaの豆知識。",
+   "coins/xrp-price-alert": "XRPの価格、または15分で2%の値動き。",
+   "features/telegram-crypto-alerts": "アラートをTelegramのチャットで受け取る。",
+   "features/webhook-alerts": "Proでは署名付きJSONを自分のサーバーへ。",
+   "features/custom-alert-sound": "イベント別・アラート別に音と鳴る長さ。",
+   "features/repeating-alerts": "1回だけ鳴らすか、間隔をあけて繰り返すか。",
+   "features/all-coins-notification-modes": "多くのコインが一致したとき：即時、バランス、まとめ。",
+   "features/live-alert-status": "アラートが目標にどれだけ近いか：遠い、接近中、もうすぐ。",
+   "features/notification-history": "見逃した通知を時刻と配信の経過つきで。",
+   "features/ai-crypto-alert-assistant": "アラートを文章で書くとAIが設定。",
+   "features/voice-crypto-alerts": "アラートを話すと音声アシスタントが設定。",
+   "features/manage-alerts-with-ai": "AIにアラートの一覧・変更・終了を頼む。",
+   "guides/alert-not-triggering": "アラートが鳴らなかったら、理由はアプリに表示されます。",
+   "guides/android-notifications-delayed": "Xiaomi、Samsungなど Androidで通知が遅れるときの対処。",
+   "learn/what-is-rsi": "RSIとは何か、計算方法、よく使う数値。"
+  },
+  "faq": [
+   [
+    "どのアラートから始めればいい？",
+    "1つのコインが特定の価格を超えるのを待つなら、価格アラートで十分です。市場全体の動きを探すなら全コインアラートか急騰テンプレート、テクニカルなシグナルならRSIやMACDのアラートが向いています。迷ったらテンプレートから始めましょう。"
+   ],
+   [
+    "アプリを閉じていてもアラートは動く？",
+    "はい。アラートはサーバーで監視され、条件を満たすとプッシュ通知が届きます。希望すればTelegramにもメッセージが届きます。アプリを開いておく必要はありません。"
+   ],
+   [
+    "これらのアラートはどのプランにある？",
+    "MarketAlertはサブスクリプション制です。PlusとProは7日間無料で試せます。すべてのアラートの種類は両方のプランにあり、WebhookはProのみです。購読前でもアラートを準備できます。トライアルを始めると作動します。"
+   ]
+  ]
+ },
+ "hi": {
+  "link": "सभी अलर्ट प्रकार",
+  "title": "Crypto price alert के प्रकार: कीमत, RSI, वॉल्यूम, पंप | MarketAlert",
+  "h1": "क्रिप्टो अलर्ट के प्रकार: कौन-सा किस काम का?",
+  "description": "MarketAlert के सभी crypto alert एक पेज पर: कीमत, प्रतिशत, RSI, MACD, EMA, वॉल्यूम, पंप/डंप, सभी कॉइन स्कैन, Telegram और webhook। अपने काम का अलर्ट चुनें।",
+  "kicker": "MARKETALERT · सभी अलर्ट प्रकार",
+  "intro": "Binance पर किसी कॉइन के बारे में आप क्या जानना चाहते हैं? कि कीमत किसी स्तर को पार कर गई, RSI 30 से नीचे आया, या पूरे बाज़ार में कौन-सा कॉइन अचानक चढ़ रहा है? यहाँ MarketAlert का हर अलर्ट प्रकार समूहों में है, कब काम आता है और उसकी गाइड के साथ।",
+  "count": "{n} गाइड · {g} समूह",
+  "aria": "अलर्ट समूह",
+  "say": [
+   "कीमत देखनी है?",
+   "कोई इंडिकेटर?",
+   "पूरा बाज़ार?",
+   "कौन-सा कॉइन?",
+   "सूचना कहाँ आए?",
+   "लिखें या बोलें।",
+   "अटक गए?"
+  ],
+  "groups": {
+   "price": [
+    "कीमत अलर्ट",
+    "अगर किसी कॉइन की कीमत, या कम समय में वह कितना हिला, यह ज़रूरी है तो यहाँ से शुरू करें।"
+   ],
+   "ind": [
+    "इंडिकेटर अलर्ट",
+    "RSI, MACD, EMA और वॉल्यूम बंद कैंडल पर गिने जाते हैं; सिग्नल बनते ही सूचना आती है।"
+   ],
+   "scan": [
+    "पूरा बाज़ार स्कैन करें",
+    "एक अलर्ट Binance के टॉप 100 या सभी कॉइन देखता है और जो शर्त पूरी करे उसकी खबर देता है।"
+   ],
+   "coins": [
+    "कॉइन गाइड",
+    "सबसे ज़्यादा देखे जाने वाले कॉइन के तैयार उदाहरण और छोटी जानकारी।"
+   ],
+   "notify": [
+    "सूचना और ट्रैकिंग",
+    "अलर्ट कहाँ आएँ, कैसे बजें, कब दोहराएँ और लक्ष्य कितना पास है।"
+   ],
+   "ai": [
+    "लिखकर या बोलकर",
+    "फ़ॉर्म भरे बिना अपने शब्दों में अलर्ट बनाएँ या संभालें।"
+   ],
+   "help": [
+    "समस्या सुलझाएँ और सीखें",
+    "अगर अलर्ट नहीं बजा, सूचना देर से आती है, या RSI समझना है।"
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "कीमत लक्ष्य पार करे तो खबर; छोटी विक भी गिनी जाती है।",
+   "features/percent-change-alerts": "जब कॉइन 5 या 15 मिनट में आपके चुने प्रतिशत जितना हिले।",
+   "features/24h-high-low-alerts": "जब 24 घंटे का हाई या लो टूटे।",
+   "features/wick-touch-price-alerts": "कीमत लक्ष्य को पल भर छूकर लौटे, तब भी बजता है।",
+   "features/binance-futures-alerts": "Futures USDT और USDC बाज़ार में कीमत अलर्ट।",
+   "features/usdc-pair-alerts": "ETH/USDC जैसे USDC पेयर, स्पॉट और फ़्यूचर्स।",
+   "features/rsi-alerts": "एक कॉइन या पूरे बाज़ार पर RSI शर्त।",
+   "features/rsi-overbought-oversold-alerts": "जब RSI(14) 70 से ऊपर जाए या 30 से नीचे आए।",
+   "features/macd-crossover-alerts": "जब MACD लाइन सिग्नल लाइन को काटे।",
+   "features/macd-rsi-alerts": "जब MACD क्रॉस और RSI स्तर एक ही कैंडल पर हों।",
+   "features/ema-crossover-alerts": "जब तेज़ EMA धीमी EMA को काटे (जैसे 9 / 21)।",
+   "features/price-crosses-moving-average": "जब कीमत EMA 200 जैसी औसत को पार करे।",
+   "features/golden-cross-death-cross-alerts": "जब डेली चार्ट पर SMA 50 और SMA 200 कटें।",
+   "features/volume-spike-alerts": "जब वॉल्यूम औसत का कई गुना हो जाए।",
+   "features/multi-condition-alerts": "RSI, EMA, कीमत और वॉल्यूम को AND / OR से जोड़ें।",
+   "features/all-coins-alerts": "एक अलर्ट टॉप 50, 100, 200 या सभी कॉइन स्कैन करे।",
+   "features/pump-alerts": "जब कोई भी कॉइन कम समय में तेज़ चढ़े।",
+   "features/dump-alerts": "जब कोई भी कॉइन कम समय में तेज़ गिरे।",
+   "features/alert-templates": "तैयार टेम्पलेट से एक मिनट में अलर्ट।",
+   "tools/threshold-report": "सबसे ज़्यादा ट्रेड होने वाले 30 कॉइन आम स्तरों के कितने पास हैं, लाइव।",
+   "coins/bitcoin-price-alert": "Bitcoin price alert: BTC आपका स्तर पार करे तो खबर।",
+   "coins/ethereum-price-alert": "ETH कीमत, या कीमत + RSI एक अलर्ट में।",
+   "coins/solana-price-alert": "आपका SOL स्तर और Solana की छोटी जानकारी।",
+   "coins/xrp-price-alert": "XRP कीमत या 15 मिनट में 2% चाल।",
+   "features/telegram-crypto-alerts": "अलर्ट सीधे आपकी Telegram चैट में।",
+   "features/webhook-alerts": "Pro में साइन किया JSON आपके सर्वर पर।",
+   "features/custom-alert-sound": "हर इवेंट और अलर्ट के लिए आवाज़ और बजने की अवधि।",
+   "features/repeating-alerts": "एक बार बजे या अंतराल के साथ दोहराए।",
+   "features/all-coins-notification-modes": "कई कॉइन मिलें तो तुरंत, संतुलित या सारांश।",
+   "features/live-alert-status": "अलर्ट कितना पास है: दूर, करीब आ रहा, बहुत करीब।",
+   "features/notification-history": "छूटी सूचनाएँ, समय और डिलीवरी के चरणों के साथ।",
+   "features/ai-crypto-alert-assistant": "अलर्ट एक वाक्य में लिखें; AI बना देगा।",
+   "features/voice-crypto-alerts": "अलर्ट बोलें; वॉइस असिस्टेंट बना देगा।",
+   "features/manage-alerts-with-ai": "AI से अपने अलर्ट की सूची, बदलाव या बंद कराएँ।",
+   "guides/alert-not-triggering": "अलर्ट नहीं बजा तो वजह ऐप में लिखी होती है।",
+   "guides/android-notifications-delayed": "Xiaomi, Samsung और दूसरे Android पर देर से आती सूचना ठीक करें।",
+   "learn/what-is-rsi": "RSI क्या है, कैसे गिना जाता है, कौन-से मान चलते हैं।"
+  },
+  "faq": [
+   [
+    "किस अलर्ट प्रकार से शुरू करूँ?",
+    "अगर आप किसी कॉइन के एक कीमत पार करने का इंतज़ार कर रहे हैं तो कीमत अलर्ट काफ़ी है। पूरे बाज़ार में हलचल ढूँढनी हो तो सभी कॉइन अलर्ट या पंप टेम्पलेट, तकनीकी सिग्नल के लिए RSI या MACD अलर्ट। तय न हो पाए तो किसी तैयार टेम्पलेट से शुरू करें।"
+   ],
+   [
+    "ऐप बंद होने पर भी अलर्ट चलते हैं?",
+    "हाँ। अलर्ट सर्वर पर देखे जाते हैं; शर्त पूरी होते ही पुश सूचना आती है और चाहें तो Telegram संदेश भी। ऐप खुला रखना ज़रूरी नहीं।"
+   ],
+   [
+    "ये अलर्ट प्रकार किस प्लान में हैं?",
+    "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro 7 दिन मुफ़्त आज़मा सकते हैं। सभी अलर्ट प्रकार दोनों प्लान में हैं; webhook सिर्फ़ Pro में। सब्सक्राइब किए बिना भी अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह चलने लगता है।"
+   ]
+  ]
+ },
+ "ar": {
+  "link": "كل أنواع التنبيهات",
+  "title": "أنواع تنبيهات العملات الرقمية: السعر وRSI والحجم والضخ | MarketAlert",
+  "h1": "أنواع تنبيهات العملات الرقمية: أيّها يناسب ماذا؟",
+  "description": "كل تنبيهات العملات الرقمية في MarketAlert في صفحة واحدة: السعر والنسبة وRSI وMACD وEMA والحجم والضخ/الهبوط ومسح كل العملات وTelegram وwebhook. اختر ما يناسبك.",
+  "kicker": "MARKETALERT · كل أنواع التنبيهات",
+  "intro": "ماذا تريد أن تعرف عن عملة على Binance؟ أن السعر تجاوز مستوى، أو أن RSI نزل تحت 30، أو أي عملة ترتفع فجأة في السوق كله؟ هنا كل أنواع التنبيهات في MarketAlert مجمّعة، مع متى تفيد ودليل إعداد كل منها.",
+  "count": "{n} دليلًا · {g} مجموعات",
+  "aria": "مجموعات التنبيهات",
+  "say": [
+   "تراقب السعر؟",
+   "مؤشر؟",
+   "السوق كله؟",
+   "أي عملة؟",
+   "أين يصل التنبيه؟",
+   "اكتب أو تكلّم.",
+   "علقت؟"
+  ],
+  "groups": {
+   "price": [
+    "تنبيهات السعر",
+    "ابدأ هنا إذا كان المهم سعر العملة أو مقدار حركتها في وقت قصير."
+   ],
+   "ind": [
+    "تنبيهات المؤشرات",
+    "تُحسب RSI وMACD وEMA والحجم على الشمعة المغلقة، ويصلك إشعار عند تكوّن الإشارة."
+   ],
+   "scan": [
+    "مسح السوق كله",
+    "تنبيه واحد يراقب أفضل 100 عملة في Binance أو كلها ويخبرك بأي عملة تحقق الشرط."
+   ],
+   "coins": [
+    "أدلة العملات",
+    "أمثلة جاهزة ومعلومات قصيرة عن أكثر العملات متابعة."
+   ],
+   "notify": [
+    "الإشعارات والمتابعة",
+    "أين تصل التنبيهات وكيف ترن ومتى تتكرر وكم تبعد عن الهدف."
+   ],
+   "ai": [
+    "بالكتابة أو بالصوت",
+    "أنشئ تنبيهاتك أو أدرها بكلماتك دون ملء نموذج."
+   ],
+   "help": [
+    "حل المشكلات والتعلّم",
+    "إذا لم يرن تنبيه أو تأخرت الإشعارات أو أردت فهم RSI."
+   ]
+  },
+  "rows": {
+   "features/price-alerts": "اعرف متى يتجاوز السعر هدفك؛ الذيول القصيرة تُحتسب أيضًا.",
+   "features/percent-change-alerts": "عندما تتحرك العملة بالنسبة التي اخترتها في 5 أو 15 دقيقة.",
+   "features/24h-high-low-alerts": "عندما يُكسر أعلى أو أدنى سعر خلال 24 ساعة.",
+   "features/wick-touch-price-alerts": "يرن حتى لو لمس السعر الهدف للحظة فقط.",
+   "features/binance-futures-alerts": "تنبيهات السعر في عقود USDT وUSDC الآجلة.",
+   "features/usdc-pair-alerts": "أزواج USDC مثل ETH/USDC، فوري وآجل.",
+   "features/rsi-alerts": "شرط RSI لعملة واحدة أو للسوق كله.",
+   "features/rsi-overbought-oversold-alerts": "عندما يصعد RSI(14) فوق 70 أو ينزل تحت 30.",
+   "features/macd-crossover-alerts": "عندما يقطع خط MACD خط الإشارة.",
+   "features/macd-rsi-alerts": "عندما يجتمع تقاطع MACD ومستوى RSI على الشمعة نفسها.",
+   "features/ema-crossover-alerts": "عندما يقطع EMA السريع البطيء (مثل 9 / 21).",
+   "features/price-crosses-moving-average": "عندما يتجاوز السعر متوسطًا مثل EMA 200.",
+   "features/golden-cross-death-cross-alerts": "عندما يتقاطع SMA 50 وSMA 200 على الرسم اليومي.",
+   "features/volume-spike-alerts": "عندما يقفز الحجم إلى أضعاف متوسطه.",
+   "features/multi-condition-alerts": "اجمع RSI وEMA والسعر والحجم بـ و / أو.",
+   "features/all-coins-alerts": "تنبيه واحد يمسح أفضل 50 أو 100 أو 200 أو كل العملات.",
+   "features/pump-alerts": "عندما ترتفع أي عملة بقوة في وقت قصير.",
+   "features/dump-alerts": "عندما تهبط أي عملة بقوة في وقت قصير.",
+   "features/alert-templates": "أنشئ تنبيهًا في دقيقة من قالب جاهز.",
+   "tools/threshold-report": "كم تقترب أكثر 30 عملة تداولًا من المستويات الشائعة، مباشرةً.",
+   "coins/bitcoin-price-alert": "اعرف متى يتجاوز البيتكوين مستواك.",
+   "coins/ethereum-price-alert": "سعر ETH، أو السعر + RSI في تنبيه واحد.",
+   "coins/solana-price-alert": "مستوى SOL الخاص بك ومعلومات قصيرة عن Solana.",
+   "coins/xrp-price-alert": "سعر XRP أو حركة 2% خلال 15 دقيقة.",
+   "features/telegram-crypto-alerts": "تصلك التنبيهات في محادثة Telegram.",
+   "features/webhook-alerts": "في Pro يُرسل JSON موقّع إلى خادمك.",
+   "features/custom-alert-sound": "الصوت ومدة الرنين لكل حدث ولكل تنبيه.",
+   "features/repeating-alerts": "يرن مرة واحدة أو يتكرر بفاصل.",
+   "features/all-coins-notification-modes": "فوري أو متوازن أو ملخص عندما تتطابق عملات كثيرة.",
+   "features/live-alert-status": "كم يقترب التنبيه: بعيد، يقترب، قريب جدًا.",
+   "features/notification-history": "الإشعارات الفائتة مع الوقت وخطوات التسليم.",
+   "features/ai-crypto-alert-assistant": "اكتب التنبيه في جملة، والذكاء الاصطناعي ينشئه.",
+   "features/voice-crypto-alerts": "قل التنبيه، والمساعد الصوتي ينشئه.",
+   "features/manage-alerts-with-ai": "اطلب من الذكاء الاصطناعي عرض تنبيهاتك أو تعديلها أو إغلاقها.",
+   "guides/alert-not-triggering": "إذا لم يرن التنبيه، يكتب التطبيق السبب.",
+   "guides/android-notifications-delayed": "حل تأخر الإشعارات على Xiaomi وSamsung وهواتف Android الأخرى.",
+   "learn/what-is-rsi": "ما هو RSI وكيف يُحسب وما القيم المستخدمة."
+  },
+  "faq": [
+   [
+    "بأي نوع تنبيه أبدأ؟",
+    "إذا كنت تنتظر أن تتجاوز عملة سعرًا معينًا فتنبيه السعر يكفي. للبحث عن الحركات في السوق كله استخدم تنبيه كل العملات أو قالب الضخ، وللإشارات الفنية تنبيه RSI أو MACD. إن لم تكن متأكدًا فابدأ بقالب جاهز."
+   ],
+   [
+    "هل تعمل التنبيهات والتطبيق مغلق؟",
+    "نعم. تُراقَب التنبيهات على الخادم؛ عند تحقق الشرط يصلك إشعار فوري، وإن أردت رسالة Telegram أيضًا. لا حاجة لفتح التطبيق."
+   ],
+   [
+    "في أي خطة توجد أنواع التنبيهات هذه؟",
+    "يعمل MarketAlert بالاشتراك؛ يمكن تجربة Plus وPro مجانًا 7 أيام. كل أنواع التنبيهات موجودة في الخطتين؛ وwebhook في Pro فقط. يمكنك تجهيز تنبيهك قبل الاشتراك؛ يبدأ العمل حين تبدأ التجربة."
+   ]
+  ]
+ }
+}

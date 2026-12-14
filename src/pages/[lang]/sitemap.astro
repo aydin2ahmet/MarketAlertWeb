@@ -10,6 +10,7 @@ import content from '../../i18n/content.json';
 import rsi from '../../i18n/rsi-alerts.json';
 import thresholdReport from '../../i18n/threshold-report.json';
 import labels from '../../i18n/sitemap.json';
+import hub from '../../i18n/hub.json';
 import documents from '../../legal/documents.json';
 import deletion from '../../legal/account-deletion.json';
 
@@ -27,6 +28,7 @@ const catalog = LOCALES.map(l => {
   const d = (documents as any)[c];
   const entries = [
     { title: 'MarketAlert', url: home, group: 'home' },
+    { title: (hub as any)[c].link, url: `${home}features/`, group: 'features' },
     { title: (rsi as any)[c].link, url: `${home}features/rsi-alerts/`, group: 'features' },
     { title: (thresholdReport as any)[c].link, url: `${home}tools/threshold-report/`, group: 'features' },
     ...Object.entries(SECTIONS).flatMap(([section, source]) => Object.entries(source[c]).map(([slug, page]: [string, any]) => ({ title: page.link, url: `${home}${section}/${slug}/`, group: section }))),
@@ -42,7 +44,7 @@ const path = `/${code}/sitemap/`;
 <Base lang={locale.hreflang} dir={locale.dir} title={`${t.title} | MarketAlert`} description={t.intro} path={path} ogImage={`/og/${code}.png`} alternates={LOCALES.map(l => ({ hreflang:l.hreflang, href:`/${l.code}/sitemap/` }))} jsonLd={[{ '@context':'https://schema.org', '@type':'CollectionPage', name:t.title, url:SITE + path, inLanguage:locale.hreflang }]}>
   <header class="hd">
     <a class="logo" href={`/${code}/`}><img src="/icons/logo-96.png" width="32" height="32" alt="" /><b>MarketAlert</b></a>
-    <nav aria-label="MarketAlert"><a href={`/${code}/#features`}>{c.nav[0]}</a><a href={`/${code}/#plans`}>{c.nav[2]}</a><a href={`/${code}/#faq`}>{c.nav[3]}</a></nav>
+    <nav aria-label="MarketAlert"><a href={`/${code}/features/`}>{c.nav[0]}</a><a href={`/${code}/#plans`}>{c.nav[2]}</a><a href={`/${code}/#faq`}>{c.nav[3]}</a></nav>
     <div class="hx">
       <SearchBox code={code} />
       <label class="lsel"><span class="skip">{c.ui.lang}</span><select id="lang" aria-label={c.ui.lang}>{LOCALES.map(l => <option value={l.code} selected={l.code === code} lang={l.hreflang}>{l.name}</option>)}</select></label>

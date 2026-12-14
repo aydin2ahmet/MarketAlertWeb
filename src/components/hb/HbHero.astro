@@ -1,0 +1,62 @@
+---
+/**
+ * İlk ekran: başlık + 7 grup düğmesi (sayfa içi bağlantı) + kareli zeminde mürekkep bir raf çizgisi üstünde Zilbo, Zilbe, Zilba.
+ * Düğmeye gelince/dokununca o grubun karakteri oynar ve balonda grubun sorusu yazar. Açılışta balon grupları sırayla dolaşır (görünürken).
+ * JS yoksa ya da hareket azaltma açıksa: ilk soru balonda durur, düğmeler düz bağlantıdır.
+ */
+import Zb from '../eth/Zb.astro';
+import { HB_CAST } from './hb';
+import '../../styles/hb.css';
+interface Props { h: any; groups: any[]; n: number }
+const { h, groups, n } = Astro.props;
+const count = h.count.replace('{n}', String(n)).replace('{g}', String(groups.length));
+---
+<section class="hb-h" data-hb-h data-say={JSON.stringify(h.say)}>
+  <div class="hb-head">
+    <p class="hb-kick">{h.kicker}</p>
+    <h1>{h.h1}</h1>
+  </div>
+  <div class="hb-st" aria-hidden="true">
+    <p class="hb-say on" dir="auto">{h.say[0]}</p>
+    <Zb who="zilbo" class="hb-zo" /><Zb who="zilbe" class="hb-ze" /><Zb who="zilba" class="hb-za hb-fl" />
+    <i class="hb-shelf"></i>
+  </div>
+  <nav class="hb-chips" aria-label={h.aria}>
+    {groups.map((g, i) => <a href={`#g-${g.id}`} data-i={i}><b>{String(i + 1).padStart(2, '0')}</b><span dir="auto">{g.title}</span></a>)}
+  </nav>
+  <div class="hb-txt">
+    <p class="hb-intro">{h.intro}</p>
+    <p class="hb-count">{count}</p>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep, watchVisible } from '../../lib/zb';
+  import { HB_CAST } from '../../components/hb/hb';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-hb-h]')) {
+    const say: string[] = JSON.parse(r.dataset.say || '[]');
+    const st = r.querySelector<HTMLElement>('.hb-st')!, sy = st.querySelector<HTMLElement>('.hb-say')!;
+    const who = { zilbo: st.querySelector<HTMLElement>('.hb-zo'), zilbe: st.querySelector<HTMLElement>('.hb-ze'), zilba: st.querySelector<HTMLElement>('.hb-za') };
+    const chips = [...r.querySelectorAll<HTMLElement>('.hb-chips a')];
+    zbPrime(r);
+    let cur = -1, touched = false;
+    const show = (i: number) => {
+      if (i === cur) return; cur = i;
+      chips.forEach((c, k) => c.classList.toggle('on', k === i));
+      const [w, key] = HB_CAST[i];
+      sy.classList.remove('on');
+      st.dataset.w = w;
+      setTimeout(() => { sy.textContent = say[i]; sy.classList.add('on'); }, zbReduce ? 0 : 160);
+      zbPlay(who[w], key);
+    };
+    chips.forEach((c, i) => {
+      c.addEventListener('pointerenter', () => { touched = true; show(i); });
+      c.addEventListener('focus', () => { touched = true; show(i); });
+      c.addEventListener('click', () => (window as any).maTrack?.('hub_group', { group: c.getAttribute('href')?.slice(3) }));
+    });
+    if (!zbReduce) {
+      const wait = watchVisible(r);
+      (async () => { await sleep(700); for (let i = 0; !touched; i = (i + 1) % chips.length) { await wait(); if (touched) break; show(i); await sleep(2600); } })();
+    }
+  }
+</script>

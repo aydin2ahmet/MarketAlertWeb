@@ -8,6 +8,7 @@ import { GA_ID, LOCALES, legalUrl, shotSources } from '../config';
 import alertGuides from '../i18n/alert-guides.json';
 import coinGuides from '../i18n/coin-guides.json';
 import tour from '../i18n/tour-notes.json';
+import hub from '../i18n/hub.json';
 
 interface Props { t: any; code: string; appLocale: string }
 const { t, code, appLocale } = Astro.props;
@@ -160,6 +161,7 @@ const coinLinks = Object.entries((coinGuides as any)[code] || {}).map(([slug, g]
     <div class="tprog" aria-hidden="true">{t.f.map((f: any, i: number) => <i data-i={i} style={`--c:var(--cat${CAT[f.k]})`}></i>)}</div>
     </div>
   </section>
+  <p class="hub-link"><a class="rsi-guide-link" href={`/${code}/features/`}>{(hub as any)[code].link} <span aria-hidden="true">→</span></a></p>
 
   <section id="why" class="sec">
     <h2 class="st"><span class="hash">#</span> {t.whyTitle}</h2>
