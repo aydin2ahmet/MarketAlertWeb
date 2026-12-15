@@ -1,0 +1,137 @@
+---
+/**
+ * İlk ekran, tasarım A "Ay kadranı" (2026-12-15 Ahmet seçti). Kareli zeminde uygulamadaki 24 saatlik kadranın büyüğü:
+ * turuncu ibre günü dolaşır (≈24 sn = 1 gün), iki turuncu tutamak sessiz saati seçer (15 dk adım), aralığın ortasında ay durur.
+ * Bildirimler kadranın çevresindeki noktalardan düşer: sessiz saat dışındakiler sesli gelir; içindekiler "Sessiz gelsin"de
+ * hemen ama sessiz gelir, "Bitince gelsin"de kavanozda bekler ve sessiz saat bitince birlikte, sesli gelir.
+ * Kip düğmeleri ve alttaki satır uygulamanın kendi metinleri (qh-app.json). JS yoksa ya da hareket azaltma açıksa: 23:00–07:00, ibre 03:00.
+ */
+import Zb from '../eth/Zb.astro';
+import { QH_E, QH_S, qhApp, qhArc, qhCap, qhEvents, qhIn, qhPt } from '../../lib/qh-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/qh.css';
+interface Props { code: string; hreflang: string; qh: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, qh, h1, introHtml, setupTitle } = Astro.props;
+const A = qhApp(code);
+const ev = qhEvents(A, dateLocale(hreflang));
+const now0 = 180;
+const cfg = { ev, quiet: qh.quiet, normal: qh.normal, say: qh.say, tag: qh.tag, A };
+const ticks = Array.from({ length: 96 }, (_, i) => { const r1 = i % 4 ? 146 : 136; const [x1, y1] = qhPt(i * 15, r1), [x2, y2] = qhPt(i * 15, 150); return { x1, y1, x2, y2, h: i % 4 === 0 }; });
+const nums = [0, 6, 12, 18].map(h => { const [x, y] = qhPt(h * 60, 182); return { x, y: y + 5, t: String(h).padStart(2, '0') }; });
+const [sx, sy] = qhPt(QH_S, 136), [ex, ey] = qhPt(QH_E, 136), [mx, my] = qhPt(QH_S + ((QH_E - QH_S + 1440) % 1440) / 2, 100);
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const MUTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const hm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+---
+<section class="qh-h" data-qh-h data-cfg={JSON.stringify(cfg)}>
+  <div class="qh-bleed qh-st night" role="img" aria-label={qh.alt}>
+    <button class="qh-snd" type="button" aria-pressed="false" data-on={qh.sndOn} data-off={qh.sndOff}><Fragment set:html={SPK} /><span>{qh.sndOff}</span></button>
+    <div class="qh-ps" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="qh-ps-h">MarketAlert</b><b class="qh-ps-t" dir="auto">{ev[0][1]}</b><span class="qh-ps-b" dir="ltr">{ev[0][2]}</span><em class="qh-tag" dir="auto"><Fragment set:html={MUTE} /><span>{qh.tag}</span></em></div></div>
+    <div class="qh-dw" dir="ltr" aria-hidden="true">
+      <svg class="qh-d" viewBox="-200 -200 400 400">
+        <circle r="150" class="qh-o" /><circle r="122" class="qh-i" />
+        {ticks.map(t => <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} class={t.h ? 'tk h' : 'tk'} />)}
+        {nums.map(n => <text x={n.x} y={n.y}>{n.t}</text>)}
+        <path class="qh-arc" d={qhArc(QH_S, QH_E)} />
+        <g class="qh-moon" transform={`translate(${mx} ${my})`}><path d="M7 -9a10 10 0 1 0 6 17a8 8 0 0 1 -6 -17z" /></g>
+        <g class="qh-ev">{ev.map(([m]) => { const [x, y] = qhPt(m, 162); return <circle cx={x} cy={y} r="5" class={qhIn(m, QH_S, QH_E) ? 'q' : ''} />; })}</g>
+        <line class="qh-hand" x1="0" y1="0" x2="0" y2="-112" transform={`rotate(${now0 / 1440 * 360})`} /><circle r="5" class="qh-c" />
+        <circle r="13" class="qh-hd" data-h="s" cx={sx} cy={sy} /><circle r="13" class="qh-hd" data-h="e" cx={ex} cy={ey} />
+      </svg>
+      <div class="qh-mid"><b class="qh-now">{hm(now0)}</b><small class="qh-stt">{qh.quiet}</small></div>
+    </div>
+    <div class="qh-jar" aria-hidden="true"><i></i><b>0</b><small>{qh.jar}</small></div>
+    <Zb who="zilbo" class="qh-zo" /><Zb who="zilbe" class="qh-ze qh-fl" /><Zb who="zilba" class="qh-za" />
+    <p class="qh-say" aria-hidden="true" dir="auto"></p>
+    <p class="qh-drag" aria-hidden="true" dir="auto">{qh.drag}</p>
+  </div>
+  <div class="qh-kn">
+    <span class="qh-ig" role="group" aria-label={qh.aria}><button type="button" data-m="silent" aria-pressed="true">{A.silent}</button><button type="button" data-m="hold" aria-pressed="false">{A.hold}</button></span>
+    <p class="qh-cap" dir="auto">{qhCap(A, QH_S, QH_E, false)}</p>
+  </div>
+  <div class="qh-head">
+    <p class="qh-kick">{qh.kicker}</p><h1>{h1}</h1>
+    <p class="qh-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { qhArc, qhCap, qhHm, qhIn, qhPt, QH_E, QH_S } from '../../lib/qh-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-qh-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.qh-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const svg = q('.qh-d') as unknown as SVGSVGElement, ps = q('.qh-ps'), say = q('.qh-say'), jar = q('.qh-jar'), cap = q('.qh-cap', r);
+    const hand = q('.qh-hand'), nowEl = q('.qh-now'), st = q('.qh-stt'), arc = q('.qh-arc'), moon = q('.qh-moon'), evg = q('.qh-ev');
+    const hs = q('[data-h=s]'), he = q('[data-h=e]');
+    const Z: Record<string, HTMLElement> = { zilbo: q('.qh-zo'), zilbe: q('.qh-ze'), zilba: q('.qh-za') };
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-m]')];
+    snBind(q('.qh-snd') as HTMLButtonElement);
+    zbPrime(r);
+    let s = QH_S, e = QH_E, hold = false, held: [number, string, string][] = [], now = 20 * 60, last = now, k = 0;
+    const draw = () => {
+      arc.setAttribute('d', qhArc(s, e));
+      const [x1, y1] = qhPt(s, 136), [x2, y2] = qhPt(e, 136), [mx, my] = qhPt(s + ((e - s + 1440) % 1440) / 2, 100);
+      hs.setAttribute('cx', String(x1)); hs.setAttribute('cy', String(y1)); he.setAttribute('cx', String(x2)); he.setAttribute('cy', String(y2));
+      moon.setAttribute('transform', `translate(${mx} ${my})`);
+      [...evg.children].forEach((c, i) => c.classList.toggle('q', qhIn(C.ev[i][0], s, e)));
+      cap.textContent = qhCap(C.A, s, e, hold);
+    };
+    const setJar = () => { q('b', jar).textContent = String(held.length); jar.classList.toggle('on', held.length > 0); };
+    const talk = async (txt: string, who: string, key: string) => { say.textContent = txt; say.classList.add('on'); zbPlay(Z[who], key); const n = ++k; await sleep(2200); if (n === k) say.classList.remove('on'); };
+    let pn = 0;
+    const show = async (t: string, b: string, o: { loud?: boolean; mute?: boolean; stack?: number }) => {
+      q('.qh-ps-t').textContent = t; q('.qh-ps-b').textContent = b;
+      ps.classList.toggle('mute', !!o.mute); ps.classList.toggle('stk', (o.stack || 0) > 1); ps.classList.toggle('stk3', (o.stack || 0) > 2);
+      ps.classList.add('on');
+      if (o.loud) { snHear('crystal'); svg.classList.remove('qh-shk'); void svg.getBoundingClientRect(); svg.classList.add('qh-shk'); }
+      const n = ++pn; await sleep(2400); if (n === pn) ps.classList.remove('on');
+    };
+    const flush = (loud: boolean) => {
+      if (!held.length) return;
+      const n = held.length, top = held[held.length - 1]; held = []; setJar();
+      if (!loud) return;
+      show(top[1], top[2], { loud: true, stack: n }); talk(C.say[3], 'zilbe', 'zilbe-sevin');
+    };
+    bs.forEach(x => x.onclick = () => {
+      bs.forEach(y => y.setAttribute('aria-pressed', String(y === x)));
+      hold = x.dataset.m === 'hold'; if (!hold) flush(false); draw();
+    });
+    // tutamak sürükleme (15 dk adım)
+    let drag: string | null = null;
+    const ang = (ev: PointerEvent) => { const b = svg.getBoundingClientRect(), x = ev.clientX - b.left - b.width / 2, y = ev.clientY - b.top - b.height / 2; return Math.round(((Math.atan2(x, -y) / (Math.PI * 2) * 1440) + 1440) % 1440 / 15) * 15 % 1440; };
+    [hs, he].forEach(h => {
+      h.addEventListener('pointerdown', ev => { drag = h.dataset.h || null; (h as unknown as Element).setPointerCapture(ev.pointerId); S.classList.add('qh-dragged'); });
+      h.addEventListener('pointermove', ev => { if (!drag) return; const m = ang(ev); if (drag === 's' && m !== e) s = m; if (drag === 'e' && m !== s) e = m; draw(); });
+      const up = () => { drag = null; };
+      h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+    });
+    draw();
+    if (zbReduce) continue;
+    S.classList.add('qh-js');
+    let live = false, run = 0;
+    const tick = async (n: number) => {
+      while (live && n === run) {
+        await sleep(50); if (!live || n !== run) return;
+        now = (now + 3) % 1440;
+        hand.setAttribute('transform', `rotate(${now / 1440 * 360})`); nowEl.textContent = qhHm(now);
+        const inq = qhIn(now, s, e); st.textContent = inq ? C.quiet : C.normal; S.classList.toggle('night', inq);
+        for (const x of C.ev as [number, string, string][]) {
+          const m = x[0], pass = last <= now ? m > last && m <= now : m > last || m <= now;
+          if (!pass) continue;
+          if (!qhIn(m, s, e)) { show(x[1], x[2], { loud: true }); talk(C.say[0], 'zilbo', 'zilbo-zil'); }
+          else if (!hold) { show(x[1], x[2], { mute: true }); talk(C.say[1], 'zilbe', 'zilbe-el'); }
+          else { held.push(x); setJar(); jar.classList.remove('bump'); void jar.offsetWidth; jar.classList.add('bump'); talk(C.say[2], 'zilba', 'zilba-el'); }
+        }
+        if (qhIn(last, s, e) && !inq && hold) flush(true);
+        last = now;
+      }
+    };
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!live) { live = true; tick(++run); } }
+      else { live = false; run++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>

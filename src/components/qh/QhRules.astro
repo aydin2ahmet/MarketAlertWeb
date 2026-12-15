@@ -1,0 +1,11 @@
+---
+/** Kurallar: altı satır, her birinin başında ibresi farklı saate dönmüş küçük bir kadran (ilkinde turuncu sessiz yay). */
+import '../../styles/qh.css';
+interface Props { qh: any; html: string[] }
+const { qh, html } = Astro.props;
+const HANDS = [30, 90, 150, 210, 270, 330];
+---
+<section class="guide-section qh-rl"><h2>{qh.rules.title}</h2><div class="qh-rl6">{qh.rules.rows.map((row: string[], i: number) => <div>
+  <svg class="qh-ri" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="16" /><path class="qh-ri-a" d="M-13.86 -8A16 16 0 0 1 8 -13.86" /><line x1="0" y1="0" x2="0" y2="-10" transform={`rotate(${HANDS[i]})`} /><circle r="2.4" class="qh-ri-c" /></svg><span class="qh-rn">{i + 1}</span>
+  <b class="qh-rt">{row[0]}</b><p set:html={html[i]} />
+</div>)}</div></section>
