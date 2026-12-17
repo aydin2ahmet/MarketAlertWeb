@@ -1,0 +1,102 @@
+---
+/**
+ * İlk ekran, tasarım A "Anahtar kartı" (2026-12-17 Ahmet seçti). Kareli zeminde iki telefon ve bir hesap kartı:
+ * misafir kart yalnız bu telefonu açar. "Yeni telefona geç" kartı yeni telefona götürür: misafirde kilit çıkar, alarmlar eski telefonda kalır;
+ * Kalıcı'da karta damga basılır, kart yeni telefonu açar ve alarmlar oraya geçer. Kart ve düğme metinleri uygulamanın kendi metinleri (gm-app.json).
+ * Sahne kendi kendine oynar; kullanıcı dokununca 7 sn bekler. JS yoksa ya da hareket azaltma açıksa: misafir kart, iki telefon, giriş ekranı.
+ */
+import Zb from '../eth/Zb.astro';
+import { gmAlerts, gmApp } from '../../lib/gm-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/gm.css';
+interface Props { code: string; hreflang: string; gm: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, gm, h1, introHtml, setupTitle } = Astro.props;
+const A = gmApp(code);
+const al = gmAlerts(dateLocale(hreflang));
+const cfg = { say: gm.say, cap: gm.cap, A, mailSub: gm.mailSub };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+---
+<section class="gm-h" data-gm-h data-cfg={JSON.stringify(cfg)}>
+  <div class="gm-bleed gm-st" role="img" aria-label={gm.alt}>
+    <button class="gm-snd" type="button" aria-pressed="false" data-on={gm.sndOn} data-off={gm.sndOff}><Fragment set:html={SPK} /><span>{gm.sndOff}</span></button>
+    <div class="gm-ph gm-old" aria-hidden="true"><small class="gm-lb" dir="auto">{gm.old}</small><div class="gm-scr">
+      <p class="gm-lh" dir="auto">{A.alerts}</p><ul class="gm-ls">{al.map(([t, s]) => <li><i></i><span><b dir="ltr">{t}</b><small dir="ltr">{s}</small></span></li>)}</ul>
+    </div></div>
+    <div class="gm-ph gm-new" aria-hidden="true"><small class="gm-lb" dir="auto">{gm.new}</small><div class="gm-scr">
+      <div class="gm-in"><p class="gm-lh" dir="auto">{A.signIn}</p><i class="gm-f"></i><i class="gm-f"></i><b class="gm-bt" dir="auto">{A.guestTitle}</b></div>
+      <div class="gm-lk"><Fragment set:html={LOCK} /><p dir="auto">{gm.lock}</p></div>
+      <div class="gm-lw"><p class="gm-lh" dir="auto">{A.alerts}</p><ul class="gm-ls">{al.map(([t, s]) => <li><i></i><span><b dir="ltr">{t}</b><small dir="ltr">{s}</small></span></li>)}</ul></div>
+    </div></div>
+    <div class="gm-card" aria-hidden="true"><i class="gm-chip"></i><b class="gm-brand">MarketAlert</b><strong class="gm-t" dir="auto">{A.guestAcct}</strong><small class="gm-s" dir="auto">{A.deviceBound}</small><em class="gm-stp" dir="auto">{gm.stamp}</em></div>
+    <Zb who="zilbo" class="gm-zo" /><Zb who="zilbe" class="gm-ze gm-fl" /><Zb who="zilba" class="gm-za" />
+    <p class="gm-say" aria-hidden="true" dir="auto"></p>
+  </div>
+  <div class="gm-kn">
+    <span class="gm-row">
+      <span class="gm-ig" role="group" aria-label={gm.aria}><button type="button" data-k="guest" aria-pressed="true">{A.guest}</button><button type="button" data-k="perm" aria-pressed="false">{A.perm}</button></span>
+      <span class="gm-ig"><button type="button" class="gm-go">{gm.go} <span aria-hidden="true">▸</span></button></span>
+    </span>
+    <p class="gm-cap" dir="auto">{gm.cap[0]}</p>
+  </div>
+  <div class="gm-head">
+    <p class="gm-kick">{gm.kicker}</p><h1>{h1}</h1>
+    <p class="gm-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-gm-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.gm-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const card = q('.gm-card'), say = q('.gm-say'), cap = q('.gm-cap', r), go = q('.gm-go', r) as HTMLButtonElement;
+    const Z: Record<string, HTMLElement> = { zilbo: q('.gm-zo'), zilbe: q('.gm-ze'), zilba: q('.gm-za') };
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-k]')];
+    snBind(q('.gm-snd') as HTMLButtonElement);
+    zbPrime(r);
+    let perm = false, busy = false, user = 0, k = 0;
+    const shake = (el: HTMLElement) => { el.classList.remove('gm-shk'); void el.offsetWidth; el.classList.add('gm-shk'); };
+    const talk = async (txt: string, who: string, key: string) => { say.textContent = txt; say.classList.add('on'); zbPlay(Z[who], key); const n = ++k; await sleep(2400); if (n === k) say.classList.remove('on'); };
+    const draw = () => {
+      S.classList.toggle('perm', perm);
+      q('.gm-t').textContent = perm ? C.A.permAcct : C.A.guestAcct; q('.gm-s').textContent = perm ? C.mailSub : C.A.deviceBound;
+      cap.textContent = C.cap[perm ? 1 : 0];
+      bs.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.k === 'perm') === perm)));
+    };
+    const reset = () => { S.classList.remove('moved', 'fail', 'ok'); busy = false; };
+    const setKind = (p: boolean, loud: boolean) => {
+      if (busy || p === perm) return; perm = p; reset(); draw();
+      if (p && loud) { shake(card); snHear('crystal'); talk(C.say[2], 'zilbe', 'zilbe-sevin'); }
+    };
+    const move = async () => {
+      if (busy) return; busy = true; S.classList.add('moved'); await sleep(1100);
+      if (!perm) { S.classList.add('fail'); shake(q('.gm-new')); talk(C.say[0], 'zilba', 'zilba-sasir'); }
+      else { S.classList.add('ok'); snHear('crystal'); talk(C.say[1], 'zilbo', 'zilbo-sevin'); }
+      await sleep(3400); reset();
+    };
+    bs.forEach(b => b.onclick = () => { user = Date.now(); setKind(b.dataset.k === 'perm', true); });
+    go.onclick = () => { user = Date.now(); move(); };
+    draw();
+    if (zbReduce) continue;
+    S.classList.add('gm-js');
+    let live = false, run = 0, i = 0;
+    const loop = async (n: number) => {
+      await sleep(1200);
+      while (live && n === run) {
+        if (Date.now() - user > 7000 && !busy) {
+          const p = i % 2 === 1;
+          if (p !== perm) { setKind(p, true); await sleep(1600); if (!live || n !== run) return; }
+          await move(); i++;
+        }
+        await sleep(900);
+      }
+    };
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!live) { live = true; loop(++run); } }
+      else { live = false; run++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>

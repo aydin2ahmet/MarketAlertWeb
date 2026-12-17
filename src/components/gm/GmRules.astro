@@ -1,0 +1,18 @@
+---
+/** Kurallar: altı satır, her birinin başında küçük bir hesap kartı; içindeki işaret satıra göre (var, yok, damga, geri dönüş, deneme, telefon). */
+import '../../styles/gm.css';
+interface Props { gm: any; html: string[] }
+const { gm, html } = Astro.props;
+const MARK = [
+  '<path d="M-6 0l4 4 8-8"/>',
+  '<path d="M-5 -5l10 10M5 -5l-10 10"/>',
+  '<rect x="-8" y="-5" width="16" height="10" rx="2" class="o"/>',
+  '<path d="M6 -3a6 6 0 1 0 1 5"/><path d="M7 -7v4h-4"/>',
+  '<circle r="6"/><path d="M0 -3v3l2 2"/>',
+  '<rect x="-4" y="-7" width="8" height="14" rx="2"/><path d="M-1 4h2"/>',
+];
+---
+<section class="guide-section gm-rl"><h2>{gm.rules.title}</h2><div class="gm-rl6">{gm.rules.rows.map((row: string[], i: number) => <div>
+  <svg class="gm-ri" viewBox="-22 -15 44 30" aria-hidden="true"><rect x="-20" y="-13" width="40" height="26" rx="5" /><line x1="-20" y1="8" x2="20" y2="8" class="gm-ri-s" /><g class="gm-ri-m" transform="translate(0 -2)" set:html={MARK[i]} /></svg><span class="gm-rn">{i + 1}</span>
+  <b class="gm-rt">{row[0]}</b><p set:html={html[i]} />
+</div>)}</div></section>
