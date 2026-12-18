@@ -29,6 +29,7 @@
    "id": "scan",
    "pages": [
     "features/all-coins-alerts",
+    "features/crypto-screener-alerts",
     "features/pump-alerts",
     "features/dump-alerts",
     "features/alert-templates",
@@ -162,7 +163,8 @@
    "guides/alert-not-triggering": "Alarm çalmadıysa sebebi uygulamada yazar.",
    "guides/android-notifications-delayed": "Xiaomi, Samsung ve diğer Android’lerde gecikmenin çözümü.",
    "learn/what-is-rsi": "RSI nedir, nasıl hesaplanır, hangi değerler kullanılır.",
-   "features/guest-mode": "Hesap açmadan dene: misafir hesapla alarm kur, sonra kalıcı yap."
+   "features/guest-mode": "Hesap açmadan dene: misafir hesapla alarm kur, sonra kalıcı yap.",
+   "features/crypto-screener-alerts": "Koşuluna uyan coinler bildirim olarak gelsin; Yakın coinler kimin yaklaştığını gösterir."
   },
   "faq": [
    [
@@ -266,7 +268,8 @@
    "guides/alert-not-triggering": "If an alert stayed silent, the app tells you why.",
    "guides/android-notifications-delayed": "Fixing late notifications on Xiaomi, Samsung and other Androids.",
    "learn/what-is-rsi": "What RSI is, how it’s calculated, which values to use.",
-   "features/guest-mode": "Try without an account: set alerts as a guest, make it permanent later."
+   "features/guest-mode": "Try without an account: set alerts as a guest, make it permanent later.",
+   "features/crypto-screener-alerts": "Coins that match your conditions arrive as notifications; Closest coins shows who is near."
   },
   "faq": [
    [
@@ -370,7 +373,8 @@
    "guides/alert-not-triggering": "Wenn ein Alarm stumm blieb, zeigt die App den Grund.",
    "guides/android-notifications-delayed": "Späte Benachrichtigungen auf Xiaomi, Samsung und anderen Androids beheben.",
    "learn/what-is-rsi": "Was der RSI ist, wie er berechnet wird, welche Werte üblich sind.",
-   "features/guest-mode": "Ohne Konto testen: als Gast Alarme einrichten, später dauerhaft machen."
+   "features/guest-mode": "Ohne Konto testen: als Gast Alarme einrichten, später dauerhaft machen.",
+   "features/crypto-screener-alerts": "Coins, die deine Bedingungen erfüllen, kommen als Benachrichtigung; Nächste Coins zeigt, wer nah ist."
   },
   "faq": [
    [
@@ -474,7 +478,8 @@
    "guides/alert-not-triggering": "Si una alerta no sonó, la app te dice por qué.",
    "guides/android-notifications-delayed": "Arreglar notificaciones tardías en Xiaomi, Samsung y otros Android.",
    "learn/what-is-rsi": "Qué es el RSI, cómo se calcula y qué valores se usan.",
-   "features/guest-mode": "Prueba sin cuenta: crea alertas como invitado y hazla permanente luego."
+   "features/guest-mode": "Prueba sin cuenta: crea alertas como invitado y hazla permanente luego.",
+   "features/crypto-screener-alerts": "Las monedas que cumplen tus condiciones llegan como notificación; Más cercanas muestra quién se acerca."
   },
   "faq": [
    [
@@ -578,7 +583,8 @@
    "guides/alert-not-triggering": "Si une alerte n’a pas sonné, l’app vous dit pourquoi.",
    "guides/android-notifications-delayed": "Corriger les notifications en retard sur Xiaomi, Samsung et autres Android.",
    "learn/what-is-rsi": "Ce qu’est le RSI, son calcul et les valeurs utilisées.",
-   "features/guest-mode": "Essayer sans compte : alertes en invité, compte permanent plus tard."
+   "features/guest-mode": "Essayer sans compte : alertes en invité, compte permanent plus tard.",
+   "features/crypto-screener-alerts": "Les cryptos qui remplissent vos conditions arrivent en notification ; Plus proches montre qui s’approche."
   },
   "faq": [
    [
@@ -682,7 +688,8 @@
    "guides/alert-not-triggering": "Se um alerta não tocou, o app mostra o motivo.",
    "guides/android-notifications-delayed": "Corrigir notificações atrasadas em Xiaomi, Samsung e outros Android.",
    "learn/what-is-rsi": "O que é o RSI, como é calculado e quais valores usar.",
-   "features/guest-mode": "Testar sem conta: crie alertas como convidado e torne a conta permanente depois."
+   "features/guest-mode": "Testar sem conta: crie alertas como convidado e torne a conta permanente depois.",
+   "features/crypto-screener-alerts": "Moedas que atendem às suas condições chegam como notificação; Mais perto mostra quem está chegando."
   },
   "faq": [
    [
@@ -786,7 +793,8 @@
    "guides/alert-not-triggering": "Если оповещение не сработало, приложение покажет причину.",
    "guides/android-notifications-delayed": "Как убрать задержку уведомлений на Xiaomi, Samsung и других Android.",
    "learn/what-is-rsi": "Что такое RSI, как он считается и какие значения используют.",
-   "features/guest-mode": "Без аккаунта: алерты в гостевом режиме, постоянный аккаунт позже."
+   "features/guest-mode": "Без аккаунта: алерты в гостевом режиме, постоянный аккаунт позже.",
+   "features/crypto-screener-alerts": "Монеты под ваши условия приходят уведомлением; «Ближе всех» показывает, кто рядом."
   },
   "faq": [
    [
@@ -890,7 +898,8 @@
    "guides/alert-not-triggering": "提醒没响时，应用会写明原因。",
    "guides/android-notifications-delayed": "解决小米、三星等安卓手机通知延迟。",
    "learn/what-is-rsi": "RSI 是什么、怎么算、常用哪些数值。",
-   "features/guest-mode": "免注册体验：以访客身份设置提醒，之后再转为正式账户。"
+   "features/guest-mode": "免注册体验：以访客身份设置提醒，之后再转为正式账户。",
+   "features/crypto-screener-alerts": "符合条件的币种以通知送达；“最接近”显示谁在靠近。"
   },
   "faq": [
    [
@@ -994,7 +1003,8 @@
    "guides/alert-not-triggering": "アラートが鳴らなかったら、理由はアプリに表示されます。",
    "guides/android-notifications-delayed": "Xiaomi、Samsungなど Androidで通知が遅れるときの対処。",
    "learn/what-is-rsi": "RSIとは何か、計算方法、よく使う数値。",
-   "features/guest-mode": "アカウントなしで試す：ゲストでアラート設定、あとで正式に。"
+   "features/guest-mode": "アカウントなしで試す：ゲストでアラート設定、あとで正式に。",
+   "features/crypto-screener-alerts": "条件に合うコインが通知で届き、「最接近」で近いコインがわかります。"
   },
   "faq": [
    [
@@ -1098,7 +1108,8 @@
    "guides/alert-not-triggering": "अलर्ट नहीं बजा तो वजह ऐप में लिखी होती है।",
    "guides/android-notifications-delayed": "Xiaomi, Samsung और दूसरे Android पर देर से आती सूचना ठीक करें।",
    "learn/what-is-rsi": "RSI क्या है, कैसे गिना जाता है, कौन-से मान चलते हैं।",
-   "features/guest-mode": "बिना खाते के आज़माएँ: गेस्ट के रूप में अलर्ट, बाद में स्थायी अकाउंट।"
+   "features/guest-mode": "बिना खाते के आज़माएँ: गेस्ट के रूप में अलर्ट, बाद में स्थायी अकाउंट।",
+   "features/crypto-screener-alerts": "आपकी शर्तें पूरी करने वाले कॉइन नोटिफ़िकेशन में आते हैं; “सबसे क़रीब” बताता है कौन पास है।"
   },
   "faq": [
    [
@@ -1202,7 +1213,8 @@
    "guides/alert-not-triggering": "إذا لم يرن التنبيه، يكتب التطبيق السبب.",
    "guides/android-notifications-delayed": "حل تأخر الإشعارات على Xiaomi وSamsung وهواتف Android الأخرى.",
    "learn/what-is-rsi": "ما هو RSI وكيف يُحسب وما القيم المستخدمة.",
-   "features/guest-mode": "جرّب بدون حساب: اضبط التنبيهات كضيف واجعل الحساب دائمًا لاحقًا."
+   "features/guest-mode": "جرّب بدون حساب: اضبط التنبيهات كضيف واجعل الحساب دائمًا لاحقًا.",
+   "features/crypto-screener-alerts": "العملات التي تحقق شروطك تصلك كإشعار؛ و«الأقرب» يبين من يقترب."
   },
   "faq": [
    [
