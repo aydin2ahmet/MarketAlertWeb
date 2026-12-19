@@ -1,0 +1,117 @@
+---
+/**
+ * İlk ekran, tasarım C "Sayaç" (2026-12-19, Ahmet). Kareli zeminde mürekkeple makaralı büyük bir sayaç BNB/USDT fiyatını
+ * gösterir (örnek yol, lib/bn-data); altında turuncu hedef sayacı ve aradaki "kalan" fark. Fark sıfırlanınca sayaç turuncu
+ * yanar, Zilbo zili çalar, push gelir. Yandaki küçük sayaç BNB'nin toplam arzını gösterir (yalnız iki gerçek nokta: 2017'de
+ * 200 milyon, Temmuz 2025'te 139.289.514) ve her durakta sıradaki hap bilgiyi açar. Düğmeler: 450 $ üstü, 430 $ altı,
+ * 15 dakikada %2. JS yoksa ya da hareket azaltma açıksa son hâl (ilk düğme, hedef adımı, push) durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { BN_P, BN_V, BN_SUP, bnHit, bnApp, bnPush } from '../../lib/bn-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/bn.css';
+interface Props { code: string; hreflang: string; bn: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, bn, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = bnApp(code);
+const f2 = (x: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+const f0 = (x: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(x);
+const v = BN_V[0], hit = bnHit(v);
+const [pt, pb] = bnPush(A, loc, hit, v);
+const fc = bn.facts[0];
+const pushes = BN_V.map(w => bnPush(A, loc, bnHit(w), w));
+const cfg = { loc, facts: bn.facts, hints: bn.hints, say: bn.say, supT: bn.supT, pushes };
+const DG = '0123456789'.split('').map(d => `<b>${d}</b>`).join('');
+const wheels = (s: string) => [...s].map(ch => /\d/.test(ch) ? `<span class="dg"><i style="transform:translateY(${-Number(ch) * 10}%)">${DG}</i></span>` : `<span class="sp">${ch}</span>`).join('');
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const BELL = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 44h36l-5-7V26a13 13 0 0 0-26 0v11z"/><path d="M25 48a5 5 0 0 0 10 0"/></svg>';
+---
+<section class="bn-h" data-bn-h data-cfg={JSON.stringify(cfg)}>
+  <div class="bn-bleed bn-st hit" role="img" aria-label={bn.alt}>
+    <button class="bn-snd" type="button" aria-pressed="false" data-on={bn.sndOn} data-off={bn.sndOff}><Fragment set:html={SPK} /><span>{bn.sndOff}</span></button>
+    <b class="bn-ff" aria-hidden="true">⏩ {bn.ff}</b>
+    <div class="bn-od" aria-hidden="true">
+      <small>{bn.live}</small>
+      <div class="bn-row" dir="ltr"><div class="bn-w big" set:html={wheels(f2(BN_P[hit]))} /><em class="bn-u">$</em></div>
+      <div class="bn-gap"><span>{bn.left}</span><b dir="ltr">0 ✓</b></div>
+      <small class="tg">{bn.target}</small>
+      <div class="bn-row" dir="ltr"><div class="bn-w tgw" set:html={wheels(f2(v.t))} /><em class="bn-u t">$</em></div>
+    </div>
+    <div class="bn-sp" aria-hidden="true">
+      <small>{bn.supT[0]}</small>
+      <div class="bn-w sm" dir="ltr" set:html={wheels(f0(BN_SUP[0]))} />
+      <div class="bn-fc"><small>{fc[1]}</small><b>{fc[0]}</b><p>{fc[2]}</p></div>
+    </div>
+    <div class="bn-bell" aria-hidden="true" set:html={BELL} />
+    <Zb who="zilbo" class="bn-zo" /><Zb who="zilbe" class="bn-ze bn-fl" /><Zb who="zilba" class="bn-za" />
+    <p class="bn-say on" aria-hidden="true">{bn.say}</p>
+    <div class="bn-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{bn.now}</span></div><strong dir="auto">{pt}</strong><span class="b" dir="ltr">{pb}</span></div></div>
+  </div>
+  <div class="bn-kn">
+    <span class="bn-ig" role="group" aria-label={bn.aria}>{bn.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="bn-cap">{bn.hints[0]}</p>
+  </div>
+  <div class="bn-head">
+    <p class="bn-kick">{bn.kicker}</p><h1>{h1}</h1>
+    <p class="bn-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { BN_P, BN_V, BN_SUP, bnMet, bnPct } from '../../lib/bn-data';
+  const STEP = 330;
+  const DG = '0123456789'.split('').map(d => `<b>${d}</b>`).join('');
+  for (const r of document.querySelectorAll<HTMLElement>('[data-bn-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.bn-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const W1 = q('.bn-w.big'), W2 = q('.bn-w.tgw'), W3 = q('.bn-w.sm'), u1 = q('.bn-u'), u2 = q('.bn-u.t'), gp = q('.bn-gap b'), fc = q('.bn-fc'), sl = q('.bn-sp > small'), bl = q('.bn-bell');
+    const ze = q('.bn-ze'), za = q('.bn-za'), zo = q('.bn-zo'), pp = q('.bn-pp'), sy = q('.bn-say'), cap = q('.bn-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q('.bn-snd') as HTMLButtonElement);
+    const f2 = (x: number) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
+    const fT = (x: number) => new Intl.NumberFormat(G.loc, { maximumFractionDigits: 2 }).format(x);
+    const f0 = (x: number) => new Intl.NumberFormat(G.loc, { maximumFractionDigits: 0 }).format(x);
+    const wheels = (el: HTMLElement, s: string) => {
+      const cs = [...s];
+      if (el.children.length !== cs.length || cs.some((ch, k) => /\d/.test(ch) !== el.children[k].classList.contains('dg'))) el.innerHTML = cs.map(ch => /\d/.test(ch) ? `<span class="dg"><i>${DG}</i></span>` : `<span class="sp">${ch}</span>`).join('');
+      cs.forEach((ch, k) => { const c = el.children[k] as HTMLElement; if (/\d/.test(ch)) (c.firstElementChild as HTMLElement).style.transform = `translateY(${-Number(ch) * 10}%)`; else c.textContent = ch; });
+    };
+    let VI = 0, k = 0, fi = 0;
+    zbPrime(r);
+    const pick = () => { bs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === VI))); cap.textContent = G.hints[VI]; };
+    if (zbReduce) continue;
+    const fact = () => {
+      const j = fi % G.facts.length, f = G.facts[j], si = j >= 4 ? 1 : 0;
+      wheels(W3, f0(BN_SUP[si])); sl.textContent = G.supT[si];
+      q('small', fc).textContent = f[1]; q('b', fc).textContent = f[0]; q('p', fc).textContent = f[2];
+      fc.classList.remove('in'); void fc.offsetWidth; fc.classList.add('in'); fi++; zbPlay(za, 'zilba-el');
+    };
+    const run = async (n: number) => {
+      const ok = () => n === k, v = BN_V[VI];
+      let fired = false;
+      pp.classList.remove('on'); sy.classList.remove('on'); S.classList.remove('hit');
+      u1.textContent = u2.textContent = v.d ? '$' : '%';
+      wheels(W2, f2(v.t));
+      for (let i = 0; i < BN_P.length; i++) {
+        if (!ok()) return;
+        const hit = !fired && bnMet(i, v); if (hit) fired = true;
+        const pc = bnPct(i);
+        wheels(W1, v.d ? f2(BN_P[i]) : f2(Math.abs(pc)).replace(/^/, pc < 0 ? '−' : ''));
+        const g = v.d > 0 ? v.t - BN_P[i] : v.d < 0 ? BN_P[i] - v.t : v.t - pc;
+        gp.textContent = fired ? '0 ✓' : v.d ? `${fT(Math.max(0, g))} $` : `${fT(Math.max(0, +g.toFixed(2)))} %`;
+        if (i % 9 === 0) fact();
+        if (i % 2 === 0) zbPlay(ze, 'zilbe-el');
+        S.classList.toggle('hit', fired); pp.classList.toggle('on', hit); sy.classList.remove('on');
+        if (hit) { const [pt, pb] = G.pushes[VI]; q('strong', pp).textContent = pt; q('.b', pp).textContent = pb; bl.classList.remove('ring'); void bl.offsetWidth; bl.classList.add('ring'); zbPlay(zo, 'zilbo-zil'); snHear('crystal'); sy.textContent = G.say; sy.classList.add('on'); }
+        await sleep(hit ? 2800 : STEP);
+      }
+      await sleep(1600);
+    };
+    const loop = async () => { const n = ++k; fi = 0; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { VI = i; pick(); if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>

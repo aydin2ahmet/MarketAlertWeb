@@ -1,0 +1,12 @@
+---
+/** "BNB hakkında 6 hap bilgi": arz sayacının açtığı bilgilerin tamamı; her bilgi sayaç penceresi gibi çerçeveli bir kart, üstünde 01/06 sırası. Kaynaklar altta. */
+import '../../styles/bn.css';
+interface Props { bn: any; srcHtml: string }
+const { bn, srcHtml } = Astro.props;
+const n = bn.facts.length;
+---
+<section class="bn-f guide-section" id="facts">
+  <h2>{bn.factsT}</h2>
+  <ol class="bn-f6">{bn.facts.map((f: string[], i: number) => <li><span class="no" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span><b>{f[0]}</b><small>{f[1]}</small><p>{f[2]}</p></li>)}</ol>
+  <p class="bn-src" set:html={srcHtml} />
+</section>

@@ -1,0 +1,57 @@
+{
+ "tr": {
+  "above": "{0} {1} üstüne çıktı",
+  "below": "{0} {1} altına indi",
+  "rollUp": "{0} {4} dakikada {1} yükseldi"
+ },
+ "en": {
+  "above": "{0} rose above {1}",
+  "below": "{0} fell below {1}",
+  "rollUp": "{0} rose {1} in {4} min"
+ },
+ "de": {
+  "above": "{0} ist über {1} gestiegen",
+  "below": "{0} ist unter {1} gefallen",
+  "rollUp": "{0} in {4} Min. um {1} gestiegen"
+ },
+ "es": {
+  "above": "{0} subió de {1}",
+  "below": "{0} bajó de {1}",
+  "rollUp": "{0} subió {1} en {4} min"
+ },
+ "fr": {
+  "above": "{0} est passé au-dessus de {1}",
+  "below": "{0} est passé sous {1}",
+  "rollUp": "{0} a progressé de {1} en {4} min"
+ },
+ "pt-br": {
+  "above": "{0} subiu acima de {1}",
+  "below": "{0} caiu abaixo de {1}",
+  "rollUp": "{0} subiu {1} em {4} min"
+ },
+ "ru": {
+  "above": "{0} поднялся выше {1}",
+  "below": "{0} опустился ниже {1}",
+  "rollUp": "{0} вырос на {1} за {4} мин"
+ },
+ "zh": {
+  "above": "{0} 突破 {1}",
+  "below": "{0} 跌破 {1}",
+  "rollUp": "{0} {4} 分钟内上涨 {1}"
+ },
+ "ja": {
+  "above": "{0} が {1} を上回りました",
+  "below": "{0} が {1} を下回りました",
+  "rollUp": "{0} が {4} 分で {1} 上昇"
+ },
+ "hi": {
+  "above": "{0} {1} से ऊपर गया",
+  "below": "{0} {1} से नीचे गया",
+  "rollUp": "{0} {4} मिनट में {1} बढ़ा"
+ },
+ "ar": {
+  "above": "{0} صعد فوق {1}",
+  "below": "{0} هبط دون {1}",
+  "rollUp": "ارتفع {0} بنسبة {1} خلال {4} دقيقة"
+ }
+}
