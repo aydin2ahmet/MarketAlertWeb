@@ -87,7 +87,7 @@ const coinLinks = Object.entries((coinGuides as any)[code] || {}).map(([slug, g]
       <StoreBadges code={code} place="hero" />
     </div>
     <div class="h-v">
-      <figure class="pf back"><Fragment set:html={shot('hero-list', t.heroListAlt, false, true)} /></figure>
+      <figure class="pf back"><Fragment set:html={shot('hero-list', t.heroListAlt, true, true)} /></figure>
       <figure class="pf front"><Fragment set:html={shot('hero-voice', t.heroVoiceAlt, true, true)} /></figure>
       <span class="fl f1 voice-badge" aria-hidden="true"><Fragment set:html={svg('mic')} />{t.voiceBadge}</span>
       <span class="fl f2" aria-hidden="true" dir="ltr">RSI · MACD · EMA</span>

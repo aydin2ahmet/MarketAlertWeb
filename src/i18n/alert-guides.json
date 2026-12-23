@@ -3501,7 +3501,7 @@
   "es": {
     "price-alerts": {
       "link": "Alerta de precio cripto",
-      "title": "Cómo crear una alerta de precio cripto | MarketAlert",
+      "title": "Alertas de precio cripto y Bitcoin: cómo crear una | MarketAlert",
       "h1": "¿Cómo creo una alerta de precio para una criptomoneda?",
       "description": "Crea una alerta de precio para monedas de Binance: escribe un precio objetivo y elige notificación push. Te avisa aunque el precio solo toque el objetivo, incluso con la app cerrada.",
       "intro": "No necesitas tener un gráfico abierto todo el día. Elige una moneda y un precio objetivo; MarketAlert vigila el precio en sus servidores y avisa a tu teléfono cuando se alcanza. Aunque el precio solo toque el objetivo un instante y retroceda, ese toque no se pierde.",
@@ -12597,7 +12597,7 @@
     },
     "rsi-overbought-oversold-alerts": {
       "link": "RSI 70/30 alert",
-      "title": "How do I get notified when RSI rises above 70 or falls below 30? | MarketAlert",
+      "title": "RSI alert: get notified when RSI goes above 70 or below 30 | MarketAlert",
       "h1": "How do I get notified when RSI rises above 70 or falls below 30?",
       "description": "Set up the Oversold or Overbought template: you get a notification when RSI(14) falls below 30 or rises above 70 on the chart you pick. Plus and Pro.",
       "intro": "Pick your coin and set up the Oversold or Overbought template. You get a notification when RSI(14) falls below 30 or rises above 70 on the chart you choose. The settings above are the same as in the app, try them. To scan the whole market, see [RSI alerts on all coins](features/rsi-alerts).",

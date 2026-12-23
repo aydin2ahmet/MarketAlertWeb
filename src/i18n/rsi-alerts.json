@@ -23,7 +23,7 @@
   "caption":"Örnek uygulama ekranı; değerler temsilidir.","ctaTitle":"Alarmını kendi cümlenle tarif et.","cta":"MarketAlert'i ve diğer alarm türlerini keşfet.","home":"Ana sayfaya dön","plansLink":"Planları karşılaştır"
  },
  "en": {
-  "title":"Crypto RSI Alerts Across Binance Coins | MarketAlert",
+  "title":"RSI alerts for every Binance coin: scan the market in one alert | MarketAlert",
   "description":"Scan Binance coins with one RSI alert. See a voice setup example, supported timeframes, Telegram delivery and Plus/Pro scanning limits.",
   "link":"RSI alerts across all coins","kicker":"RSI alerts · One coin or a whole market","h1":"Say your RSI rule. Let MarketAlert scan the coins.",
   "intro":"You do not need to open every coin's chart. Define an RSI condition for a supported Binance market; MarketAlert continuously watches eligible coins and notifies you when it is met. Create the alert by voice, text or the form.",
@@ -79,7 +79,7 @@
   "caption":"Tela de exemplo; valores ilustrativos.","ctaTitle":"Descreva seu alerta com suas palavras.","cta":"Conheça o MarketAlert e outros tipos de alerta.","home":"Voltar ao início","plansLink":"Comparar planos"
  },
  "fr": {
-  "title":"Alertes RSI sur toutes les cryptos Binance | MarketAlert","description":"Analysez les cryptos Binance avec une alerte RSI. Exemple vocal, unités de temps, Telegram et limites des offres Plus et Pro.","link":"Alertes RSI sur toutes les cryptos","kicker":"Alertes RSI · Une crypto ou tout un marché","h1":"Dictez votre condition RSI. MarketAlert analyse les cryptos.",
+  "title":"Alerte RSI Binance : surveillez toutes les cryptos | MarketAlert","description":"Analysez les cryptos Binance avec une alerte RSI. Exemple vocal, unités de temps, Telegram et limites des offres Plus et Pro.","link":"Alertes RSI sur toutes les cryptos","kicker":"Alertes RSI · Une crypto ou tout un marché","h1":"Dictez votre condition RSI. MarketAlert analyse les cryptos.",
   "intro":"Inutile d’ouvrir chaque graphique. Définissez une condition RSI sur un marché Binance pris en charge : MarketAlert surveille les cryptos éligibles en continu et vous avertit lorsqu’elle est remplie. Créez l’alerte à la voix, par écrit ou avec le formulaire.",
   "exampleTitle":"Une phrase pour analyser le marché","example":"Analyse les 100 premières cryptos de Binance Spot USDT. Préviens-moi sur Telegram si le RSI 14 horaire d’une crypto est inférieur à 30.","exampleNote":"Exemple de configuration, pas un conseil de trading. Liez Telegram dans l’app. Les demandes vocales claires sont appliquées directement ; dans le chat écrit, vous vérifiez et approuvez un brouillon.",
   "specs":[["Marché","Binance Spot · USDT"],["Univers","100 premières cryptos"],["Condition","RSI(14) < 30"],["Unité de temps","1 heure"],["Canal","Telegram · Plus / Pro"]],
@@ -91,7 +91,7 @@
   "caption":"Écran d’exemple ; valeurs illustratives.","ctaTitle":"Décrivez votre alerte avec vos mots.","cta":"Découvrez MarketAlert et les autres types d’alertes.","home":"Retour à l’accueil","plansLink":"Comparer les offres"
  },
  "de": {
-  "title":"RSI-Alarme für alle Binance-Coins | MarketAlert","description":"Scanne Binance-Coins mit einem RSI-Alarm. Sprachbeispiel, Zeitrahmen, Telegram und die Grenzen von Plus und Pro erklärt.","link":"RSI-Alarme für alle Coins","kicker":"RSI-Alarme · Ein Coin oder ein ganzer Markt","h1":"Sag deine RSI-Bedingung. MarketAlert prüft die Coins.",
+  "title":"RSI-Alarm bei überverkauft und überkauft: alle Binance-Coins | MarketAlert","description":"Scanne Binance-Coins mit einem RSI-Alarm. Sprachbeispiel, Zeitrahmen, Telegram und die Grenzen von Plus und Pro erklärt.","link":"RSI-Alarme für alle Coins","kicker":"RSI-Alarme · Ein Coin oder ein ganzer Markt","h1":"Sag deine RSI-Bedingung. MarketAlert prüft die Coins.",
   "intro":"Du musst nicht jeden Chart öffnen. Lege eine RSI-Bedingung für einen unterstützten Binance-Markt fest. MarketAlert überwacht passende Coins kontinuierlich und meldet erfüllte Bedingungen. Erstelle den Alarm per Sprache, Text oder Formular.",
   "exampleTitle":"Mit einem Satz zum Marktscan","example":"Scanne die Top 100 Coins auf Binance Spot USDT. Benachrichtige mich per Telegram, wenn der Stunden-RSI 14 eines Coins unter 30 liegt.","exampleNote":"Ein Einrichtungsbeispiel, keine Handelsempfehlung. Verbinde Telegram in der App. Klare Sprachanfragen werden direkt ausgeführt; im Textchat prüfst und bestätigst du einen Entwurf.",
   "specs":[["Markt","Binance Spot · USDT"],["Universum","Top 100 Coins"],["Bedingung","RSI(14) < 30"],["Zeitrahmen","1 Stunde"],["Kanal","Telegram · Plus / Pro"]],
