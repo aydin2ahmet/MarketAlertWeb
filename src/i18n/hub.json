@@ -73,7 +73,8 @@
     "features/guest-mode",
     "guides/alert-not-triggering",
     "guides/android-notifications-delayed",
-    "learn/what-is-rsi"
+    "learn/what-is-rsi",
+    "learn/what-is-macd"
    ]
   }
  ],
@@ -166,7 +167,8 @@
    "guides/android-notifications-delayed": "Xiaomi, Samsung ve diğer Android’lerde gecikmenin çözümü.",
    "learn/what-is-rsi": "RSI nedir, nasıl hesaplanır, hangi değerler kullanılır.",
    "features/guest-mode": "Hesap açmadan dene: misafir hesapla alarm kur, sonra kalıcı yap.",
-   "features/crypto-screener-alerts": "Koşuluna uyan coinler bildirim olarak gelsin; Yakın coinler kimin yaklaştığını gösterir."
+   "features/crypto-screener-alerts": "Koşuluna uyan coinler bildirim olarak gelsin; Yakın coinler kimin yaklaştığını gösterir.",
+   "learn/what-is-macd": "MACD nedir, sinyal kesişimi ne anlatır, 12·26·9 ne demek."
   },
   "faq": [
    [
@@ -272,7 +274,8 @@
    "guides/android-notifications-delayed": "Fixing late notifications on Xiaomi, Samsung and other Androids.",
    "learn/what-is-rsi": "What RSI is, how it’s calculated, which values to use.",
    "features/guest-mode": "Try without an account: set alerts as a guest, make it permanent later.",
-   "features/crypto-screener-alerts": "Coins that match your conditions arrive as notifications; Closest coins shows who is near."
+   "features/crypto-screener-alerts": "Coins that match your conditions arrive as notifications; Closest coins shows who is near.",
+   "learn/what-is-macd": "What MACD is, what a signal crossover means, what 12·26·9 is."
   },
   "faq": [
    [
@@ -378,7 +381,8 @@
    "guides/android-notifications-delayed": "Späte Benachrichtigungen auf Xiaomi, Samsung und anderen Androids beheben.",
    "learn/what-is-rsi": "Was der RSI ist, wie er berechnet wird, welche Werte üblich sind.",
    "features/guest-mode": "Ohne Konto testen: als Gast Alarme einrichten, später dauerhaft machen.",
-   "features/crypto-screener-alerts": "Coins, die deine Bedingungen erfüllen, kommen als Benachrichtigung; Nächste Coins zeigt, wer nah ist."
+   "features/crypto-screener-alerts": "Coins, die deine Bedingungen erfüllen, kommen als Benachrichtigung; Nächste Coins zeigt, wer nah ist.",
+   "learn/what-is-macd": "Was MACD ist, was die Signalkreuzung sagt, was 12·26·9 heißt."
   },
   "faq": [
    [
@@ -484,7 +488,8 @@
    "guides/android-notifications-delayed": "Arreglar notificaciones tardías en Xiaomi, Samsung y otros Android.",
    "learn/what-is-rsi": "Qué es el RSI, cómo se calcula y qué valores se usan.",
    "features/guest-mode": "Prueba sin cuenta: crea alertas como invitado y hazla permanente luego.",
-   "features/crypto-screener-alerts": "Las monedas que cumplen tus condiciones llegan como notificación; Más cercanas muestra quién se acerca."
+   "features/crypto-screener-alerts": "Las monedas que cumplen tus condiciones llegan como notificación; Más cercanas muestra quién se acerca.",
+   "learn/what-is-macd": "Qué es el MACD, qué indica el cruce con la señal y qué es 12·26·9."
   },
   "faq": [
    [
@@ -590,7 +595,8 @@
    "guides/android-notifications-delayed": "Corriger les notifications en retard sur Xiaomi, Samsung et autres Android.",
    "learn/what-is-rsi": "Ce qu’est le RSI, son calcul et les valeurs utilisées.",
    "features/guest-mode": "Essayer sans compte : alertes en invité, compte permanent plus tard.",
-   "features/crypto-screener-alerts": "Les cryptos qui remplissent vos conditions arrivent en notification ; Plus proches montre qui s’approche."
+   "features/crypto-screener-alerts": "Les cryptos qui remplissent vos conditions arrivent en notification ; Plus proches montre qui s’approche.",
+   "learn/what-is-macd": "Ce qu’est le MACD, ce que dit le croisement du signal, 12·26·9."
   },
   "faq": [
    [
@@ -696,7 +702,8 @@
    "guides/android-notifications-delayed": "Corrigir notificações atrasadas em Xiaomi, Samsung e outros Android.",
    "learn/what-is-rsi": "O que é o RSI, como é calculado e quais valores usar.",
    "features/guest-mode": "Testar sem conta: crie alertas como convidado e torne a conta permanente depois.",
-   "features/crypto-screener-alerts": "Moedas que atendem às suas condições chegam como notificação; Mais perto mostra quem está chegando."
+   "features/crypto-screener-alerts": "Moedas que atendem às suas condições chegam como notificação; Mais perto mostra quem está chegando.",
+   "learn/what-is-macd": "O que é MACD, o que o cruzamento do sinal indica, o que é 12·26·9."
   },
   "faq": [
    [
@@ -802,7 +809,8 @@
    "guides/android-notifications-delayed": "Как убрать задержку уведомлений на Xiaomi, Samsung и других Android.",
    "learn/what-is-rsi": "Что такое RSI, как он считается и какие значения используют.",
    "features/guest-mode": "Без аккаунта: алерты в гостевом режиме, постоянный аккаунт позже.",
-   "features/crypto-screener-alerts": "Монеты под ваши условия приходят уведомлением; «Ближе всех» показывает, кто рядом."
+   "features/crypto-screener-alerts": "Монеты под ваши условия приходят уведомлением; «Ближе всех» показывает, кто рядом.",
+   "learn/what-is-macd": "Что такое MACD, о чём говорит пересечение сигнала, что значит 12·26·9."
   },
   "faq": [
    [
@@ -908,7 +916,8 @@
    "guides/android-notifications-delayed": "解决小米、三星等安卓手机通知延迟。",
    "learn/what-is-rsi": "RSI 是什么、怎么算、常用哪些数值。",
    "features/guest-mode": "免注册体验：以访客身份设置提醒，之后再转为正式账户。",
-   "features/crypto-screener-alerts": "符合条件的币种以通知送达；“最接近”显示谁在靠近。"
+   "features/crypto-screener-alerts": "符合条件的币种以通知送达；“最接近”显示谁在靠近。",
+   "learn/what-is-macd": "MACD 是什么、信号线交叉说明什么、12·26·9 是什么意思。"
   },
   "faq": [
    [
@@ -1014,7 +1023,8 @@
    "guides/android-notifications-delayed": "Xiaomi、Samsungなど Androidで通知が遅れるときの対処。",
    "learn/what-is-rsi": "RSIとは何か、計算方法、よく使う数値。",
    "features/guest-mode": "アカウントなしで試す：ゲストでアラート設定、あとで正式に。",
-   "features/crypto-screener-alerts": "条件に合うコインが通知で届き、「最接近」で近いコインがわかります。"
+   "features/crypto-screener-alerts": "条件に合うコインが通知で届き、「最接近」で近いコインがわかります。",
+   "learn/what-is-macd": "MACDとは何か、シグナルクロスの意味、12·26·9とは。"
   },
   "faq": [
    [
@@ -1120,7 +1130,8 @@
    "guides/android-notifications-delayed": "Xiaomi, Samsung और दूसरे Android पर देर से आती सूचना ठीक करें।",
    "learn/what-is-rsi": "RSI क्या है, कैसे गिना जाता है, कौन-से मान चलते हैं।",
    "features/guest-mode": "बिना खाते के आज़माएँ: गेस्ट के रूप में अलर्ट, बाद में स्थायी अकाउंट।",
-   "features/crypto-screener-alerts": "आपकी शर्तें पूरी करने वाले कॉइन नोटिफ़िकेशन में आते हैं; “सबसे क़रीब” बताता है कौन पास है।"
+   "features/crypto-screener-alerts": "आपकी शर्तें पूरी करने वाले कॉइन नोटिफ़िकेशन में आते हैं; “सबसे क़रीब” बताता है कौन पास है।",
+   "learn/what-is-macd": "MACD क्या है, सिग्नल क्रॉस क्या बताता है, 12·26·9 का मतलब।"
   },
   "faq": [
    [
@@ -1226,7 +1237,8 @@
    "guides/android-notifications-delayed": "حل تأخر الإشعارات على Xiaomi وSamsung وهواتف Android الأخرى.",
    "learn/what-is-rsi": "ما هو RSI وكيف يُحسب وما القيم المستخدمة.",
    "features/guest-mode": "جرّب بدون حساب: اضبط التنبيهات كضيف واجعل الحساب دائمًا لاحقًا.",
-   "features/crypto-screener-alerts": "العملات التي تحقق شروطك تصلك كإشعار؛ و«الأقرب» يبين من يقترب."
+   "features/crypto-screener-alerts": "العملات التي تحقق شروطك تصلك كإشعار؛ و«الأقرب» يبين من يقترب.",
+   "learn/what-is-macd": "ما هو MACD، وماذا يعني تقاطع الإشارة، وما معنى 12·26·9."
   },
   "faq": [
    [

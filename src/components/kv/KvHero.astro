@@ -1,0 +1,122 @@
+---
+/**
+ * İlk ekran, tasarım A "Kovalamaca" (2026-12-23 Ahmet seçti). Kareli zeminde mürekkep bir grafik: üstte örnek BTC 1h kapanışları,
+ * altta MACD (mürekkep) ve sinyal (turuncu) çizgileri, aralarında histogram. Çizgilerin sağ ucunda Zilbo MACD'ye, Zilbe sinyale biner;
+ * aradaki turuncu ip farktır (histogram). Zilbo Zilbe'yi geçtiği kapanmış mum kesişimdir: halka işareti, Zilba zili çalar, gerçek bildirim düşer.
+ * Düğmeler MACD ayarını değiştirir (12·26·9, 8·17·9, 5·35·5). JS yoksa ya da hareket azaltma açıksa 12·26·9'un ilk yukarı kesişiminde durur.
+ */
+import Zb from '../eth/Zb.astro';
+import msgs from '../../i18n/macd-messages.json';
+import { KV_CLOSES, KV_SETS, kvCross, kvFill, kvFrame, kvMacd } from '../../lib/kv-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/kv.css';
+interface Props { code: string; hreflang: string; kv: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, kv, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const P = (msgs as any)[code].push as { u: string; d: string; signal: string };
+const nf = (v: number, sg = false) => new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: sg ? 'exceptZero' : 'auto' }).format(v);
+const pf = (v: number) => new Intl.NumberFormat(loc, { maximumFractionDigits: 0 }).format(v) + ' $';
+/* durağan kare: 12·26·9'un ilk yukarı kesişimi */
+const R = kvMacd(...KV_SETS[0]);
+let i0 = R.i0; while (kvCross(R, i0) !== 1) i0++;
+const fr = kvFrame(R, i0, [[i0, 1]]);
+const body = (r: typeof R, i: number, u: boolean) => `MACD(${r.F},${r.S},${r.G})·1h  ${nf(r.m[i])}  │  ${u ? '↗' : '↘'} ${P.signal} ${nf(r.g[i])}  ✓`;
+const push = { t: kvFill(P.u, { 0: 'BTC' }), b: body(R, i0, true) };
+const cfg = { sets: KV_SETS, caps: kv.caps, say: kv.say, push: P, loc };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const BELL = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 44h36l-5-7V26a13 13 0 0 0-26 0v11z"/><path d="M25 48a5 5 0 0 0 10 0"/></svg>';
+const top = Math.min(fr.ym, fr.yg), gap = Math.abs(fr.ym - fr.yg);
+---
+<section class="kv-h" data-kv-h data-cfg={JSON.stringify(cfg)}>
+  <div class="kv-bleed kv-st hit" role="img" aria-label={kv.alt}>
+    <button class="kv-snd" type="button" aria-pressed="false" data-on={kv.sndOn} data-off={kv.sndOff}><Fragment set:html={SPK} /><span>{kv.sndOff}</span></button>
+    <b class="kv-ffl" dir="auto">{kv.ffl}</b>
+    <div class="kv-ps on" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="kv-ps-h">MarketAlert</b><b class="kv-ps-t" dir="auto">{push.t}</b><span class="kv-ps-b" dir="ltr">{push.b}</span></div></div>
+    <div class="kv" aria-hidden="true" dir="ltr">
+      <div class="kv-rd"><small>BTC · 1h · MACD(<span class="kv-s3">{`${R.F}, ${R.S}, ${R.G}`}</span>)</small><span><i></i><bdi>MACD</bdi> <b class="kv-vm">{nf(R.m[i0], true)}</b></span><span><i class="k2"></i><bdi>{kv.legend[1]}</bdi> <b class="kv-vg">{nf(R.g[i0], true)}</b></span><span><bdi>{kv.legend[2]}</bdi> <b class="kv-vh">{nf(R.m[i0] - R.g[i0], true)}</b></span></div>
+      <div class="kv-p"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d={fr.price} /></svg><b class="kv-pr">{pf(KV_CLOSES[i0])}</b></div>
+      <div class="kv-m">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="none"><line class="z" x1="0" x2="400" y1="100" y2="100" /><g class="kv-hs">{fr.bars.map(b => <rect x={b.x} width="6.8" y={b.y} height={b.h} class={b.n ? 'n' : ''} />)}</g><path class="kv-lm" d={fr.mac} /><path class="kv-lg" d={fr.sig} /></svg>
+        <div class="kv-xs">{fr.marks.map(m => <i class={m.d > 0 ? 'u' : 'd'} style={`left:${m.x / 4}%;top:${m.y / 2}%`}></i>)}</div>
+        <span class="kv-z0">0</span>
+        <div class="kv-run" style={`--ym:${fr.ym.toFixed(2)};--yg:${fr.yg.toFixed(2)}`}>
+          <span class="kv-rope" style={`top:${top.toFixed(2)}%;height:${gap.toFixed(2)}%`}></span>
+          <Zb who="zilbo" class="kv-zo kv-fl" /><Zb who="zilbe" class="kv-ze kv-fl" />
+          <b class="kv-tg kv-tg1">MACD</b><b class="kv-tg kv-tg2" dir="auto">{kv.legend[1]}</b>
+        </div>
+      </div>
+    </div>
+    <div class="kv-bell" aria-hidden="true"><Fragment set:html={BELL} /></div>
+    <Zb who="zilba" class="kv-za" />
+    <p class="kv-say on" aria-hidden="true" dir="auto">{kv.say[0]}</p>
+  </div>
+  <div class="kv-kn">
+    <span class="kv-ig" role="group" aria-label={kv.aria}>{KV_SETS.map((s, i) => <button type="button" data-s={i} aria-pressed={String(i === 0)} dir="ltr">{s.join(' · ')}</button>)}</span>
+    <p class="kv-cap" dir="auto">{kv.caps[0]}</p>
+  </div>
+  <div class="kv-head">
+    <p class="kv-kick">{kv.kicker}</p><h1>{h1}</h1>
+    <p class="kv-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { kvCross, kvFill, kvFrame, kvMacd, KV_CLOSES } from '../../lib/kv-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-kv-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.kv-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const pP = q('.kv-p path'), lm = q('.kv-lm'), lg = q('.kv-lg'), hs = q('.kv-hs'), xs = q('.kv-xs'), run = q('.kv-run'), rope = q('.kv-rope');
+    const zo = q('.kv-zo'), ze = q('.kv-ze'), za = q('.kv-za'), bl = q('.kv-bell'), ps = q('.kv-ps'), sy = q('.kv-say'), cap = q('.kv-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    const nf = (v: number, sg = false) => new Intl.NumberFormat(G.loc, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: sg ? 'exceptZero' : 'auto' }).format(v);
+    const pf = (v: number) => new Intl.NumberFormat(G.loc, { maximumFractionDigits: 0 }).format(v) + ' $';
+    const RUNS = G.sets.map((s: [number, number, number]) => kvMacd(...s));
+    snBind(q('.kv-snd') as HTMLButtonElement);
+    zbPrime(r);
+    if (zbReduce) continue;
+    let si = 0, k = 0;
+    const ring = () => { for (let j = 0; j < 3; j++) setTimeout(() => { const w = document.createElement('i'); w.className = 'kv-wv'; bl.append(w); setTimeout(() => w.remove(), 1200); }, j * 260); bl.classList.remove('kv-shk'); void bl.offsetWidth; bl.classList.add('kv-shk'); };
+    const draw = (R: ReturnType<typeof kvMacd>, i: number, marks: [number, number][]) => {
+      const f = kvFrame(R, i, marks);
+      pP.setAttribute('d', f.price); lm.setAttribute('d', f.mac); lg.setAttribute('d', f.sig);
+      hs.innerHTML = f.bars.map(b => `<rect x="${b.x}" width="6.8" y="${b.y}" height="${b.h}"${b.n ? ' class="n"' : ''}/>`).join('');
+      xs.innerHTML = f.marks.map(m => `<i class="${m.d > 0 ? 'u' : 'd'}" style="left:${m.x / 4}%;top:${m.y / 2}%"></i>`).join('');
+      run.style.setProperty('--ym', f.ym.toFixed(2)); run.style.setProperty('--yg', f.yg.toFixed(2));
+      rope.style.top = Math.min(f.ym, f.yg).toFixed(2) + '%'; rope.style.height = Math.abs(f.ym - f.yg).toFixed(2) + '%';
+      rope.classList.toggle('n', R.m[i] < R.g[i]);
+      q('.kv-vm').textContent = nf(R.m[i], true); q('.kv-vg').textContent = nf(R.g[i], true); q('.kv-vh').textContent = nf(R.m[i] - R.g[i], true);
+      q('.kv-pr').textContent = pf(KV_CLOSES[i]);
+    };
+    const runOnce = async (n: number) => {
+      const ok = () => n === k;
+      const R = RUNS[si]; const marks: [number, number][] = [];
+      q('.kv-s3').textContent = `${R.F}, ${R.S}, ${R.G}`;
+      ps.classList.remove('on'); sy.classList.remove('on'); S.classList.remove('hit');
+      for (let i = R.i0; i < KV_CLOSES.length; i++) {
+        if (!ok()) return false;
+        const c = kvCross(R, i); if (c) marks.push([i, c]);
+        draw(R, i, marks);
+        if (c) {
+          const u = c > 0;
+          ps.querySelector('.kv-ps-t')!.textContent = kvFill(u ? G.push.u : G.push.d, { 0: 'BTC' });
+          ps.querySelector('.kv-ps-b')!.textContent = `MACD(${R.F},${R.S},${R.G})·1h  ${nf(R.m[i])}  │  ${u ? '↗' : '↘'} ${G.push.signal} ${nf(R.g[i])}  ✓`;
+          ps.classList.add('on'); S.classList.add('hit'); snHear('crystal'); ring();
+          zbPlay(u ? zo : ze, u ? 'zilbo-zipla' : 'zilbe-sevin'); zbPlay(u ? ze : zo, u ? 'zilbe-el' : 'zilbo-el'); zbPlay(za, 'zilba-zil');
+          sy.textContent = G.say[u ? 0 : 1]; sy.classList.add('on');
+          await sleep(3000); if (!ok()) return false;
+          ps.classList.remove('on'); sy.classList.remove('on'); S.classList.remove('hit');
+        } else await sleep(330);
+      }
+      await sleep(1800); return ok();
+    };
+    const loop = async () => { const n = ++k; while (n === k) { if (!await runOnce(n)) break; } };
+    bs.forEach(b => b.onclick = () => { si = +b.dataset.s!; bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cap.textContent = G.caps[si]; if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } }
+      else { S.dataset.on = ''; k++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>

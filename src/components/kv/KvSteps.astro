@@ -1,0 +1,30 @@
+---
+/** Adımlar: üç ekran yarış pistinin üç durağında; her durakta bir karakter. 1) MACD koşulu: 12 · 26 · 9, yön, zaman dilimi (ui-katalog, Gün 28 mr-mac),
+ * 2) Alarm listesi: yukarı/aşağı, 1h/4h/1d, tek coin ve İlk 100 (Gün 7 mc-grid), 3) Alarm oluştur: koşul kartı, kanal ve tetikleme (Gün 28 mr-form). */
+import Zb from '../eth/Zb.astro';
+import KvShot from './KvShot.astro';
+import '../../styles/kv.css';
+interface Props { code: string; kv: any; steps: string[][]; html: string[] }
+const { code, kv, steps, html } = Astro.props;
+const who = ['zilbo', 'zilbe', 'zilba'] as const, keys = ['mac', 'grid', 'form'];
+---
+<div class="kv-c" data-kv-c>
+  <ol>{steps.map((st, i) => <li>
+    <b class="kv-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</b>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class={`kv-sw${keys[i] === 'grid' ? ' wide' : ''}`}><div class="kv-sh"><KvShot code={code} k={keys[i]} alt={kv.stepAlts[i]} sizes="260px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-kv-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('kv-js');
+    for (const r of k.querySelectorAll<HTMLElement>('li')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-sevin', zilba: 'zilba-zil', zilbo: 'zilbo-zipla' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

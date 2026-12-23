@@ -127,6 +127,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "MACD nedir?",
+      "title": "MACD nedir? 12·26·9, sinyal kesişimi ve MACD alarmı | MarketAlert",
+      "h1": "MACD nedir, sinyal kesişimi ne anlatır?",
+      "description": "MACD, 12 ve 26 mumluk üssel ortalamaların farkıdır; sinyal çizgisi bu farkın 9 mumluk ortalamasıdır. Kesişim ivmenin yön değiştirdiğini gösterir. MarketAlert’te mum kapanınca haber alırsın.",
+      "intro": "MACD (Hareketli Ortalama Yakınsama/Iraksama), hızlı ortalama (12 mumluk EMA) ile yavaş ortalamanın (26 mumluk EMA) farkıdır: fiyat hızlandıkça açılır, yavaşladıkça kapanır. Sinyal çizgisi bu farkın 9 mumluk ortalamasıdır. Yukarıdaki grafikte Zilbo MACD’ye, Zilbe sinyale biniyor; Zilbo öne geçtiği mum yukarı kesişimdir. MarketAlert’te [MACD alarmı](features/macd-crossover-alerts), mum kapanınca kesişim olduysa haber verir.",
+      "setupTitle": "MACD alarmında neleri seçersin?",
+      "steps": [
+        [
+          "Koşul türü: MACD",
+          "Alarm oluştur’da coini seç, koşul türünü MACD yap. Hızlı periyot 12, yavaş periyot 26, sinyal periyodu 9 ile gelir. Hızlı ve yavaş 2 ile 200 arasında olabilir, hızlı yavaştan küçük olmalı; sinyal 1 ile 200 arasında."
+        ],
+        [
+          "Yön ve grafik",
+          "“Yukarı kesişim” ya da “Aşağı kesişim”i seç, zaman dilimini 1m, 5m, 15m, 1h, 4h ya da 1d yap. MACD alarmı tek coinde de, [tüm coinlerde](features/all-coins-alerts) de altı grafikte çalışır."
+        ],
+        [
+          "Kanal, tetikleme, kayıt",
+          "Push ya da Telegram’ı ve tetiklemeyi (“Bir kez”, “Mum başına bir kez”, “Tekrarla”) seç, kaydet. İstersen “Koşul ekle” ile RSI gibi ikinci bir koşulu VE ile bağla: [MACD ve RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "MACD nasıl hesaplanır?",
+          "Her kapanmış mumda iki üssel ortalama (EMA) güncellenir: 12 mumluk hızlı ve 26 mumluk yavaş. EMA’da son kapanış daha ağır basar; çarpan 2 ÷ (periyot + 1). MACD = hızlı EMA − yavaş EMA. Sinyal çizgisi MACD’nin 9 mumluk EMA’sıdır. Histogram = MACD − sinyal; grafikteki gri çubuklar bu farktır."
+        ],
+        [
+          "Sinyal kesişimi ne anlatır?",
+          "MACD sinyali yukarı keserse kısa vadeli ivme uzun vadeliye göre artıyor, aşağı keserse azalıyor demektir. Bu bir durum tespitidir, fiyatın yönünü söylemez: yatay piyasada çok sayıda kısa kesişim olabilir. Alarm “şu an böyle oldu” diye haber verir; ne yapacağına sen karar verirsin."
+        ],
+        [
+          "Ayar ve grafik kesişimi nasıl değiştirir?",
+          "Kısa periyotlar (örneğin 8 · 17 · 9) MACD’yi hızlandırır; kesişim daha erken ve daha sık gelir. Uzun grafik (4h, 1d) daha seyrek ama daha büyük hareketleri gösterir. Yukarıdaki düğmelerle aynı seride 12 · 26 · 9, 8 · 17 · 9 ve 5 · 35 · 5’i karşılaştırabilirsin. RSI ile farkı için [RSI nedir](learn/what-is-rsi) sayfasına bak."
+        ]
+      ],
+      "faq": [
+        [
+          "MACD alarmı ücretli mi?",
+          "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. MACD alarmı iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+        ],
+        [
+          "Kesişim açık mumda mı sayılır?",
+          "Hayır. MarketAlert MACD’yi mum kapanınca hesaplar. Önceki kapanmış mumda MACD sinyalin altında ya da eşitse ve kapanan mumda üstündeyse yukarı kesişimdir; aşağı kesişim bunun tersidir. Açık mumda bir an kesişip kapanışta geri dönerse alarm çalmaz."
+        ],
+        [
+          "MACD sıfır çizgisini geçince de alarm gelir mi?",
+          "MACD alarmı sinyal çizgisi kesişimini izler. Sıfır çizgisi geçişi, hızlı EMA’nın yavaş EMA’yı geçmesidir: [EMA kesişim alarmı](features/ema-crossover-alerts) kurup hızlı 12, yavaş 26 seçersen MACD’nin sıfırı geçtiği mumda çalar."
+        ],
+        [
+          "MACD’yi kim buldu?",
+          "MACD’yi Gerald Appel 1970’lerin sonunda geliştirdi. 12, 26 ve 9 onun kullandığı ve bugün en yaygın ayardır; uygulama da bu değerlerle gelir. Histogram sonradan, 1986’da Thomas Aspray tarafından eklendi."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alarm; MACD alarmı, alarm başına 3 koşul. Push ve Telegram."
+        ],
+        [
+          "Pro",
+          "100 alarm; MACD alarmı, alarm başına 5 koşul. Push, Telegram ve imzalı webhook."
+        ]
+      ],
+      "kv": {
+        "kicker": "ÖĞREN · MACD · SİNYAL · 12 / 26 / 9",
+        "alt": "Grafik: üstte BTC’nin 1 saatlik kapanışları, altta MACD çizgisi (siyah), sinyal çizgisi (turuncu) ve histogram. Çizgilerin ucunda Zilbo MACD’ye, Zilbe sinyale biner; Zilbo öne geçtiği mum kesişimdir ve bildirim gelir.",
+        "aria": "MACD ayarı",
+        "legend": [
+          "MACD",
+          "Sinyal",
+          "Fark"
+        ],
+        "caps": [
+          "12 · 26 · 9: uygulamanın varsayılanı, en yaygın ayar",
+          "8 · 17 · 9: daha hızlı; kesişim daha sık, bazıları kısa ömürlü",
+          "5 · 35 · 5: hızlı ile yavaş arası açık; sinyal de kısa"
+        ],
+        "say": [
+          "Mum kapandı: MACD sinyalin üstüne geçti",
+          "Mum kapandı: MACD sinyalin altına indi"
+        ],
+        "ffl": "⏩ hızlandırılmış · örnek seri",
+        "sndOn": "Ses açık",
+        "sndOff": "Sesi aç",
+        "stepAlts": [
+          "MACD koşulu: hızlı 12, yavaş 26, sinyal 9, yukarı kesişim, zaman dilimi 1h",
+          "MACD alarmları: BNB 1d aşağı kesişim, BTC 4h ve ETH 1h yukarı kesişim, İlk 100 coinde 1h yukarı kesişim",
+          "Alarm oluştur: MACD 12 · 26 · 9 yukarı kesişim VE RSI(14) 35 altı; kanal ve tetikleme"
+        ],
+        "rules": {
+          "title": "MACD’yi okurken bilmen gerekenler",
+          "rows": [
+            [
+              "Kesişimde histogram sıfırı geçer",
+              "MACD sinyali kestiği mumda histogram artıdan eksiye ya da eksiden artıya geçer. Gri çubuklar kısaldıkça kesişim yaklaşıyor demektir."
+            ],
+            [
+              "Sıfır çizgisi ayrı bir şeydir",
+              "MACD sıfırın üstündeyse hızlı ortalama yavaşın üstündedir. Sinyal kesişimi sıfırın üstünde de altında da olabilir."
+            ],
+            [
+              "Fiyat birimiyle ölçülür",
+              "MACD dolar cinsinden bir farktır; BTC’de yüzlerce, ucuz bir coinde çok küçük olur. Bu yüzden alarm sayıya değil kesişime bakar."
+            ],
+            [
+              "Kapanmış mum",
+              "Hesap kapanış fiyatlarıyla yapılır. Açık mumdaki iniş çıkış MACD’yi ve alarmı etkilemez."
+            ],
+            [
+              "Yeni coinde bekler",
+              "12 · 26 · 9 için yaklaşık 35 kapanmış mum gerekir. Yeni listelenen coinde o kadar mum oluşana kadar kesişim aranmaz."
+            ],
+            [
+              "Bildirimde değerler yazar",
+              "Bildirim kesişim anındaki MACD ve sinyal değerini gösterir, örneğin “MACD(12,26,9)·1h 152,4 │ ↗ sinyal 140,1 ✓”."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -259,6 +388,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "What is MACD?",
+      "title": "What is MACD? 12·26·9, signal line crossover and MACD alerts | MarketAlert",
+      "h1": "What is MACD, and what does a signal crossover tell you?",
+      "description": "MACD is the gap between a 12- and a 26-candle exponential average; the signal line is a 9-candle average of that gap. A crossover shows momentum turning. MarketAlert notifies you when the candle closes.",
+      "intro": "MACD (Moving Average Convergence Divergence) is the difference between a fast average (12-candle EMA) and a slow one (26-candle EMA): it widens as price speeds up and narrows as it slows down. The signal line is a 9-candle average of that difference. In the chart above Zilbo rides MACD and Zilbe rides the signal; the candle where Zilbo moves ahead is a bullish crossover. In MarketAlert a [MACD alert](features/macd-crossover-alerts) tells you when a candle closes with a crossover.",
+      "setupTitle": "What do you choose in a MACD alert?",
+      "steps": [
+        [
+          "Condition type: MACD",
+          "In Create an alert, pick the coin and set the condition type to MACD. It starts with fast period 12, slow period 26 and signal period 9. Fast and slow can be 2 to 200, and fast must be smaller than slow; signal can be 1 to 200."
+        ],
+        [
+          "Direction and chart",
+          "Pick “Crosses above” or “Crosses below” and set the timeframe to 1m, 5m, 15m, 1h, 4h or 1d. MACD alerts work on all six charts for a single coin and for [all coins](features/all-coins-alerts)."
+        ],
+        [
+          "Channel, trigger, save",
+          "Choose Push or Telegram and the trigger (“Once”, “Once per candle” or “Repeat”), then save. If you like, use Add condition to join a second condition such as RSI with AND: [MACD and RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "How is MACD calculated?",
+          "Two exponential moving averages (EMA) update on every closed candle: a fast 12-candle one and a slow 26-candle one. In an EMA the latest close weighs more; the multiplier is 2 ÷ (period + 1). MACD = fast EMA − slow EMA. The signal line is a 9-candle EMA of MACD. Histogram = MACD − signal; the grey bars in the chart show it."
+        ],
+        [
+          "What does a signal crossover tell you?",
+          "When MACD crosses above the signal, short-term momentum is rising against long-term momentum; when it crosses below, it is fading. It describes what is happening, not where price will go: a sideways market can produce many short crossovers. The alert tells you it just happened; what you do is up to you."
+        ],
+        [
+          "How do settings and chart change crossovers?",
+          "Shorter periods (for example 8 · 17 · 9) make MACD faster, so crossovers come earlier and more often. A longer chart (4h, 1d) shows rarer but bigger moves. Use the buttons above to compare 12 · 26 · 9, 8 · 17 · 9 and 5 · 35 · 5 on the same series. For how it differs from RSI, see [What is RSI?](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "Do MACD alerts cost money?",
+          "MarketAlert works with a subscription; Plus and Pro both come with a 7-day free trial. MACD alerts are included in both plans. You can prepare your alert without subscribing; it starts working when you start the trial."
+        ],
+        [
+          "Does a crossover on the open candle count?",
+          "No. MarketAlert calculates MACD when the candle closes. If MACD was at or below the signal on the previous closed candle and above it on the candle that just closed, that is a crossover above; a crossover below is the reverse. If the lines touch for a moment on the open candle and part again by the close, the alert does not fire."
+        ],
+        [
+          "Do I get an alert when MACD crosses zero?",
+          "The MACD alert watches the signal line crossover. Crossing zero means the fast EMA crosses the slow EMA: set an [EMA crossover alert](features/ema-crossover-alerts) with fast 12 and slow 26 and it fires on the candle where MACD crosses zero."
+        ],
+        [
+          "Who created MACD?",
+          "Gerald Appel developed MACD in the late 1970s. 12, 26 and 9 are the values he used and still the most common setting; the app starts with them too. The histogram was added later, in 1986, by Thomas Aspray."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alerts; MACD alerts, up to 3 conditions per alert. Push and Telegram."
+        ],
+        [
+          "Pro",
+          "100 alerts; MACD alerts, up to 5 conditions per alert. Push, Telegram and signed webhook."
+        ]
+      ],
+      "kv": {
+        "kicker": "LEARN · MACD · SIGNAL · 12 / 26 / 9",
+        "alt": "Chart: BTC 1-hour closes on top, below them the MACD line (black), the signal line (orange) and the histogram. At the ends of the lines Zilbo rides MACD and Zilbe rides the signal; the candle where Zilbo moves ahead is the crossover and a notification arrives.",
+        "aria": "MACD setting",
+        "legend": [
+          "MACD",
+          "Signal",
+          "Gap"
+        ],
+        "caps": [
+          "12 · 26 · 9: the app default and the most common setting",
+          "8 · 17 · 9: faster; more crossovers, some short-lived",
+          "5 · 35 · 5: wide gap between fast and slow, short signal"
+        ],
+        "say": [
+          "Candle closed: MACD moved above the signal",
+          "Candle closed: MACD dropped below the signal"
+        ],
+        "ffl": "⏩ sped up · sample series",
+        "sndOn": "Sound on",
+        "sndOff": "Turn on sound",
+        "stepAlts": [
+          "MACD condition: fast 12, slow 26, signal 9, crosses above, timeframe 1h",
+          "MACD alerts: BNB 1d crosses below, BTC 4h and ETH 1h crosses above, Top 100 coins 1h crosses above",
+          "Create an alert: MACD 12 · 26 · 9 crosses above AND RSI(14) below 35; channel and trigger"
+        ],
+        "rules": {
+          "title": "What to know when you read MACD",
+          "rows": [
+            [
+              "At a crossover the histogram crosses zero",
+              "On the candle where MACD crosses the signal, the histogram flips from plus to minus or back. As the grey bars shrink, a crossover is getting closer."
+            ],
+            [
+              "The zero line is a separate thing",
+              "MACD above zero means the fast average is above the slow one. A signal crossover can happen above or below zero."
+            ],
+            [
+              "It is measured in price units",
+              "MACD is a gap in dollars: hundreds for BTC, tiny for a cheap coin. That is why the alert looks at the crossover, not at a number."
+            ],
+            [
+              "Closed candles",
+              "The calculation uses closing prices. Moves inside the open candle do not affect MACD or the alert."
+            ],
+            [
+              "A new coin has to wait",
+              "12 · 26 · 9 needs about 35 closed candles. On a newly listed coin no crossover is checked until that many candles exist."
+            ],
+            [
+              "The notification shows the values",
+              "The notification shows MACD and the signal at the crossover, for example “MACD(12,26,9)·1h 152.4 │ ↗ signal 140.1 ✓”."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -391,6 +649,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "Was ist MACD?",
+      "title": "Was ist MACD? 12·26·9, Signallinien-Kreuzung und MACD-Alarm | MarketAlert",
+      "h1": "Was ist MACD, und was sagt die Kreuzung mit der Signallinie?",
+      "description": "MACD ist der Abstand zwischen einem 12- und einem 26-Kerzen-EMA; die Signallinie ist ein 9-Kerzen-Durchschnitt dieses Abstands. Eine Kreuzung zeigt, dass das Momentum dreht. MarketAlert meldet es beim Kerzenschluss.",
+      "intro": "MACD (Moving Average Convergence Divergence) ist die Differenz zwischen einem schnellen Durchschnitt (12-Kerzen-EMA) und einem langsamen (26-Kerzen-EMA): Sie wächst, wenn der Kurs Fahrt aufnimmt, und schrumpft, wenn er langsamer wird. Die Signallinie ist ein 9-Kerzen-Durchschnitt dieser Differenz. Im Chart oben reitet Zilbo auf dem MACD und Zilbe auf dem Signal; die Kerze, in der Zilbo vorbeizieht, ist eine Kreuzung nach oben. In MarketAlert meldet dir ein [MACD-Alarm](features/macd-crossover-alerts), wenn eine Kerze mit einer Kreuzung schließt.",
+      "setupTitle": "Was wählst du beim MACD-Alarm?",
+      "steps": [
+        [
+          "Bedingungsart: MACD",
+          "Wähle unter Alarm erstellen den Coin und als Bedingungsart MACD. Vorbelegt sind schnelle Periode 12, langsame Periode 26 und Signalperiode 9. Schnell und langsam dürfen 2 bis 200 sein, schnell muss kleiner als langsam sein; das Signal 1 bis 200."
+        ],
+        [
+          "Richtung und Chart",
+          "Wähle „Kreuzt nach oben“ oder „Kreuzt nach unten“ und als Zeiteinheit 1m, 5m, 15m, 1h, 4h oder 1d. Der MACD-Alarm läuft für einen Coin und für [alle Coins](features/all-coins-alerts) auf allen sechs Charts."
+        ],
+        [
+          "Kanal, Auslösung, Speichern",
+          "Wähle Push oder Telegram und die Auslösung („Einmal“, „Einmal pro Kerze“ oder „Wiederholen“) und speichere. Wenn du willst, verbinde über „Bedingung hinzufügen“ eine zweite Bedingung wie RSI mit UND: [MACD und RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Wie wird MACD berechnet?",
+          "Bei jeder geschlossenen Kerze werden zwei exponentielle Durchschnitte (EMA) aktualisiert: ein schneller über 12 Kerzen und ein langsamer über 26. Im EMA zählt der letzte Schlusskurs mehr; der Faktor ist 2 ÷ (Periode + 1). MACD = schneller EMA − langsamer EMA. Die Signallinie ist ein 9-Kerzen-EMA des MACD. Histogramm = MACD − Signal; die grauen Balken im Chart zeigen es."
+        ],
+        [
+          "Was sagt eine Signalkreuzung?",
+          "Kreuzt der MACD das Signal nach oben, steigt das kurzfristige Momentum gegenüber dem langfristigen; nach unten lässt es nach. Das beschreibt den Zustand, nicht die künftige Kursrichtung: Im Seitwärtsmarkt gibt es viele kurze Kreuzungen. Der Alarm sagt dir, dass es gerade passiert ist; was du tust, entscheidest du."
+        ],
+        [
+          "Wie verändern Einstellung und Chart die Kreuzungen?",
+          "Kürzere Perioden (etwa 8 · 17 · 9) machen den MACD schneller; Kreuzungen kommen früher und häufiger. Ein längerer Chart (4h, 1d) zeigt seltenere, aber größere Bewegungen. Mit den Knöpfen oben vergleichst du 12 · 26 · 9, 8 · 17 · 9 und 5 · 35 · 5 auf derselben Reihe. Den Unterschied zum RSI erklärt [Was ist RSI?](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "Kostet der MACD-Alarm etwas?",
+          "MarketAlert funktioniert im Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Der MACD-Alarm ist in beiden Plänen enthalten. Du kannst deinen Alarm auch ohne Abo vorbereiten; er läuft, sobald du den Test startest."
+        ],
+        [
+          "Zählt eine Kreuzung in der offenen Kerze?",
+          "Nein. MarketAlert berechnet den MACD beim Kerzenschluss. Lag der MACD in der vorigen geschlossenen Kerze auf oder unter dem Signal und in der gerade geschlossenen darüber, ist das eine Kreuzung nach oben; nach unten umgekehrt. Berühren sich die Linien in der offenen Kerze kurz und trennen sich bis zum Schluss wieder, löst der Alarm nicht aus."
+        ],
+        [
+          "Gibt es einen Alarm, wenn der MACD die Nulllinie kreuzt?",
+          "Der MACD-Alarm beobachtet die Kreuzung mit der Signallinie. Die Nulllinie zu kreuzen heißt, dass der schnelle EMA den langsamen kreuzt: Richte einen [EMA-Kreuzungsalarm](features/ema-crossover-alerts) mit schnell 12 und langsam 26 ein, dann löst er in der Kerze aus, in der der MACD die Null kreuzt."
+        ],
+        [
+          "Wer hat den MACD entwickelt?",
+          "Gerald Appel entwickelte den MACD Ende der 1970er-Jahre. 12, 26 und 9 sind seine Werte und bis heute die häufigste Einstellung; auch die App startet damit. Das Histogramm kam später hinzu, 1986 durch Thomas Aspray."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 Alarme; MACD-Alarm, bis zu 3 Bedingungen pro Alarm. Push und Telegram."
+        ],
+        [
+          "Pro",
+          "100 Alarme; MACD-Alarm, bis zu 5 Bedingungen pro Alarm. Push, Telegram und signierter Webhook."
+        ]
+      ],
+      "kv": {
+        "kicker": "LERNEN · MACD · SIGNAL · 12 / 26 / 9",
+        "alt": "Chart: oben BTC-Schlusskurse im 1-Stunden-Takt, darunter MACD-Linie (schwarz), Signallinie (orange) und Histogramm. An den Linienenden reitet Zilbo auf dem MACD und Zilbe auf dem Signal; die Kerze, in der Zilbo vorbeizieht, ist die Kreuzung, und eine Meldung kommt.",
+        "aria": "MACD-Einstellung",
+        "legend": [
+          "MACD",
+          "Signal",
+          "Abstand"
+        ],
+        "caps": [
+          "12 · 26 · 9: Standard der App und die häufigste Einstellung",
+          "8 · 17 · 9: schneller; mehr Kreuzungen, manche nur kurz",
+          "5 · 35 · 5: großer Abstand zwischen schnell und langsam, kurzes Signal"
+        ],
+        "say": [
+          "Kerze geschlossen: MACD über das Signal gestiegen",
+          "Kerze geschlossen: MACD unter das Signal gefallen"
+        ],
+        "ffl": "⏩ beschleunigt · Beispielreihe",
+        "sndOn": "Ton an",
+        "sndOff": "Ton einschalten",
+        "stepAlts": [
+          "MACD-Bedingung: schnell 12, langsam 26, Signal 9, kreuzt nach oben, Zeiteinheit 1h",
+          "MACD-Alarme: BNB 1d nach unten, BTC 4h und ETH 1h nach oben, Top-100-Coins 1h nach oben",
+          "Alarm erstellen: MACD 12 · 26 · 9 kreuzt nach oben UND RSI(14) unter 35; Kanal und Auslösung"
+        ],
+        "rules": {
+          "title": "Was du beim Lesen des MACD wissen solltest",
+          "rows": [
+            [
+              "Bei der Kreuzung kreuzt das Histogramm die Null",
+              "In der Kerze, in der der MACD das Signal kreuzt, wechselt das Histogramm von Plus nach Minus oder zurück. Werden die grauen Balken kürzer, rückt eine Kreuzung näher."
+            ],
+            [
+              "Die Nulllinie ist etwas anderes",
+              "Liegt der MACD über null, ist der schnelle Durchschnitt über dem langsamen. Eine Signalkreuzung kann über oder unter null passieren."
+            ],
+            [
+              "Gemessen in Preiseinheiten",
+              "Der MACD ist ein Abstand in Dollar: bei BTC Hunderte, bei einem günstigen Coin winzig. Deshalb achtet der Alarm auf die Kreuzung, nicht auf eine Zahl."
+            ],
+            [
+              "Geschlossene Kerzen",
+              "Gerechnet wird mit Schlusskursen. Bewegungen in der offenen Kerze ändern weder MACD noch Alarm."
+            ],
+            [
+              "Ein neuer Coin braucht Zeit",
+              "12 · 26 · 9 braucht etwa 35 geschlossene Kerzen. Bei einem neu gelisteten Coin wird erst danach nach Kreuzungen gesucht."
+            ],
+            [
+              "Die Meldung zeigt die Werte",
+              "Die Meldung zeigt MACD und Signal im Moment der Kreuzung, zum Beispiel „MACD(12,26,9)·1h 152,4 │ ↗ Signal 140,1 ✓“."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -523,6 +910,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "Qu’est-ce que le MACD ?",
+      "title": "Qu’est-ce que le MACD ? 12·26·9, croisement du signal et alerte MACD | MarketAlert",
+      "h1": "Qu’est-ce que le MACD, et que dit un croisement du signal ?",
+      "description": "Le MACD est l’écart entre deux moyennes exponentielles de 12 et 26 bougies ; la ligne de signal est la moyenne sur 9 bougies de cet écart. Un croisement montre que l’élan change. MarketAlert vous prévient à la clôture.",
+      "intro": "Le MACD (Moving Average Convergence Divergence) est la différence entre une moyenne rapide (EMA 12 bougies) et une lente (EMA 26 bougies) : il s’élargit quand le prix accélère et se resserre quand il ralentit. La ligne de signal est la moyenne sur 9 bougies de cette différence. Dans le graphique ci-dessus, Zilbo chevauche le MACD et Zilbe le signal ; la bougie où Zilbo passe devant est un croisement à la hausse. Dans MarketAlert, une [alerte MACD](features/macd-crossover-alerts) vous prévient quand une bougie clôture sur un croisement.",
+      "setupTitle": "Que choisissez-vous dans une alerte MACD ?",
+      "steps": [
+        [
+          "Type de condition : MACD",
+          "Dans Créer une alerte, choisissez la crypto et le type de condition MACD. Il arrive avec période rapide 12, période lente 26 et période du signal 9. Rapide et lente vont de 2 à 200, la rapide doit être plus petite que la lente ; le signal va de 1 à 200."
+        ],
+        [
+          "Sens et graphique",
+          "Choisissez « Franchit à la hausse » ou « Franchit à la baisse » et l’unité de temps 1m, 5m, 15m, 1h, 4h ou 1d. L’alerte MACD fonctionne sur les six graphiques, pour une crypto comme pour [toutes les cryptos](features/all-coins-alerts)."
+        ],
+        [
+          "Canal, déclenchement, enregistrement",
+          "Choisissez Push ou Telegram et le déclenchement (« Une fois », « Une fois par bougie » ou « Répéter »), puis enregistrez. Si vous le souhaitez, ajoutez une deuxième condition comme le RSI avec ET : [MACD et RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Comment le MACD est-il calculé ?",
+          "À chaque bougie clôturée, deux moyennes mobiles exponentielles (EMA) sont mises à jour : une rapide sur 12 bougies et une lente sur 26. Dans une EMA, la dernière clôture pèse plus ; le multiplicateur vaut 2 ÷ (période + 1). MACD = EMA rapide − EMA lente. La ligne de signal est l’EMA sur 9 bougies du MACD. Histogramme = MACD − signal ; ce sont les barres grises du graphique."
+        ],
+        [
+          "Que dit un croisement du signal ?",
+          "Quand le MACD croise le signal à la hausse, l’élan de court terme progresse face à celui de long terme ; à la baisse, il faiblit. C’est un constat, pas une direction du prix : un marché sans tendance peut donner beaucoup de croisements courts. L’alerte vous dit que cela vient d’arriver ; la décision vous appartient."
+        ],
+        [
+          "Comment le réglage et le graphique changent-ils les croisements ?",
+          "Des périodes plus courtes (par exemple 8 · 17 · 9) rendent le MACD plus rapide : les croisements arrivent plus tôt et plus souvent. Un graphique plus long (4h, 1d) montre des mouvements plus rares mais plus amples. Avec les boutons ci-dessus, comparez 12 · 26 · 9, 8 · 17 · 9 et 5 · 35 · 5 sur la même série. Pour la différence avec le RSI, voyez [Qu’est-ce que le RSI ?](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "L’alerte MACD est-elle payante ?",
+          "MarketAlert fonctionne par abonnement ; Plus et Pro incluent 7 jours d’essai gratuit. L’alerte MACD est incluse dans les deux offres. Vous pouvez préparer votre alerte sans vous abonner ; elle commence à fonctionner quand vous lancez l’essai."
+        ],
+        [
+          "Un croisement dans la bougie ouverte compte-t-il ?",
+          "Non. MarketAlert calcule le MACD à la clôture de la bougie. Si le MACD était au niveau ou sous le signal à la bougie clôturée précédente et au-dessus à celle qui vient de clôturer, c’est un croisement à la hausse ; à la baisse, c’est l’inverse. Si les lignes se touchent un instant dans la bougie ouverte puis se séparent à la clôture, l’alerte ne se déclenche pas."
+        ],
+        [
+          "Suis-je alerté quand le MACD passe zéro ?",
+          "L’alerte MACD suit le croisement avec la ligne de signal. Passer zéro signifie que l’EMA rapide croise l’EMA lente : créez une [alerte de croisement EMA](features/ema-crossover-alerts) avec rapide 12 et lente 26, elle se déclenche à la bougie où le MACD passe zéro."
+        ],
+        [
+          "Qui a créé le MACD ?",
+          "Gerald Appel a mis au point le MACD à la fin des années 1970. 12, 26 et 9 sont ses valeurs et restent le réglage le plus courant ; l’application démarre aussi avec elles. L’histogramme a été ajouté plus tard, en 1986, par Thomas Aspray."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertes ; alerte MACD, jusqu’à 3 conditions par alerte. Push et Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertes ; alerte MACD, jusqu’à 5 conditions par alerte. Push, Telegram et webhook signé."
+        ]
+      ],
+      "kv": {
+        "kicker": "APPRENDRE · MACD · SIGNAL · 12 / 26 / 9",
+        "alt": "Graphique : en haut les clôtures horaires du BTC, en bas la ligne MACD (noire), la ligne de signal (orange) et l’histogramme. Au bout des lignes, Zilbo chevauche le MACD et Zilbe le signal ; la bougie où Zilbo passe devant est le croisement, et une notification arrive.",
+        "aria": "Réglage MACD",
+        "legend": [
+          "MACD",
+          "Signal",
+          "Écart"
+        ],
+        "caps": [
+          "12 · 26 · 9 : réglage par défaut de l’application, le plus courant",
+          "8 · 17 · 9 : plus rapide ; plus de croisements, certains brefs",
+          "5 · 35 · 5 : grand écart entre rapide et lente, signal court"
+        ],
+        "say": [
+          "Bougie clôturée : le MACD passe au-dessus du signal",
+          "Bougie clôturée : le MACD passe sous le signal"
+        ],
+        "ffl": "⏩ accéléré · série d’exemple",
+        "sndOn": "Son activé",
+        "sndOff": "Activer le son",
+        "stepAlts": [
+          "Condition MACD : rapide 12, lente 26, signal 9, franchit à la hausse, unité 1h",
+          "Alertes MACD : BNB 1d à la baisse, BTC 4h et ETH 1h à la hausse, top 100 en 1h à la hausse",
+          "Créer une alerte : MACD 12 · 26 · 9 à la hausse ET RSI(14) sous 35 ; canal et déclenchement"
+        ],
+        "rules": {
+          "title": "À savoir pour lire le MACD",
+          "rows": [
+            [
+              "Au croisement, l’histogramme passe zéro",
+              "À la bougie où le MACD croise le signal, l’histogramme passe du positif au négatif, ou l’inverse. Quand les barres grises raccourcissent, un croisement approche."
+            ],
+            [
+              "La ligne zéro, c’est autre chose",
+              "Un MACD au-dessus de zéro signifie que la moyenne rapide est au-dessus de la lente. Un croisement du signal peut se produire au-dessus comme en dessous de zéro."
+            ],
+            [
+              "Il se mesure en unités de prix",
+              "Le MACD est un écart en dollars : des centaines pour le BTC, minuscule pour une crypto bon marché. C’est pourquoi l’alerte regarde le croisement, pas un chiffre."
+            ],
+            [
+              "Bougies clôturées",
+              "Le calcul utilise les prix de clôture. Les mouvements dans la bougie ouverte ne changent ni le MACD ni l’alerte."
+            ],
+            [
+              "Une nouvelle crypto doit attendre",
+              "12 · 26 · 9 demande environ 35 bougies clôturées. Sur une crypto tout juste listée, aucun croisement n’est cherché avant."
+            ],
+            [
+              "La notification affiche les valeurs",
+              "La notification montre le MACD et le signal au moment du croisement, par exemple « MACD(12,26,9)·1h 152,4 │ ↗ signal 140,1 ✓ »."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -655,6 +1171,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "¿Qué es el MACD?",
+      "title": "¿Qué es el MACD? 12·26·9, cruce de la señal y alerta MACD | MarketAlert",
+      "h1": "¿Qué es el MACD y qué indica el cruce con la señal?",
+      "description": "El MACD es la distancia entre dos medias exponenciales de 12 y 26 velas; la línea de señal es la media de 9 velas de esa distancia. Un cruce muestra que el impulso cambia. MarketAlert te avisa al cierre de la vela.",
+      "intro": "El MACD (Moving Average Convergence Divergence) es la diferencia entre una media rápida (EMA de 12 velas) y una lenta (EMA de 26 velas): se abre cuando el precio acelera y se cierra cuando frena. La línea de señal es la media de 9 velas de esa diferencia. En el gráfico de arriba, Zilbo va montado en el MACD y Zilbe en la señal; la vela en la que Zilbo pasa delante es un cruce al alza. En MarketAlert, una [alerta MACD](features/macd-crossover-alerts) te avisa cuando una vela cierra con un cruce.",
+      "setupTitle": "¿Qué eliges en una alerta MACD?",
+      "steps": [
+        [
+          "Tipo de condición: MACD",
+          "En Crear una alerta, elige la cripto y el tipo de condición MACD. Viene con periodo rápido 12, periodo lento 26 y periodo de señal 9. Rápido y lento pueden ir de 2 a 200 y el rápido debe ser menor que el lento; la señal, de 1 a 200."
+        ],
+        [
+          "Dirección y gráfico",
+          "Elige «Cruza al alza» o «Cruza a la baja» y el marco temporal 1m, 5m, 15m, 1h, 4h o 1d. La alerta MACD funciona en los seis gráficos, para una cripto y para [todas las criptos](features/all-coins-alerts)."
+        ],
+        [
+          "Canal, disparo y guardar",
+          "Elige Push o Telegram y el disparo («Una vez», «Una vez por vela» o «Repetir») y guarda. Si quieres, añade una segunda condición como el RSI con Y: [MACD y RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "¿Cómo se calcula el MACD?",
+          "En cada vela cerrada se actualizan dos medias móviles exponenciales (EMA): una rápida de 12 velas y una lenta de 26. En una EMA el último cierre pesa más; el multiplicador es 2 ÷ (periodo + 1). MACD = EMA rápida − EMA lenta. La línea de señal es la EMA de 9 velas del MACD. Histograma = MACD − señal; son las barras grises del gráfico."
+        ],
+        [
+          "¿Qué indica un cruce con la señal?",
+          "Si el MACD cruza la señal al alza, el impulso de corto plazo crece frente al de largo plazo; si la cruza a la baja, se debilita. Describe lo que pasa, no hacia dónde irá el precio: un mercado lateral puede dar muchos cruces cortos. La alerta te dice que acaba de ocurrir; qué hacer lo decides tú."
+        ],
+        [
+          "¿Cómo cambian los cruces con el ajuste y el gráfico?",
+          "Periodos más cortos (por ejemplo 8 · 17 · 9) hacen el MACD más rápido: los cruces llegan antes y con más frecuencia. Un gráfico más largo (4h, 1d) muestra movimientos más raros pero mayores. Con los botones de arriba puedes comparar 12 · 26 · 9, 8 · 17 · 9 y 5 · 35 · 5 sobre la misma serie. Para la diferencia con el RSI, mira [¿Qué es el RSI?](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "¿La alerta de MACD es de pago?",
+          "MarketAlert funciona con suscripción; Plus y Pro incluyen 7 días de prueba gratis. La alerta de MACD está en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+        ],
+        [
+          "¿Cuenta un cruce en la vela abierta?",
+          "No. MarketAlert calcula el MACD al cierre de la vela. Si en la vela cerrada anterior el MACD estaba en la señal o por debajo y en la que acaba de cerrar está por encima, es un cruce al alza; a la baja es al revés. Si las líneas se tocan un momento en la vela abierta y se separan al cierre, la alerta no salta."
+        ],
+        [
+          "¿Me avisa cuando el MACD cruza el cero?",
+          "La alerta MACD vigila el cruce con la línea de señal. Cruzar el cero significa que la EMA rápida cruza la lenta: crea una [alerta de cruce de EMA](features/ema-crossover-alerts) con rápida 12 y lenta 26 y saltará en la vela en que el MACD cruce el cero."
+        ],
+        [
+          "¿Quién creó el MACD?",
+          "Gerald Appel desarrolló el MACD a finales de los años 70. 12, 26 y 9 son sus valores y siguen siendo el ajuste más común; la app también empieza con ellos. El histograma llegó después, en 1986, de la mano de Thomas Aspray."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alerta de MACD, hasta 3 condiciones por alerta. Push y Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alerta de MACD, hasta 5 condiciones por alerta. Push, Telegram y webhook firmado."
+        ]
+      ],
+      "kv": {
+        "kicker": "APRENDE · MACD · SEÑAL · 12 / 26 / 9",
+        "alt": "Gráfico: arriba los cierres horarios de BTC, abajo la línea MACD (negra), la línea de señal (naranja) y el histograma. Al final de las líneas Zilbo va en el MACD y Zilbe en la señal; la vela en que Zilbo pasa delante es el cruce y llega una notificación.",
+        "aria": "Ajuste MACD",
+        "legend": [
+          "MACD",
+          "Señal",
+          "Distancia"
+        ],
+        "caps": [
+          "12 · 26 · 9: el ajuste por defecto de la app y el más común",
+          "8 · 17 · 9: más rápido; más cruces, algunos breves",
+          "5 · 35 · 5: mucha distancia entre rápida y lenta, señal corta"
+        ],
+        "say": [
+          "Vela cerrada: el MACD pasó por encima de la señal",
+          "Vela cerrada: el MACD bajó de la señal"
+        ],
+        "ffl": "⏩ acelerado · serie de ejemplo",
+        "sndOn": "Sonido activado",
+        "sndOff": "Activar sonido",
+        "stepAlts": [
+          "Condición MACD: rápido 12, lento 26, señal 9, cruza al alza, marco 1h",
+          "Alertas MACD: BNB 1d a la baja, BTC 4h y ETH 1h al alza, top 100 en 1h al alza",
+          "Crear una alerta: MACD 12 · 26 · 9 al alza Y RSI(14) bajo 35; canal y disparo"
+        ],
+        "rules": {
+          "title": "Lo que conviene saber al leer el MACD",
+          "rows": [
+            [
+              "En el cruce, el histograma pasa por cero",
+              "En la vela en que el MACD cruza la señal, el histograma pasa de positivo a negativo o al revés. Si las barras grises se acortan, se acerca un cruce."
+            ],
+            [
+              "La línea cero es otra cosa",
+              "Un MACD por encima de cero significa que la media rápida está sobre la lenta. El cruce con la señal puede ocurrir por encima o por debajo de cero."
+            ],
+            [
+              "Se mide en unidades de precio",
+              "El MACD es una distancia en dólares: cientos en BTC, diminuta en una cripto barata. Por eso la alerta mira el cruce, no una cifra."
+            ],
+            [
+              "Velas cerradas",
+              "El cálculo usa precios de cierre. Los movimientos dentro de la vela abierta no cambian el MACD ni la alerta."
+            ],
+            [
+              "Una cripto nueva tiene que esperar",
+              "12 · 26 · 9 necesita unas 35 velas cerradas. En una cripto recién listada no se buscan cruces hasta tenerlas."
+            ],
+            [
+              "La notificación muestra los valores",
+              "La notificación muestra el MACD y la señal en el cruce, por ejemplo «MACD(12,26,9)·1h 152,4 │ ↗ señal 140,1 ✓»."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -787,6 +1432,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "O que é MACD?",
+      "title": "O que é MACD? 12·26·9, cruzamento do sinal e alerta de MACD | MarketAlert",
+      "h1": "O que é MACD e o que o cruzamento com o sinal indica?",
+      "description": "O MACD é a distância entre duas médias exponenciais de 12 e 26 candles; a linha de sinal é a média de 9 candles dessa distância. Um cruzamento mostra o impulso mudando. O MarketAlert avisa no fechamento do candle.",
+      "intro": "O MACD (Moving Average Convergence Divergence) é a diferença entre uma média rápida (EMA de 12 candles) e uma lenta (EMA de 26 candles): ela abre quando o preço acelera e fecha quando ele desacelera. A linha de sinal é a média de 9 candles dessa diferença. No gráfico acima, o Zilbo vai no MACD e a Zilbe no sinal; o candle em que o Zilbo passa à frente é um cruzamento para cima. No MarketAlert, um [alerta de MACD](features/macd-crossover-alerts) avisa quando um candle fecha com cruzamento.",
+      "setupTitle": "O que você escolhe num alerta de MACD?",
+      "steps": [
+        [
+          "Tipo de condição: MACD",
+          "Em Criar um alerta, escolha a cripto e o tipo de condição MACD. Ele vem com período rápido 12, período lento 26 e período do sinal 9. Rápido e lento vão de 2 a 200, e o rápido precisa ser menor que o lento; o sinal vai de 1 a 200."
+        ],
+        [
+          "Direção e gráfico",
+          "Escolha “Cruza para cima” ou “Cruza para baixo” e o tempo gráfico 1m, 5m, 15m, 1h, 4h ou 1d. O alerta de MACD funciona nos seis gráficos, para uma cripto e para [todas as criptos](features/all-coins-alerts)."
+        ],
+        [
+          "Canal, disparo e salvar",
+          "Escolha Push ou Telegram e o disparo (“Uma vez”, “Uma vez por candle” ou “Repetir”) e salve. Se quiser, adicione uma segunda condição como o RSI com E: [MACD e RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Como o MACD é calculado?",
+          "A cada candle fechado, duas médias móveis exponenciais (EMA) são atualizadas: uma rápida de 12 candles e uma lenta de 26. Na EMA o último fechamento pesa mais; o multiplicador é 2 ÷ (período + 1). MACD = EMA rápida − EMA lenta. A linha de sinal é a EMA de 9 candles do MACD. Histograma = MACD − sinal; são as barras cinza do gráfico."
+        ],
+        [
+          "O que um cruzamento com o sinal indica?",
+          "Se o MACD cruza o sinal para cima, o impulso de curto prazo cresce frente ao de longo prazo; para baixo, ele enfraquece. Isso descreve o momento, não a direção do preço: um mercado lateral pode gerar muitos cruzamentos curtos. O alerta avisa que acabou de acontecer; o que fazer é decisão sua."
+        ],
+        [
+          "Como o ajuste e o gráfico mudam os cruzamentos?",
+          "Períodos mais curtos (por exemplo 8 · 17 · 9) deixam o MACD mais rápido: os cruzamentos chegam antes e com mais frequência. Um gráfico mais longo (4h, 1d) mostra movimentos mais raros, porém maiores. Com os botões acima, compare 12 · 26 · 9, 8 · 17 · 9 e 5 · 35 · 5 na mesma série. Para a diferença em relação ao RSI, veja [O que é RSI?](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "O alerta de MACD é pago?",
+          "O MarketAlert funciona por assinatura; Plus e Pro têm 7 dias de teste grátis. O alerta de MACD está nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
+        ],
+        [
+          "Um cruzamento no candle aberto conta?",
+          "Não. O MarketAlert calcula o MACD no fechamento do candle. Se no candle fechado anterior o MACD estava no sinal ou abaixo e no que acabou de fechar está acima, é um cruzamento para cima; para baixo é o inverso. Se as linhas se tocam por um momento no candle aberto e se separam até o fechamento, o alerta não dispara."
+        ],
+        [
+          "Recebo alerta quando o MACD cruza o zero?",
+          "O alerta de MACD acompanha o cruzamento com a linha de sinal. Cruzar o zero significa que a EMA rápida cruza a lenta: crie um [alerta de cruzamento de EMA](features/ema-crossover-alerts) com rápida 12 e lenta 26, e ele dispara no candle em que o MACD cruza o zero."
+        ],
+        [
+          "Quem criou o MACD?",
+          "Gerald Appel desenvolveu o MACD no fim dos anos 1970. 12, 26 e 9 são os valores dele e continuam o ajuste mais comum; o app também começa com eles. O histograma veio depois, em 1986, com Thomas Aspray."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alerta de MACD, até 3 condições por alerta. Push e Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alerta de MACD, até 5 condições por alerta. Push, Telegram e webhook assinado."
+        ]
+      ],
+      "kv": {
+        "kicker": "APRENDA · MACD · SINAL · 12 / 26 / 9",
+        "alt": "Gráfico: em cima os fechamentos de 1 hora do BTC, embaixo a linha do MACD (preta), a linha de sinal (laranja) e o histograma. Na ponta das linhas o Zilbo vai no MACD e a Zilbe no sinal; o candle em que o Zilbo passa à frente é o cruzamento, e chega uma notificação.",
+        "aria": "Ajuste do MACD",
+        "legend": [
+          "MACD",
+          "Sinal",
+          "Distância"
+        ],
+        "caps": [
+          "12 · 26 · 9: padrão do app e o ajuste mais comum",
+          "8 · 17 · 9: mais rápido; mais cruzamentos, alguns curtos",
+          "5 · 35 · 5: grande distância entre rápida e lenta, sinal curto"
+        ],
+        "say": [
+          "Candle fechado: o MACD passou acima do sinal",
+          "Candle fechado: o MACD caiu abaixo do sinal"
+        ],
+        "ffl": "⏩ acelerado · série de exemplo",
+        "sndOn": "Som ligado",
+        "sndOff": "Ligar som",
+        "stepAlts": [
+          "Condição de MACD: rápido 12, lento 26, sinal 9, cruza para cima, tempo gráfico 1h",
+          "Alertas de MACD: BNB 1d para baixo, BTC 4h e ETH 1h para cima, top 100 em 1h para cima",
+          "Criar um alerta: MACD 12 · 26 · 9 para cima E RSI(14) abaixo de 35; canal e disparo"
+        ],
+        "rules": {
+          "title": "O que saber ao ler o MACD",
+          "rows": [
+            [
+              "No cruzamento, o histograma passa pelo zero",
+              "No candle em que o MACD cruza o sinal, o histograma vira de positivo para negativo ou o contrário. Quando as barras cinza encolhem, um cruzamento está perto."
+            ],
+            [
+              "A linha zero é outra coisa",
+              "MACD acima de zero quer dizer que a média rápida está acima da lenta. O cruzamento com o sinal pode acontecer acima ou abaixo de zero."
+            ],
+            [
+              "É medido em unidades de preço",
+              "O MACD é uma distância em dólares: centenas no BTC, minúscula numa cripto barata. Por isso o alerta olha o cruzamento, não um número."
+            ],
+            [
+              "Candles fechados",
+              "O cálculo usa preços de fechamento. Movimentos dentro do candle aberto não mudam o MACD nem o alerta."
+            ],
+            [
+              "Cripto nova precisa esperar",
+              "12 · 26 · 9 precisa de cerca de 35 candles fechados. Numa cripto recém-listada, nenhum cruzamento é buscado antes disso."
+            ],
+            [
+              "A notificação mostra os valores",
+              "A notificação mostra o MACD e o sinal no cruzamento, por exemplo “MACD(12,26,9)·1h 152,4 │ ↗ sinal 140,1 ✓”."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -919,6 +1693,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "Что такое MACD?",
+      "title": "Что такое MACD? 12·26·9, пересечение сигнальной линии и оповещение MACD | MarketAlert",
+      "h1": "Что такое MACD и о чём говорит пересечение сигнальной линии?",
+      "description": "MACD — это разница между экспоненциальными средними за 12 и 26 свечей; сигнальная линия — среднее этой разницы за 9 свечей. Пересечение показывает, что импульс меняется. MarketAlert сообщает при закрытии свечи.",
+      "intro": "MACD (Moving Average Convergence Divergence) — это разница между быстрой средней (EMA за 12 свечей) и медленной (EMA за 26 свечей): она растёт, когда цена ускоряется, и сужается, когда замедляется. Сигнальная линия — среднее этой разницы за 9 свечей. На графике выше Zilbo едет на MACD, а Zilbe — на сигнальной линии; свеча, где Zilbo вырывается вперёд, — пересечение вверх. В MarketAlert [оповещение MACD](features/macd-crossover-alerts) сообщает, когда свеча закрылась с пересечением.",
+      "setupTitle": "Что выбрать в оповещении MACD?",
+      "steps": [
+        [
+          "Тип условия: MACD",
+          "В «Создать оповещение» выберите монету и тип условия MACD. По умолчанию быстрый период 12, медленный период 26 и период сигнала 9. Быстрый и медленный — от 2 до 200, быстрый должен быть меньше медленного; сигнал — от 1 до 200."
+        ],
+        [
+          "Направление и график",
+          "Выберите «Пересекает вверх» или «Пересекает вниз» и таймфрейм 1m, 5m, 15m, 1h, 4h или 1d. Оповещение MACD работает на всех шести графиках — и для одной монеты, и для [всех монет](features/all-coins-alerts)."
+        ],
+        [
+          "Канал, срабатывание, сохранение",
+          "Выберите Push или Telegram и режим срабатывания («Один раз», «Один раз за свечу» или «Повторять») и сохраните. При желании добавьте второе условие, например RSI, через И: [MACD и RSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Как считается MACD?",
+          "На каждой закрытой свече обновляются две экспоненциальные средние (EMA): быстрая за 12 свечей и медленная за 26. В EMA последнее закрытие весит больше; множитель — 2 ÷ (период + 1). MACD = быстрая EMA − медленная EMA. Сигнальная линия — EMA за 9 свечей от MACD. Гистограмма = MACD − сигнал; это серые столбики на графике."
+        ],
+        [
+          "О чём говорит пересечение сигнала?",
+          "Если MACD пересекает сигнал вверх, краткосрочный импульс растёт относительно долгосрочного; вниз — ослабевает. Это описание текущего состояния, а не прогноз цены: на боковом рынке бывает много коротких пересечений. Оповещение сообщает, что это только что произошло; решение за вами."
+        ],
+        [
+          "Как настройка и график меняют пересечения?",
+          "Короткие периоды (например, 8 · 17 · 9) делают MACD быстрее: пересечения приходят раньше и чаще. Длинный график (4h, 1d) показывает более редкие, но крупные движения. Кнопками выше можно сравнить 12 · 26 · 9, 8 · 17 · 9 и 5 · 35 · 5 на одном ряду. Чем MACD отличается от RSI, смотрите в [Что такое RSI?](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "Оповещение по MACD платное?",
+          "MarketAlert работает по подписке; Plus и Pro можно попробовать бесплатно 7 дней. Оповещение по MACD есть в обоих тарифах. Алерт можно подготовить и без подписки; он начнёт работать, когда вы запустите пробный период."
+        ],
+        [
+          "Считается ли пересечение на открытой свече?",
+          "Нет. MarketAlert считает MACD при закрытии свечи. Если на предыдущей закрытой свече MACD был на уровне сигнала или ниже, а на только что закрытой — выше, это пересечение вверх; вниз — наоборот. Если линии на мгновение сошлись на открытой свече и к закрытию разошлись, оповещение не сработает."
+        ],
+        [
+          "Будет ли оповещение, когда MACD пересекает ноль?",
+          "Оповещение MACD следит за пересечением сигнальной линии. Пересечь ноль — значит, быстрая EMA пересекает медленную: создайте [оповещение о пересечении EMA](features/ema-crossover-alerts) с быстрой 12 и медленной 26, и оно сработает на свече, где MACD пересёк ноль."
+        ],
+        [
+          "Кто придумал MACD?",
+          "MACD разработал Джеральд Аппел в конце 1970-х. 12, 26 и 9 — его значения и до сих пор самая распространённая настройка; приложение тоже начинает с них. Гистограмму позже, в 1986 году, добавил Томас Аспрей."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 алертов; оповещение по MACD, до 3 условий в алерте. Push и Telegram."
+        ],
+        [
+          "Pro",
+          "100 алертов; оповещение по MACD, до 5 условий в алерте. Push, Telegram и подписанный вебхук."
+        ]
+      ],
+      "kv": {
+        "kicker": "УЧИМСЯ · MACD · СИГНАЛ · 12 / 26 / 9",
+        "alt": "График: сверху часовые закрытия BTC, снизу линия MACD (чёрная), сигнальная линия (оранжевая) и гистограмма. На концах линий Zilbo едет на MACD, Zilbe — на сигнале; свеча, где Zilbo вырывается вперёд, — пересечение, и приходит уведомление.",
+        "aria": "Настройка MACD",
+        "legend": [
+          "MACD",
+          "Сигнал",
+          "Разница"
+        ],
+        "caps": [
+          "12 · 26 · 9: настройка по умолчанию и самая распространённая",
+          "8 · 17 · 9: быстрее; больше пересечений, некоторые короткие",
+          "5 · 35 · 5: большой разрыв между быстрой и медленной, короткий сигнал"
+        ],
+        "say": [
+          "Свеча закрылась: MACD поднялся выше сигнала",
+          "Свеча закрылась: MACD опустился ниже сигнала"
+        ],
+        "ffl": "⏩ ускорено · пример ряда",
+        "sndOn": "Звук включён",
+        "sndOff": "Включить звук",
+        "stepAlts": [
+          "Условие MACD: быстрый 12, медленный 26, сигнал 9, пересекает вверх, таймфрейм 1h",
+          "Оповещения MACD: BNB 1d вниз, BTC 4h и ETH 1h вверх, топ-100 монет 1h вверх",
+          "Создать оповещение: MACD 12 · 26 · 9 вверх И RSI(14) ниже 35; канал и срабатывание"
+        ],
+        "rules": {
+          "title": "Что важно знать, читая MACD",
+          "rows": [
+            [
+              "При пересечении гистограмма проходит ноль",
+              "На свече, где MACD пересекает сигнал, гистограмма меняет знак с плюса на минус или обратно. Если серые столбики укорачиваются, пересечение близко."
+            ],
+            [
+              "Нулевая линия — это другое",
+              "MACD выше нуля означает, что быстрая средняя выше медленной. Пересечение сигнала бывает и выше, и ниже нуля."
+            ],
+            [
+              "Измеряется в единицах цены",
+              "MACD — разница в долларах: у BTC это сотни, у дешёвой монеты — крошечная величина. Поэтому оповещение смотрит на пересечение, а не на число."
+            ],
+            [
+              "Закрытые свечи",
+              "Расчёт идёт по ценам закрытия. Движения внутри открытой свечи не меняют ни MACD, ни оповещение."
+            ],
+            [
+              "Новой монете нужно время",
+              "Для 12 · 26 · 9 нужно около 35 закрытых свечей. У только что листингованной монеты пересечения не ищутся, пока их не станет столько."
+            ],
+            [
+              "В уведомлении есть значения",
+              "Уведомление показывает MACD и сигнал в момент пересечения, например «MACD(12,26,9)·1h 152,4 │ ↗ сигнал 140,1 ✓»."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -1051,6 +1954,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "MACD 是什么？",
+      "title": "MACD 是什么？12·26·9、信号线交叉与 MACD 提醒 | MarketAlert",
+      "h1": "MACD 是什么？与信号线交叉说明了什么？",
+      "description": "MACD 是 12 根和 26 根蜡烛指数均线之间的差；信号线是这个差值的 9 根蜡烛均线。交叉表示动能在转向。MarketAlert 会在蜡烛收盘时通知你。",
+      "intro": "MACD（平滑异同移动平均线）是快线（12 根蜡烛 EMA）与慢线（26 根蜡烛 EMA）之差：价格加速时差值拉大，放缓时收窄。信号线是这个差值的 9 根蜡烛均线。上面的图里，Zilbo 骑在 MACD 上，Zilbe 骑在信号线上；Zilbo 超到前面的那根蜡烛就是向上交叉。在 MarketAlert 中，[MACD 提醒](features/macd-crossover-alerts) 会在蜡烛以交叉收盘时通知你。",
+      "setupTitle": "MACD 提醒要选哪些？",
+      "steps": [
+        [
+          "条件类型：MACD",
+          "在“创建提醒”中选择币种，把条件类型设为 MACD。默认快线周期 12、慢线周期 26、信号周期 9。快线和慢线可填 2 到 200，快线必须小于慢线；信号可填 1 到 200。"
+        ],
+        [
+          "方向和图表",
+          "选择“向上突破”或“向下突破”，时间周期设为 1m、5m、15m、1h、4h 或 1d。MACD 提醒在单个币种和[全部币种](features/all-coins-alerts)上都支持全部六种图表。"
+        ],
+        [
+          "渠道、触发、保存",
+          "选择推送或 Telegram 以及触发方式（“仅一次”“每根蜡烛一次”或“重复”），然后保存。需要的话，用“添加条件”以“且”连接第二个条件，例如 RSI：[MACD 和 RSI](features/macd-rsi-alerts)。"
+        ]
+      ],
+      "details": [
+        [
+          "MACD 怎么计算？",
+          "每根已收盘蜡烛都会更新两条指数移动平均线（EMA）：12 根的快线和 26 根的慢线。EMA 中最新收盘价权重更大，系数为 2 ÷（周期 + 1）。MACD = 快线 EMA − 慢线 EMA。信号线是 MACD 的 9 根 EMA。柱状图 = MACD − 信号线，就是图中的灰色柱子。"
+        ],
+        [
+          "与信号线交叉说明什么？",
+          "MACD 向上穿越信号线，说明短期动能相对长期在增强；向下穿越则在减弱。这描述的是当下状态，不预示价格方向：横盘时可能出现很多短暂交叉。提醒只告诉你“刚刚发生了”，怎么做由你决定。"
+        ],
+        [
+          "参数和图表如何影响交叉？",
+          "较短的周期（如 8 · 17 · 9）让 MACD 更快，交叉来得更早、更频繁。较长的图表（4h、1d）显示的波动更少但更大。用上面的按钮可在同一组数据上比较 12 · 26 · 9、8 · 17 · 9 和 5 · 35 · 5。与 RSI 的区别见 [RSI 是什么？](learn/what-is-rsi)。"
+        ]
+      ],
+      "faq": [
+        [
+          "MACD 提醒收费吗？",
+          "MarketAlert 需要订阅使用；Plus 和 Pro 都可免费试用 7 天。MACD 提醒在两个方案中都有。不订阅也可以先准备好提醒；开始试用后提醒即开始工作。"
+        ],
+        [
+          "未收盘蜡烛上的交叉算吗？",
+          "不算。MarketAlert 在蜡烛收盘时计算 MACD。若上一根已收盘蜡烛的 MACD 等于或低于信号线，而刚收盘这根高于信号线，就是向上交叉；向下交叉相反。未收盘时两线短暂相碰、收盘前又分开，提醒不会触发。"
+        ],
+        [
+          "MACD 穿过零轴也会提醒吗？",
+          "MACD 提醒关注的是与信号线的交叉。穿过零轴意味着快线 EMA 穿过慢线 EMA：设置 [EMA 交叉提醒](features/ema-crossover-alerts)，快线 12、慢线 26，它会在 MACD 穿过零轴的那根蜡烛触发。"
+        ],
+        [
+          "MACD 是谁发明的？",
+          "MACD 由 Gerald Appel 在 1970 年代末提出。12、26、9 是他使用的参数，至今仍最常用，应用也默认这组数值。柱状图是后来在 1986 年由 Thomas Aspray 加上的。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 个提醒；MACD 提醒，每个提醒最多 3 个条件。推送和 Telegram。"
+        ],
+        [
+          "Pro",
+          "100 个提醒；MACD 提醒，每个提醒最多 5 个条件。推送、Telegram 和签名 Webhook。"
+        ]
+      ],
+      "kv": {
+        "kicker": "学习 · MACD · 信号线 · 12 / 26 / 9",
+        "alt": "图表：上方是 BTC 1 小时收盘价，下方是 MACD 线（黑）、信号线（橙）和柱状图。在线的末端，Zilbo 骑着 MACD，Zilbe 骑着信号线；Zilbo 超到前面的那根蜡烛就是交叉，随后收到通知。",
+        "aria": "MACD 参数",
+        "legend": [
+          "MACD",
+          "信号线",
+          "差值"
+        ],
+        "caps": [
+          "12 · 26 · 9：应用默认值，最常用",
+          "8 · 17 · 9：更快；交叉更多，有些很短暂",
+          "5 · 35 · 5：快慢线相差大，信号周期短"
+        ],
+        "say": [
+          "蜡烛收盘：MACD 升到信号线上方",
+          "蜡烛收盘：MACD 跌到信号线下方"
+        ],
+        "ffl": "⏩ 加速播放 · 示例数据",
+        "sndOn": "声音已开",
+        "sndOff": "打开声音",
+        "stepAlts": [
+          "MACD 条件：快线 12、慢线 26、信号 9、向上突破、时间周期 1h",
+          "MACD 提醒：BNB 1d 向下、BTC 4h 和 ETH 1h 向上、前 100 币种 1h 向上",
+          "创建提醒：MACD 12 · 26 · 9 向上 且 RSI(14) 低于 35；渠道和触发"
+        ],
+        "rules": {
+          "title": "读 MACD 时要知道的事",
+          "rows": [
+            [
+              "交叉时柱状图穿过零",
+              "MACD 穿越信号线的那根蜡烛，柱状图会由正转负或由负转正。灰色柱子变短，说明交叉在靠近。"
+            ],
+            [
+              "零轴是另一回事",
+              "MACD 在零上方，表示快线均线高于慢线。信号线交叉在零轴上方或下方都可能发生。"
+            ],
+            [
+              "以价格单位衡量",
+              "MACD 是以美元计的差值：BTC 上是几百，便宜的币上非常小。所以提醒看的是交叉，而不是某个数字。"
+            ],
+            [
+              "已收盘蜡烛",
+              "计算使用收盘价。未收盘蜡烛内的涨跌不影响 MACD 和提醒。"
+            ],
+            [
+              "新币要等一等",
+              "12 · 26 · 9 需要大约 35 根已收盘蜡烛。新上市的币在凑够之前不会检查交叉。"
+            ],
+            [
+              "通知里有数值",
+              "通知会显示交叉时的 MACD 和信号线数值，例如“MACD(12,26,9)·1h 152.4 │ ↗ 信号线 140.1 ✓”。"
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -1183,6 +2215,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "MACDとは？",
+      "title": "MACDとは？12·26·9、シグナルクロスとMACDアラート | MarketAlert",
+      "h1": "MACDとは？シグナルとのクロスは何を示す？",
+      "description": "MACDは12本と26本の指数平滑移動平均の差で、シグナル線はその差の9本平均です。クロスは勢いの転換を示します。MarketAlertならローソク足の確定時に通知します。",
+      "intro": "MACD（移動平均収束拡散法）は、速い平均（12本のEMA）と遅い平均（26本のEMA）の差です。価格が加速すると広がり、減速すると縮みます。シグナル線はこの差の9本平均です。上のチャートではZilboがMACDに、Zilbeがシグナルに乗っています。Zilboが前に出たローソク足が上抜けのクロスです。MarketAlertの[MACDアラート](features/macd-crossover-alerts)は、ローソク足がクロスで確定したときに通知します。",
+      "setupTitle": "MACDアラートで何を選ぶ？",
+      "steps": [
+        [
+          "条件の種類：MACD",
+          "「アラートを作成」で銘柄を選び、条件の種類をMACDにします。短期12・長期26・シグナル期間9で始まります。短期と長期は2〜200で、短期は長期より小さくする必要があります。シグナルは1〜200です。"
+        ],
+        [
+          "方向と時間足",
+          "「上抜け」か「下抜け」を選び、時間足を1m・5m・15m・1h・4h・1dから選びます。MACDアラートは1銘柄でも[全銘柄](features/all-coins-alerts)でも6つの時間足すべてで使えます。"
+        ],
+        [
+          "チャネル・トリガー・保存",
+          "プッシュかTelegramとトリガー（「1回のみ」「ローソク足ごとに1回」「繰り返す」）を選んで保存します。必要なら「条件を追加」でRSIなど2つ目の条件をANDでつなげます：[MACDとRSI](features/macd-rsi-alerts)。"
+        ]
+      ],
+      "details": [
+        [
+          "MACDはどう計算する？",
+          "確定したローソク足ごとに2本の指数平滑移動平均（EMA）が更新されます。12本の短期と26本の長期です。EMAでは最新の終値ほど重く、係数は2 ÷（期間 + 1）です。MACD = 短期EMA − 長期EMA。シグナル線はMACDの9本EMAです。ヒストグラム = MACD − シグナルで、チャートの灰色のバーがそれです。"
+        ],
+        [
+          "シグナルとのクロスは何を示す？",
+          "MACDがシグナルを上抜けると、短期の勢いが長期に対して強まっていることを、下抜けると弱まっていることを示します。今の状態を表すもので、価格の行方を予測するものではありません。横ばい相場では短いクロスが何度も起きます。アラートは「いま起きた」と知らせるだけで、どうするかはあなたが決めます。"
+        ],
+        [
+          "設定と時間足でクロスはどう変わる？",
+          "短い期間（例：8 · 17 · 9）はMACDを速くし、クロスが早く頻繁に来ます。長い時間足（4h、1d）は回数は少ないものの大きな動きを示します。上のボタンで同じ系列の12 · 26 · 9、8 · 17 · 9、5 · 35 · 5を比べられます。RSIとの違いは[RSIとは？](learn/what-is-rsi)をご覧ください。"
+        ]
+      ],
+      "faq": [
+        [
+          "MACDアラートは有料？",
+          "MarketAlert はサブスクリプションで利用します。Plus と Pro はどちらも7日間無料でお試しいただけます。MACDアラートはどちらのプランでも使えます。サブスクリプションなしでもアラートを用意でき、トライアルを開始すると動き始めます。"
+        ],
+        [
+          "未確定の足でのクロスは数える？",
+          "数えません。MarketAlertはローソク足の確定時にMACDを計算します。1本前の確定足でMACDがシグナル以下で、いま確定した足で上にあれば上抜けのクロスです。下抜けはその逆です。未確定の足で一瞬触れても確定時に離れていれば、アラートは鳴りません。"
+        ],
+        [
+          "MACDがゼロを越えたときも通知される？",
+          "MACDアラートはシグナル線とのクロスを見ています。ゼロを越えるとは、短期EMAが長期EMAをクロスすることです。[EMAクロスアラート](features/ema-crossover-alerts)を短期12・長期26で設定すれば、MACDがゼロを越えた足で鳴ります。"
+        ],
+        [
+          "MACDを考えたのは誰？",
+          "MACDはジェラルド・アペルが1970年代後半に考案しました。12・26・9は彼が使った値で、今も最も一般的な設定です。アプリもこの値で始まります。ヒストグラムは後の1986年にトーマス・アスプレイが加えました。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "アラート20件。MACDアラート、1アラートあたり最大3条件。プッシュとTelegram。"
+        ],
+        [
+          "Pro",
+          "アラート100件。MACDアラート、1アラートあたり最大5条件。プッシュ、Telegram、署名付きWebhook。"
+        ]
+      ],
+      "kv": {
+        "kicker": "学ぶ · MACD · シグナル · 12 / 26 / 9",
+        "alt": "チャート：上にBTCの1時間足の終値、下にMACD線（黒）、シグナル線（オレンジ）、ヒストグラム。線の先でZilboがMACDに、Zilbeがシグナルに乗り、Zilboが前に出た足がクロスで、通知が届きます。",
+        "aria": "MACDの設定",
+        "legend": [
+          "MACD",
+          "シグナル",
+          "差"
+        ],
+        "caps": [
+          "12 · 26 · 9：アプリの初期値で最も一般的",
+          "8 · 17 · 9：速い。クロスが多く、短命なものも",
+          "5 · 35 · 5：短期と長期の差が大きく、シグナルも短い"
+        ],
+        "say": [
+          "足が確定：MACDがシグナルを上回った",
+          "足が確定：MACDがシグナルを下回った"
+        ],
+        "ffl": "⏩ 早送り · サンプル系列",
+        "sndOn": "サウンドオン",
+        "sndOff": "サウンドをオン",
+        "stepAlts": [
+          "MACD条件：短期12、長期26、シグナル9、上抜け、時間足1h",
+          "MACDアラート：BNB 1d 下抜け、BTC 4h と ETH 1h 上抜け、上位100銘柄 1h 上抜け",
+          "アラートを作成：MACD 12 · 26 · 9 上抜け AND RSI(14) 35未満、チャネルとトリガー"
+        ],
+        "rules": {
+          "title": "MACDを読むときに知っておくこと",
+          "rows": [
+            [
+              "クロスではヒストグラムがゼロを越える",
+              "MACDがシグナルをクロスした足で、ヒストグラムはプラスからマイナス、またはその逆に変わります。灰色のバーが縮むほどクロスが近づいています。"
+            ],
+            [
+              "ゼロラインは別物",
+              "MACDがゼロより上なら、短期平均が長期平均より上です。シグナルとのクロスはゼロの上でも下でも起こります。"
+            ],
+            [
+              "価格の単位で測る",
+              "MACDはドル建ての差です。BTCでは数百、安い銘柄ではごく小さくなります。だからアラートは数字ではなくクロスを見ます。"
+            ],
+            [
+              "確定した足",
+              "計算には終値を使います。未確定の足の中の動きはMACDにもアラートにも影響しません。"
+            ],
+            [
+              "新しい銘柄は待つ",
+              "12 · 26 · 9には確定足がおよそ35本必要です。上場したばかりの銘柄では、そろうまでクロスを探しません。"
+            ],
+            [
+              "通知に値が出る",
+              "通知にはクロス時のMACDとシグナルの値が出ます。例：「MACD(12,26,9)·1h 152.4 │ ↗ シグナル 140.1 ✓」。"
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -1315,6 +2476,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "MACD क्या है?",
+      "title": "MACD क्या है? 12·26·9, सिग्नल क्रॉसओवर और MACD अलर्ट | MarketAlert",
+      "h1": "MACD क्या है, और सिग्नल क्रॉस क्या बताता है?",
+      "description": "MACD 12 और 26 कैंडल के एक्सपोनेंशियल औसत का अंतर है; सिग्नल लाइन इस अंतर का 9 कैंडल का औसत है। क्रॉस बताता है कि मोमेंटम मुड़ रहा है। MarketAlert कैंडल बंद होने पर सूचना देता है।",
+      "intro": "MACD (Moving Average Convergence Divergence) तेज़ औसत (12 कैंडल की EMA) और धीमे औसत (26 कैंडल की EMA) का अंतर है: कीमत तेज़ हो तो यह बढ़ता है, धीमी हो तो घटता है। सिग्नल लाइन इस अंतर का 9 कैंडल का औसत है। ऊपर के चार्ट में Zilbo MACD पर और Zilbe सिग्नल पर सवार है; जिस कैंडल पर Zilbo आगे निकलता है, वह ऊपर की ओर क्रॉस है। MarketAlert में [MACD अलर्ट](features/macd-crossover-alerts) तब बताता है जब कैंडल क्रॉस के साथ बंद होती है।",
+      "setupTitle": "MACD अलर्ट में क्या चुनते हैं?",
+      "steps": [
+        [
+          "शर्त का प्रकार: MACD",
+          "अलर्ट बनाएँ में कॉइन चुनें और शर्त का प्रकार MACD करें। यह तेज़ अवधि 12, धीमी अवधि 26 और सिग्नल अवधि 9 के साथ आता है। तेज़ और धीमी 2 से 200 तक हो सकती हैं, तेज़ धीमी से छोटी होनी चाहिए; सिग्नल 1 से 200 तक।"
+        ],
+        [
+          "दिशा और चार्ट",
+          "“ऊपर की ओर पार करे” या “नीचे की ओर पार करे” चुनें और टाइमफ़्रेम 1m, 5m, 15m, 1h, 4h या 1d रखें। MACD अलर्ट एक कॉइन पर भी और [सभी कॉइन](features/all-coins-alerts) पर भी छहों चार्ट पर चलता है।"
+        ],
+        [
+          "चैनल, ट्रिगर, सेव",
+          "पुश या Telegram और ट्रिगर (“एक बार”, “हर कैंडल पर एक बार” या “दोहराएँ”) चुनें और सेव करें। चाहें तो “शर्त जोड़ें” से RSI जैसी दूसरी शर्त AND से जोड़ें: [MACD और RSI](features/macd-rsi-alerts)।"
+        ]
+      ],
+      "details": [
+        [
+          "MACD कैसे गिना जाता है?",
+          "हर बंद कैंडल पर दो एक्सपोनेंशियल मूविंग एवरेज (EMA) अपडेट होते हैं: 12 कैंडल का तेज़ और 26 कैंडल का धीमा। EMA में आख़िरी क्लोज़ का वज़न ज़्यादा होता है; गुणक 2 ÷ (अवधि + 1) है। MACD = तेज़ EMA − धीमी EMA। सिग्नल लाइन MACD की 9 कैंडल की EMA है। हिस्टोग्राम = MACD − सिग्नल; चार्ट की धूसर पट्टियाँ यही हैं।"
+        ],
+        [
+          "सिग्नल क्रॉस क्या बताता है?",
+          "MACD सिग्नल को ऊपर की ओर पार करे तो छोटी अवधि का मोमेंटम लंबी अवधि के मुक़ाबले बढ़ रहा है; नीचे की ओर पार करे तो घट रहा है। यह स्थिति बताता है, कीमत की दिशा नहीं: साइडवेज़ बाज़ार में कई छोटे क्रॉस हो सकते हैं। अलर्ट बस बताता है कि अभी ऐसा हुआ; आगे क्या करना है, यह आप तय करते हैं।"
+        ],
+        [
+          "सेटिंग और चार्ट क्रॉस को कैसे बदलते हैं?",
+          "छोटी अवधियाँ (जैसे 8 · 17 · 9) MACD को तेज़ बनाती हैं; क्रॉस जल्दी और ज़्यादा बार आते हैं। लंबा चार्ट (4h, 1d) कम लेकिन बड़ी चालें दिखाता है। ऊपर के बटनों से एक ही सीरीज़ पर 12 · 26 · 9, 8 · 17 · 9 और 5 · 35 · 5 की तुलना करें। RSI से फ़र्क़ के लिए [RSI क्या है?](learn/what-is-rsi) देखें।"
+        ]
+      ],
+      "faq": [
+        [
+          "क्या MACD अलर्ट के पैसे लगते हैं?",
+          "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro दोनों में 7 दिन का मुफ़्त ट्रायल है। MACD अलर्ट दोनों प्लान में है। सब्सक्राइब किए बिना भी आप अपना अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह काम करने लगता है।"
+        ],
+        [
+          "क्या खुली कैंडल पर क्रॉस गिना जाता है?",
+          "नहीं। MarketAlert कैंडल बंद होने पर MACD गिनता है। पिछली बंद कैंडल पर MACD सिग्नल के बराबर या नीचे हो और अभी बंद हुई कैंडल पर ऊपर हो, तो यह ऊपर की ओर क्रॉस है; नीचे की ओर इसका उल्टा। खुली कैंडल में रेखाएँ पल भर छूकर बंद होने तक अलग हो जाएँ, तो अलर्ट नहीं बजता।"
+        ],
+        [
+          "क्या MACD शून्य पार करे तो भी अलर्ट आता है?",
+          "MACD अलर्ट सिग्नल लाइन के क्रॉस को देखता है। शून्य पार करने का मतलब है कि तेज़ EMA धीमी EMA को पार करती है: तेज़ 12 और धीमी 26 के साथ [EMA क्रॉसओवर अलर्ट](features/ema-crossover-alerts) बनाएँ, यह उस कैंडल पर बजेगा जहाँ MACD शून्य पार करता है।"
+        ],
+        [
+          "MACD किसने बनाया?",
+          "MACD को जेराल्ड एपल ने 1970 के दशक के आख़िर में विकसित किया। 12, 26 और 9 उनके इस्तेमाल किए मान हैं और आज भी सबसे आम सेटिंग; ऐप भी इन्हीं से शुरू होता है। हिस्टोग्राम बाद में, 1986 में, थॉमस एस्प्रे ने जोड़ा।"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 अलर्ट; MACD अलर्ट, हर अलर्ट में 3 शर्तें तक। पुश और Telegram।"
+        ],
+        [
+          "Pro",
+          "100 अलर्ट; MACD अलर्ट, हर अलर्ट में 5 शर्तें तक। पुश, Telegram और साइन किया हुआ वेबहुक।"
+        ]
+      ],
+      "kv": {
+        "kicker": "सीखें · MACD · सिग्नल · 12 / 26 / 9",
+        "alt": "चार्ट: ऊपर BTC के 1 घंटे के क्लोज़, नीचे MACD लाइन (काली), सिग्नल लाइन (नारंगी) और हिस्टोग्राम। लाइनों के सिरे पर Zilbo MACD पर और Zilbe सिग्नल पर सवार है; जिस कैंडल पर Zilbo आगे निकलता है वही क्रॉस है, और सूचना आती है।",
+        "aria": "MACD सेटिंग",
+        "legend": [
+          "MACD",
+          "सिग्नल",
+          "अंतर"
+        ],
+        "caps": [
+          "12 · 26 · 9: ऐप का डिफ़ॉल्ट और सबसे आम सेटिंग",
+          "8 · 17 · 9: तेज़; ज़्यादा क्रॉस, कुछ थोड़ी देर के",
+          "5 · 35 · 5: तेज़ और धीमी में बड़ा अंतर, छोटा सिग्नल"
+        ],
+        "say": [
+          "कैंडल बंद: MACD सिग्नल से ऊपर गया",
+          "कैंडल बंद: MACD सिग्नल से नीचे गया"
+        ],
+        "ffl": "⏩ तेज़ चाल · उदाहरण सीरीज़",
+        "sndOn": "आवाज़ चालू",
+        "sndOff": "आवाज़ चालू करें",
+        "stepAlts": [
+          "MACD शर्त: तेज़ 12, धीमी 26, सिग्नल 9, ऊपर की ओर पार करे, टाइमफ़्रेम 1h",
+          "MACD अलर्ट: BNB 1d नीचे, BTC 4h और ETH 1h ऊपर, टॉप 100 कॉइन 1h ऊपर",
+          "अलर्ट बनाएँ: MACD 12 · 26 · 9 ऊपर AND RSI(14) 35 से नीचे; चैनल और ट्रिगर"
+        ],
+        "rules": {
+          "title": "MACD पढ़ते समय क्या जानना ज़रूरी है",
+          "rows": [
+            [
+              "क्रॉस पर हिस्टोग्राम शून्य पार करता है",
+              "जिस कैंडल पर MACD सिग्नल को पार करता है, हिस्टोग्राम प्लस से माइनस या उल्टा हो जाता है। धूसर पट्टियाँ छोटी हों तो क्रॉस पास है।"
+            ],
+            [
+              "शून्य रेखा अलग बात है",
+              "MACD शून्य से ऊपर हो तो तेज़ औसत धीमे से ऊपर है। सिग्नल क्रॉस शून्य के ऊपर भी हो सकता है और नीचे भी।"
+            ],
+            [
+              "कीमत की इकाई में मापा जाता है",
+              "MACD डॉलर में एक अंतर है: BTC पर सैकड़ों, सस्ते कॉइन पर बहुत छोटा। इसलिए अलर्ट किसी संख्या को नहीं, क्रॉस को देखता है।"
+            ],
+            [
+              "बंद कैंडल",
+              "गिनती क्लोज़िंग कीमतों से होती है। खुली कैंडल की चाल MACD और अलर्ट पर असर नहीं डालती।"
+            ],
+            [
+              "नए कॉइन पर इंतज़ार",
+              "12 · 26 · 9 के लिए लगभग 35 बंद कैंडल चाहिए। नए लिस्ट हुए कॉइन पर इतनी कैंडल बनने तक क्रॉस नहीं देखा जाता।"
+            ],
+            [
+              "सूचना में मान दिखते हैं",
+              "सूचना क्रॉस के समय MACD और सिग्नल का मान दिखाती है, जैसे “MACD(12,26,9)·1h 152.4 │ ↗ सिग्नल 140.1 ✓”।"
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }
@@ -1447,6 +2737,135 @@
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
         "features/alert-templates",
+        "features/repeating-alerts",
+        "learn/what-is-macd"
+      ]
+    },
+    "what-is-macd": {
+      "link": "ما هو MACD؟",
+      "title": "ما هو MACD؟ 12·26·9 وتقاطع خط الإشارة وتنبيه MACD | MarketAlert",
+      "h1": "ما هو MACD، وماذا يعني تقاطعه مع خط الإشارة؟",
+      "description": "MACD هو الفرق بين متوسطين أسيين لـ12 و26 شمعة؛ وخط الإشارة متوسط هذا الفرق على 9 شموع. التقاطع يدل على أن الزخم يتحول. يخبرك MarketAlert عند إغلاق الشمعة.",
+      "intro": "MACD (تقارب وتباعد المتوسطات المتحركة) هو الفرق بين متوسط سريع (EMA لـ12 شمعة) ومتوسط بطيء (EMA لـ26 شمعة): يتسع حين يتسارع السعر ويضيق حين يتباطأ. خط الإشارة هو متوسط هذا الفرق على 9 شموع. في الرسم أعلاه يركب Zilbo خط MACD وتركب Zilbe خط الإشارة؛ الشمعة التي يتقدم فيها Zilbo هي تقاطع صاعد. في MarketAlert يخبرك [تنبيه MACD](features/macd-crossover-alerts) عندما تُغلق شمعة على تقاطع.",
+      "setupTitle": "ماذا تختار في تنبيه MACD؟",
+      "steps": [
+        [
+          "نوع الشرط: MACD",
+          "في إنشاء تنبيه اختر العملة واجعل نوع الشرط MACD. يأتي بالفترة السريعة 12 والفترة البطيئة 26 وفترة الإشارة 9. السريعة والبطيئة من 2 إلى 200، ويجب أن تكون السريعة أصغر من البطيئة؛ والإشارة من 1 إلى 200."
+        ],
+        [
+          "الاتجاه والرسم",
+          "اختر «يتجاوز صعودًا» أو «يتجاوز هبوطًا» واضبط الإطار الزمني على 1m أو 5m أو 15m أو 1h أو 4h أو 1d. يعمل تنبيه MACD على الرسوم الستة لعملة واحدة ولـ[كل العملات](features/all-coins-alerts)."
+        ],
+        [
+          "القناة والتشغيل والحفظ",
+          "اختر الإشعارات الفورية أو Telegram وطريقة التشغيل («مرة واحدة» أو «مرة لكل شمعة» أو «تكرار») ثم احفظ. وإن شئت فاربط شرطًا ثانيًا مثل RSI بـ«و»: [MACD وRSI](features/macd-rsi-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "كيف يُحسب MACD؟",
+          "مع كل شمعة مغلقة يُحدَّث متوسطان متحركان أسيّان (EMA): سريع لـ12 شمعة وبطيء لـ26. في EMA يكون لآخر إغلاق وزن أكبر؛ والمعامل 2 ÷ (الفترة + 1). MACD = EMA السريع − EMA البطيء. خط الإشارة هو EMA لـ9 شموع من MACD. المدرج التكراري = MACD − الإشارة؛ وهو الأعمدة الرمادية في الرسم."
+        ],
+        [
+          "ماذا يعني التقاطع مع الإشارة؟",
+          "إذا قطع MACD الإشارة صعودًا فالزخم القصير يقوى مقارنةً بالطويل؛ وإذا قطعها هبوطًا فهو يضعف. هذا وصف للحال لا توقع لاتجاه السعر: السوق العرضي قد يعطي تقاطعات قصيرة كثيرة. التنبيه يخبرك أن ذلك حدث للتو؛ والقرار لك."
+        ],
+        [
+          "كيف يغيّر الضبط والرسم التقاطعات؟",
+          "الفترات الأقصر (مثل 8 · 17 · 9) تجعل MACD أسرع، فتأتي التقاطعات أبكر وأكثر. والرسم الأطول (4h، 1d) يُظهر حركات أقل لكنها أكبر. بالأزرار أعلاه قارن 12 · 26 · 9 و8 · 17 · 9 و5 · 35 · 5 على السلسلة نفسها. وللفرق بينه وبين RSI انظر [ما هو RSI؟](learn/what-is-rsi)."
+        ]
+      ],
+      "faq": [
+        [
+          "هل تنبيه MACD مدفوع؟",
+          "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيه MACD متاح في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عندما تبدأ التجربة."
+        ],
+        [
+          "هل يُحسب التقاطع على الشمعة المفتوحة؟",
+          "لا. يحسب MarketAlert مؤشر MACD عند إغلاق الشمعة. إذا كان MACD على الإشارة أو تحتها في الشمعة المغلقة السابقة وفوقها في الشمعة التي أُغلقت للتو فهذا تقاطع صاعد؛ والهابط عكسه. وإذا تلامس الخطان لحظة في الشمعة المفتوحة ثم افترقا عند الإغلاق فلا يعمل التنبيه."
+        ],
+        [
+          "هل يصلني تنبيه حين يعبر MACD الصفر؟",
+          "تنبيه MACD يتابع التقاطع مع خط الإشارة. عبور الصفر يعني أن EMA السريع يقطع البطيء: أنشئ [تنبيه تقاطع EMA](features/ema-crossover-alerts) بسريع 12 وبطيء 26، فيعمل في الشمعة التي يعبر فيها MACD الصفر."
+        ],
+        [
+          "من ابتكر MACD؟",
+          "طوّر جيرالد أبيل مؤشر MACD في أواخر سبعينيات القرن العشرين. القيم 12 و26 و9 هي التي استخدمها وما زالت الضبط الأكثر شيوعًا؛ والتطبيق يبدأ بها أيضًا. أُضيف المدرج التكراري لاحقًا، عام 1986، على يد توماس أسبراي."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 تنبيهًا؛ تنبيه MACD، حتى 3 شروط لكل تنبيه. إشعارات فورية وTelegram."
+        ],
+        [
+          "Pro",
+          "100 تنبيه؛ تنبيه MACD، حتى 5 شروط لكل تنبيه. إشعارات فورية وTelegram وويب هوك موقّع."
+        ]
+      ],
+      "kv": {
+        "kicker": "تعلّم · MACD · الإشارة · 12 / 26 / 9",
+        "alt": "رسم بياني: في الأعلى إغلاقات BTC لكل ساعة، وتحتها خط MACD (أسود) وخط الإشارة (برتقالي) والمدرج التكراري. عند أطراف الخطوط يركب Zilbo خط MACD وتركب Zilbe الإشارة؛ الشمعة التي يتقدم فيها Zilbo هي التقاطع، ويصل إشعار.",
+        "aria": "ضبط MACD",
+        "legend": [
+          "MACD",
+          "الإشارة",
+          "الفرق"
+        ],
+        "caps": [
+          "12 · 26 · 9: الضبط الافتراضي في التطبيق والأكثر شيوعًا",
+          "8 · 17 · 9: أسرع؛ تقاطعات أكثر وبعضها قصير",
+          "5 · 35 · 5: فرق كبير بين السريع والبطيء وإشارة قصيرة"
+        ],
+        "say": [
+          "أُغلقت الشمعة: صعد MACD فوق الإشارة",
+          "أُغلقت الشمعة: هبط MACD تحت الإشارة"
+        ],
+        "ffl": "⏩ مُسرَّع · سلسلة تجريبية",
+        "sndOn": "الصوت مفعّل",
+        "sndOff": "شغّل الصوت",
+        "stepAlts": [
+          "شرط MACD: سريع 12، بطيء 26، إشارة 9، يتجاوز صعودًا، إطار 1h",
+          "تنبيهات MACD: BNB 1d هبوطًا، BTC 4h وETH 1h صعودًا، أعلى 100 عملة 1h صعودًا",
+          "إنشاء تنبيه: MACD 12 · 26 · 9 صعودًا و RSI(14) تحت 35؛ القناة وطريقة التشغيل"
+        ],
+        "rules": {
+          "title": "ما يجب معرفته عند قراءة MACD",
+          "rows": [
+            [
+              "عند التقاطع يعبر المدرج التكراري الصفر",
+              "في الشمعة التي يقطع فيها MACD الإشارة يتحول المدرج من موجب إلى سالب أو العكس. وكلما قصرت الأعمدة الرمادية اقترب التقاطع."
+            ],
+            [
+              "خط الصفر شيء آخر",
+              "MACD فوق الصفر يعني أن المتوسط السريع فوق البطيء. وقد يحدث تقاطع الإشارة فوق الصفر أو تحته."
+            ],
+            [
+              "يُقاس بوحدة السعر",
+              "MACD فرق بالدولار: مئات في BTC وصغير جدًا في عملة رخيصة. لذلك ينظر التنبيه إلى التقاطع لا إلى رقم."
+            ],
+            [
+              "شموع مغلقة",
+              "الحساب بأسعار الإغلاق. حركة الشمعة المفتوحة لا تغيّر MACD ولا التنبيه."
+            ],
+            [
+              "العملة الجديدة تنتظر",
+              "يحتاج 12 · 26 · 9 إلى نحو 35 شمعة مغلقة. في العملة المدرجة حديثًا لا يُبحث عن تقاطع حتى تكتمل."
+            ],
+            [
+              "الإشعار يعرض القيم",
+              "يعرض الإشعار قيمتي MACD والإشارة لحظة التقاطع، مثل «MACD(12,26,9)·1h 152.4 │ ↗ الإشارة 140.1 ✓»."
+            ]
+          ]
+        }
+      },
+      "related": [
+        "features/macd-crossover-alerts",
+        "features/macd-rsi-alerts",
+        "learn/what-is-rsi",
+        "features/ema-crossover-alerts",
+        "features/all-coins-alerts",
         "features/repeating-alerts"
       ]
     }

@@ -1,0 +1,7 @@
+---
+/** Okuma kuralları: altı satır; her satırın başında küçük bir kesişim işareti (iki çizgi), ilki turuncu. */
+import '../../styles/kv.css';
+interface Props { kv: any; html: string[] }
+const { kv, html } = Astro.props;
+---
+<section class="guide-section kv-rl"><h2>{kv.rules.title}</h2><div class="kv-rl6">{kv.rules.rows.map((row: string[], i: number) => <div><svg class="kv-x" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 22 Q20 4 37 8" /><path class="o" d="M3 8 Q20 22 37 20" /></svg><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>
