@@ -1,0 +1,7 @@
+---
+/** Kurallar: altı satırlık bir fiş; satır numaraları fiş kodu gibi, ilki turuncu, altta kesme çizgisi. */
+import '../../styles/hf.css';
+interface Props { hf: any; html: string[] }
+const { hf, html } = Astro.props;
+---
+<section class="guide-section hf-rl"><h2>{hf.rules.title}</h2><div class="hf-rl6">{hf.rules.rows.map((row: string[], i: number) => <div><span class="hf-rn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div><p class="hf-rlx" aria-hidden="true" dir="ltr">✂ - - - - - - - - - - - - - - - - - - - -</p></section>

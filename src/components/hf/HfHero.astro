@@ -1,0 +1,112 @@
+---
+/**
+ * İlk ekran, tasarım B "Hesap fişi" (2026-12-24 Ahmet seçti). Kareli zeminde mürekkep bir yazar kasa ve fiyat grafiği:
+ * kullanıcının cümlesi ("BTC %5 yükselince haber ver") Zilbe'nin kasasında fişe dönüşür (kuruluş, değişim, hedef = fiyat × 1,05, yön);
+ * fişin kuponu grafikte hedef çizgisine iğnelenir. Fiyat önce ters yöne gider, kupon yerinde kalır; fiyat kupona değince "ÇALDI" damgası,
+ * Zilbo zili çalar, gerçek push başlığı düşer. Düğmeler +%5 · −%3 · +%10. JS yoksa ya da hareket azaltma açıksa +%5'in çalma anında durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { HF_KN, HF_P0, hfApp, hfFill, hfNum, hfPath, hfY } from '../../lib/hf-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/hf.css';
+interface Props { code: string; hreflang: string; hf: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, hf, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = hfApp(code), F = hfNum(loc);
+const K = HF_KN[0];
+const calc = (k: typeof K) => `${F.n(HF_P0)} × ${F.mul(k.p)} = ${F.p(k.t)}`;
+const pushT = (k: typeof K) => hfFill(k.s > 0 ? A.above : A.below, { 0: 'BTC', 1: F.n(k.t) });
+const pushB = (k: typeof K) => `${k.s > 0 ? '↑' : '↓'} ${F.p(k.c[k.hit])}  │  ${k.s > 0 ? '>' : '<'} ${F.p(k.t)}  ✓`;
+const cfg = { loc, hf: { says: hf.says, caps: hf.caps, up: hf.up, down: hf.down, base: hf.base, say: hf.say }, A };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const BELL = '<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 44h36l-5-7V26a13 13 0 0 0-26 0v11z"/><path d="M25 48a5 5 0 0 0 10 0"/></svg>';
+const yT = hfY(K, K.t), y0 = hfY(K, HF_P0);
+---
+<section class="hf-h" data-hf-h data-cfg={JSON.stringify(cfg)}>
+  <div class="hf-bleed hf-st pin hit" role="img" aria-label={hf.alt}>
+    <button class="hf-snd" type="button" aria-pressed="false" data-on={hf.sndOn} data-off={hf.sndOff}><Fragment set:html={SPK} /><span>{hf.sndOff}</span></button>
+    <b class="hf-ffl" dir="auto">{hf.ffl}</b>
+    <p class="hf-say0 on" aria-hidden="true"><span class="hf-who">{hf.you}</span> <b class="hf-s0" dir="auto">“{hf.says[0]}”</b></p>
+    <div class="hf-reg" aria-hidden="true"><div class="hf-slot"></div>
+      <div class="hf-rc p5">
+        <p class="l1"><span>{hf.rc[0]}</span><b dir="ltr">{F.p(HF_P0)}</b></p>
+        <p class="l2"><span>{hf.rc[1]}</span><b class="hf-pc" dir="ltr">{F.pc(K.p)}</b></p>
+        <p class="l3"><span>{hf.rc[2]}</span><b class="hf-cc" dir="ltr">{calc(K)}</b></p>
+        <p class="l4"><span>{hf.rc[3]}</span><b class="hf-dr" dir="auto">{hf.up}</b></p>
+        <p class="l5" dir="ltr">✂ - - - - - - - - - - - - - -</p>
+      </div>
+    </div>
+    <div class="hf-ch" aria-hidden="true" dir="ltr">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="none"><line class="tl" x1="0" x2="400" y1={yT * 2} y2={yT * 2} /><line class="bl" x1="0" x2="400" y1={y0 * 2} y2={y0 * 2} /><path class="pl" d={hfPath(K, K.hit)} /></svg>
+      <b class="hf-base" dir="auto" style={`top:${y0}%`}>{hfFill(hf.base, { p: F.p(HF_P0) })}</b>
+      <div class="hf-cp" style={`top:${yT}%`}><i class="hf-pin"></i><b class="hf-ct">{F.p(K.t)}</b><small class="hf-cs" dir="auto">{hfFill(A.setup, { percent: F.pc(K.p) })}</small><em class="hf-stamp" dir="auto">{hf.stamp}</em></div>
+    </div>
+    <Zb who="zilbe" class="hf-ze" /><Zb who="zilbo" class="hf-zo hf-fl" /><div class="hf-bell" aria-hidden="true"><Fragment set:html={BELL} /></div><Zb who="zilba" class="hf-za" />
+    <p class="hf-say on" aria-hidden="true" dir="auto">{hf.say.hit}</p>
+    <div class="hf-ps on" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="hf-ps-h">MarketAlert</b><b class="hf-ps-t" dir="auto">{pushT(K)}</b><span class="hf-ps-b" dir="ltr">{pushB(K)}</span></div></div>
+  </div>
+  <div class="hf-kn">
+    <span class="hf-ig" role="group" aria-label={hf.aria}>{HF_KN.map((k, i) => <button type="button" data-s={i} aria-pressed={String(i === 0)} dir="ltr">{F.pc(k.p)}</button>)}</span>
+    <p class="hf-cap" dir="auto">{hf.caps[0]}</p>
+  </div>
+  <div class="hf-head">
+    <p class="hf-kick">{hf.kicker}</p><h1>{h1}</h1>
+    <p class="hf-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { HF_KN, HF_P0, hfFill, hfNum, hfPath, hfY } from '../../lib/hf-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-hf-h]')) {
+    const G = JSON.parse(r.dataset.cfg || '{}'); const H = G.hf, A = G.A, F = hfNum(G.loc);
+    const S = r.querySelector<HTMLElement>('.hf-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const rc = q('.hf-rc'), cp = q('.hf-cp'), pl = q('.hf-ch .pl'), tl = q('.hf-ch .tl'), bl = q('.hf-ch .bl'), s0 = q('.hf-say0'), sy = q('.hf-say'), ps = q('.hf-ps'), bell = q('.hf-bell');
+    const ze = q('.hf-ze'), zo = q('.hf-zo'), za = q('.hf-za'), cap = q('.hf-cap', r);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q('.hf-snd') as HTMLButtonElement);
+    zbPrime(r);
+    if (zbReduce) continue;
+    let si = 0, k = 0;
+    const say = (t: string) => { sy.textContent = t; sy.classList.add('on'); };
+    const ring = () => { for (let j = 0; j < 3; j++) setTimeout(() => { const w = document.createElement('i'); w.className = 'hf-wv'; bell.append(w); setTimeout(() => w.remove(), 1200); }, j * 260); bell.classList.remove('hf-shk'); void bell.offsetWidth; bell.classList.add('hf-shk'); };
+    const reset = (K: typeof HF_KN[0]) => {
+      S.classList.remove('hit', 'pin'); rc.className = 'hf-rc'; s0.classList.remove('on'); sy.classList.remove('on'); ps.classList.remove('on');
+      q('.hf-pc').textContent = F.pc(K.p); q('.hf-cc').textContent = `${F.n(HF_P0)} × ${F.mul(K.p)} = ${F.p(K.t)}`; q('.hf-dr').textContent = K.s > 0 ? H.up : H.down;
+      q('.hf-ct').textContent = F.p(K.t); q('.hf-cs').textContent = hfFill(A.setup, { percent: F.pc(K.p) }); cp.style.top = hfY(K, K.t) + '%'; q('.hf-base').style.top = hfY(K, HF_P0) + '%';
+      const yt = hfY(K, K.t) * 2, yb = hfY(K, HF_P0) * 2;
+      tl.setAttribute('y1', String(yt)); tl.setAttribute('y2', String(yt)); bl.setAttribute('y1', String(yb)); bl.setAttribute('y2', String(yb)); pl.setAttribute('d', '');
+      q('.hf-s0').textContent = '“' + H.says[si] + '”';
+    };
+    const runOnce = async (n: number) => {
+      const ok = () => n === k; const K = HF_KN[si];
+      reset(K); await sleep(400); if (!ok()) return false;
+      s0.classList.add('on'); zbPlay(ze, 'zilbe-el'); await sleep(1200);
+      for (const c of ['p1', 'p2', 'p3', 'p4', 'p5']) { if (!ok()) return false; rc.classList.add(c); await sleep(520); }
+      if (!ok()) return false;
+      S.classList.add('pin'); say(hfFill(H.say.pin, { t: F.p(K.t) })); await sleep(1500);
+      let dip = false;
+      for (let i = 1; i < K.c.length; i++) {
+        if (!ok()) return false;
+        pl.setAttribute('d', hfPath(K, i));
+        if (!dip && (K.s > 0 ? K.c[i] < HF_P0 * .994 : K.c[i] > HF_P0 * 1.006)) { dip = true; say(hfFill(K.s > 0 ? H.say.dipUp : H.say.dipDown, { t: F.p(K.t) })); }
+        if (i === K.hit) {
+          q('.hf-ps-t', ps).textContent = hfFill(K.s > 0 ? A.above : A.below, { 0: 'BTC', 1: F.n(K.t) });
+          q('.hf-ps-b', ps).textContent = `${K.s > 0 ? '↑' : '↓'} ${F.p(K.c[i])}  │  ${K.s > 0 ? '>' : '<'} ${F.p(K.t)}  ✓`;
+          S.classList.add('hit'); ps.classList.add('on'); snHear('crystal'); ring(); say(H.say.hit);
+          zbPlay(zo, 'zilbo-zil'); zbPlay(za, 'zilba-sevin'); zbPlay(ze, 'zilbe-zipla');
+          await sleep(3200); if (!ok()) return false; ps.classList.remove('on'); S.classList.remove('hit');
+        } else await sleep(260);
+      }
+      await sleep(1600); return ok();
+    };
+    const loop = async () => { const n = ++k; while (n === k) { if (!await runOnce(n)) break; } };
+    bs.forEach(b => b.onclick = () => { si = +b.dataset.s!; bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cap.textContent = H.caps[si]; if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } }
+      else { S.dataset.on = ''; k++; }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>
