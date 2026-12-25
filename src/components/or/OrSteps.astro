@@ -1,0 +1,30 @@
+---
+/** Adımlar bir klemens dizisi gibi: numaralar tek ana hatta vidalı uçlar, her ekran ucuna kısa bir kabloyla asılı.
+ * 1) Alarm formu: "Biri yeter · VEYA" seçili, 2) özet "Herhangi biri", 3) VEYA bildirimi (UI kataloğu SCR-AFRM-01, SCR-AFRM-03, SCR-NTF-02). */
+import Zb from '../eth/Zb.astro';
+import OrShot from './OrShot.astro';
+import '../../styles/or.css';
+interface Props { code: string; or: any; steps: string[][]; html: string[] }
+const { code, or: O, steps, html } = Astro.props;
+const who = ['zilbe', 'zilba', 'zilbo'] as const, keys = ['form', 'rev', 'ntf'];
+---
+<div class="or-c" data-or-c>
+  <ol>{steps.map((st, i) => <li>
+    <span class="or-tm" aria-hidden="true"><b>{String(i + 1).padStart(2, '0')}</b><i></i></span>
+    <h3>{st[0]}</h3><p set:html={html[i]} />
+    <div class={`or-sw${keys[i] === 'ntf' ? ' wide' : ''}`}><div class="or-sh"><OrShot code={code} k={keys[i]} alt={O.stepAlts[i]} sizes="260px" /></div><Zb who={who[i]} /></div>
+  </li>)}</ol>
+</div>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const k of document.querySelectorAll<HTMLElement>('[data-or-c]')) {
+    zbPrime(k);
+    if (zbReduce) continue;
+    k.classList.add('or-js');
+    for (const r of k.querySelectorAll<HTMLElement>('li')) {
+      const show = () => { r.classList.add('in'); const z = r.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-sevin', zilba: 'zilba-sasir', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 700); };
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); show(); }, { threshold: .1 });
+      io.observe(r); setTimeout(() => r.classList.add('in'), 1500);
+    }
+  }
+</script>

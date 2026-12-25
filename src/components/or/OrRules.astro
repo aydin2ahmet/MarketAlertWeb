@@ -1,0 +1,7 @@
+---
+/** Kurallar: bir sigorta panosu; her kural bir otomat modülü, ilki açık (turuncu kol). */
+import '../../styles/or.css';
+interface Props { or: any; html: string[] }
+const { or: O, html } = Astro.props;
+---
+<section class="guide-section or-rl"><h2>{O.rules.title}</h2><div class="or-rl6">{O.rules.rows.map((row: string[], i: number) => <div><span class="or-rn" aria-hidden="true">{`F${i + 1}`}</span><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div></section>

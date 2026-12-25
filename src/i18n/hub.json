@@ -23,7 +23,8 @@
     "features/price-crosses-moving-average",
     "features/golden-cross-death-cross-alerts",
     "features/volume-spike-alerts",
-    "features/multi-condition-alerts"
+    "features/multi-condition-alerts",
+    "features/or-condition-alerts"
    ]
   },
   {
@@ -170,7 +171,8 @@
    "features/guest-mode": "Hesap açmadan dene: misafir hesapla alarm kur, sonra kalıcı yap.",
    "features/crypto-screener-alerts": "Koşuluna uyan coinler bildirim olarak gelsin; Yakın coinler kimin yaklaştığını gösterir.",
    "features/percent-from-setup-alerts": "Kurduğun fiyattan %5 yükselince ya da düşünce haber ver; hedefi AI hesaplar.",
-   "learn/what-is-macd": "MACD nedir, sinyal kesişimi ne anlatır, 12·26·9 ne demek."
+   "learn/what-is-macd": "MACD nedir, sinyal kesişimi ne anlatır, 12·26·9 ne demek.",
+   "features/or-condition-alerts": "Koşullardan biri olunca çalan alarm: fiyat, RSI ya da dip, hangisi önce."
   },
   "faq": [
    [
@@ -278,7 +280,8 @@
    "features/guest-mode": "Try without an account: set alerts as a guest, make it permanent later.",
    "features/crypto-screener-alerts": "Coins that match your conditions arrive as notifications; Closest coins shows who is near.",
    "features/percent-from-setup-alerts": "Get notified when the price moves 5% from where you set the alert; the AI works out the target.",
-   "learn/what-is-macd": "What MACD is, what a signal crossover means, what 12·26·9 is."
+   "learn/what-is-macd": "What MACD is, what a signal crossover means, what 12·26·9 is.",
+   "features/or-condition-alerts": "An alert that fires when any one condition is met: price, RSI or the low, whichever comes first."
   },
   "faq": [
    [
@@ -386,7 +389,8 @@
    "features/guest-mode": "Ohne Konto testen: als Gast Alarme einrichten, später dauerhaft machen.",
    "features/crypto-screener-alerts": "Coins, die deine Bedingungen erfüllen, kommen als Benachrichtigung; Nächste Coins zeigt, wer nah ist.",
    "features/percent-from-setup-alerts": "Benachrichtigung, wenn der Kurs 5 % vom Einrichtungspreis abweicht; die KI rechnet das Ziel aus.",
-   "learn/what-is-macd": "Was MACD ist, was die Signalkreuzung sagt, was 12·26·9 heißt."
+   "learn/what-is-macd": "Was MACD ist, was die Signalkreuzung sagt, was 12·26·9 heißt.",
+   "features/or-condition-alerts": "Alarm, der bei einer erfüllten Bedingung auslöst: Kurs, RSI oder Tief, was zuerst kommt."
   },
   "faq": [
    [
@@ -494,7 +498,8 @@
    "features/guest-mode": "Prueba sin cuenta: crea alertas como invitado y hazla permanente luego.",
    "features/crypto-screener-alerts": "Las monedas que cumplen tus condiciones llegan como notificación; Más cercanas muestra quién se acerca.",
    "features/percent-from-setup-alerts": "Aviso cuando el precio se mueve un 5 % desde que creaste la alerta; la IA calcula el objetivo.",
-   "learn/what-is-macd": "Qué es el MACD, qué indica el cruce con la señal y qué es 12·26·9."
+   "learn/what-is-macd": "Qué es el MACD, qué indica el cruce con la señal y qué es 12·26·9.",
+   "features/or-condition-alerts": "Alerta que suena cuando se cumple una condición: precio, RSI o mínimo, lo que llegue antes."
   },
   "faq": [
    [
@@ -602,7 +607,8 @@
    "features/guest-mode": "Essayer sans compte : alertes en invité, compte permanent plus tard.",
    "features/crypto-screener-alerts": "Les cryptos qui remplissent vos conditions arrivent en notification ; Plus proches montre qui s’approche.",
    "features/percent-from-setup-alerts": "Alerte quand le prix bouge de 5 % depuis sa création ; l’IA calcule la cible.",
-   "learn/what-is-macd": "Ce qu’est le MACD, ce que dit le croisement du signal, 12·26·9."
+   "learn/what-is-macd": "Ce qu’est le MACD, ce que dit le croisement du signal, 12·26·9.",
+   "features/or-condition-alerts": "Alerte qui sonne dès qu’une condition est remplie : prix, RSI ou plus bas, le premier arrivé."
   },
   "faq": [
    [
@@ -710,7 +716,8 @@
    "features/guest-mode": "Testar sem conta: crie alertas como convidado e torne a conta permanente depois.",
    "features/crypto-screener-alerts": "Moedas que atendem às suas condições chegam como notificação; Mais perto mostra quem está chegando.",
    "features/percent-from-setup-alerts": "Aviso quando o preço se move 5% desde que você criou o alerta; a IA calcula o alvo.",
-   "learn/what-is-macd": "O que é MACD, o que o cruzamento do sinal indica, o que é 12·26·9."
+   "learn/what-is-macd": "O que é MACD, o que o cruzamento do sinal indica, o que é 12·26·9.",
+   "features/or-condition-alerts": "Alerta que toca quando uma condição ocorre: preço, RSI ou mínima, o que vier primeiro."
   },
   "faq": [
    [
@@ -818,7 +825,8 @@
    "features/guest-mode": "Без аккаунта: алерты в гостевом режиме, постоянный аккаунт позже.",
    "features/crypto-screener-alerts": "Монеты под ваши условия приходят уведомлением; «Ближе всех» показывает, кто рядом.",
    "features/percent-from-setup-alerts": "Уведомление, когда цена изменится на 5% от цены создания; цель считает ИИ.",
-   "learn/what-is-macd": "Что такое MACD, о чём говорит пересечение сигнала, что значит 12·26·9."
+   "learn/what-is-macd": "Что такое MACD, о чём говорит пересечение сигнала, что значит 12·26·9.",
+   "features/or-condition-alerts": "Алерт, который срабатывает при любом условии: цена, RSI или минимум — что раньше."
   },
   "faq": [
    [
@@ -926,7 +934,8 @@
    "features/guest-mode": "免注册体验：以访客身份设置提醒，之后再转为正式账户。",
    "features/crypto-screener-alerts": "符合条件的币种以通知送达；“最接近”显示谁在靠近。",
    "features/percent-from-setup-alerts": "价格比创建提醒时变动 5% 就通知；目标价由 AI 计算。",
-   "learn/what-is-macd": "MACD 是什么、信号线交叉说明什么、12·26·9 是什么意思。"
+   "learn/what-is-macd": "MACD 是什么、信号线交叉说明什么、12·26·9 是什么意思。",
+   "features/or-condition-alerts": "任一条件满足就提醒：价格、RSI 或低点，谁先到就提醒。"
   },
   "faq": [
    [
@@ -1034,7 +1043,8 @@
    "features/guest-mode": "アカウントなしで試す：ゲストでアラート設定、あとで正式に。",
    "features/crypto-screener-alerts": "条件に合うコインが通知で届き、「最接近」で近いコインがわかります。",
    "features/percent-from-setup-alerts": "作成時の価格から5%動いたら通知。目標価格はAIが計算します。",
-   "learn/what-is-macd": "MACDとは何か、シグナルクロスの意味、12·26·9とは。"
+   "learn/what-is-macd": "MACDとは何か、シグナルクロスの意味、12·26·9とは。",
+   "features/or-condition-alerts": "条件のどれか1つで鳴るアラート：価格、RSI、安値のうち先に来たもの。"
   },
   "faq": [
    [
@@ -1142,7 +1152,8 @@
    "features/guest-mode": "बिना खाते के आज़माएँ: गेस्ट के रूप में अलर्ट, बाद में स्थायी अकाउंट।",
    "features/crypto-screener-alerts": "आपकी शर्तें पूरी करने वाले कॉइन नोटिफ़िकेशन में आते हैं; “सबसे क़रीब” बताता है कौन पास है।",
    "features/percent-from-setup-alerts": "अलर्ट बनाते समय की कीमत से 5% बदलने पर सूचना; टारगेट AI निकालता है।",
-   "learn/what-is-macd": "MACD क्या है, सिग्नल क्रॉस क्या बताता है, 12·26·9 का मतलब।"
+   "learn/what-is-macd": "MACD क्या है, सिग्नल क्रॉस क्या बताता है, 12·26·9 का मतलब।",
+   "features/or-condition-alerts": "किसी एक शर्त पर बजने वाला अलर्ट: कीमत, RSI या निम्न स्तर, जो पहले आए।"
   },
   "faq": [
    [
@@ -1250,7 +1261,8 @@
    "features/guest-mode": "جرّب بدون حساب: اضبط التنبيهات كضيف واجعل الحساب دائمًا لاحقًا.",
    "features/crypto-screener-alerts": "العملات التي تحقق شروطك تصلك كإشعار؛ و«الأقرب» يبين من يقترب.",
    "features/percent-from-setup-alerts": "إشعار عندما يتحرك السعر 5% عن سعر إنشاء التنبيه؛ والذكاء الاصطناعي يحسب الهدف.",
-   "learn/what-is-macd": "ما هو MACD، وماذا يعني تقاطع الإشارة، وما معنى 12·26·9."
+   "learn/what-is-macd": "ما هو MACD، وماذا يعني تقاطع الإشارة، وما معنى 12·26·9.",
+   "features/or-condition-alerts": "تنبيه يعمل عند تحقق أي شرط: السعر أو RSI أو القاع، أيّها أسبق."
   },
   "faq": [
    [

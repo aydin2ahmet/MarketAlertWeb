@@ -1,0 +1,101 @@
+{
+ "tr": {
+  "push": [
+   "{0} {1} üstüne çıktı",
+   "{0} RSI {1} altına indi",
+   "{0} 24 saatin dibini kırdı"
+  ],
+  "any": "Biri yeter · VEYA",
+  "low": "24s dip"
+ },
+ "en": {
+  "push": [
+   "{0} rose above {1}",
+   "{0} RSI fell below {1}",
+   "{0} broke its 24h low"
+  ],
+  "any": "Any one · OR",
+  "low": "24h low"
+ },
+ "de": {
+  "push": [
+   "{0} ist über {1} gestiegen",
+   "{0} RSI ist unter {1} gefallen",
+   "{0} hat das 24h-Tief gebrochen"
+  ],
+  "any": "Eine reicht · ODER",
+  "low": "24h-Tief"
+ },
+ "es": {
+  "push": [
+   "{0} subió de {1}",
+   "{0} RSI bajó de {1}",
+   "{0} rompió su mínimo de 24 h"
+  ],
+  "any": "Basta una · O",
+  "low": "Mín. 24 h"
+ },
+ "fr": {
+  "push": [
+   "{0} est passé au-dessus de {1}",
+   "{0} RSI est passé sous {1}",
+   "{0} a franchi son plus bas 24 h"
+  ],
+  "any": "Une suffit · OU",
+  "low": "Bas 24 h"
+ },
+ "pt-br": {
+  "push": [
+   "{0} subiu acima de {1}",
+   "{0} RSI caiu abaixo de {1}",
+   "{0} rompeu a mínima de 24 h"
+  ],
+  "any": "Basta uma · OU",
+  "low": "Mín. 24 h"
+ },
+ "ru": {
+  "push": [
+   "{0} поднялся выше {1}",
+   "{0} RSI опустился ниже {1}",
+   "{0} обновил минимум за 24 ч"
+  ],
+  "any": "Хватит одного · ИЛИ",
+  "low": "Мин. 24 ч"
+ },
+ "zh": {
+  "push": [
+   "{0} 突破 {1}",
+   "{0} RSI 跌破 {1}",
+   "{0} 跌破 24 小时最低价"
+  ],
+  "any": "满足其一 · 或",
+  "low": "24小时新低"
+ },
+ "ja": {
+  "push": [
+   "{0} が {1} を上回りました",
+   "{0} の RSI が {1} を下回りました",
+   "{0} が 24 時間安値を更新しました"
+  ],
+  "any": "どれか1つ · または",
+  "low": "24h安値"
+ },
+ "hi": {
+  "push": [
+   "{0} {1} से ऊपर गया",
+   "{0} RSI {1} से नीचे गया",
+   "{0} ने 24 घंटे का निम्न स्तर तोड़ा"
+  ],
+  "any": "कोई एक · या",
+  "low": "24 घं. निम्न"
+ },
+ "ar": {
+  "push": [
+   "{0} صعد فوق {1}",
+   "{0} RSI هبط دون {1}",
+   "{0} كسر أدنى سعر في 24 ساعة"
+  ],
+  "any": "يكفي شرط واحد · أو",
+  "low": "قاع 24 س"
+ }
+}

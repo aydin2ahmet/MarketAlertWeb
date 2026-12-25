@@ -1,0 +1,120 @@
+---
+/**
+ * İlk ekran, tasarım A "Paralel devre" 2. tur (2026-12-25 Ahmet: "biraz daha gerçekçi"; "tuşlar karakterlere değiyor" düzeltildi).
+ * Kareli zeminde mürekkep bir devre panosu: "Binance verisi" kaynağından üç paralel kol, her kolda vidalı klemensler arasında bıçaklı şalter
+ * ve koşulun pirinç etiketi; şalterin yanında bir karakter. Koşul olunca karakter kolu indirir, bıçak klipse oturur, kıvılcım çakar,
+ * turuncu akım yalnız o koldan sigortadan geçip zile ulaşır: tokmak çanı döver, bildirimde yalnız o koşul yazar. Sonra sigorta kolu
+ * beklemeye düşer, penceresinde geri sayım akar; ikinci şalter kapansa da akım sigortada durur, zil sessiz kalır.
+ * Düğmeler hangi koşulun önce olacağını seçer. JS yoksa ya da hareket azaltma açıksa ilk koşulun çalma anı durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { OR_P, orApp, orDraw, orFill, orNum, orPush } from '../../lib/or-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/or.css';
+interface Props { code: string; hreflang: string; or: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, or: O, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang);
+const A = orApp(code), F = orNum(loc);
+const p = F.p(OR_P);
+const X = { chips: O.chips.map((c: string) => orFill(c, { p })), src: O.src, lcd: O.lcd, fuse: O.fuse, ready: O.ready };
+const P0 = orPush(A, loc, 0);
+const cfg = { loc, A, X, o: { caps: O.caps.map((c: string) => orFill(c, { p })), short: O.short.map((c: string) => orFill(c, { p })), quiet: O.quiet.map((c: string) => orFill(c, { p })), hit: O.hit, wait: O.wait } };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const st = orDraw(900, X, true).html;
+---
+<section class="or-h" data-or-h data-cfg={JSON.stringify(cfg)}>
+  <div class="or-bleed or-st hit" role="img" aria-label={O.alt}>
+    <button class="or-snd" type="button" aria-pressed="false" data-on={O.sndOn} data-off={O.sndOff}><Fragment set:html={SPK} /><span>{O.sndOff}</span></button>
+    <b class="or-ffl" dir="auto">{O.ffl}</b>
+    <p class="or-tag" aria-hidden="true" dir="auto"><b>{O.tag[0]}</b> · {O.tag[1]} · <span>{A.any}</span> · {O.tag[2]}</p>
+    <div class="or-pd hit" dir="ltr" aria-hidden="true"><Fragment set:html={st} /></div>
+    <Zb who="zilbo" class="or-z z0" /><Zb who="zilbe" class="or-z z1" /><Zb who="zilba" class="or-z z2" />
+    <p class="or-say on" aria-hidden="true" dir="auto">{orFill(O.hit, { c: cfg.o.short[0] })}</p>
+    <div class="or-ps on" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="or-ps-h">MarketAlert</b><b class="or-ps-t" dir="auto">{P0.t}</b><span class="or-ps-b" dir="ltr">{P0.b}</span></div></div>
+  </div>
+  <div class="or-kn">
+    <span class="or-ig" role="group" aria-label={O.aria}>{O.knobs.map((k: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === 0)} dir="auto">{k}</button>)}</span>
+    <p class="or-cap" dir="auto">{cfg.o.caps[0]}</p>
+  </div>
+  <div class="or-head">
+    <p class="or-kick">{O.kicker}</p><h1>{h1}</h1>
+    <p class="or-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { OR_NEXT, orDraw, orFill, orPush, type OrG } from '../../lib/or-data';
+  const WHO = ['zilbo', 'zilbe', 'zilba'];
+  /* Sitedeki kare setinde olan hareketler: kolu tutma = el, çalma = zil, sevinç / şaşırma karaktere göre. */
+  const MV = (w: string, k: string) => k === 'pull' ? `${w}-el` : k === 'ring' ? (w === 'zilbo' ? 'zilbo-zipla' : `${w}-zil`) : k === 'joy' ? (w === 'zilba' ? 'zilba-zil' : `${w}-sevin`) : (w === 'zilba' ? 'zilba-sasir' : `${w}-el`);
+  for (const r of document.querySelectorAll<HTMLElement>('[data-or-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}'); const O = C.o;
+    const S = r.querySelector<HTMLElement>('.or-st')!, q = <T extends Element = HTMLElement>(s: string, e: Element = S) => e.querySelector(s) as unknown as T;
+    const pd = q('.or-pd'), sy = q('.or-say'), ps = q('.or-ps'), cap = q('.or-cap', r);
+    const Z = [...S.querySelectorAll<HTMLElement>('.or-z')];
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q<HTMLButtonElement>('.or-snd'));
+    zbPrime(r);
+    let G: OrG | null = null, st = { on: -1, q: -1, wait: false }, cd = 0;
+    const $$ = (s: string) => [...pd.querySelectorAll<SVGElement | HTMLElement>(s)];
+    const apply = () => {
+      if (!G) return;
+      $$('.sw').forEach((g, i) => g.classList.toggle('cl', st.on === i || st.q === i));
+      $$('.cu').forEach((p, i) => p.classList.toggle('lit', i === st.on || i === st.q));
+      $$('.cu2').forEach((p, i) => p.classList.toggle('lit', i === st.on && !st.wait));
+      pd.classList.toggle('wait', st.wait);
+      $$('.or-lb').forEach((l, i) => l.classList.toggle('on', st.on === i));
+    };
+    const draw = () => {
+      const d = orDraw(pd.clientWidth, C.X); G = d.G; pd.innerHTML = d.html; pd.style.height = G.H + 'px';
+      Z.forEach((z, i) => { z.style.setProperty('--zs', G!.zs + 'px'); z.style.left = (pd.offsetLeft + G!.sx + G!.sl + (G!.ph ? 20 : 58)) + 'px'; z.style.top = (pd.offsetTop + G!.ys[i] - G!.zs * .98) + 'px'; });
+      apply();
+    };
+    draw(); S.classList.remove('hit'); pd.classList.remove('hit');
+    let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(draw, 120); });
+    if (zbReduce) { st.on = 0; apply(); pd.classList.add('hit'); S.classList.add('hit'); continue; }
+    sy.classList.remove('on'); ps.classList.remove('on');
+    const say = (t: string) => { sy.textContent = t; sy.classList.add('on'); };
+    const spark = (i: number) => { const g = $$('.sw')[i]; g.classList.remove('spk'); void (g as any).getBBox?.(); g.classList.add('spk'); };
+    const shake = (e: Element | null) => { if (!e) return; e.classList.remove('or-shk'); void (e as HTMLElement).getBoundingClientRect(); e.classList.add('or-shk'); };
+    const waves = () => { const b = q('.dome', pd).getBoundingClientRect(), s = S.getBoundingClientRect(); for (let j = 0; j < 3; j++) setTimeout(() => { const w = document.createElement('i'); w.className = 'or-wv'; w.style.left = (b.left - s.left + b.width / 2) + 'px'; w.style.top = (b.top - s.top + b.height / 2) + 'px'; S.append(w); setTimeout(() => w.remove(), 1200); }, j * 260); };
+    const count = (on: boolean) => {
+      clearInterval(cd); const w = q('.t-win', pd); if (!w) return;
+      if (!on) { w.textContent = C.X.ready; return; }
+      let s = 3599; w.textContent = '59:59';
+      cd = window.setInterval(() => { s = Math.max(0, s - 23); w.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 100);
+    };
+    const setWait = (w: boolean) => { st.wait = w; S.classList.toggle('wait', w); apply(); count(w); };
+    let si = 0, k = 0;
+    const run = async (n: number) => {
+      const ok = () => n === k; const i = si, j = OR_NEXT[si];
+      st = { on: -1, q: -1, wait: false }; count(false); apply(); pd.classList.remove('hit', 'blk'); S.classList.remove('hit', 'wait'); sy.classList.remove('on'); ps.classList.remove('on');
+      await sleep(1400); if (!ok()) return false;
+      zbPlay(Z[i], MV(WHO[i], 'pull')); await sleep(650); if (!ok()) return false;
+      st.on = i; apply(); spark(i); await sleep(700); if (!ok()) return false;
+      const P = orPush(C.A, C.loc, i);
+      q('.or-ps-t', ps).textContent = P.t; q('.or-ps-b', ps).textContent = P.b;
+      pd.classList.add('hit'); S.classList.add('hit'); ps.classList.add('on'); snHear('crystal'); waves();
+      say(orFill(O.hit, { c: O.short[i] })); zbPlay(Z[i], MV(WHO[i], 'ring')); zbPlay(Z[(i + 1) % 3], MV(WHO[(i + 1) % 3], 'joy'));
+      setTimeout(() => { if (ok()) pd.classList.remove('hit'); }, 2600);
+      await sleep(3200); if (!ok()) return false;
+      ps.classList.remove('on'); S.classList.remove('hit');
+      setWait(true); say(O.wait); await sleep(1700); if (!ok()) return false;
+      if (j === st.on) { st.on = -1; apply(); await sleep(600); if (!ok()) return false; }
+      zbPlay(Z[j], MV(WHO[j], 'pull')); await sleep(650); if (!ok()) return false;
+      st.q = j; apply(); spark(j); await sleep(500); if (!ok()) return false;
+      pd.classList.add('blk'); shake(q('.fuse', pd)); zbPlay(Z[j], MV(WHO[j], 'oops')); setTimeout(() => pd.classList.remove('blk'), 900);
+      say(O.quiet[i]); await sleep(3000);
+      return ok();
+    };
+    const loop = async () => { const n = ++k; while (n === k) { if (!await run(n)) break; } };
+    bs.forEach(b => b.onclick = () => { si = +b.dataset.s!; bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cap.textContent = O.caps[si]; if (S.dataset.on) loop(); });
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } }
+      else { S.dataset.on = ''; k++; clearInterval(cd); }
+    }, { threshold: .1 }).observe(S);
+  }
+</script>
