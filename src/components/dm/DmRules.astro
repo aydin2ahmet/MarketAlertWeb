@@ -1,0 +1,11 @@
+---
+/** Kurallar: setin taş örgüsü; taşlar tek çizgiyle ayrılır, üst kenar su çizgisi. Kutu yok, sayfa zeminiyle bir. */
+import '../../styles/dm.css';
+interface Props { dm: any; html: string[] }
+const { dm: O, html } = Astro.props;
+---
+<section class="guide-section dm-rl"><h2>{O.rules.title}</h2>
+  <svg class="dm-wv" viewBox="0 0 1200 14" preserveAspectRatio="none" aria-hidden="true"><path d={'M0 7' + Array.from({ length: 30 }, (_, i) => `q10 ${i % 2 ? 9 : -9} 40 0`).join('')} /></svg>
+  <div class="dm-rl6">{O.rules.rows.map((row: string[], i: number) => <div><b>{row[0]}</b><p set:html={html[i]} /></div>)}</div>
+  <p class="dm-note">{O.rules.note}</p>
+</section>

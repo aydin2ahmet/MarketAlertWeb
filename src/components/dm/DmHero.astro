@@ -1,0 +1,105 @@
+---
+/**
+ * İlk ekran, tasarım C "Baraj" (2026-12-26 Ahmet: "C baraj yapalım"). Kareli zeminde mürekkep baraj kesiti: su seviyesi fiyat, Zilbo suyun
+ * üstünde yüzer. Setin tepesi direnç, dipteki su alma ağzı destek. Su iki kez yaklaşıp dönerken siren susar; set aşılınca ya da ağız açıkta
+ * kalınca siren döner ve bildirim düşer. "Önce uyar"da ağzın üstündeki şamandıra çizgisi ilk bildirimi verir.
+ * JS yoksa direnç aşılmış hâli durur; hareket azaltmada seçilen senaryonun son hâli.
+ */
+import Zb from '../eth/Zb.astro';
+import { DM_E, DM_R, DM_S, dmApp, dmDraw, dmFill, dmPush, dmUsd } from '../../lib/dm-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/dm.css';
+interface Props { code: string; hreflang: string; dm: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, dm: O, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang), F = dmUsd(loc), A = dmApp(code);
+const iso = (s: string) => `\u2066${s}\u2069`;
+const V = { R: iso(F(DM_R)), S: iso(F(DM_S)), E: iso(F(DM_E)) };
+const lb = [`${O.lv[0]} ${V.R}`, `${O.lv[1]} ${V.S}`, `${O.lv[2]} ${V.E}`];
+const caps = O.caps.map((c: string) => dmFill(c, V));
+const cfg = { loc, A, lb, hit: O.hit, back: O.back, early: O.early, caps };
+const P0 = dmPush(A, loc, 0, 100120, DM_R);
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="dm-h" data-dm-h data-cfg={JSON.stringify(cfg)}>
+  <div class="dm-bleed dm-st hit" role="img" aria-label={O.alt}>
+    <button class="dm-snd" type="button" aria-pressed="false" data-on={O.sndOn} data-off={O.sndOff}><Fragment set:html={SPK} /><span>{O.sndOff}</span></button>
+    <b class="dm-ffl" dir="auto">{O.ffl}</b>
+    <div class="dm-pd brR ring" dir="ltr" aria-hidden="true"><Fragment set:html={dmDraw(900, lb, true).html + dmDraw(374, lb, true).html} /></div>
+    <Zb who="zilbo" class="dm-z z0" /><Zb who="zilbe" class="dm-z z1" /><Zb who="zilba" class="dm-z z2" />
+    <b class="dm-pt" dir="ltr" aria-hidden="true"></b>
+    <p class="dm-say on" aria-hidden="true" dir="auto">{O.hit[0]}</p>
+    <div class="dm-ps on" aria-hidden="true"><img src="/icons/logo-96.png" alt="" width="34" height="34" /><div><b class="dm-ps-h">MarketAlert</b><b class="dm-ps-t">{P0.t}</b><span class="dm-ps-b" dir="ltr">{P0.b}</span></div></div>
+  </div>
+  <div class="dm-kn">
+    <span class="dm-ig" role="group" aria-label={O.aria}>{O.knobs.map((k: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === 0)} dir="auto">{k}</button>)}</span>
+    <p class="dm-cap" dir="auto">{caps[0]}</p>
+  </div>
+  <div class="dm-head">
+    <p class="dm-kick">{O.kicker}</p><h1>{h1}</h1>
+    <p class="dm-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { sleep, zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { DM_E, DM_PATH, DM_R, DM_S, dmDraw, dmPush, dmUsd, type DmG } from '../../lib/dm-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-dm-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}'), F = dmUsd(C.loc);
+    const S = r.querySelector<HTMLElement>('.dm-st')!, q = <T extends Element = HTMLElement>(s: string, e: Element = S) => e.querySelector(s) as unknown as T;
+    const pd = q('.dm-pd'), sy = q('.dm-say'), ps = q('.dm-ps'), pt = q('.dm-pt'), cap = q('.dm-cap', r);
+    const Z = [...S.querySelectorAll<HTMLElement>('.dm-z')], bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q<HTMLButtonElement>('.dm-snd')); zbPrime(r);
+    let G: DmG, si = 0, k = 0, price = 96000, sh = 0, wat: Element, w1: Element, w2: Element;
+    /* Su, Zilbo ve fiyat etiketi aynı ölçüden çizilir: Zilbo hep su çizgisinin üstünde. */
+    const paint = (p: number, now = 0) => {
+      price = p; const y = G.y(p), n = now / 260;
+      const w = (o: number, a: number) => { let d = ''; for (let x = G.xl - 44; x <= G.xd + 4; x += 8) d += (d ? 'L' : 'M') + x + ' ' + (y + o + Math.sin(x * .05 + n + o) * a).toFixed(1); return d; };
+      const top = w(0, 3); wat.setAttribute('d', `${top}L${G.xd + 4} ${G.yb + 10}L${G.xl - 44} ${G.yb + 10}z`); w1.setAttribute('d', top); w2.setAttribute('d', w(12, 2.4));
+      Z[0].style.transform = `translateY(${(pd.offsetTop + y - G.zs * .98 - 4 + Math.sin(G.rx * .05 + n) * 3).toFixed(1)}px) rotate(${(Math.cos(n) * 2.4).toFixed(1)}deg)`;
+      pt.textContent = F(p);
+      pt.style.transform = `translate(${(pd.offsetLeft + G.rx + (G.ph ? -G.zs / 2 - 6 : G.zs / 2 + 6)).toFixed(1)}px,${(pd.offsetTop + y - G.zs + (G.ph ? -22 : 10)).toFixed(1)}px)`;
+    };
+    const draw = () => {
+      const d = dmDraw(pd.clientWidth, C.lb); G = d.G; pd.innerHTML = d.html; pd.style.height = G.H + 'px';
+      wat = q('.wat', pd); w1 = q('.wl1', pd); w2 = q('.wl2', pd);
+      Z.forEach((z, i) => { const [x, y, s] = G.zb[i]; z.style.setProperty('--zs', s + 'px'); z.style.left = (pd.offsetLeft + x - s / 2) + 'px'; z.style.top = i ? (pd.offsetTop + y - s * .98) + 'px' : '0'; });
+      paint(price); S.classList.add('js');
+    };
+    const say = (t: string, ms = 1700) => { sy.textContent = t; sy.classList.add('on'); const n = ++sh; setTimeout(() => { if (n === sh) sy.classList.remove('on'); }, ms); };
+    const push = (i: 0 | 1, v: number, t: number) => { const P = dmPush(C.A, C.loc, i, v, t); q('.dm-ps-t', ps).textContent = P.t; q('.dm-ps-b', ps).textContent = P.b; ps.classList.remove('on'); void ps.offsetWidth; ps.classList.add('on'); snHear('crystal'); };
+    const waves = () => { const b = q('.dome', pd).getBoundingClientRect(), s = S.getBoundingClientRect(); for (let j = 0; j < 3; j++) setTimeout(() => { const w = document.createElement('i'); w.className = 'dm-wave'; w.style.left = (b.left - s.left + b.width / 2) + 'px'; w.style.top = (b.top - s.top + b.height / 2) + 'px'; S.append(w); setTimeout(() => w.remove(), 1200); }, j * 260); };
+    const reset = () => { pd.className = 'dm-pd' + (si === 2 ? ' hasE' : ''); S.classList.remove('hit'); sy.classList.remove('on'); ps.classList.remove('on'); };
+    const fire = (up: boolean) => { pd.classList.add(up ? 'brR' : 'brS', 'ring'); S.classList.add('hit'); };
+    const still = () => { reset(); paint(DM_PATH[si][DM_PATH[si].length - 1][0]); fire(si === 0); push(si ? 1 : 0, si ? 91940 : 100120, si ? DM_S : DM_R); say(C.hit[si], 1e8); };
+    draw();
+    let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(draw, 120); });
+    const pick = (b: HTMLButtonElement) => { si = +b.dataset.s!; bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cap.textContent = C.caps[si]; };
+    if (zbReduce) { still(); bs.forEach(b => b.onclick = () => { pick(b); still(); }); continue; }
+    reset();
+    const run = async (n: number) => {
+      const ok = () => n === k, P = DM_PATH[si], i0 = si; reset();
+      for (let i = 1; i < P.length; i++) {
+        const a = P[i - 1][0], [b, d, ev] = P[i], pv = P[i - 1][2], t0 = performance.now();
+        await new Promise<void>(res => { const f = (now: number) => {
+          if (!ok()) return res();
+          const u = Math.max(0, Math.min(1, (now - t0) / d)), e = ev ? Math.pow(u, 1.8) : pv ? 1 - Math.pow(1 - u, 1.8) : .5 - .5 * Math.cos(Math.PI * u);
+          const j = (1 - Math.abs(2 * u - 1)) * (Math.sin(now / 47) * .6 + Math.sin(now / 19) * .4) * 90;
+          paint(a + (b - a) * e + j, now); if (u < 1) requestAnimationFrame(f); else res();
+        }; requestAnimationFrame(f); });
+        if (!ok()) return false;
+        const up = b > 96000;
+        if (ev === 'b') { say(C.back[up ? 0 : 1]); zbPlay(Z[up ? 1 : 2], up ? 'zilbe-el' : 'zilba-sasir'); }
+        if (ev === 'e') { pd.classList.add('eon'); push(1, b, DM_E); say(C.early, 2600); zbPlay(Z[2], 'zilba-zil'); }
+        if (ev === 'f') { fire(up); push(up ? 0 : 1, b, up ? DM_R : DM_S); say(C.hit[i0], 4200); waves(); zbPlay(Z[0], up ? 'zilbo-zipla' : 'zilbo-sevin'); zbPlay(Z[1], 'zilbe-zil'); setTimeout(() => ok() && zbPlay(Z[2], 'zilba-sasir'), 500); }
+      }
+      const e = performance.now() + 3000; /* son hâl: su dalgalanmaya devam eder */
+      while (ok() && performance.now() < e) { paint(P[P.length - 1][0], performance.now()); await new Promise(f => requestAnimationFrame(f)); }
+      return ok();
+    };
+    const loop = async () => { const n = ++k; while (n === k) { if (!await run(n)) break; await sleep(50); } };
+    bs.forEach(b => b.onclick = () => { pick(b); if (S.dataset.on) loop(); else { reset(); paint(96000); } });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>
