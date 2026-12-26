@@ -30,7 +30,7 @@
    "facts": [
     "The highest and lowest traded prices are checked, so a wick that touches 70,000 and falls back to 69,880 still fires; the notification shows the touch price and the last price.",
     "Spot and Futures prices can differ at the same moment, so the alert follows the market you select.",
-    "The alert notifies once or repeats, as you choose; two price levels can be combined with OR in one alert.",
+    "A target price alert notifies once and turns off; two price levels can be combined with OR in one alert.",
     "Silent or Sound push on every plan; Telegram on Plus and Pro; signed webhook on Pro."
    ],
    "example": "Notify me once when BTC rises above 70,000 USDT.",
@@ -133,7 +133,7 @@
    "facts": [
     "Up to 3 conditions per alert on Plus, 5 on Pro; types can be mixed.",
     "With Repeat, the alert waits its interval (at least 15 minutes) after firing; matches in that wait send nothing.",
-    "With Once, it fires on the first condition and turns off."
+    "With Once, it fires on the first condition and turns off; an alert that includes a target price is always Once."
    ],
    "example": "BTC price above 100,000 OR RSI(14) below 30 OR new 24h low",
    "faq": [

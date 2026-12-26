@@ -9,8 +9,8 @@
       "prompt": "BTC 70.000 USDT üzerine çıkınca bana bir kez haber ver.",
       "exampleTitle": "Bir hedef fiyat, sürekli takip",
       "caption": "Uygulama içi örnek · Hızlı alarmda hedef fiyat, hedefe uzaklık ve bildirim seçimi.",
-      "steps": [["Coin’i ve piyasayı seç", "Hızlı alarmda BTC, ETH, SOL, BNB gibi bir coin seç ya da ara. Spot veya Vadeli, USDT veya USDC piyasasını üstten değiştir."], ["Hedef fiyatı yaz", "Fiyatı yaz, kaydırarak ayarla ya da −%5…+%5 düğmelerini kullan. Kartın altındaki cümle alarmın ne yapacağını ve hedefe ne kadar uzak olduğunu gösterir."], ["Bildirimi seç", "Sessiz ya da sesli push her planda var. Telegram Plus ve Pro’da, imzalı webhook Pro’da kullanılabilir."], ["Alarmı kur", "“Alarmı kur”a dokun. Tekrar biçimi gibi ayarlar için “Gelişmiş ayarlar”ı aç. İstersen aynı alarmı konuşarak ya da AI sohbete yazarak da kurabilirsin."]],
-      "details": [["Fiyat hedefe bir an değip dönerse ne olur?", "MarketAlert işlemlerin en yüksek ve en düşük değerine bakar. Fiyat 70.000’e bir an dokunup 69.880’e geri dönse de alarm çalar. Bildirimde dokunuş fiyatı ve son fiyat birlikte yazar."], ["Hangi fiyat izlenir?", "Seçtiğin Binance piyasasındaki işlem fiyatı izlenir. Spot ile Vadeli fiyatı aynı anda farklı olabilir; alarmı işlem yaptığın piyasaya kur. Bitcoin'de bu farkı ve kısa iğneleri [Bitcoin fiyat alarmı](coins/bitcoin-price-alert) sayfasında örnekle anlattık."], ["Bir kez mi, her seferinde mi?", "Alarmı bir kez çalacak şekilde ya da tekrarlı kurabilirsin; tekrarlıda koşul yeniden gerçekleştiğinde tekrar haber alırsın."]],
+      "steps": [["Coin’i ve piyasayı seç", "Hızlı alarmda BTC, ETH, SOL, BNB gibi bir coin seç ya da ara. Spot veya Vadeli, USDT veya USDC piyasasını üstten değiştir."], ["Hedef fiyatı yaz", "Fiyatı yaz, kaydırarak ayarla ya da −%5…+%5 düğmelerini kullan. Kartın altındaki cümle alarmın ne yapacağını ve hedefe ne kadar uzak olduğunu gösterir."], ["Bildirimi seç", "Sessiz ya da sesli push her planda var. Telegram Plus ve Pro’da, imzalı webhook Pro’da kullanılabilir."], ["Alarmı kur", "“Alarmı kur”a dokun. İkinci koşul eklemek gibi ayarlar için “Gelişmiş ayarlar”ı aç. İstersen aynı alarmı konuşarak ya da AI sohbete yazarak da kurabilirsin."]],
+      "details": [["Fiyat hedefe bir an değip dönerse ne olur?", "MarketAlert işlemlerin en yüksek ve en düşük değerine bakar. Fiyat 70.000’e bir an dokunup 69.880’e geri dönse de alarm çalar. Bildirimde dokunuş fiyatı ve son fiyat birlikte yazar."], ["Hangi fiyat izlenir?", "Seçtiğin Binance piyasasındaki işlem fiyatı izlenir. Spot ile Vadeli fiyatı aynı anda farklı olabilir; alarmı işlem yaptığın piyasaya kur. Bitcoin'de bu farkı ve kısa iğneleri [Bitcoin fiyat alarmı](coins/bitcoin-price-alert) sayfasında örnekle anlattık."], ["Bir kez mi, her seferinde mi?", "Hedef fiyat alarmı bir kez çalar ve kapanır; aynı hedefi izlemek için alarmı yeniden kurarsın. Her hareketinde haber almak istersen tekrarlanabilen [yüzde değişim alarmını](features/percent-change-alerts) seç."]],
       "faq": [["Kripto fiyat alarmı hangi uygulamayla kurulur?", "MarketAlert bunun için yapılmış bir mobil uygulamadır. Binance’ten bir coin ve hedef fiyat seçersin; fiyat oraya gelince push bildirimi ya da Telegram mesajı gelir. Spot ve Vadeli piyasalarda çalışır, uygulama kapalıyken de izlemeye devam eder."], ["Fiyat alarmı ücretsiz mi?", "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. Fiyat alarmı iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."], ["Uygulama kapalıyken fiyat alarmı çalışır mı?", "Evet. Alarmlar MarketAlert sunucularında izlenir; uygulama kapalı ya da arka planda olsa da bildirim gelir."], ["Aynı coine birden fazla hedef kurabilir miyim?", "Evet. Her hedef için ayrı alarm kurabilirsin. Plus ve Pro’da iki fiyat seviyesini VEYA ile tek alarmda da birleştirebilirsin."], ["MarketAlert benim yerime alım satım yapar mı?", "Hayır. Yalnızca bildirim gönderir; borsa hesabına bağlanmaz, emir açmaz ve yatırım tavsiyesi vermez."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 alarm; tekrarlı alarm ve alarm başına 3 koşul. Push ve Telegram, tüm alarm sesleri."], ["Pro", "100 alarm; alarm başına 5 koşul. Push, Telegram ve imzalı webhook."]]
@@ -1173,7 +1173,7 @@
       "steps": [
         [
           "Koşulları ekle",
-          "Alarm formunda coini seç ve ilk koşulu ekle. Koşullar kartındaki + ile ikinci ve üçüncü koşulu ekle: örneğin fiyat 100.000 $ üstü, RSI(14) 30 altı ve 24 saatin dibi."
+          "Alarm formunda coini seç ve ilk koşulu ekle. Koşullar kartındaki + ile ikinci ve üçüncü koşulu ekle: örneğin 60 dakikada %5 yükseliş, RSI(14) 30 altı ve 24 saatin dibi."
         ],
         [
           "“Biri yeter · VEYA”yı seç",
@@ -1181,17 +1181,17 @@
         ],
         [
           "Gözden geçir ve kaydet",
-          "Özet ekranında Koşullar kartının köşesinde “Herhangi biri” yazar. Tetiklemeyi Bir kez ya da Tekrarla seç ve “Onayla ve kaydet”e dokun. Koşullardan biri olunca bildirim gelir, başlıkta o koşul yazar: “BTC 100.000 üstüne çıktı”."
+          "Özet ekranında Koşullar kartının köşesinde “Herhangi biri” yazar. Tetiklemeyi Bir kez ya da Tekrarla seç ve “Onayla ve kaydet”e dokun. Koşullardan biri olunca bildirim gelir, başlıkta o koşul yazar: “BTC 60 dakikada %5,1 yükseldi”."
         ]
       ],
       "details": [
         [
           "Bildirimde hangi koşul yazar?",
-          "Alarmı o an çaldıran koşul. Fiyat çaldırdıysa başlık “BTC 100.000 üstüne çıktı”, RSI çaldırdıysa “BTC RSI 30 altına indi” olur. Bildirim detayında alarmın öteki koşulları da listelenir."
+          "Alarmı o an çaldıran koşul. Fiyat çaldırdıysa başlık “BTC 60 dakikada %5,1 yükseldi”, RSI çaldırdıysa “BTC RSI 30 altına indi” olur. Bildirim detayında alarmın öteki koşulları da listelenir."
         ],
         [
           "Tekrarla seçiliyse ne olur?",
-          "Alarm çalınca seçtiğin aralık kadar bekler, en az 15 dakika. Bu sürede başka bir koşul da gerçekleşse ikinci bildirim gelmez; bekleme bitince alarm yeniden dinler. Ayrıntılar [tekrarlayan alarm](features/repeating-alerts) sayfasında."
+          "Alarm çalınca seçtiğin aralık kadar bekler, en az 15 dakika. Bu sürede başka bir koşul da gerçekleşse ikinci bildirim gelmez; bekleme bitince alarm yeniden dinler. Ayrıntılar [tekrarlayan alarm](features/repeating-alerts) sayfasında. Koşullardan biri hedef fiyatsa (BTC 100.000 üstü gibi) Tekrarla seçilemez; alarm Bir kez çalışır."
         ],
         [
           "VE ile farkı ne?",
@@ -1240,7 +1240,7 @@
       ],
       "or": {
         "kicker": "ÇOKLU KOŞUL · VEYA · PLUS / PRO",
-        "alt": "Kareli zeminde mürekkep bir devre panosu: “Binance verisi” kaynağından çıkan üç paralel kolda üç bıçaklı şalter var: Fiyat > 100.000 $, RSI(14) < 30 · 1h ve 24 saatin dibi. Bir koşul olunca o şalter kapanır, akım sigortadan geçip zili çaldırır ve bildirim yalnız o koşulu yazar. Sonra sigorta bir saatlik beklemeye geçer; başka bir şalter kapansa da zil sessiz kalır.",
+        "alt": "Kareli zeminde mürekkep bir devre panosu: “Binance verisi” kaynağından çıkan üç paralel kolda üç bıçaklı şalter var: Fiyat +%5 · 60 dk, RSI(14) < 30 · 1h ve 24 saatin dibi. Bir koşul olunca o şalter kapanır, akım sigortadan geçip zili çaldırır ve bildirim yalnız o koşulu yazar. Sonra sigorta bir saatlik beklemeye geçer; başka bir şalter kapansa da zil sessiz kalır.",
         "ffl": "⏩ hızlandırılmış · örnek değerler",
         "sndOn": "Ses açık",
         "sndOff": "Sesi aç",
@@ -1254,7 +1254,7 @@
         "fuse": "SİGORTA",
         "ready": "HAZIR",
         "chips": [
-          "Fiyat > {p}",
+          "Fiyat +{p} · 60 dk",
           "RSI(14) < 30 · 1h",
           "24 saatin dibi"
         ],
@@ -1265,26 +1265,26 @@
         ],
         "aria": "Önce olan koşul",
         "caps": [
-          "Önce fiyat {p} üstüne çıkar: alarm çalar, bildirimde yalnız fiyat yazar. Fiyat bir saat içinde yine geçerse zil sessiz kalır.",
+          "Önce fiyat 60 dakikada {p} yükselir: alarm çalar, bildirimde yalnız fiyat yazar. Bir saat içinde yine {p} yükselirse zil sessiz kalır.",
           "Önce RSI 30’un altına iner: alarm çalar, bildirimde yalnız RSI yazar. Ardından 24 saatin dibi kırılır: beklemede, zil sessiz.",
           "Önce 24 saatin dibi kırılır: alarm çalar, bildirimde yalnız dip yazar. Ardından RSI 30’un altına iner: beklemede, zil sessiz."
         ],
         "short": [
-          "Fiyat {p} üstünde",
+          "Fiyat 60 dakikada {p} yükseldi",
           "RSI 30’un altında",
           "24 saatin dibi kırıldı"
         ],
         "hit": "{c}: alarm çaldı",
         "wait": "Bekleme başladı: 1 saat",
         "quiet": [
-          "Fiyat yine {p} üstünde: beklemede, zil sessiz",
+          "Fiyat yine {p} yükseldi: beklemede, zil sessiz",
           "24 saatin dibi de kırıldı: beklemede, zil sessiz",
           "RSI da 30’un altına indi: beklemede, zil sessiz"
         ],
         "stepAlts": [
           "Uygulamada alarm formu: Koşullar kartının üstünde “Biri yeter · VEYA” seçili, üç koşulun arasında “VEYA”",
           "Uygulamada özet ekranı: Koşullar kartında “Herhangi biri”, tetikleme Tekrarla · 1 saat",
-          "Uygulamada bildirim detayı: “BTC 100.000 üstüne çıktı”, öteki iki koşul VEYA ile listede"
+          "Uygulamada bildirim detayı: “BTC 60 dakikada %5,1 yükseldi”, öteki iki koşul VEYA ile listede"
         ],
         "rules": {
           "title": "VEYA alarmı nasıl işler?",
@@ -1303,7 +1303,7 @@
             ],
             [
               "Bir kez",
-              "İlk koşul olunca bir kez çalar ve kapanır."
+              "İlk koşul olunca bir kez çalar ve kapanır. Koşullardan biri hedef fiyatsa yalnız bu seçilebilir."
             ],
             [
               "Plus 3 · Pro 5",
@@ -1328,8 +1328,8 @@
       "prompt": "Benachrichtige mich einmal, wenn BTC über 70.000 USDT steigt.",
       "exampleTitle": "Ein Zielpreis, ständig überwacht",
       "caption": "App-Beispiel · Schnellalarm mit Zielpreis, Abstand zum Ziel und Benachrichtigungswahl.",
-      "steps": [["Coin und Markt wählen", "Wähle im Schnellalarm einen Coin wie BTC, ETH, SOL oder BNB oder suche danach. Oben wechselst du zwischen Spot oder Futures und USDT oder USDC."], ["Zielpreis eingeben", "Preis eintippen, per Schieberegler anpassen oder die Tasten −5 %…+5 % nutzen. Der Satz unter der Karte zeigt, was der Alarm tut und wie weit das Ziel entfernt ist."], ["Benachrichtigung wählen", "Stummer Push oder Push mit Ton gibt es in jedem Tarif. Telegram ist in Plus und Pro verfügbar, signierter Webhook in Pro."], ["Alarm setzen", "Tippe auf „Alarm setzen“. Unter „Erweiterte Einstellungen“ findest du Optionen wie die Wiederholung. Denselben Alarm kannst du auch per Sprache oder im KI-Chat erstellen."]],
-      "details": [["Was passiert, wenn der Preis das Ziel nur kurz berührt?", "MarketAlert prüft die höchsten und niedrigsten gehandelten Preise. Berührt der Preis kurz 70.000 und fällt auf 69.880 zurück, wird der Alarm trotzdem ausgelöst. Die Benachrichtigung zeigt Berührungspreis und letzten Preis."], ["Welcher Preis wird überwacht?", "Der Handelspreis auf dem gewählten Binance-Markt. Spot- und Futures-Preise können gleichzeitig abweichen; richte den Alarm auf dem Markt ein, auf dem du handelst. Für Bitcoin erklärt die Seite [Bitcoin-Preisalarm](coins/bitcoin-price-alert) diesen Unterschied und kurze Dochte an einem Beispiel."], ["Einmal oder jedes Mal?", "Du kannst den Alarm einmalig oder wiederholend einrichten; ein wiederholender Alarm benachrichtigt dich erneut, wenn die Bedingung wieder erfüllt ist."]],
+      "steps": [["Coin und Markt wählen", "Wähle im Schnellalarm einen Coin wie BTC, ETH, SOL oder BNB oder suche danach. Oben wechselst du zwischen Spot oder Futures und USDT oder USDC."], ["Zielpreis eingeben", "Preis eintippen, per Schieberegler anpassen oder die Tasten −5 %…+5 % nutzen. Der Satz unter der Karte zeigt, was der Alarm tut und wie weit das Ziel entfernt ist."], ["Benachrichtigung wählen", "Stummer Push oder Push mit Ton gibt es in jedem Tarif. Telegram ist in Plus und Pro verfügbar, signierter Webhook in Pro."], ["Alarm setzen", "Tippe auf „Alarm setzen“. Unter „Erweiterte Einstellungen“ findest du Optionen wie eine zweite Bedingung. Denselben Alarm kannst du auch per Sprache oder im KI-Chat erstellen."]],
+      "details": [["Was passiert, wenn der Preis das Ziel nur kurz berührt?", "MarketAlert prüft die höchsten und niedrigsten gehandelten Preise. Berührt der Preis kurz 70.000 und fällt auf 69.880 zurück, wird der Alarm trotzdem ausgelöst. Die Benachrichtigung zeigt Berührungspreis und letzten Preis."], ["Welcher Preis wird überwacht?", "Der Handelspreis auf dem gewählten Binance-Markt. Spot- und Futures-Preise können gleichzeitig abweichen; richte den Alarm auf dem Markt ein, auf dem du handelst. Für Bitcoin erklärt die Seite [Bitcoin-Preisalarm](coins/bitcoin-price-alert) diesen Unterschied und kurze Dochte an einem Beispiel."], ["Einmal oder jedes Mal?", "Ein Alarm mit Zielkurs löst einmal aus und schaltet sich ab; für dasselbe Ziel richtest du ihn neu ein. Willst du bei jeder Bewegung Bescheid bekommen, nimm den [Prozent-Änderungsalarm](features/percent-change-alerts), der sich wiederholen kann."]],
       "faq": [["Mit welcher App richte ich Krypto-Preisalarme ein?", "MarketAlert ist eine mobile App genau dafür. Du wählst einen Binance-Coin und einen Zielpreis; erreicht der Kurs ihn, bekommst du eine Push-Benachrichtigung oder eine Telegram-Nachricht. Sie funktioniert auf Spot- und Futures-Märkten und überwacht weiter, auch wenn die App geschlossen ist."], ["Sind Preisalarme kostenlos?", "MarketAlert funktioniert im Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Preisalarme sind in beiden Plänen enthalten. Du kannst deinen Alarm auch ohne Abo vorbereiten; er läuft, sobald du den Test startest."], ["Funktionieren Preisalarme bei geschlossener App?", "Ja. Alarme werden auf MarketAlert-Servern überwacht; Benachrichtigungen kommen auch an, wenn die App geschlossen oder im Hintergrund ist."], ["Kann ich mehrere Ziele für denselben Coin setzen?", "Ja. Erstelle für jedes Ziel einen eigenen Alarm. In Plus und Pro kannst du zwei Preisniveaus auch mit ODER in einem Alarm verbinden."], ["Handelt MarketAlert für mich?", "Nein. Es sendet nur Benachrichtigungen, verbindet sich nicht mit deinem Börsenkonto, platziert keine Orders und gibt keine Anlageberatung."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 Alarme; wiederholende Alarme und bis zu 3 Bedingungen pro Alarm. Push und Telegram, alle Alarmtöne."], ["Pro", "100 Alarme; bis zu 5 Bedingungen pro Alarm. Push, Telegram und signierter Webhook."]]
@@ -2488,7 +2488,7 @@
       "steps": [
         [
           "Bedingungen hinzufügen",
-          "Wähle im Alarmformular den Coin und füge die erste Bedingung hinzu. Mit + auf der Karte Bedingungen kommen die zweite und dritte dazu: zum Beispiel Kurs über 100.000 $, RSI(14) unter 30 und das 24h-Tief."
+          "Wähle im Alarmformular den Coin und füge die erste Bedingung hinzu. Mit + auf der Karte Bedingungen kommen die zweite und dritte dazu: zum Beispiel ein Anstieg um 5 % in 60 Minuten, RSI(14) unter 30 und das 24h-Tief."
         ],
         [
           "„Eine reicht · ODER“ wählen",
@@ -2496,17 +2496,17 @@
         ],
         [
           "Prüfen und speichern",
-          "In der Übersicht steht auf der Karte Bedingungen „Eine davon“. Wähle als Auslösung Einmal oder Wiederholen und tippe auf „Bestätigen und speichern“. Tritt eine Bedingung ein, kommt eine Benachrichtigung mit dieser Bedingung im Titel: „BTC ist über 100.000 gestiegen“."
+          "In der Übersicht steht auf der Karte Bedingungen „Eine davon“. Wähle als Auslösung Einmal oder Wiederholen und tippe auf „Bestätigen und speichern“. Tritt eine Bedingung ein, kommt eine Benachrichtigung mit dieser Bedingung im Titel: „BTC in 60 Min. um 5,1 % gestiegen“."
         ]
       ],
       "details": [
         [
           "Welche Bedingung steht in der Benachrichtigung?",
-          "Die, die den Alarm in diesem Moment ausgelöst hat. Hat der Kurs ausgelöst, lautet der Titel „BTC ist über 100.000 gestiegen“, beim RSI „BTC RSI ist unter 30 gefallen“. In den Benachrichtigungsdetails stehen auch die übrigen Bedingungen des Alarms."
+          "Die, die den Alarm in diesem Moment ausgelöst hat. Hat der Kurs ausgelöst, lautet der Titel „BTC in 60 Min. um 5,1 % gestiegen“, beim RSI „BTC RSI ist unter 30 gefallen“. In den Benachrichtigungsdetails stehen auch die übrigen Bedingungen des Alarms."
         ],
         [
           "Was passiert bei Wiederholen?",
-          "Nach dem Auslösen wartet der Alarm das gewählte Intervall ab, mindestens 15 Minuten. Tritt in dieser Zeit eine andere Bedingung ein, kommt keine zweite Benachrichtigung; danach hört der Alarm wieder zu. Mehr auf der Seite [wiederholende Alarme](features/repeating-alerts)."
+          "Nach dem Auslösen wartet der Alarm das gewählte Intervall ab, mindestens 15 Minuten. Tritt in dieser Zeit eine andere Bedingung ein, kommt keine zweite Benachrichtigung; danach hört der Alarm wieder zu. Mehr auf der Seite [wiederholende Alarme](features/repeating-alerts). Ist eine der Bedingungen ein Zielkurs (etwa BTC über 100.000), ist Wiederholen nicht wählbar; der Alarm läuft Einmal."
         ],
         [
           "Was ist der Unterschied zu UND?",
@@ -2555,7 +2555,7 @@
       ],
       "or": {
         "kicker": "MEHRERE BEDINGUNGEN · ODER · PLUS / PRO",
-        "alt": "Eine Schaltplatte in Tinte auf kariertem Grund: Von der Quelle „Binance-Daten“ gehen drei parallele Zweige mit je einem Messerschalter ab: Kurs > 100.000 $, RSI(14) < 30 · 1h und 24h-Tief. Tritt eine Bedingung ein, schließt ihr Schalter, Strom fließt durch die Sicherung und die Glocke läutet; die Benachrichtigung nennt nur diese Bedingung. Danach geht die Sicherung eine Stunde in Wartestellung; schließt ein anderer Schalter, bleibt die Glocke still.",
+        "alt": "Eine Schaltplatte in Tinte auf kariertem Grund: Von der Quelle „Binance-Daten“ gehen drei parallele Zweige mit je einem Messerschalter ab: Kurs +5 % · 60 Min., RSI(14) < 30 · 1h und 24h-Tief. Tritt eine Bedingung ein, schließt ihr Schalter, Strom fließt durch die Sicherung und die Glocke läutet; die Benachrichtigung nennt nur diese Bedingung. Danach geht die Sicherung eine Stunde in Wartestellung; schließt ein anderer Schalter, bleibt die Glocke still.",
         "ffl": "⏩ beschleunigt · Beispielwerte",
         "sndOn": "Ton an",
         "sndOff": "Ton einschalten",
@@ -2569,7 +2569,7 @@
         "fuse": "SICHERUNG",
         "ready": "BEREIT",
         "chips": [
-          "Kurs > {p}",
+          "Kurs +{p} · 60 Min.",
           "RSI(14) < 30 · 1h",
           "24h-Tief"
         ],
@@ -2580,26 +2580,26 @@
         ],
         "aria": "Bedingung, die zuerst eintritt",
         "caps": [
-          "Zuerst steigt der Kurs über {p}: Der Alarm löst aus, die Benachrichtigung nennt nur den Kurs. Steigt er innerhalb einer Stunde erneut darüber, bleibt die Glocke still.",
+          "Zuerst steigt der Kurs in 60 Minuten um {p}: Der Alarm löst aus, die Benachrichtigung nennt nur den Kurs. Steigt er innerhalb einer Stunde erneut um {p}, bleibt die Glocke still.",
           "Zuerst fällt der RSI unter 30: Der Alarm löst aus, die Benachrichtigung nennt nur den RSI. Danach bricht das 24h-Tief: Wartezeit läuft, Glocke still.",
           "Zuerst bricht das 24h-Tief: Der Alarm löst aus, die Benachrichtigung nennt nur das Tief. Danach fällt der RSI unter 30: Wartezeit läuft, Glocke still."
         ],
         "short": [
-          "Kurs über {p}",
+          "Kurs +{p} in 60 Min.",
           "RSI unter 30",
           "24h-Tief gebrochen"
         ],
         "hit": "{c}: Alarm ausgelöst",
         "wait": "Wartezeit läuft: 1 Stunde",
         "quiet": [
-          "Kurs wieder über {p}: Wartezeit, Glocke still",
+          "Kurs erneut +{p}: Wartezeit, Glocke still",
           "Auch das 24h-Tief ist gebrochen: Wartezeit, Glocke still",
           "Auch der RSI ist unter 30: Wartezeit, Glocke still"
         ],
         "stepAlts": [
           "Alarmformular in der App: „Eine reicht · ODER“ über der Karte Bedingungen gewählt, „ODER“ zwischen den drei Bedingungen",
           "Übersicht in der App: „Eine davon“ auf der Karte Bedingungen, Auslösung Wiederholen · 1 Std.",
-          "Benachrichtigungsdetails in der App: „BTC ist über 100.000 gestiegen“, die beiden anderen Bedingungen mit ODER gelistet"
+          "Benachrichtigungsdetails in der App: „BTC in 60 Min. um 5,1 % gestiegen“, die beiden anderen Bedingungen mit ODER gelistet"
         ],
         "rules": {
           "title": "Wie funktioniert ein ODER-Alarm?",
@@ -2618,7 +2618,7 @@
             ],
             [
               "Einmal",
-              "Löst bei der ersten Bedingung einmal aus und schaltet sich ab."
+              "Löst bei der ersten Bedingung einmal aus und schaltet sich ab. Ist eine Bedingung ein Zielkurs, ist nur das wählbar."
             ],
             [
               "Plus 3 · Pro 5",
@@ -2643,8 +2643,8 @@
       "prompt": "Préviens-moi une fois quand le BTC dépasse 70 000 USDT.",
       "exampleTitle": "Un prix cible, surveillé en continu",
       "caption": "Exemple dans l’app · Alerte rapide avec prix cible, distance à la cible et choix de notification.",
-      "steps": [["Choisissez la crypto et le marché", "Dans Alerte rapide, choisissez une crypto comme BTC, ETH, SOL ou BNB, ou recherchez-la. En haut, passez du Spot aux Futures et de l’USDT à l’USDC."], ["Saisissez le prix cible", "Tapez le prix, ajustez-le en faisant glisser ou utilisez les boutons −5 %…+5 %. La phrase sous la carte indique ce que fera l’alerte et la distance à la cible."], ["Choisissez la notification", "Le push silencieux ou sonore est disponible dans toutes les offres. Telegram est inclus dans Plus et Pro, le webhook signé dans Pro."], ["Créez l’alerte", "Touchez « Créer l’alerte ». Ouvrez « Réglages avancés » pour des options comme la répétition. Vous pouvez aussi créer la même alerte à la voix ou dans le chat IA."]],
-      "details": [["Et si le prix touche la cible puis repart ?", "MarketAlert vérifie les prix les plus hauts et les plus bas échangés. Si le prix touche 70 000 un instant puis retombe à 69 880, l’alerte se déclenche quand même. La notification affiche le prix de contact et le dernier prix."], ["Quel prix est surveillé ?", "Le prix échangé sur le marché Binance choisi. Les prix Spot et Futures peuvent différer au même moment : créez l’alerte sur le marché où vous tradez. Pour le Bitcoin, la page [alerte de prix Bitcoin](coins/bitcoin-price-alert) explique cet écart et les mèches courtes avec un exemple."], ["Une fois ou à chaque fois ?", "Vous pouvez créer l’alerte pour qu’elle se déclenche une fois ou qu’elle se répète ; une alerte répétée vous prévient à chaque fois que la condition est de nouveau remplie."]],
+      "steps": [["Choisissez la crypto et le marché", "Dans Alerte rapide, choisissez une crypto comme BTC, ETH, SOL ou BNB, ou recherchez-la. En haut, passez du Spot aux Futures et de l’USDT à l’USDC."], ["Saisissez le prix cible", "Tapez le prix, ajustez-le en faisant glisser ou utilisez les boutons −5 %…+5 %. La phrase sous la carte indique ce que fera l’alerte et la distance à la cible."], ["Choisissez la notification", "Le push silencieux ou sonore est disponible dans toutes les offres. Telegram est inclus dans Plus et Pro, le webhook signé dans Pro."], ["Créez l’alerte", "Touchez « Créer l’alerte ». Ouvrez « Réglages avancés » pour des options comme l’ajout d’une deuxième condition. Vous pouvez aussi créer la même alerte à la voix ou dans le chat IA."]],
+      "details": [["Et si le prix touche la cible puis repart ?", "MarketAlert vérifie les prix les plus hauts et les plus bas échangés. Si le prix touche 70 000 un instant puis retombe à 69 880, l’alerte se déclenche quand même. La notification affiche le prix de contact et le dernier prix."], ["Quel prix est surveillé ?", "Le prix échangé sur le marché Binance choisi. Les prix Spot et Futures peuvent différer au même moment : créez l’alerte sur le marché où vous tradez. Pour le Bitcoin, la page [alerte de prix Bitcoin](coins/bitcoin-price-alert) explique cet écart et les mèches courtes avec un exemple."], ["Une fois ou à chaque fois ?", "Une alerte sur un prix cible sonne une fois puis s’arrête ; pour suivre la même cible, créez-la à nouveau. Pour être prévenu à chaque mouvement, choisissez l’[alerte de variation en %](features/percent-change-alerts), qui peut se répéter."]],
       "faq": [["Quelle application utiliser pour créer des alertes de prix crypto ?", "MarketAlert est une application mobile conçue pour cela. Vous choisissez une crypto Binance et un prix cible ; quand le prix l’atteint, vous recevez une notification push ou un message Telegram. Elle fonctionne sur les marchés Spot et Futures et continue de surveiller application fermée."], ["Les alertes de prix sont-elles gratuites ?", "MarketAlert fonctionne par abonnement ; Plus et Pro incluent 7 jours d’essai gratuit. Les alertes de prix sont incluses dans les deux offres. Vous pouvez préparer votre alerte sans vous abonner ; elle commence à fonctionner quand vous lancez l’essai."], ["Les alertes fonctionnent-elles application fermée ?", "Oui. Les alertes sont surveillées sur les serveurs de MarketAlert ; les notifications arrivent même si l’app est fermée ou en arrière-plan."], ["Puis-je définir plusieurs cibles pour la même crypto ?", "Oui. Créez une alerte par cible. Avec Plus et Pro, vous pouvez aussi combiner deux niveaux de prix avec OU dans une seule alerte."], ["MarketAlert passe-t-il des ordres pour moi ?", "Non. Il envoie seulement des notifications, ne se connecte pas à votre compte d’échange, ne passe aucun ordre et ne donne aucun conseil en investissement."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 alertes ; alertes répétées et jusqu’à 3 conditions par alerte. Push et Telegram, tous les sons d’alerte."], ["Pro", "100 alertes ; jusqu’à 5 conditions par alerte. Push, Telegram et webhook signé."]]
@@ -3803,7 +3803,7 @@
       "steps": [
         [
           "Ajoute les conditions",
-          "Dans le formulaire d’alerte, choisis la crypto et ajoute la première condition. Avec + sur la carte Conditions, ajoute la deuxième et la troisième : par exemple prix au-dessus de 100 000 $, RSI(14) sous 30 et le plus bas 24 h."
+          "Dans le formulaire d’alerte, choisis la crypto et ajoute la première condition. Avec + sur la carte Conditions, ajoute la deuxième et la troisième : par exemple une hausse de 5 % en 60 minutes, RSI(14) sous 30 et le plus bas 24 h."
         ],
         [
           "Choisis « Une suffit · OU »",
@@ -3811,17 +3811,17 @@
         ],
         [
           "Vérifie et enregistre",
-          "Sur l’écran récapitulatif, la carte Conditions indique « N’importe laquelle ». Choisis Une fois ou Répéter comme déclenchement et touche « Confirmer et enregistrer ». Quand une condition est remplie, une notification arrive avec cette condition dans le titre : « BTC est passé au-dessus de 100 000 »."
+          "Sur l’écran récapitulatif, la carte Conditions indique « N’importe laquelle ». Choisis Une fois ou Répéter comme déclenchement et touche « Confirmer et enregistrer ». Quand une condition est remplie, une notification arrive avec cette condition dans le titre : « BTC a progressé de 5,1 % en 60 min »."
         ]
       ],
       "details": [
         [
           "Quelle condition apparaît dans la notification ?",
-          "Celle qui a fait sonner l’alerte à ce moment-là. Si c’est le prix, le titre est « BTC est passé au-dessus de 100 000 » ; si c’est le RSI, « BTC RSI est passé sous 30 ». Le détail de la notification liste aussi les autres conditions de l’alerte."
+          "Celle qui a fait sonner l’alerte à ce moment-là. Si c’est le prix, le titre est « BTC a progressé de 5,1 % en 60 min » ; si c’est le RSI, « BTC RSI est passé sous 30 ». Le détail de la notification liste aussi les autres conditions de l’alerte."
         ],
         [
           "Que se passe-t-il avec Répéter ?",
-          "Après avoir sonné, l’alerte attend l’intervalle choisi, au moins 15 minutes. Si une autre condition est remplie pendant ce temps, aucune deuxième notification n’arrive ; à la fin de l’attente, l’alerte écoute de nouveau. Plus de détails sur la page [alertes répétées](features/repeating-alerts)."
+          "Après avoir sonné, l’alerte attend l’intervalle choisi, au moins 15 minutes. Si une autre condition est remplie pendant ce temps, aucune deuxième notification n’arrive ; à la fin de l’attente, l’alerte écoute de nouveau. Plus de détails sur la page [alertes répétées](features/repeating-alerts). Si l’une des conditions est un prix cible (BTC au-dessus de 100 000 par exemple), Répéter n’est pas disponible : l’alerte sonne Une fois."
         ],
         [
           "Quelle différence avec ET ?",
@@ -3870,7 +3870,7 @@
       ],
       "or": {
         "kicker": "PLUSIEURS CONDITIONS · OU · PLUS / PRO",
-        "alt": "Un tableau électrique dessiné à l’encre sur fond quadrillé : de la source « Données Binance » partent trois branches en parallèle, chacune avec un interrupteur à couteau : Prix > 100 000 $, RSI(14) < 30 · 1h et plus bas 24 h. Quand une condition est remplie, son interrupteur se ferme, le courant traverse le fusible et la sonnette retentit ; la notification ne nomme que cette condition. Ensuite le fusible passe en attente pour une heure ; même si un autre interrupteur se ferme, la sonnette reste muette.",
+        "alt": "Un tableau électrique dessiné à l’encre sur fond quadrillé : de la source « Données Binance » partent trois branches en parallèle, chacune avec un interrupteur à couteau : Prix +5 % · 60 min, RSI(14) < 30 · 1h et plus bas 24 h. Quand une condition est remplie, son interrupteur se ferme, le courant traverse le fusible et la sonnette retentit ; la notification ne nomme que cette condition. Ensuite le fusible passe en attente pour une heure ; même si un autre interrupteur se ferme, la sonnette reste muette.",
         "ffl": "⏩ accéléré · valeurs d’exemple",
         "sndOn": "Son activé",
         "sndOff": "Activer le son",
@@ -3884,7 +3884,7 @@
         "fuse": "FUSIBLE",
         "ready": "PRÊT",
         "chips": [
-          "Prix > {p}",
+          "Prix +{p} · 60 min",
           "RSI(14) < 30 · 1h",
           "Bas 24 h"
         ],
@@ -3895,26 +3895,26 @@
         ],
         "aria": "Condition qui arrive en premier",
         "caps": [
-          "Le prix passe d’abord au-dessus de {p} : l’alerte sonne et la notification ne nomme que le prix. S’il repasse au-dessus dans l’heure, la sonnette reste muette.",
+          "Le prix monte d’abord de {p} en 60 minutes : l’alerte sonne et la notification ne nomme que le prix. S’il remonte de {p} dans l’heure, la sonnette reste muette.",
           "Le RSI passe d’abord sous 30 : l’alerte sonne et la notification ne nomme que le RSI. Puis le plus bas 24 h est franchi : en attente, sonnette muette.",
           "Le plus bas 24 h est franchi d’abord : l’alerte sonne et la notification ne nomme que le plus bas. Puis le RSI passe sous 30 : en attente, sonnette muette."
         ],
         "short": [
-          "Prix au-dessus de {p}",
+          "Prix +{p} en 60 min",
           "RSI sous 30",
           "Plus bas 24 h franchi"
         ],
         "hit": "{c} : l’alerte a sonné",
         "wait": "Attente lancée : 1 heure",
         "quiet": [
-          "Prix de nouveau au-dessus de {p} : en attente, sonnette muette",
+          "Prix encore +{p} : en attente, sonnette muette",
           "Le plus bas 24 h est franchi aussi : en attente, sonnette muette",
           "Le RSI passe aussi sous 30 : en attente, sonnette muette"
         ],
         "stepAlts": [
           "Formulaire d’alerte dans l’app : « Une suffit · OU » choisi au-dessus de la carte Conditions, « OU » entre les trois conditions",
           "Écran récapitulatif dans l’app : « N’importe laquelle » sur la carte Conditions, déclenchement Répéter · 1 h",
-          "Détail de la notification dans l’app : « BTC est passé au-dessus de 100 000 », les deux autres conditions listées avec OU"
+          "Détail de la notification dans l’app : « BTC a progressé de 5,1 % en 60 min », les deux autres conditions listées avec OU"
         ],
         "rules": {
           "title": "Comment fonctionne une alerte avec OU ?",
@@ -3933,7 +3933,7 @@
             ],
             [
               "Une fois",
-              "Sonne une fois à la première condition puis s’arrête."
+              "Sonne une fois à la première condition puis s’arrête. Si une condition est un prix cible, c’est le seul choix."
             ],
             [
               "Plus 3 · Pro 5",
@@ -3958,8 +3958,8 @@
       "prompt": "Avísame una vez cuando BTC suba por encima de 70.000 USDT.",
       "exampleTitle": "Un precio objetivo, vigilado sin pausa",
       "caption": "Ejemplo en la app · Alerta rápida con precio objetivo, distancia al objetivo y elección de notificación.",
-      "steps": [["Elige la moneda y el mercado", "En Alerta rápida, elige una moneda como BTC, ETH, SOL o BNB, o búscala. Arriba cambias entre Spot o Futuros y USDT o USDC."], ["Escribe el precio objetivo", "Escribe el precio, ajústalo deslizando o usa los botones −5 %…+5 %. La frase bajo la tarjeta muestra qué hará la alerta y a qué distancia está el objetivo."], ["Elige la notificación", "El push silencioso o con sonido está en todos los planes. Telegram está en Plus y Pro, y el webhook firmado en Pro."], ["Crea la alerta", "Toca «Crear alerta». Abre «Ajustes avanzados» para opciones como la repetición. También puedes crear la misma alerta hablando o escribiendo en el chat de IA."]],
-      "details": [["¿Qué pasa si el precio toca el objetivo y retrocede?", "MarketAlert revisa los precios negociados más altos y más bajos. Si el precio toca 70.000 un instante y vuelve a 69.880, la alerta salta igualmente. La notificación muestra el precio de toque y el último precio."], ["¿Qué precio se vigila?", "El precio negociado en el mercado de Binance que elegiste. Los precios de Spot y Futuros pueden diferir en el mismo momento; crea la alerta en el mercado donde operas. Para Bitcoin, la página [alerta de precio de Bitcoin](coins/bitcoin-price-alert) explica esta diferencia y las mechas cortas con un ejemplo."], ["¿Una vez o cada vez?", "Puedes crear la alerta para que salte una vez o para que se repita; una alerta repetida te avisa cada vez que la condición se cumple de nuevo."]],
+      "steps": [["Elige la moneda y el mercado", "En Alerta rápida, elige una moneda como BTC, ETH, SOL o BNB, o búscala. Arriba cambias entre Spot o Futuros y USDT o USDC."], ["Escribe el precio objetivo", "Escribe el precio, ajústalo deslizando o usa los botones −5 %…+5 %. La frase bajo la tarjeta muestra qué hará la alerta y a qué distancia está el objetivo."], ["Elige la notificación", "El push silencioso o con sonido está en todos los planes. Telegram está en Plus y Pro, y el webhook firmado en Pro."], ["Crea la alerta", "Toca «Crear alerta». Abre «Ajustes avanzados» para opciones como añadir una segunda condición. También puedes crear la misma alerta hablando o escribiendo en el chat de IA."]],
+      "details": [["¿Qué pasa si el precio toca el objetivo y retrocede?", "MarketAlert revisa los precios negociados más altos y más bajos. Si el precio toca 70.000 un instante y vuelve a 69.880, la alerta salta igualmente. La notificación muestra el precio de toque y el último precio."], ["¿Qué precio se vigila?", "El precio negociado en el mercado de Binance que elegiste. Los precios de Spot y Futuros pueden diferir en el mismo momento; crea la alerta en el mercado donde operas. Para Bitcoin, la página [alerta de precio de Bitcoin](coins/bitcoin-price-alert) explica esta diferencia y las mechas cortas con un ejemplo."], ["¿Una vez o cada vez?", "Una alerta de precio objetivo suena una vez y se apaga; para vigilar el mismo objetivo, créala de nuevo. Si quieres enterarte de cada movimiento, elige la [alerta de variación porcentual](features/percent-change-alerts), que puede repetirse."]],
       "faq": [["¿Qué app sirve para crear alertas de precio cripto?", "MarketAlert es una app móvil hecha para esto. Eliges una moneda de Binance y un precio objetivo; cuando el precio llega, recibes una notificación push o un mensaje de Telegram. Funciona en los mercados Spot y Futuros y sigue vigilando con la app cerrada."], ["¿Cómo recibo una notificación de Bitcoin?", "Crea una alerta de precio con BTC y tu precio objetivo; cuando Bitcoin llega, tu teléfono recibe una notificación push y, si quieres, también un mensaje de Telegram. La página [alerta de precio de Bitcoin](coins/bitcoin-price-alert) lo explica paso a paso."], ["¿Las alertas de precio son gratis?", "MarketAlert funciona con suscripción; Plus y Pro incluyen 7 días de prueba gratis. Las alertas de precio están en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."], ["¿Funcionan las alertas con la app cerrada?", "Sí. Las alertas se vigilan en los servidores de MarketAlert; las notificaciones llegan aunque la app esté cerrada o en segundo plano."], ["¿Puedo poner varios objetivos para la misma moneda?", "Sí. Crea una alerta para cada objetivo. En Plus y Pro también puedes combinar dos niveles de precio con O en una sola alerta."], ["¿MarketAlert opera por mí?", "No. Solo envía notificaciones; no se conecta a tu cuenta del exchange, no crea órdenes ni da asesoramiento de inversión."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 alertas; alertas repetidas y hasta 3 condiciones por alerta. Push y Telegram, todos los sonidos de alerta."], ["Pro", "100 alertas; hasta 5 condiciones por alerta. Push, Telegram y webhook firmado."]]
@@ -5118,7 +5118,7 @@
       "steps": [
         [
           "Añade las condiciones",
-          "En el formulario de la alerta elige la moneda y añade la primera condición. Con + en la tarjeta Condiciones añade la segunda y la tercera: por ejemplo precio por encima de 100.000 $, RSI(14) por debajo de 30 y el mínimo de 24 h."
+          "En el formulario de la alerta elige la moneda y añade la primera condición. Con + en la tarjeta Condiciones añade la segunda y la tercera: por ejemplo una subida del 5 % en 60 minutos, RSI(14) por debajo de 30 y el mínimo de 24 h."
         ],
         [
           "Elige “Basta una · O”",
@@ -5126,17 +5126,17 @@
         ],
         [
           "Revisa y guarda",
-          "En la pantalla de resumen la tarjeta Condiciones dice “Cualquiera de ellas”. Elige Una vez o Repetir como activación y toca “Confirmar y guardar”. Cuando se cumple una condición llega una notificación con esa condición en el título: “BTC subió de 100.000”."
+          "En la pantalla de resumen la tarjeta Condiciones dice “Cualquiera de ellas”. Elige Una vez o Repetir como activación y toca “Confirmar y guardar”. Cuando se cumple una condición llega una notificación con esa condición en el título: “BTC subió 5,1 % en 60 min”."
         ]
       ],
       "details": [
         [
           "¿Qué condición aparece en la notificación?",
-          "La que hizo sonar la alerta en ese momento. Si fue el precio, el título es “BTC subió de 100.000”; si fue el RSI, “BTC RSI bajó de 30”. En el detalle de la notificación también aparecen las otras condiciones de la alerta."
+          "La que hizo sonar la alerta en ese momento. Si fue el precio, el título es “BTC subió 5,1 % en 60 min”; si fue el RSI, “BTC RSI bajó de 30”. En el detalle de la notificación también aparecen las otras condiciones de la alerta."
         ],
         [
           "¿Qué pasa con Repetir?",
-          "Después de sonar, la alerta espera el intervalo que elegiste, como mínimo 15 minutos. Si en ese tiempo se cumple otra condición, no llega una segunda notificación; al terminar la espera la alerta vuelve a vigilar. Más en la página de [alertas repetidas](features/repeating-alerts)."
+          "Después de sonar, la alerta espera el intervalo que elegiste, como mínimo 15 minutos. Si en ese tiempo se cumple otra condición, no llega una segunda notificación; al terminar la espera la alerta vuelve a vigilar. Más en la página de [alertas repetidas](features/repeating-alerts). Si una de las condiciones es un precio objetivo (como BTC por encima de 100.000), no se puede elegir Repetir; la alerta suena Una vez."
         ],
         [
           "¿En qué se diferencia de Y?",
@@ -5185,7 +5185,7 @@
       ],
       "or": {
         "kicker": "VARIAS CONDICIONES · O · PLUS / PRO",
-        "alt": "Un tablero eléctrico dibujado en tinta sobre fondo cuadriculado: de la fuente “Datos de Binance” salen tres ramas en paralelo, cada una con un interruptor de cuchilla: Precio > 100.000 $, RSI(14) < 30 · 1h y mínimo de 24 h. Cuando se cumple una condición su interruptor se cierra, la corriente pasa por el fusible y suena el timbre; la notificación nombra solo esa condición. Luego el fusible entra en una espera de una hora; aunque se cierre otro interruptor, el timbre calla.",
+        "alt": "Un tablero eléctrico dibujado en tinta sobre fondo cuadriculado: de la fuente “Datos de Binance” salen tres ramas en paralelo, cada una con un interruptor de cuchilla: Precio +5 % · 60 min, RSI(14) < 30 · 1h y mínimo de 24 h. Cuando se cumple una condición su interruptor se cierra, la corriente pasa por el fusible y suena el timbre; la notificación nombra solo esa condición. Luego el fusible entra en una espera de una hora; aunque se cierre otro interruptor, el timbre calla.",
         "ffl": "⏩ acelerado · valores de ejemplo",
         "sndOn": "Sonido activado",
         "sndOff": "Activar sonido",
@@ -5199,7 +5199,7 @@
         "fuse": "FUSIBLE",
         "ready": "LISTO",
         "chips": [
-          "Precio > {p}",
+          "Precio +{p} · 60 min",
           "RSI(14) < 30 · 1h",
           "Mín. 24 h"
         ],
@@ -5210,26 +5210,26 @@
         ],
         "aria": "Condición que ocurre primero",
         "caps": [
-          "Primero el precio supera {p}: la alerta suena y la notificación nombra solo el precio. Si vuelve a superarlo dentro de la hora, el timbre calla.",
+          "Primero el precio sube {p} en 60 minutos: la alerta suena y la notificación nombra solo el precio. Si vuelve a subir {p} dentro de la hora, el timbre calla.",
           "Primero el RSI baja de 30: la alerta suena y la notificación nombra solo el RSI. Después se rompe el mínimo de 24 h: en espera, timbre en silencio.",
           "Primero se rompe el mínimo de 24 h: la alerta suena y la notificación nombra solo el mínimo. Después el RSI baja de 30: en espera, timbre en silencio."
         ],
         "short": [
-          "Precio por encima de {p}",
+          "Precio +{p} en 60 min",
           "RSI por debajo de 30",
           "Mínimo de 24 h roto"
         ],
         "hit": "{c}: la alerta sonó",
         "wait": "Empieza la espera: 1 hora",
         "quiet": [
-          "El precio vuelve a superar {p}: en espera, timbre en silencio",
+          "El precio sube otro {p}: en espera, timbre en silencio",
           "También se rompió el mínimo de 24 h: en espera, timbre en silencio",
           "El RSI también bajó de 30: en espera, timbre en silencio"
         ],
         "stepAlts": [
           "Formulario de alerta en la app: “Basta una · O” elegido sobre la tarjeta Condiciones, “O” entre las tres condiciones",
           "Pantalla de resumen en la app: “Cualquiera de ellas” en la tarjeta Condiciones, activación Repetir · 1 h",
-          "Detalle de la notificación en la app: “BTC subió de 100.000”, las otras dos condiciones listadas con O"
+          "Detalle de la notificación en la app: “BTC subió 5,1 % en 60 min”, las otras dos condiciones listadas con O"
         ],
         "rules": {
           "title": "¿Cómo funciona una alerta con O?",
@@ -5248,7 +5248,7 @@
             ],
             [
               "Una vez",
-              "Suena una vez con la primera condición y se apaga."
+              "Suena una vez con la primera condición y se apaga. Si una condición es un precio objetivo, es la única opción."
             ],
             [
               "Plus 3 · Pro 5",
@@ -5273,8 +5273,8 @@
       "prompt": "Me avise uma vez quando o BTC passar de 70.000 USDT.",
       "exampleTitle": "Um preço-alvo, acompanhado sem parar",
       "caption": "Exemplo no app · Alerta rápido com preço-alvo, distância até o alvo e escolha de notificação.",
-      "steps": [["Escolha a moeda e o mercado", "No Alerta rápido, escolha uma moeda como BTC, ETH, SOL ou BNB, ou pesquise. No topo, alterne entre Spot ou Futuros e USDT ou USDC."], ["Digite o preço-alvo", "Digite o preço, ajuste deslizando ou use os botões −5%…+5%. A frase abaixo do cartão mostra o que o alerta vai fazer e a distância até o alvo."], ["Escolha a notificação", "Push silencioso ou com som está em todos os planos. Telegram está no Plus e no Pro, e webhook assinado no Pro."], ["Crie o alerta", "Toque em “Criar alerta”. Abra “Configurações avançadas” para opções como repetição. Você também pode criar o mesmo alerta falando ou escrevendo no chat de IA."]],
-      "details": [["E se o preço tocar o alvo e voltar?", "O MarketAlert verifica os maiores e menores preços negociados. Se o preço tocar 70.000 por um instante e voltar a 69.880, o alerta dispara mesmo assim. A notificação mostra o preço do toque e o último preço."], ["Qual preço é acompanhado?", "O preço negociado no mercado da Binance que você escolheu. Os preços de Spot e Futuros podem ser diferentes no mesmo momento; crie o alerta no mercado em que você opera. Para o Bitcoin, a página [alerta de preço do Bitcoin](coins/bitcoin-price-alert) explica essa diferença e os pavios curtos com um exemplo."], ["Uma vez ou toda vez?", "Você pode criar o alerta para disparar uma vez ou para repetir; um alerta repetido avisa sempre que a condição for atendida de novo."]],
+      "steps": [["Escolha a moeda e o mercado", "No Alerta rápido, escolha uma moeda como BTC, ETH, SOL ou BNB, ou pesquise. No topo, alterne entre Spot ou Futuros e USDT ou USDC."], ["Digite o preço-alvo", "Digite o preço, ajuste deslizando ou use os botões −5%…+5%. A frase abaixo do cartão mostra o que o alerta vai fazer e a distância até o alvo."], ["Escolha a notificação", "Push silencioso ou com som está em todos os planos. Telegram está no Plus e no Pro, e webhook assinado no Pro."], ["Crie o alerta", "Toque em “Criar alerta”. Abra “Configurações avançadas” para opções como adicionar uma segunda condição. Você também pode criar o mesmo alerta falando ou escrevendo no chat de IA."]],
+      "details": [["E se o preço tocar o alvo e voltar?", "O MarketAlert verifica os maiores e menores preços negociados. Se o preço tocar 70.000 por um instante e voltar a 69.880, o alerta dispara mesmo assim. A notificação mostra o preço do toque e o último preço."], ["Qual preço é acompanhado?", "O preço negociado no mercado da Binance que você escolheu. Os preços de Spot e Futuros podem ser diferentes no mesmo momento; crie o alerta no mercado em que você opera. Para o Bitcoin, a página [alerta de preço do Bitcoin](coins/bitcoin-price-alert) explica essa diferença e os pavios curtos com um exemplo."], ["Uma vez ou toda vez?", "Um alerta de preço-alvo toca uma vez e desliga; para acompanhar o mesmo alvo, crie-o de novo. Para saber de cada movimento, escolha o [alerta de variação percentual](features/percent-change-alerts), que pode repetir."]],
       "faq": [["Qual app uso para criar alertas de preço cripto?", "O MarketAlert é um app para celular feito para isso. Você escolhe uma moeda da Binance e um preço-alvo; quando o preço chega lá, recebe uma notificação push ou uma mensagem no Telegram. Funciona nos mercados Spot e Futuros e continua monitorando com o app fechado."], ["Os alertas de preço são grátis?", "O MarketAlert funciona por assinatura; Plus e Pro têm 7 dias de teste grátis. Os alertas de preço estão nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."], ["Os alertas funcionam com o app fechado?", "Sim. Os alertas são acompanhados nos servidores do MarketAlert; as notificações chegam mesmo com o app fechado ou em segundo plano."], ["Posso definir vários alvos para a mesma moeda?", "Sim. Crie um alerta para cada alvo. No Plus e no Pro você também pode combinar dois níveis de preço com OU em um só alerta."], ["O MarketAlert opera por mim?", "Não. Ele só envia notificações; não se conecta à sua conta na corretora, não cria ordens e não dá recomendação de investimento."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 alertas; alertas repetidos e até 3 condições por alerta. Push e Telegram, todos os sons de alerta."], ["Pro", "100 alertas; até 5 condições por alerta. Push, Telegram e webhook assinado."]]
@@ -6433,7 +6433,7 @@
       "steps": [
         [
           "Adicione as condições",
-          "No formulário do alerta, escolha a moeda e adicione a primeira condição. Com o + no cartão Condições, adicione a segunda e a terceira: por exemplo preço acima de 100.000 $, RSI(14) abaixo de 30 e a mínima de 24 h."
+          "No formulário do alerta, escolha a moeda e adicione a primeira condição. Com o + no cartão Condições, adicione a segunda e a terceira: por exemplo uma alta de 5% em 60 minutos, RSI(14) abaixo de 30 e a mínima de 24 h."
         ],
         [
           "Escolha “Basta uma · OU”",
@@ -6441,17 +6441,17 @@
         ],
         [
           "Revise e salve",
-          "Na tela de resumo, o cartão Condições mostra “Qualquer uma delas”. Escolha Uma vez ou Repetir como disparo e toque em “Confirmar e salvar”. Quando uma condição ocorre, chega uma notificação com ela no título: “BTC subiu acima de 100.000”."
+          "Na tela de resumo, o cartão Condições mostra “Qualquer uma delas”. Escolha Uma vez ou Repetir como disparo e toque em “Confirmar e salvar”. Quando uma condição ocorre, chega uma notificação com ela no título: “BTC subiu 5,1% em 60 min”."
         ]
       ],
       "details": [
         [
           "Qual condição aparece na notificação?",
-          "A que fez o alerta tocar naquele momento. Se foi o preço, o título é “BTC subiu acima de 100.000”; se foi o RSI, “BTC RSI caiu abaixo de 30”. Os detalhes da notificação também listam as outras condições do alerta."
+          "A que fez o alerta tocar naquele momento. Se foi o preço, o título é “BTC subiu 5,1% em 60 min”; se foi o RSI, “BTC RSI caiu abaixo de 30”. Os detalhes da notificação também listam as outras condições do alerta."
         ],
         [
           "O que acontece com Repetir?",
-          "Depois de tocar, o alerta espera o intervalo escolhido, no mínimo 15 minutos. Se outra condição ocorrer nesse tempo, não chega uma segunda notificação; quando a espera termina, o alerta volta a monitorar. Mais na página de [alertas que se repetem](features/repeating-alerts)."
+          "Depois de tocar, o alerta espera o intervalo escolhido, no mínimo 15 minutos. Se outra condição ocorrer nesse tempo, não chega uma segunda notificação; quando a espera termina, o alerta volta a monitorar. Mais na página de [alertas que se repetem](features/repeating-alerts). Se uma das condições for um preço-alvo (como BTC acima de 100.000), não dá para escolher Repetir; o alerta toca Uma vez."
         ],
         [
           "Qual a diferença para E?",
@@ -6500,7 +6500,7 @@
       ],
       "or": {
         "kicker": "VÁRIAS CONDIÇÕES · OU · PLUS / PRO",
-        "alt": "Um quadro elétrico desenhado a tinta sobre fundo quadriculado: da fonte “Dados da Binance” saem três ramos em paralelo, cada um com uma chave faca: Preço > 100.000 $, RSI(14) < 30 · 1h e mínima de 24 h. Quando uma condição ocorre, a chave dela fecha, a corrente passa pelo fusível e a campainha toca; a notificação mostra só essa condição. Depois o fusível entra em uma espera de uma hora; mesmo que outra chave feche, a campainha fica em silêncio.",
+        "alt": "Um quadro elétrico desenhado a tinta sobre fundo quadriculado: da fonte “Dados da Binance” saem três ramos em paralelo, cada um com uma chave faca: Preço +5% · 60 min, RSI(14) < 30 · 1h e mínima de 24 h. Quando uma condição ocorre, a chave dela fecha, a corrente passa pelo fusível e a campainha toca; a notificação mostra só essa condição. Depois o fusível entra em uma espera de uma hora; mesmo que outra chave feche, a campainha fica em silêncio.",
         "ffl": "⏩ acelerado · valores de exemplo",
         "sndOn": "Som ligado",
         "sndOff": "Ligar som",
@@ -6514,7 +6514,7 @@
         "fuse": "FUSÍVEL",
         "ready": "PRONTO",
         "chips": [
-          "Preço > {p}",
+          "Preço +{p} · 60 min",
           "RSI(14) < 30 · 1h",
           "Mín. 24 h"
         ],
@@ -6525,26 +6525,26 @@
         ],
         "aria": "Condição que ocorre primeiro",
         "caps": [
-          "Primeiro o preço passa de {p}: o alerta toca e a notificação mostra só o preço. Se passar de novo dentro de uma hora, a campainha fica em silêncio.",
+          "Primeiro o preço sobe {p} em 60 minutos: o alerta toca e a notificação mostra só o preço. Se subir {p} de novo dentro de uma hora, a campainha fica em silêncio.",
           "Primeiro o RSI cai abaixo de 30: o alerta toca e a notificação mostra só o RSI. Depois a mínima de 24 h é rompida: em espera, campainha em silêncio.",
           "Primeiro a mínima de 24 h é rompida: o alerta toca e a notificação mostra só a mínima. Depois o RSI cai abaixo de 30: em espera, campainha em silêncio."
         ],
         "short": [
-          "Preço acima de {p}",
+          "Preço +{p} em 60 min",
           "RSI abaixo de 30",
           "Mínima de 24 h rompida"
         ],
         "hit": "{c}: o alerta tocou",
         "wait": "Espera iniciada: 1 hora",
         "quiet": [
-          "Preço de novo acima de {p}: em espera, campainha em silêncio",
+          "Preço subiu {p} de novo: em espera, campainha em silêncio",
           "A mínima de 24 h também foi rompida: em espera, campainha em silêncio",
           "O RSI também caiu abaixo de 30: em espera, campainha em silêncio"
         ],
         "stepAlts": [
           "Formulário de alerta no app: “Basta uma · OU” escolhido acima do cartão Condições, “OU” entre as três condições",
           "Tela de resumo no app: “Qualquer uma delas” no cartão Condições, disparo Repetir · 1 h",
-          "Detalhes da notificação no app: “BTC subiu acima de 100.000”, as outras duas condições listadas com OU"
+          "Detalhes da notificação no app: “BTC subiu 5,1% em 60 min”, as outras duas condições listadas com OU"
         ],
         "rules": {
           "title": "Como funciona um alerta com OU?",
@@ -6563,7 +6563,7 @@
             ],
             [
               "Uma vez",
-              "Toca uma vez na primeira condição e desliga."
+              "Toca uma vez na primeira condição e desliga. Se uma condição for um preço-alvo, é a única opção."
             ],
             [
               "Plus 3 · Pro 5",
@@ -6588,8 +6588,8 @@
       "prompt": "Сообщи мне один раз, когда BTC поднимется выше 70 000 USDT.",
       "exampleTitle": "Одна целевая цена — постоянное наблюдение",
       "caption": "Пример в приложении · Быстрый алерт: целевая цена, расстояние до цели и выбор уведомления.",
-      "steps": [["Выберите монету и рынок", "В быстром алерте выберите монету, например BTC, ETH, SOL или BNB, или найдите её. Вверху переключайте Спот или Фьючерсы и USDT или USDC."], ["Укажите целевую цену", "Введите цену, настройте её ползунком или кнопками −5%…+5%. Фраза под карточкой показывает, что сделает алерт и как далеко цель."], ["Выберите уведомление", "Беззвучный push или push со звуком доступен на любом тарифе. Telegram — в Plus и Pro, подписанный вебхук — в Pro."], ["Создайте алерт", "Нажмите «Создать алерт». В «Расширенных настройках» есть, например, режим повтора. Тот же алерт можно создать голосом или в AI-чате."]],
-      "details": [["Что если цена коснётся цели и откатится?", "MarketAlert проверяет максимальные и минимальные цены сделок. Если цена на мгновение коснётся 70 000 и вернётся к 69 880, алерт всё равно сработает. В уведомлении указаны цена касания и последняя цена."], ["Какая цена отслеживается?", "Цена сделок на выбранном рынке Binance. Цены спота и фьючерсов в один момент могут отличаться, поэтому ставьте алерт на рынке, где вы торгуете. Для биткоина эта разница и короткие тени показаны на примере на странице [ценовой алерт для Bitcoin](coins/bitcoin-price-alert)."], ["Один раз или каждый раз?", "Алерт можно настроить на одно срабатывание или на повтор; повторяющийся алерт уведомляет каждый раз, когда условие снова выполняется."]],
+      "steps": [["Выберите монету и рынок", "В быстром алерте выберите монету, например BTC, ETH, SOL или BNB, или найдите её. Вверху переключайте Спот или Фьючерсы и USDT или USDC."], ["Укажите целевую цену", "Введите цену, настройте её ползунком или кнопками −5%…+5%. Фраза под карточкой показывает, что сделает алерт и как далеко цель."], ["Выберите уведомление", "Беззвучный push или push со звуком доступен на любом тарифе. Telegram — в Plus и Pro, подписанный вебхук — в Pro."], ["Создайте алерт", "Нажмите «Создать алерт». В «Расширенных настройках» есть, например, второе условие. Тот же алерт можно создать голосом или в AI-чате."]],
+      "details": [["Что если цена коснётся цели и откатится?", "MarketAlert проверяет максимальные и минимальные цены сделок. Если цена на мгновение коснётся 70 000 и вернётся к 69 880, алерт всё равно сработает. В уведомлении указаны цена касания и последняя цена."], ["Какая цена отслеживается?", "Цена сделок на выбранном рынке Binance. Цены спота и фьючерсов в один момент могут отличаться, поэтому ставьте алерт на рынке, где вы торгуете. Для биткоина эта разница и короткие тени показаны на примере на странице [ценовой алерт для Bitcoin](coins/bitcoin-price-alert)."], ["Один раз или каждый раз?", "Алерт на целевую цену срабатывает один раз и выключается; чтобы снова следить за той же целью, создайте его заново. Чтобы узнавать о каждом движении, выберите [алерт на изменение в %](features/percent-change-alerts): он умеет повторяться."]],
       "faq": [["В каком приложении можно настроить ценовые алерты на криптовалюту?", "MarketAlert — мобильное приложение именно для этого. Вы выбираете монету на Binance и целевую цену; когда цена доходит до неё, приходит push-уведомление или сообщение в Telegram. Работает на рынках Spot и Фьючерсы и продолжает следить, даже когда приложение закрыто."], ["Ценовые алерты бесплатны?", "MarketAlert работает по подписке; Plus и Pro можно попробовать бесплатно 7 дней. Ценовые алерты есть в обоих тарифах. Алерт можно подготовить и без подписки; он начнёт работать, когда вы запустите пробный период."], ["Работают ли алерты при закрытом приложении?", "Да. Алерты отслеживаются на серверах MarketAlert, поэтому уведомления приходят, даже если приложение закрыто или в фоне."], ["Можно ли задать несколько целей для одной монеты?", "Да. Создайте отдельный алерт для каждой цели. В Plus и Pro можно также объединить два ценовых уровня через ИЛИ в одном алерте."], ["MarketAlert торгует за меня?", "Нет. Он только отправляет уведомления: не подключается к вашему аккаунту на бирже, не выставляет ордера и не даёт инвестиционных советов."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 алертов; повторяющиеся алерты и до 3 условий в алерте. Push и Telegram, все звуки алертов."], ["Pro", "100 алертов; до 5 условий в алерте. Push, Telegram и подписанный вебхук."]]
@@ -7748,7 +7748,7 @@
       "steps": [
         [
           "Добавьте условия",
-          "В форме алерта выберите монету и добавьте первое условие. Кнопкой + на карточке «Условия» добавьте второе и третье: например цена выше 100 000 $, RSI(14) ниже 30 и минимум за 24 ч."
+          "В форме алерта выберите монету и добавьте первое условие. Кнопкой + на карточке «Условия» добавьте второе и третье: например рост на 5 % за 60 минут, RSI(14) ниже 30 и минимум за 24 ч."
         ],
         [
           "Выберите «Хватит одного · ИЛИ»",
@@ -7756,17 +7756,17 @@
         ],
         [
           "Проверьте и сохраните",
-          "На экране проверки на карточке «Условия» написано «Любое из них». Выберите срабатывание «Один раз» или «Повторять» и нажмите «Подтвердить и сохранить». Когда выполнится одно условие, придёт уведомление с ним в заголовке: «BTC поднялся выше 100 000»."
+          "На экране проверки на карточке «Условия» написано «Любое из них». Выберите срабатывание «Один раз» или «Повторять» и нажмите «Подтвердить и сохранить». Когда выполнится одно условие, придёт уведомление с ним в заголовке: «BTC вырос на 5,1 % за 60 мин»."
         ]
       ],
       "details": [
         [
           "Какое условие будет в уведомлении?",
-          "То, которое запустило алерт в этот момент. Если сработала цена, заголовок «BTC поднялся выше 100 000», если RSI — «BTC RSI опустился ниже 30». В деталях уведомления перечислены и остальные условия алерта."
+          "То, которое запустило алерт в этот момент. Если сработала цена, заголовок «BTC вырос на 5,1 % за 60 мин», если RSI — «BTC RSI опустился ниже 30». В деталях уведомления перечислены и остальные условия алерта."
         ],
         [
           "Что будет при «Повторять»?",
-          "После срабатывания алерт ждёт выбранный интервал, не меньше 15 минут. Если за это время выполнится другое условие, второго уведомления не будет; после паузы алерт снова следит. Подробнее на странице [повторяющиеся алерты](features/repeating-alerts)."
+          "После срабатывания алерт ждёт выбранный интервал, не меньше 15 минут. Если за это время выполнится другое условие, второго уведомления не будет; после паузы алерт снова следит. Подробнее на странице [повторяющиеся алерты](features/repeating-alerts). Если одно из условий — целевая цена (например, BTC выше 100 000), «Повторять» выбрать нельзя: алерт сработает «Один раз»."
         ],
         [
           "Чем это отличается от И?",
@@ -7815,7 +7815,7 @@
       ],
       "or": {
         "kicker": "НЕСКОЛЬКО УСЛОВИЙ · ИЛИ · PLUS / PRO",
-        "alt": "Электрический щит, нарисованный тушью на клетчатом фоне: от источника «Данные Binance» идут три параллельные ветки, на каждой рубильник: Цена > 100 000 $, RSI(14) < 30 · 1h и минимум за 24 ч. Когда условие выполняется, его рубильник замыкается, ток проходит через предохранитель и звенит звонок; уведомление называет только это условие. Затем предохранитель уходит в ожидание на час; даже если замкнётся другой рубильник, звонок молчит.",
+        "alt": "Электрический щит, нарисованный тушью на клетчатом фоне: от источника «Данные Binance» идут три параллельные ветки, на каждой рубильник: Цена +5 % · 60 мин, RSI(14) < 30 · 1h и минимум за 24 ч. Когда условие выполняется, его рубильник замыкается, ток проходит через предохранитель и звенит звонок; уведомление называет только это условие. Затем предохранитель уходит в ожидание на час; даже если замкнётся другой рубильник, звонок молчит.",
         "ffl": "⏩ ускорено · пример значений",
         "sndOn": "Звук включён",
         "sndOff": "Включить звук",
@@ -7829,7 +7829,7 @@
         "fuse": "ПРЕДОХР.",
         "ready": "ГОТОВ",
         "chips": [
-          "Цена > {p}",
+          "Цена +{p} · 60 мин",
           "RSI(14) < 30 · 1h",
           "Мин. 24 ч"
         ],
@@ -7840,26 +7840,26 @@
         ],
         "aria": "Условие, которое выполнится первым",
         "caps": [
-          "Сначала цена поднимается выше {p}: алерт срабатывает, в уведомлении только цена. Если в течение часа цена снова пересечёт уровень, звонок молчит.",
+          "Сначала цена растёт на {p} за 60 минут: алерт срабатывает, в уведомлении только цена. Если в течение часа она снова вырастет на {p}, звонок молчит.",
           "Сначала RSI опускается ниже 30: алерт срабатывает, в уведомлении только RSI. Потом обновляется минимум за 24 ч: идёт ожидание, звонок молчит.",
           "Сначала обновляется минимум за 24 ч: алерт срабатывает, в уведомлении только минимум. Потом RSI опускается ниже 30: идёт ожидание, звонок молчит."
         ],
         "short": [
-          "Цена выше {p}",
+          "Цена +{p} за 60 мин",
           "RSI ниже 30",
           "Минимум за 24 ч обновлён"
         ],
         "hit": "{c}: алерт сработал",
         "wait": "Началось ожидание: 1 час",
         "quiet": [
-          "Цена снова выше {p}: ожидание, звонок молчит",
+          "Цена снова +{p}: ожидание, звонок молчит",
           "Минимум за 24 ч тоже обновлён: ожидание, звонок молчит",
           "RSI тоже ниже 30: ожидание, звонок молчит"
         ],
         "stepAlts": [
           "Форма алерта в приложении: над карточкой «Условия» выбрано «Хватит одного · ИЛИ», между тремя условиями «ИЛИ»",
           "Экран проверки в приложении: «Любое из них» на карточке «Условия», срабатывание «Повторять · 1 ч»",
-          "Детали уведомления в приложении: «BTC поднялся выше 100 000», два других условия перечислены через ИЛИ"
+          "Детали уведомления в приложении: «BTC вырос на 5,1 % за 60 мин», два других условия перечислены через ИЛИ"
         ],
         "rules": {
           "title": "Как работает алерт с ИЛИ?",
@@ -7878,7 +7878,7 @@
             ],
             [
               "Один раз",
-              "Срабатывает один раз по первому условию и выключается."
+              "Срабатывает один раз по первому условию и выключается. Если одно из условий — целевая цена, доступен только этот вариант."
             ],
             [
               "Plus 3 · Pro 5",
@@ -7903,8 +7903,8 @@
       "prompt": "BTCが70,000 USDTを上回ったら一度だけ知らせて。",
       "exampleTitle": "目標価格をひとつ、監視は常時",
       "caption": "アプリ内の例 · クイックアラートの目標価格、目標までの距離、通知の選択。",
-      "steps": [["コインと市場を選ぶ", "クイックアラートでBTC、ETH、SOL、BNBなどのコインを選ぶか検索します。上部で現物／先物、USDT／USDCを切り替えます。"], ["目標価格を入力", "価格を入力するか、スライドや−5%〜+5%ボタンで調整します。カード下の文章に、アラートの動作と目標までの距離が表示されます。"], ["通知を選ぶ", "サイレントまたはサウンド付きのプッシュはすべてのプランで使えます。TelegramはPlusとPro、署名付きWebhookはProで利用できます。"], ["アラートを設定", "「アラートを設定」をタップします。繰り返し方法などは「詳細設定」で変更できます。同じアラートを音声やAIチャットで作ることもできます。"]],
-      "details": [["価格が目標に触れてすぐ戻ったら？", "MarketAlertは約定価格の高値と安値を確認します。価格が一瞬70,000に触れて69,880に戻っても、アラートは作動します。通知にはタッチ価格と最新価格が表示されます。"], ["どの価格を監視する？", "選んだBinance市場の約定価格です。現物と先物の価格は同じ時点でも異なることがあるため、取引している市場にアラートを設定してください。ビットコインでのこの差と短いヒゲは、[ビットコインの価格アラート](coins/bitcoin-price-alert)のページで例を挙げて説明しています。"], ["1回だけ？毎回？", "アラートは1回だけ通知するか、繰り返すかを選べます。繰り返しアラートは、条件を再び満たすたびに通知します。"]],
+      "steps": [["コインと市場を選ぶ", "クイックアラートでBTC、ETH、SOL、BNBなどのコインを選ぶか検索します。上部で現物／先物、USDT／USDCを切り替えます。"], ["目標価格を入力", "価格を入力するか、スライドや−5%〜+5%ボタンで調整します。カード下の文章に、アラートの動作と目標までの距離が表示されます。"], ["通知を選ぶ", "サイレントまたはサウンド付きのプッシュはすべてのプランで使えます。TelegramはPlusとPro、署名付きWebhookはProで利用できます。"], ["アラートを設定", "「アラートを設定」をタップします。2つ目の条件の追加などは「詳細設定」で変更できます。同じアラートを音声やAIチャットで作ることもできます。"]],
+      "details": [["価格が目標に触れてすぐ戻ったら？", "MarketAlertは約定価格の高値と安値を確認します。価格が一瞬70,000に触れて69,880に戻っても、アラートは作動します。通知にはタッチ価格と最新価格が表示されます。"], ["どの価格を監視する？", "選んだBinance市場の約定価格です。現物と先物の価格は同じ時点でも異なることがあるため、取引している市場にアラートを設定してください。ビットコインでのこの差と短いヒゲは、[ビットコインの価格アラート](coins/bitcoin-price-alert)のページで例を挙げて説明しています。"], ["1回だけ？毎回？", "目標価格のアラートは1回鳴って停止します。同じ目標をまた見張るには、もう一度設定します。動くたびに知りたいときは、繰り返しできる[変動率アラート](features/percent-change-alerts)を選んでください。"]],
       "faq": [["暗号資産の価格アラートはどのアプリで設定できる？", "MarketAlertはそのためのスマホアプリです。Binanceのコインと目標価格を選ぶと、価格が達したときにプッシュ通知かTelegramメッセージが届きます。現物と先物の両方に対応し、アプリを閉じていても監視を続けます。"], ["価格アラートは無料？", "MarketAlert はサブスクリプションで利用します。Plus と Pro はどちらも7日間無料でお試しいただけます。価格アラートはどちらのプランでも使えます。サブスクリプションなしでもアラートを用意でき、トライアルを開始すると動き始めます。"], ["アプリを閉じていても動作する？", "はい。アラートはMarketAlertのサーバーで監視されるため、アプリを閉じていてもバックグラウンドでも通知が届きます。"], ["同じコインに複数の目標を設定できる？", "はい。目標ごとに別のアラートを作成します。PlusとProでは2つの価格水準をORで1つのアラートにまとめることもできます。"], ["MarketAlertは代わりに取引する？", "いいえ。通知を送るだけで、取引所アカウントには接続せず、注文も出さず、投資助言も行いません。"]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "アラート20件。繰り返しアラート、1アラートあたり最大3条件。プッシュとTelegram、すべてのアラート音。"], ["Pro", "アラート100件。1アラートあたり最大5条件。プッシュ、Telegram、署名付きWebhook。"]]
@@ -9063,7 +9063,7 @@
       "steps": [
         [
           "条件を追加する",
-          "アラート作成画面でコインを選び、1つ目の条件を追加します。「条件」カードの + で2つ目、3つ目を追加します。例：価格が 100,000 $ を上回る、RSI(14) が 30 を下回る、24時間の新安値。"
+          "アラート作成画面でコインを選び、1つ目の条件を追加します。「条件」カードの + で2つ目、3つ目を追加します。例：60分で5%上昇、RSI(14) が 30 を下回る、24時間の新安値。"
         ],
         [
           "「どれか1つ · または」を選ぶ",
@@ -9071,17 +9071,17 @@
         ],
         [
           "確認して保存する",
-          "確認画面の「条件」カードには「いずれか一つ」と表示されます。発動方法を「1回のみ」か「繰り返す」にして「確認して保存」をタップします。条件の1つを満たすと、その条件がタイトルの通知が届きます：「BTC が 100,000 を上回りました」。"
+          "確認画面の「条件」カードには「いずれか一つ」と表示されます。発動方法を「1回のみ」か「繰り返す」にして「確認して保存」をタップします。条件の1つを満たすと、その条件がタイトルの通知が届きます：「BTC が 60 分で 5.1% 上昇」。"
         ]
       ],
       "details": [
         [
           "通知にはどの条件が書かれますか？",
-          "その瞬間にアラートを鳴らした条件です。価格なら「BTC が 100,000 を上回りました」、RSI なら「BTC の RSI が 30 を下回りました」がタイトルになります。通知の詳細にはアラートのほかの条件も並びます。"
+          "その瞬間にアラートを鳴らした条件です。価格なら「BTC が 60 分で 5.1% 上昇」、RSI なら「BTC の RSI が 30 を下回りました」がタイトルになります。通知の詳細にはアラートのほかの条件も並びます。"
         ],
         [
           "「繰り返す」を選ぶとどうなりますか？",
-          "鳴ったあと、選んだ間隔（最短15分）だけ待ちます。その間に別の条件を満たしても2回目の通知は来ません。待ち時間が終わるとまた監視を始めます。詳しくは[繰り返しアラート](features/repeating-alerts)のページへ。"
+          "鳴ったあと、選んだ間隔（最短15分）だけ待ちます。その間に別の条件を満たしても2回目の通知は来ません。待ち時間が終わるとまた監視を始めます。詳しくは[繰り返しアラート](features/repeating-alerts)のページへ。条件の1つが目標価格（BTC が 100,000 を上回るなど）の場合、「繰り返す」は選べず、アラートは「1回のみ」になります。"
         ],
         [
           "「かつ」との違いは？",
@@ -9130,7 +9130,7 @@
       ],
       "or": {
         "kicker": "複数条件 · または · PLUS / PRO",
-        "alt": "方眼の背景にインクで描いた配電盤：「Binance データ」の電源から3本の並列の枝が出て、それぞれにナイフスイッチがあります。価格 > 100,000 $、RSI(14) < 30 · 1h、24時間安値。条件を満たすとそのスイッチが閉じ、電流がヒューズを通ってベルが鳴り、通知にはその条件だけが書かれます。その後ヒューズは1時間の待機に入り、別のスイッチが閉じてもベルは鳴りません。",
+        "alt": "方眼の背景にインクで描いた配電盤：「Binance データ」の電源から3本の並列の枝が出て、それぞれにナイフスイッチがあります。価格 +5% · 60分、RSI(14) < 30 · 1h、24時間安値。条件を満たすとそのスイッチが閉じ、電流がヒューズを通ってベルが鳴り、通知にはその条件だけが書かれます。その後ヒューズは1時間の待機に入り、別のスイッチが閉じてもベルは鳴りません。",
         "ffl": "⏩ 早回し · 例の値",
         "sndOn": "音オン",
         "sndOff": "音を出す",
@@ -9144,7 +9144,7 @@
         "fuse": "ヒューズ",
         "ready": "待機OK",
         "chips": [
-          "価格 > {p}",
+          "価格 +{p} · 60分",
           "RSI(14) < 30 · 1h",
           "24h安値"
         ],
@@ -9155,26 +9155,26 @@
         ],
         "aria": "先に起きる条件",
         "caps": [
-          "先に価格が {p} を上回る：アラートが鳴り、通知には価格だけが書かれます。1時間以内にまた上回ってもベルは鳴りません。",
+          "先に価格が60分で {p} 上昇：アラートが鳴り、通知には価格だけが書かれます。1時間以内にまた {p} 上昇してもベルは鳴りません。",
           "先に RSI が 30 を下回る：アラートが鳴り、通知には RSI だけが書かれます。続いて24時間安値を更新：待機中なのでベルは鳴りません。",
           "先に24時間安値を更新：アラートが鳴り、通知には安値だけが書かれます。続いて RSI が 30 を下回る：待機中なのでベルは鳴りません。"
         ],
         "short": [
-          "価格が {p} を上回った",
+          "価格が60分で {p} 上昇",
           "RSI が 30 を下回った",
           "24時間安値を更新"
         ],
         "hit": "{c}：アラートが鳴った",
         "wait": "待機開始：1時間",
         "quiet": [
-          "価格がまた {p} を上回った：待機中、ベルは鳴らない",
+          "価格がまた {p} 上昇：待機中、ベルは鳴らない",
           "24時間安値も更新：待機中、ベルは鳴らない",
           "RSI も 30 を下回った：待機中、ベルは鳴らない"
         ],
         "stepAlts": [
           "アプリのアラート作成画面：「条件」カードの上で「どれか1つ · または」を選択、3つの条件の間に「または」",
           "アプリの確認画面：「条件」カードに「いずれか一つ」、発動方法 繰り返す · 1時間",
-          "アプリの通知の詳細：「BTC が 100,000 を上回りました」、ほかの2条件が「または」で並ぶ"
+          "アプリの通知の詳細：「BTC が 60 分で 5.1% 上昇」、ほかの2条件が「または」で並ぶ"
         ],
         "rules": {
           "title": "「または」アラートのしくみ",
@@ -9193,7 +9193,7 @@
             ],
             [
               "1回のみ",
-              "最初の条件で1回鳴って停止します。"
+              "最初の条件で1回鳴って停止します。条件の1つが目標価格なら、これだけが選べます。"
             ],
             [
               "Plus 3 · Pro 5",
@@ -9218,8 +9218,8 @@
       "prompt": "BTC 涨破 70,000 USDT 时提醒我一次。",
       "exampleTitle": "一个目标价，持续监控",
       "caption": "应用内示例 · 快速提醒中的目标价、距目标的距离和通知选择。",
-      "steps": [["选择币种和市场", "在快速提醒中选择 BTC、ETH、SOL、BNB 等币种，或直接搜索。在顶部切换现货或合约、USDT 或 USDC。"], ["输入目标价", "输入价格，拖动调整，或使用 −5%…+5% 按钮。卡片下方的句子会显示提醒将做什么以及距目标还有多远。"], ["选择通知方式", "所有方案都支持静音或有声推送。Plus 和 Pro 支持 Telegram，Pro 支持签名 Webhook。"], ["设置提醒", "点按“设置提醒”。在“高级设置”中可以设置重复方式等选项。也可以用语音或在 AI 对话中创建同样的提醒。"]],
-      "details": [["价格触及目标后回落会怎样？", "MarketAlert 会检查成交价格的最高值和最低值。即使价格瞬间触及 70,000 后回落到 69,880，提醒仍会触发。通知中会同时显示触及价和最新价。"], ["监控的是哪个价格？", "你所选币安市场的成交价格。同一时刻现货和合约价格可能不同，请在你交易的市场上设置提醒。比特币的这种差异和短影线，我们在[比特币价格提醒](coins/bitcoin-price-alert)页面中举例说明。"], ["提醒一次还是每次？", "提醒可以设置为只触发一次或重复触发；重复提醒在条件再次满足时会再次通知你。"]],
+      "steps": [["选择币种和市场", "在快速提醒中选择 BTC、ETH、SOL、BNB 等币种，或直接搜索。在顶部切换现货或合约、USDT 或 USDC。"], ["输入目标价", "输入价格，拖动调整，或使用 −5%…+5% 按钮。卡片下方的句子会显示提醒将做什么以及距目标还有多远。"], ["选择通知方式", "所有方案都支持静音或有声推送。Plus 和 Pro 支持 Telegram，Pro 支持签名 Webhook。"], ["设置提醒", "点按“设置提醒”。在“高级设置”中可以添加第二个条件等。也可以用语音或在 AI 对话中创建同样的提醒。"]],
+      "details": [["价格触及目标后回落会怎样？", "MarketAlert 会检查成交价格的最高值和最低值。即使价格瞬间触及 70,000 后回落到 69,880，提醒仍会触发。通知中会同时显示触及价和最新价。"], ["监控的是哪个价格？", "你所选币安市场的成交价格。同一时刻现货和合约价格可能不同，请在你交易的市场上设置提醒。比特币的这种差异和短影线，我们在[比特币价格提醒](coins/bitcoin-price-alert)页面中举例说明。"], ["提醒一次还是每次？", "目标价格提醒响一次后就关闭；想继续盯同一目标，需要重新设置。想在每次波动时都收到通知，请选可以重复的[涨跌幅提醒](features/percent-change-alerts)。"]],
       "faq": [["用哪个应用可以设置加密货币价格提醒？", "MarketAlert 就是为此设计的手机应用。选择一个币安币种和目标价格，价格到达时会收到推送通知或 Telegram 消息。支持现货和合约市场，应用关闭时也会继续监控。"], ["价格提醒免费吗？", "MarketAlert 需要订阅使用；Plus 和 Pro 都可免费试用 7 天。价格提醒在两个方案中都有。不订阅也可以先准备好提醒；开始试用后提醒即开始工作。"], ["关闭应用后价格提醒还有效吗？", "有效。提醒在 MarketAlert 服务器上监控，即使应用关闭或在后台也会收到通知。"], ["同一个币种可以设置多个目标吗？", "可以。为每个目标单独创建提醒。在 Plus 和 Pro 中，也可以用“或”把两个价格水平合并到一个提醒里。"], ["MarketAlert 会替我交易吗？", "不会。它只发送通知，不连接你的交易所账户，不下单，也不提供投资建议。"]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 个提醒；重复提醒，每个提醒最多 3 个条件。推送和 Telegram，全部提醒音。"], ["Pro", "100 个提醒；每个提醒最多 5 个条件。推送、Telegram 和签名 Webhook。"]]
@@ -10378,7 +10378,7 @@
       "steps": [
         [
           "添加条件",
-          "在提醒表单里选择币种并添加第一个条件。点“条件”卡片上的 + 添加第二个、第三个条件：例如价格高于 100,000 $、RSI(14) 低于 30、24 小时新低。"
+          "在提醒表单里选择币种并添加第一个条件。点“条件”卡片上的 + 添加第二个、第三个条件：例如60 分钟内上涨 5%、RSI(14) 低于 30、24 小时新低。"
         ],
         [
           "选择“满足其一 · 或”",
@@ -10386,17 +10386,17 @@
         ],
         [
           "检查并保存",
-          "确认页面的“条件”卡片右上角写着“任意一个”。触发方式选“仅一次”或“重复”，然后点“确认并保存”。任一条件满足时就会收到通知，标题写的是那个条件：“BTC 突破 100,000”。"
+          "确认页面的“条件”卡片右上角写着“任意一个”。触发方式选“仅一次”或“重复”，然后点“确认并保存”。任一条件满足时就会收到通知，标题写的是那个条件：“BTC 60 分钟内上涨 5.1%”。"
         ]
       ],
       "details": [
         [
           "通知里写的是哪个条件？",
-          "当时触发提醒的那个条件。如果是价格触发，标题是“BTC 突破 100,000”；如果是 RSI，标题是“BTC RSI 跌破 30”。通知详情里也会列出提醒的其他条件。"
+          "当时触发提醒的那个条件。如果是价格触发，标题是“BTC 60 分钟内上涨 5.1%”；如果是 RSI，标题是“BTC RSI 跌破 30”。通知详情里也会列出提醒的其他条件。"
         ],
         [
           "选择“重复”会怎样？",
-          "提醒响过后会等待你选的间隔，至少 15 分钟。这段时间里即使另一个条件也满足了，也不会再来第二条通知；等待结束后提醒重新开始监控。详见[重复提醒](features/repeating-alerts)页面。"
+          "提醒响过后会等待你选的间隔，至少 15 分钟。这段时间里即使另一个条件也满足了，也不会再来第二条通知；等待结束后提醒重新开始监控。详见[重复提醒](features/repeating-alerts)页面。如果其中一个条件是目标价格（例如 BTC 高于 100,000），就不能选“重复”，提醒只响一次。"
         ],
         [
           "和“且”有什么区别？",
@@ -10445,7 +10445,7 @@
       ],
       "or": {
         "kicker": "多条件 · 或 · PLUS / PRO",
-        "alt": "方格背景上用墨线画的电路板：从“Binance 数据”电源引出三条并联支路，每条都有一个闸刀开关：价格 > 100,000 $、RSI(14) < 30 · 1h、24 小时新低。某个条件满足时，它的开关合上，电流穿过保险盒让电铃响起，通知里只写这个条件。之后保险盒进入一小时等待；即使另一个开关合上，电铃也保持安静。",
+        "alt": "方格背景上用墨线画的电路板：从“Binance 数据”电源引出三条并联支路，每条都有一个闸刀开关：价格 +5% · 60 分钟、RSI(14) < 30 · 1h、24 小时新低。某个条件满足时，它的开关合上，电流穿过保险盒让电铃响起，通知里只写这个条件。之后保险盒进入一小时等待；即使另一个开关合上，电铃也保持安静。",
         "ffl": "⏩ 加速演示 · 示例数值",
         "sndOn": "声音已开",
         "sndOff": "打开声音",
@@ -10459,7 +10459,7 @@
         "fuse": "保险盒",
         "ready": "就绪",
         "chips": [
-          "价格 > {p}",
+          "价格 +{p} · 60 分钟",
           "RSI(14) < 30 · 1h",
           "24小时新低"
         ],
@@ -10470,26 +10470,26 @@
         ],
         "aria": "先发生的条件",
         "caps": [
-          "价格先突破 {p}：提醒响起，通知里只写价格。一小时内价格再次突破，电铃保持安静。",
+          "价格先在 60 分钟内上涨 {p}：提醒响起，通知里只写价格。一小时内再次上涨 {p}，电铃保持安静。",
           "RSI 先跌破 30：提醒响起，通知里只写 RSI。随后跌破 24 小时最低价：仍在等待，电铃安静。",
           "先跌破 24 小时最低价：提醒响起，通知里只写新低。随后 RSI 跌破 30：仍在等待，电铃安静。"
         ],
         "short": [
-          "价格高于 {p}",
+          "60 分钟内价格上涨 {p}",
           "RSI 低于 30",
           "跌破 24 小时最低价"
         ],
         "hit": "{c}：提醒已响",
         "wait": "开始等待：1 小时",
         "quiet": [
-          "价格再次高于 {p}：等待中，电铃安静",
+          "价格再次上涨 {p}：等待中，电铃安静",
           "24 小时最低价也被跌破：等待中，电铃安静",
           "RSI 也跌破 30：等待中，电铃安静"
         ],
         "stepAlts": [
           "应用里的提醒表单：“条件”卡片上方选中“满足其一 · 或”，三个条件之间写着“或”",
           "应用里的确认页面：“条件”卡片上写着“任意一个”，触发方式 重复 · 1 小时",
-          "应用里的通知详情：“BTC 突破 100,000”，另外两个条件用“或”列出"
+          "应用里的通知详情：“BTC 60 分钟内上涨 5.1%”，另外两个条件用“或”列出"
         ],
         "rules": {
           "title": "“或”条件提醒怎么运作？",
@@ -10508,7 +10508,7 @@
             ],
             [
               "仅一次",
-              "第一个条件满足时响一次，然后关闭。"
+              "第一个条件满足时响一次，然后关闭。如果其中一个条件是目标价格，就只能选这一项。"
             ],
             [
               "Plus 3 · Pro 5",
@@ -10533,8 +10533,8 @@
       "prompt": "जब BTC 70,000 USDT से ऊपर जाए, मुझे एक बार बताना।",
       "exampleTitle": "एक लक्ष्य कीमत, लगातार निगरानी",
       "caption": "ऐप का उदाहरण · क्विक अलर्ट में लक्ष्य कीमत, लक्ष्य से दूरी और सूचना का चुनाव।",
-      "steps": [["कॉइन और मार्केट चुनें", "क्विक अलर्ट में BTC, ETH, SOL या BNB जैसा कॉइन चुनें या खोजें। ऊपर से Spot या Futures और USDT या USDC बदलें।"], ["लक्ष्य कीमत लिखें", "कीमत लिखें, खिसकाकर बदलें या −5%…+5% बटन इस्तेमाल करें। कार्ड के नीचे का वाक्य बताता है कि अलर्ट क्या करेगा और लक्ष्य कितनी दूर है।"], ["सूचना चुनें", "साइलेंट या आवाज़ वाला पुश हर प्लान में है। Telegram Plus और Pro में, साइन किया हुआ वेबहुक Pro में मिलता है।"], ["अलर्ट सेट करें", "“अलर्ट सेट करें” पर टैप करें। दोहराव जैसे विकल्पों के लिए “उन्नत सेटिंग्स” खोलें। यही अलर्ट आप बोलकर या AI चैट में लिखकर भी बना सकते हैं।"]],
-      "details": [["अगर कीमत लक्ष्य छूकर लौट जाए तो?", "MarketAlert ट्रेड हुई सबसे ऊँची और सबसे नीची कीमत देखता है। अगर कीमत एक पल के लिए 70,000 छूकर 69,880 पर लौट आए, तब भी अलर्ट बजता है। सूचना में छूने वाली कीमत और आख़िरी कीमत दोनों होती हैं।"], ["कौन-सी कीमत देखी जाती है?", "आपके चुने हुए Binance मार्केट की ट्रेड कीमत। एक ही समय पर Spot और Futures की कीमत अलग हो सकती है, इसलिए अलर्ट उसी मार्केट पर लगाएँ जहाँ आप ट्रेड करते हैं। बिटकॉइन के लिए यह अंतर और छोटी विक हमने [बिटकॉइन प्राइस अलर्ट](coins/bitcoin-price-alert) पेज पर उदाहरण के साथ समझाए हैं।"], ["एक बार या हर बार?", "अलर्ट को एक बार बजने वाला या दोहराने वाला बना सकते हैं; दोहराने वाला अलर्ट शर्त फिर पूरी होने पर दोबारा सूचना देता है।"]],
+      "steps": [["कॉइन और मार्केट चुनें", "क्विक अलर्ट में BTC, ETH, SOL या BNB जैसा कॉइन चुनें या खोजें। ऊपर से Spot या Futures और USDT या USDC बदलें।"], ["लक्ष्य कीमत लिखें", "कीमत लिखें, खिसकाकर बदलें या −5%…+5% बटन इस्तेमाल करें। कार्ड के नीचे का वाक्य बताता है कि अलर्ट क्या करेगा और लक्ष्य कितनी दूर है।"], ["सूचना चुनें", "साइलेंट या आवाज़ वाला पुश हर प्लान में है। Telegram Plus और Pro में, साइन किया हुआ वेबहुक Pro में मिलता है।"], ["अलर्ट सेट करें", "“अलर्ट सेट करें” पर टैप करें। दूसरी शर्त जोड़ने जैसे विकल्पों के लिए “उन्नत सेटिंग्स” खोलें। यही अलर्ट आप बोलकर या AI चैट में लिखकर भी बना सकते हैं।"]],
+      "details": [["अगर कीमत लक्ष्य छूकर लौट जाए तो?", "MarketAlert ट्रेड हुई सबसे ऊँची और सबसे नीची कीमत देखता है। अगर कीमत एक पल के लिए 70,000 छूकर 69,880 पर लौट आए, तब भी अलर्ट बजता है। सूचना में छूने वाली कीमत और आख़िरी कीमत दोनों होती हैं।"], ["कौन-सी कीमत देखी जाती है?", "आपके चुने हुए Binance मार्केट की ट्रेड कीमत। एक ही समय पर Spot और Futures की कीमत अलग हो सकती है, इसलिए अलर्ट उसी मार्केट पर लगाएँ जहाँ आप ट्रेड करते हैं। बिटकॉइन के लिए यह अंतर और छोटी विक हमने [बिटकॉइन प्राइस अलर्ट](coins/bitcoin-price-alert) पेज पर उदाहरण के साथ समझाए हैं।"], ["एक बार या हर बार?", "लक्ष्य कीमत वाला अलर्ट एक बार बजकर बंद हो जाता है; वही लक्ष्य फिर देखना हो तो अलर्ट दोबारा बनाएँ। हर हलचल की सूचना चाहिए तो [प्रतिशत बदलाव अलर्ट](features/percent-change-alerts) चुनें, जो दोहराया जा सकता है।"]],
       "faq": [["क्रिप्टो प्राइस अलर्ट किस ऐप से सेट करें?", "MarketAlert इसी काम के लिए बना मोबाइल ऐप है। आप Binance का कोई कॉइन और टारगेट कीमत चुनते हैं; कीमत वहाँ पहुँचते ही push सूचना या Telegram मैसेज आता है। यह स्पॉट और फ़्यूचर्स दोनों मार्केट में काम करता है और ऐप बंद होने पर भी नज़र रखता है।"], ["क्या प्राइस अलर्ट मुफ़्त हैं?", "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro दोनों में 7 दिन का मुफ़्त ट्रायल है। प्राइस अलर्ट दोनों प्लान में है। सब्सक्राइब किए बिना भी आप अपना अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह काम करने लगता है।"], ["क्या ऐप बंद होने पर भी अलर्ट काम करते हैं?", "हाँ। अलर्ट MarketAlert के सर्वर पर देखे जाते हैं, इसलिए ऐप बंद या बैकग्राउंड में होने पर भी सूचना आती है।"], ["क्या एक ही कॉइन के लिए कई लक्ष्य रख सकता हूँ?", "हाँ। हर लक्ष्य के लिए अलग अलर्ट बनाएँ। Plus और Pro में आप दो कीमत स्तरों को OR से एक ही अलर्ट में भी जोड़ सकते हैं।"], ["क्या MarketAlert मेरी तरफ़ से ट्रेड करता है?", "नहीं। यह सिर्फ़ सूचना भेजता है; आपके एक्सचेंज खाते से नहीं जुड़ता, ऑर्डर नहीं लगाता और निवेश सलाह नहीं देता।"]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 अलर्ट; दोहराने वाले अलर्ट और हर अलर्ट में 3 शर्तें तक। पुश और Telegram, सभी अलर्ट आवाज़ें।"], ["Pro", "100 अलर्ट; हर अलर्ट में 5 शर्तें तक। पुश, Telegram और साइन किया हुआ वेबहुक।"]]
@@ -11693,7 +11693,7 @@
       "steps": [
         [
           "शर्तें जोड़ें",
-          "अलर्ट फ़ॉर्म में कॉइन चुनें और पहली शर्त जोड़ें। “शर्तें” कार्ड पर + से दूसरी और तीसरी शर्त जोड़ें: जैसे कीमत 1,00,000 $ से ऊपर, RSI(14) 30 से नीचे और 24 घंटे का नया निम्न स्तर।"
+          "अलर्ट फ़ॉर्म में कॉइन चुनें और पहली शर्त जोड़ें। “शर्तें” कार्ड पर + से दूसरी और तीसरी शर्त जोड़ें: जैसे 60 मिनट में 5% की बढ़त, RSI(14) 30 से नीचे और 24 घंटे का नया निम्न स्तर।"
         ],
         [
           "“कोई एक · या” चुनें",
@@ -11701,17 +11701,17 @@
         ],
         [
           "जाँचें और सहेजें",
-          "जाँच वाली स्क्रीन पर “शर्तें” कार्ड में “इनमें से कोई एक” लिखा होता है। ट्रिगर में “एक बार” या “दोहराएँ” चुनें और “पुष्टि करें और सहेजें” पर टैप करें। कोई एक शर्त पूरी होते ही सूचना आती है, जिसके शीर्षक में वही शर्त होती है: “BTC 1,00,000 से ऊपर गया”।"
+          "जाँच वाली स्क्रीन पर “शर्तें” कार्ड में “इनमें से कोई एक” लिखा होता है। ट्रिगर में “एक बार” या “दोहराएँ” चुनें और “पुष्टि करें और सहेजें” पर टैप करें। कोई एक शर्त पूरी होते ही सूचना आती है, जिसके शीर्षक में वही शर्त होती है: “BTC 60 मिनट में 5.1% बढ़ा”।"
         ]
       ],
       "details": [
         [
           "सूचना में कौन-सी शर्त लिखी होती है?",
-          "वही जिसने उस पल अलर्ट बजाया। कीमत से बजा तो शीर्षक “BTC 1,00,000 से ऊपर गया” होगा, RSI से बजा तो “BTC RSI 30 से नीचे गया”। सूचना के विवरण में अलर्ट की बाकी शर्तें भी दिखती हैं।"
+          "वही जिसने उस पल अलर्ट बजाया। कीमत से बजा तो शीर्षक “BTC 60 मिनट में 5.1% बढ़ा” होगा, RSI से बजा तो “BTC RSI 30 से नीचे गया”। सूचना के विवरण में अलर्ट की बाकी शर्तें भी दिखती हैं।"
         ],
         [
           "“दोहराएँ” चुनने पर क्या होता है?",
-          "बजने के बाद अलर्ट आपके चुने अंतराल तक रुकता है, कम से कम 15 मिनट। इस बीच कोई दूसरी शर्त पूरी हो तब भी दूसरी सूचना नहीं आती; इंतज़ार खत्म होते ही अलर्ट फिर से निगरानी करता है। ज़्यादा जानकारी [दोहराने वाले अलर्ट](features/repeating-alerts) पेज पर।"
+          "बजने के बाद अलर्ट आपके चुने अंतराल तक रुकता है, कम से कम 15 मिनट। इस बीच कोई दूसरी शर्त पूरी हो तब भी दूसरी सूचना नहीं आती; इंतज़ार खत्म होते ही अलर्ट फिर से निगरानी करता है। ज़्यादा जानकारी [दोहराने वाले अलर्ट](features/repeating-alerts) पेज पर। अगर कोई शर्त लक्ष्य कीमत है (जैसे BTC 1,00,000 से ऊपर), तो “दोहराएँ” नहीं चुन सकते; अलर्ट “एक बार” बजता है।"
         ],
         [
           "“और” से क्या फ़र्क है?",
@@ -11760,7 +11760,7 @@
       ],
       "or": {
         "kicker": "कई शर्तें · या · PLUS / PRO",
-        "alt": "खानेदार पृष्ठभूमि पर स्याही से बना बिजली का बोर्ड: “Binance डेटा” स्रोत से तीन समानांतर शाखाएँ निकलती हैं, हर एक पर एक चाकू-स्विच: कीमत > 1,00,000 $, RSI(14) < 30 · 1h और 24 घंटे का निम्न। कोई शर्त पूरी होते ही उसका स्विच बंद होता है, करंट फ़्यूज़ से होकर घंटी बजाता है और सूचना में सिर्फ़ वही शर्त लिखी होती है। फिर फ़्यूज़ एक घंटे के इंतज़ार में चला जाता है; दूसरा स्विच बंद हो तब भी घंटी चुप रहती है।",
+        "alt": "खानेदार पृष्ठभूमि पर स्याही से बना बिजली का बोर्ड: “Binance डेटा” स्रोत से तीन समानांतर शाखाएँ निकलती हैं, हर एक पर एक चाकू-स्विच: कीमत +5% · 60 मि., RSI(14) < 30 · 1h और 24 घंटे का निम्न। कोई शर्त पूरी होते ही उसका स्विच बंद होता है, करंट फ़्यूज़ से होकर घंटी बजाता है और सूचना में सिर्फ़ वही शर्त लिखी होती है। फिर फ़्यूज़ एक घंटे के इंतज़ार में चला जाता है; दूसरा स्विच बंद हो तब भी घंटी चुप रहती है।",
         "ffl": "⏩ तेज़ गति · उदाहरण मान",
         "sndOn": "आवाज़ चालू",
         "sndOff": "आवाज़ चालू करें",
@@ -11774,7 +11774,7 @@
         "fuse": "फ़्यूज़",
         "ready": "तैयार",
         "chips": [
-          "कीमत > {p}",
+          "कीमत +{p} · 60 मि.",
           "RSI(14) < 30 · 1h",
           "24 घं. निम्न"
         ],
@@ -11785,26 +11785,26 @@
         ],
         "aria": "जो शर्त पहले पूरी हो",
         "caps": [
-          "पहले कीमत {p} से ऊपर जाती है: अलर्ट बजता है, सूचना में सिर्फ़ कीमत। एक घंटे में फिर ऊपर जाए तो घंटी चुप रहती है।",
+          "पहले कीमत 60 मिनट में {p} बढ़ती है: अलर्ट बजता है, सूचना में सिर्फ़ कीमत। एक घंटे में फिर {p} बढ़े तो घंटी चुप रहती है।",
           "पहले RSI 30 से नीचे जाता है: अलर्ट बजता है, सूचना में सिर्फ़ RSI। फिर 24 घंटे का निम्न टूटता है: इंतज़ार जारी, घंटी चुप।",
           "पहले 24 घंटे का निम्न टूटता है: अलर्ट बजता है, सूचना में सिर्फ़ निम्न। फिर RSI 30 से नीचे जाता है: इंतज़ार जारी, घंटी चुप।"
         ],
         "short": [
-          "कीमत {p} से ऊपर",
+          "कीमत 60 मिनट में {p} बढ़ी",
           "RSI 30 से नीचे",
           "24 घंटे का निम्न टूटा"
         ],
         "hit": "{c}: अलर्ट बजा",
         "wait": "इंतज़ार शुरू: 1 घंटा",
         "quiet": [
-          "कीमत फिर {p} से ऊपर: इंतज़ार, घंटी चुप",
+          "कीमत फिर {p} बढ़ी: इंतज़ार, घंटी चुप",
           "24 घंटे का निम्न भी टूटा: इंतज़ार, घंटी चुप",
           "RSI भी 30 से नीचे: इंतज़ार, घंटी चुप"
         ],
         "stepAlts": [
           "ऐप में अलर्ट फ़ॉर्म: “शर्तें” कार्ड के ऊपर “कोई एक · या” चुना हुआ, तीनों शर्तों के बीच “या”",
           "ऐप में जाँच स्क्रीन: “शर्तें” कार्ड पर “इनमें से कोई एक”, ट्रिगर दोहराएँ · 1 घं.",
-          "ऐप में सूचना विवरण: “BTC 1,00,000 से ऊपर गया”, बाकी दो शर्तें “या” के साथ सूची में"
+          "ऐप में सूचना विवरण: “BTC 60 मिनट में 5.1% बढ़ा”, बाकी दो शर्तें “या” के साथ सूची में"
         ],
         "rules": {
           "title": "“या” अलर्ट कैसे काम करता है?",
@@ -11823,7 +11823,7 @@
             ],
             [
               "एक बार",
-              "पहली शर्त पर एक बार बजकर बंद हो जाता है।"
+              "पहली शर्त पर एक बार बजकर बंद हो जाता है। कोई शर्त लक्ष्य कीमत हो तो केवल यही चुन सकते हैं।"
             ],
             [
               "Plus 3 · Pro 5",
@@ -11848,8 +11848,8 @@
       "prompt": "أخبرني مرة واحدة عندما يرتفع BTC فوق 70,000 USDT.",
       "exampleTitle": "سعر مستهدف واحد ومراقبة مستمرة",
       "caption": "مثال من التطبيق · التنبيه السريع مع السعر المستهدف والمسافة إليه واختيار الإشعار.",
-      "steps": [["اختر العملة والسوق", "في التنبيه السريع اختر عملة مثل BTC أو ETH أو SOL أو BNB أو ابحث عنها. بدّل من الأعلى بين الفوري والعقود الآجلة وبين USDT وUSDC."], ["اكتب السعر المستهدف", "اكتب السعر أو عدّله بالسحب أو استخدم أزرار −5%…+5%. توضح الجملة أسفل البطاقة ما سيفعله التنبيه وكم يبعد الهدف."], ["اختر الإشعار", "الإشعار الصامت أو بالصوت متاح في كل الخطط. Telegram متاح في Plus وPro، والويب هوك الموقّع في Pro."], ["أنشئ التنبيه", "اضغط «إنشاء التنبيه». افتح «إعدادات متقدمة» لخيارات مثل التكرار. يمكنك أيضًا إنشاء التنبيه نفسه بالصوت أو بالكتابة في محادثة الذكاء الاصطناعي."]],
-      "details": [["ماذا لو لمس السعر الهدف ثم تراجع؟", "يفحص MarketAlert أعلى وأدنى أسعار التداول. إذا لمس السعر 70,000 لحظة ثم عاد إلى 69,880 فسيعمل التنبيه مع ذلك. يعرض الإشعار سعر اللمس وآخر سعر معًا."], ["أي سعر تتم مراقبته؟", "سعر التداول في سوق Binance الذي اخترته. قد يختلف سعر الفوري عن العقود الآجلة في اللحظة نفسها، لذا اضبط التنبيه على السوق الذي تتداول فيه. بالنسبة إلى البيتكوين، تشرح صفحة [تنبيه سعر البيتكوين](coins/bitcoin-price-alert) هذا الفرق والظلال القصيرة بمثال."], ["مرة واحدة أم كل مرة؟", "يمكنك ضبط التنبيه لينبّه مرة واحدة أو ليتكرر؛ والتنبيه المتكرر يُعلمك كلما تحقق الشرط من جديد."]],
+      "steps": [["اختر العملة والسوق", "في التنبيه السريع اختر عملة مثل BTC أو ETH أو SOL أو BNB أو ابحث عنها. بدّل من الأعلى بين الفوري والعقود الآجلة وبين USDT وUSDC."], ["اكتب السعر المستهدف", "اكتب السعر أو عدّله بالسحب أو استخدم أزرار −5%…+5%. توضح الجملة أسفل البطاقة ما سيفعله التنبيه وكم يبعد الهدف."], ["اختر الإشعار", "الإشعار الصامت أو بالصوت متاح في كل الخطط. Telegram متاح في Plus وPro، والويب هوك الموقّع في Pro."], ["أنشئ التنبيه", "اضغط «إنشاء التنبيه». افتح «إعدادات متقدمة» لخيارات مثل إضافة شرط ثانٍ. يمكنك أيضًا إنشاء التنبيه نفسه بالصوت أو بالكتابة في محادثة الذكاء الاصطناعي."]],
+      "details": [["ماذا لو لمس السعر الهدف ثم تراجع؟", "يفحص MarketAlert أعلى وأدنى أسعار التداول. إذا لمس السعر 70,000 لحظة ثم عاد إلى 69,880 فسيعمل التنبيه مع ذلك. يعرض الإشعار سعر اللمس وآخر سعر معًا."], ["أي سعر تتم مراقبته؟", "سعر التداول في سوق Binance الذي اخترته. قد يختلف سعر الفوري عن العقود الآجلة في اللحظة نفسها، لذا اضبط التنبيه على السوق الذي تتداول فيه. بالنسبة إلى البيتكوين، تشرح صفحة [تنبيه سعر البيتكوين](coins/bitcoin-price-alert) هذا الفرق والظلال القصيرة بمثال."], ["مرة واحدة أم كل مرة؟", "تنبيه السعر المستهدف يرن مرة واحدة ثم يتوقف؛ ولمراقبة الهدف نفسه من جديد أنشئه مرة أخرى. وإن أردت إشعارًا عند كل حركة فاختر [تنبيه نسبة التغير](features/percent-change-alerts) الذي يمكن تكراره."]],
       "faq": [["ما التطبيق الذي أضبط به تنبيهات أسعار العملات الرقمية؟", "MarketAlert تطبيق جوال مصمم لهذا الغرض. تختار عملة من Binance وسعرًا مستهدفًا، وعندما يصل السعر إليه يصلك إشعار فوري أو رسالة Telegram. يعمل في السوق الفوري والعقود الآجلة ويواصل المراقبة والتطبيق مغلق."], ["هل تنبيهات السعر مجانية؟", "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيهات السعر متاحة في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عندما تبدأ التجربة."], ["هل تعمل التنبيهات والتطبيق مغلق؟", "نعم. تُراقب التنبيهات على خوادم MarketAlert، فتصلك الإشعارات حتى لو كان التطبيق مغلقًا أو في الخلفية."], ["هل يمكنني ضبط عدة أهداف للعملة نفسها؟", "نعم. أنشئ تنبيهًا منفصلًا لكل هدف. في Plus وPro يمكنك أيضًا دمج مستويين سعريين بـ«أو» في تنبيه واحد."], ["هل يتداول MarketAlert نيابةً عني؟", "لا. يرسل الإشعارات فقط؛ لا يتصل بحسابك في المنصة ولا ينفذ أوامر ولا يقدم نصائح استثمارية."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 تنبيهًا؛ تنبيهات متكررة وحتى 3 شروط لكل تنبيه. إشعارات فورية وTelegram وكل أصوات التنبيه."], ["Pro", "100 تنبيه؛ حتى 5 شروط لكل تنبيه. إشعارات فورية وTelegram وويب هوك موقّع."]]
@@ -13008,7 +13008,7 @@
       "steps": [
         [
           "أضف الشروط",
-          "في نموذج التنبيه اختر العملة وأضف الشرط الأول. ثم أضف الثاني والثالث بزر + في بطاقة الشروط: مثلًا السعر فوق 100,000 $، وRSI(14) دون 30، وقاع 24 ساعة."
+          "في نموذج التنبيه اختر العملة وأضف الشرط الأول. ثم أضف الثاني والثالث بزر + في بطاقة الشروط: مثلًا ارتفاع 5% خلال 60 دقيقة، وRSI(14) دون 30، وقاع 24 ساعة."
         ],
         [
           "اختر «يكفي شرط واحد · أو»",
@@ -13016,17 +13016,17 @@
         ],
         [
           "راجع واحفظ",
-          "في شاشة المراجعة تكتب بطاقة الشروط «أي واحد منها». اختر التفعيل «مرة واحدة» أو «تكرار» ثم اضغط «تأكيد وحفظ». عندما يتحقق أحد الشروط يصلك إشعار عنوانه ذلك الشرط: «BTC صعد فوق 100,000»."
+          "في شاشة المراجعة تكتب بطاقة الشروط «أي واحد منها». اختر التفعيل «مرة واحدة» أو «تكرار» ثم اضغط «تأكيد وحفظ». عندما يتحقق أحد الشروط يصلك إشعار عنوانه ذلك الشرط: «ارتفع BTC بنسبة 5.1% خلال 60 دقيقة»."
         ]
       ],
       "details": [
         [
           "أي شرط يظهر في الإشعار؟",
-          "الشرط الذي أطلق التنبيه في تلك اللحظة. إن كان السعر فالعنوان «BTC صعد فوق 100,000»، وإن كان RSI فالعنوان «BTC RSI هبط دون 30». وتعرض تفاصيل الإشعار بقية شروط التنبيه أيضًا."
+          "الشرط الذي أطلق التنبيه في تلك اللحظة. إن كان السعر فالعنوان «ارتفع BTC بنسبة 5.1% خلال 60 دقيقة»، وإن كان RSI فالعنوان «BTC RSI هبط دون 30». وتعرض تفاصيل الإشعار بقية شروط التنبيه أيضًا."
         ],
         [
           "ماذا يحدث مع «تكرار»؟",
-          "بعد أن يعمل التنبيه ينتظر الفاصل الذي اخترته، 15 دقيقة على الأقل. إن تحقق شرط آخر خلال ذلك فلا يصل إشعار ثانٍ؛ وبعد انتهاء الانتظار يعود التنبيه إلى المراقبة. التفاصيل في صفحة [التنبيهات المتكررة](features/repeating-alerts)."
+          "بعد أن يعمل التنبيه ينتظر الفاصل الذي اخترته، 15 دقيقة على الأقل. إن تحقق شرط آخر خلال ذلك فلا يصل إشعار ثانٍ؛ وبعد انتهاء الانتظار يعود التنبيه إلى المراقبة. التفاصيل في صفحة [التنبيهات المتكررة](features/repeating-alerts). وإن كان أحد الشروط سعرًا مستهدفًا (مثل BTC فوق 100,000) فلا يمكن اختيار «تكرار»، ويعمل التنبيه «مرة واحدة»."
         ],
         [
           "ما الفرق عن «و»؟",
@@ -13075,7 +13075,7 @@
       ],
       "or": {
         "kicker": "شروط متعددة · أو · PLUS / PRO",
-        "alt": "لوحة كهربائية مرسومة بالحبر على خلفية مربعات: من مصدر «بيانات Binance» تخرج ثلاثة فروع متوازية، على كل فرع مفتاح سكين: السعر > 100,000 $، وRSI(14) < 30 · 1h، وقاع 24 ساعة. عندما يتحقق شرط يُغلق مفتاحه، فيمر التيار عبر المصهر ويرن الجرس، ويذكر الإشعار ذلك الشرط وحده. ثم يدخل المصهر في انتظار ساعة؛ وحتى لو أُغلق مفتاح آخر يبقى الجرس صامتًا.",
+        "alt": "لوحة كهربائية مرسومة بالحبر على خلفية مربعات: من مصدر «بيانات Binance» تخرج ثلاثة فروع متوازية، على كل فرع مفتاح سكين: السعر ⁦+5%⁩ · 60 دقيقة، وRSI(14) < 30 · 1h، وقاع 24 ساعة. عندما يتحقق شرط يُغلق مفتاحه، فيمر التيار عبر المصهر ويرن الجرس، ويذكر الإشعار ذلك الشرط وحده. ثم يدخل المصهر في انتظار ساعة؛ وحتى لو أُغلق مفتاح آخر يبقى الجرس صامتًا.",
         "ffl": "⏩ مُسرَّع · قيم توضيحية",
         "sndOn": "الصوت مفعّل",
         "sndOff": "شغّل الصوت",
@@ -13089,7 +13089,7 @@
         "fuse": "المصهر",
         "ready": "جاهز",
         "chips": [
-          "السعر > {p}",
+          "السعر ⁦+{p}⁩ · 60 د",
           "RSI(14) < 30 · 1h",
           "قاع 24 س"
         ],
@@ -13100,26 +13100,26 @@
         ],
         "aria": "الشرط الذي يتحقق أولًا",
         "caps": [
-          "يصعد السعر أولًا فوق {p}: يرن التنبيه ويذكر الإشعار السعر وحده. وإن عاد فوقه خلال الساعة يبقى الجرس صامتًا.",
+          "يرتفع السعر أولًا بنسبة ⁦{p}⁩ خلال 60 دقيقة: يرن التنبيه ويذكر الإشعار السعر وحده. وإن ارتفع ⁦{p}⁩ مجددًا خلال الساعة يبقى الجرس صامتًا.",
           "يهبط RSI أولًا دون 30: يرن التنبيه ويذكر الإشعار RSI وحده. ثم يُكسر قاع 24 ساعة: الانتظار مستمر والجرس صامت.",
           "يُكسر قاع 24 ساعة أولًا: يرن التنبيه ويذكر الإشعار القاع وحده. ثم يهبط RSI دون 30: الانتظار مستمر والجرس صامت."
         ],
         "short": [
-          "السعر فوق {p}",
+          "السعر ⁦+{p}⁩ خلال 60 دقيقة",
           "RSI دون 30",
           "كُسر قاع 24 ساعة"
         ],
         "hit": "{c}: رنّ التنبيه",
         "wait": "بدأ الانتظار: ساعة واحدة",
         "quiet": [
-          "السعر فوق {p} مجددًا: في الانتظار، الجرس صامت",
+          "ارتفع السعر ⁦{p}⁩ مجددًا: في الانتظار، الجرس صامت",
           "كُسر قاع 24 ساعة أيضًا: في الانتظار، الجرس صامت",
           "هبط RSI دون 30 أيضًا: في الانتظار، الجرس صامت"
         ],
         "stepAlts": [
           "نموذج التنبيه في التطبيق: «يكفي شرط واحد · أو» مختار فوق بطاقة الشروط، و«أو» بين الشروط الثلاثة",
           "شاشة المراجعة في التطبيق: «أي واحد منها» في بطاقة الشروط، والتفعيل تكرار · 1 س",
-          "تفاصيل الإشعار في التطبيق: «BTC صعد فوق 100,000»، والشرطان الآخران مدرجان مع «أو»"
+          "تفاصيل الإشعار في التطبيق: «ارتفع BTC بنسبة 5.1% خلال 60 دقيقة»، والشرطان الآخران مدرجان مع «أو»"
         ],
         "rules": {
           "title": "كيف يعمل تنبيه «أو»؟",
@@ -13138,7 +13138,7 @@
             ],
             [
               "مرة واحدة",
-              "يرن مرة واحدة عند أول شرط ثم يتوقف."
+              "يرن مرة واحدة عند أول شرط ثم يتوقف. وإن كان أحد الشروط سعرًا مستهدفًا فهذا هو الخيار الوحيد."
             ],
             [
               "Plus 3 · Pro 5",
@@ -13163,8 +13163,8 @@
       "prompt": "Notify me once when BTC rises above 70,000 USDT.",
       "exampleTitle": "One target price, watched nonstop",
       "caption": "In-app example · Quick alert with target price, distance to target and notification choice.",
-      "steps": [["Pick the coin and market", "In Quick alert, choose a coin such as BTC, ETH, SOL or BNB, or search. Switch between Spot or Futures and USDT or USDC at the top."], ["Enter the target price", "Type the price, drag to adjust or use the −5%…+5% buttons. The sentence under the card shows what the alert will do and how far the target is."], ["Choose the notification", "Silent or Sound push is available on every plan. Telegram is available on Plus and Pro, signed webhook on Pro."], ["Set the alert", "Tap “Set alert”. Open “Advanced settings” for options such as repeat mode. You can also create the same alert by speaking or typing in AI chat."]],
-      "details": [["What if the price touches the target and pulls back?", "MarketAlert checks the highest and lowest traded prices. If the price touches 70,000 for a moment and falls back to 69,880, the alert still fires. The notification shows both the touch price and the last price."], ["Which price is watched?", "The traded price on the Binance market you selected. Spot and Futures prices can differ at the same moment, so set the alert on the market you trade. For Bitcoin, the [Bitcoin price alert](coins/bitcoin-price-alert) page explains this gap and short wicks with an example."], ["Once or every time?", "You can set the alert to fire once or to repeat; a repeating alert notifies you again whenever the condition is met again."]],
+      "steps": [["Pick the coin and market", "In Quick alert, choose a coin such as BTC, ETH, SOL or BNB, or search. Switch between Spot or Futures and USDT or USDC at the top."], ["Enter the target price", "Type the price, drag to adjust or use the −5%…+5% buttons. The sentence under the card shows what the alert will do and how far the target is."], ["Choose the notification", "Silent or Sound push is available on every plan. Telegram is available on Plus and Pro, signed webhook on Pro."], ["Set the alert", "Tap “Set alert”. Open “Advanced settings” for options such as adding a second condition. You can also create the same alert by speaking or typing in AI chat."]],
+      "details": [["What if the price touches the target and pulls back?", "MarketAlert checks the highest and lowest traded prices. If the price touches 70,000 for a moment and falls back to 69,880, the alert still fires. The notification shows both the touch price and the last price."], ["Which price is watched?", "The traded price on the Binance market you selected. Spot and Futures prices can differ at the same moment, so set the alert on the market you trade. For Bitcoin, the [Bitcoin price alert](coins/bitcoin-price-alert) page explains this gap and short wicks with an example."], ["Once or every time?", "A target price alert fires once and turns off; to watch the same target again, set it up again. To hear about every move, choose the [percentage change alert](features/percent-change-alerts), which can repeat."]],
       "faq": [["Which app can I use to set crypto price alerts?", "MarketAlert is a mobile app built for this. You pick a Binance coin and a target price; when the price gets there you get a push notification or a Telegram message. It works on Spot and Futures markets and keeps watching while the app is closed."], ["Are price alerts free?", "MarketAlert works with a subscription; Plus and Pro both come with a 7-day free trial. Price alerts are included in both plans. You can prepare your alert without subscribing; it starts working when you start the trial."], ["Do price alerts work when the app is closed?", "Yes. Alerts are monitored on MarketAlert servers, so notifications arrive even when the app is closed or in the background."], ["Can I set several targets for the same coin?", "Yes. Create a separate alert for each target. On Plus and Pro you can also combine two price levels with OR in one alert."], ["Does MarketAlert trade for me?", "No. It only sends notifications. It doesn’t connect to your exchange account, place orders or give investment advice."]],
       "related": ["features/percent-from-setup-alerts", "features/guest-mode", "coins/bitcoin-price-alert", "features/rsi-alerts", "features/multi-condition-alerts", "features/volume-spike-alerts", "coins/ethereum-price-alert", "features/binance-futures-alerts"],
       "plans": [["Plus", "20 alerts; repeating alerts and up to 3 conditions per alert. Push and Telegram, all alert sounds."], ["Pro", "100 alerts; up to 5 conditions per alert. Push, Telegram and signed webhook."]]
@@ -14327,7 +14327,7 @@
       "steps": [
         [
           "Add the conditions",
-          "In the alert form, choose the coin and add the first condition. Use + on the Conditions card to add a second and third one: for example price above 100,000 $, RSI(14) below 30 and the 24h low."
+          "In the alert form, choose the coin and add the first condition. Use + on the Conditions card to add a second and third one: for example a 5% rise in 60 minutes, RSI(14) below 30 and the 24h low."
         ],
         [
           "Pick “Any one · OR”",
@@ -14335,17 +14335,17 @@
         ],
         [
           "Review and save",
-          "On the review screen the Conditions card says “Any one of them”. Choose Once or Repeat as the trigger policy and tap “Confirm and save”. When one condition is met you get a notification whose title names it: “BTC rose above 100,000”."
+          "On the review screen the Conditions card says “Any one of them”. Choose Once or Repeat as the trigger policy and tap “Confirm and save”. When one condition is met you get a notification whose title names it: “BTC rose 5.1% in 60 min”."
         ]
       ],
       "details": [
         [
           "Which condition does the notification name?",
-          "The one that fired the alert at that moment. If price fired it, the title is “BTC rose above 100,000”; if RSI fired it, “BTC RSI fell below 30”. The notification details also list the alert’s other conditions."
+          "The one that fired the alert at that moment. If price fired it, the title is “BTC rose 5.1% in 60 min”; if RSI fired it, “BTC RSI fell below 30”. The notification details also list the alert’s other conditions."
         ],
         [
           "What happens with Repeat?",
-          "After it fires, the alert waits for the interval you chose, at least 15 minutes. If another condition is met during that time, no second notification comes; when the wait ends the alert listens again. More on the [repeating alerts](features/repeating-alerts) page."
+          "After it fires, the alert waits for the interval you chose, at least 15 minutes. If another condition is met during that time, no second notification comes; when the wait ends the alert listens again. More on the [repeating alerts](features/repeating-alerts) page. If one of the conditions is a target price (such as BTC above 100,000), Repeat is not available and the alert runs Once."
         ],
         [
           "How is it different from AND?",
@@ -14394,7 +14394,7 @@
       ],
       "or": {
         "kicker": "MULTI-CONDITION · OR · PLUS / PRO",
-        "alt": "An ink circuit board on a grid background: three parallel branches run from a “Binance data” source, each with a knife switch: Price > 100,000 $, RSI(14) < 30 · 1h and the 24h low. When a condition is met its switch closes, current flows through the fuse and rings the bell, and the notification names only that condition. Then the fuse goes into a one-hour wait; even if another switch closes, the bell stays silent.",
+        "alt": "An ink circuit board on a grid background: three parallel branches run from a “Binance data” source, each with a knife switch: Price +5% · 60 min, RSI(14) < 30 · 1h and the 24h low. When a condition is met its switch closes, current flows through the fuse and rings the bell, and the notification names only that condition. Then the fuse goes into a one-hour wait; even if another switch closes, the bell stays silent.",
         "ffl": "⏩ sped up · sample values",
         "sndOn": "Sound on",
         "sndOff": "Turn sound on",
@@ -14408,7 +14408,7 @@
         "fuse": "FUSE",
         "ready": "READY",
         "chips": [
-          "Price > {p}",
+          "Price +{p} · 60 min",
           "RSI(14) < 30 · 1h",
           "24h low"
         ],
@@ -14419,26 +14419,26 @@
         ],
         "aria": "Condition that happens first",
         "caps": [
-          "Price goes above {p} first: the alert fires and the notification names only price. If price crosses again within the hour, the bell stays silent.",
+          "Price rises {p} in 60 minutes first: the alert fires and the notification names only price. If it rises {p} again within the hour, the bell stays silent.",
           "RSI drops below 30 first: the alert fires and the notification names only RSI. Then the 24h low breaks: still waiting, bell silent.",
           "The 24h low breaks first: the alert fires and the notification names only the low. Then RSI drops below 30: still waiting, bell silent."
         ],
         "short": [
-          "Price above {p}",
+          "Price up {p} in 60 min",
           "RSI below 30",
           "24h low broken"
         ],
         "hit": "{c}: the alert fired",
         "wait": "Wait started: 1 hour",
         "quiet": [
-          "Price above {p} again: waiting, bell silent",
+          "Price up {p} again: waiting, bell silent",
           "The 24h low broke too: waiting, bell silent",
           "RSI dropped below 30 too: waiting, bell silent"
         ],
         "stepAlts": [
           "Alert form in the app: “Any one · OR” selected above the Conditions card, “OR” between the three conditions",
           "Review screen in the app: “Any one of them” on the Conditions card, trigger Repeat · 1 h",
-          "Notification details in the app: “BTC rose above 100,000”, the other two conditions listed with OR"
+          "Notification details in the app: “BTC rose 5.1% in 60 min”, the other two conditions listed with OR"
         ],
         "rules": {
           "title": "How does an OR alert work?",
@@ -14457,7 +14457,7 @@
             ],
             [
               "Once",
-              "Fires once on the first condition and turns off."
+              "Fires once on the first condition and turns off. If one condition is a target price, this is the only choice."
             ],
             [
               "Plus 3 · Pro 5",

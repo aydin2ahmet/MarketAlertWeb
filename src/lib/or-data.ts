@@ -3,30 +3,32 @@
  * Gerçek kural (backend AlertRuleAggregator): VEYA = eşleşen koşul sayısı > 0. Bildirim anlık görüntüsünde VEYA'da yalnız o olayı
  * tetikleyen koşul saklanır (AlertRuleTriggerService.BuildNotificationSnapshot) -> başlıkta çalan koşul yazar.
  * Tekrarla: çalınca bekleme başlar, en az 15 dk (Math.Max(900, CooldownSeconds)); beklemede gelen eşleşme bastırılır.
- * Push başlıkları sunucudan (Domain/Localization/*.json Push.Event.PriceAbove / RsiBelow / Low24h), seçim etiketi uygulamadan (or-app.json).
+ * Push başlıkları sunucudan (Domain/Localization/*.json Push.Event.RollingUp / RsiBelow / Low24h), seçim etiketi uygulamadan (or-app.json).
+ * İlk koşul bilerek yüzde değişim: içinde hedef fiyat (PriceThreshold) olan alarm yalnız Bir kez kurulabilir (RuleValidator), Tekrarla ile gösterilmez.
  * Örnek değerler uydurmadır (BTC 100.000 $ civarı, gerçek piyasa değil).
  */
 import sizes from '../i18n/or-shots.json';
 import app from '../i18n/or-app.json';
-export const OR_SHOT_VERSION = 'or1';
+export const OR_SHOT_VERSION = 'or2';
 export const orSrc = (code: string, theme: 'light' | 'dark', k: string) => `/shots/${code}/${theme}/or-${k}.webp?v=${OR_SHOT_VERSION}`;
 export const orSize = (code: string, theme: 'light' | 'dark', k: string) => (sizes as any)[code][theme][k] as [number, number];
 export const orApp = (code: string) => (app as any)[code] as { push: string[]; any: string; low: string };
 export const orFill = (s: string, o: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (x, k) => (k in o ? String(o[k]) : x));
-/** Fiyat eşiği ve örnek çalma değerleri. */
-export const OR_P = 100000;
-/** Düğme i: önce i. koşul çalar, sonra NEXT[i] beklemede gelir (fiyat yine geçer · RSI'dan sonra dip · dipten sonra RSI). */
+/** Yüzde değişim koşulu: 60 dakikada %5, örnek çalma değeri %5,1. */
+export const OR_PC = 5, OR_PCV = 5.1, OR_MIN = 60;
+/** Düğme i: önce i. koşul çalar, sonra NEXT[i] beklemede gelir (fiyat yine yükselir · RSI'dan sonra dip · dipten sonra RSI). */
 export const OR_NEXT = [0, 2, 1];
 export const orNum = (loc: string) => {
   const nf = new Intl.NumberFormat(loc, { maximumFractionDigits: 0 });
   const df = new Intl.NumberFormat(loc, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  return { p: (v: number) => nf.format(v) + ' $', n: (v: number) => nf.format(v), d: (v: number) => df.format(v) };
+  const pf = (v: number, s = false) => new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 2, signDisplay: s ? 'always' : 'auto' }).format(v / 100);
+  return { pc: pf, p: (v: number) => nf.format(v) + ' $', n: (v: number) => nf.format(v), d: (v: number) => df.format(v) };
 };
 /** Bildirim başlığı ve gövdesi (gövde: ölçülen değer │ eşik ✓). */
 export const orPush = (A: { push: string[]; low: string }, loc: string, i: number) => {
   const F = orNum(loc);
-  const t = orFill(A.push[i], { 0: 'BTC', 1: i === 0 ? F.n(OR_P) : i === 1 ? '30' : '' }).replace(/\s+/g, ' ').trim();
-  const b = [`↑ ${F.p(100120)}  │  > ${F.p(OR_P)}  ✓`, `RSI ${F.d(29.4)}  │  < 30  ✓  · 1h`, `↓ ${F.p(91840)}  │  ${A.low} ${F.p(91900)}  ✓`][i];
+  const t = orFill(A.push[i], { 0: 'BTC', 1: i === 0 ? F.pc(OR_PCV) : i === 1 ? '30' : '', 4: OR_MIN }).replace(/\s+/g, ' ').trim();
+  const b = [`↑ ${F.pc(OR_PCV, true)}  │  Δ%·${OR_MIN}m  ✓`, `RSI ${F.d(29.4)}  │  < 30  ✓  · 1h`, `↓ ${F.p(91840)}  │  ${A.low} ${F.p(91900)}  ✓`][i];
   return { t, b };
 };
 export interface OrTx { chips: string[]; src: string; lcd: string; fuse: string; ready: string }

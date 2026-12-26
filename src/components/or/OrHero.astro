@@ -8,14 +8,14 @@
  * Düğmeler hangi koşulun önce olacağını seçer. JS yoksa ya da hareket azaltma açıksa ilk koşulun çalma anı durur.
  */
 import Zb from '../eth/Zb.astro';
-import { OR_P, orApp, orDraw, orFill, orNum, orPush } from '../../lib/or-data';
+import { OR_PC, orApp, orDraw, orFill, orNum, orPush } from '../../lib/or-data';
 import { dateLocale } from '../../lib/gc';
 import '../../styles/or.css';
 interface Props { code: string; hreflang: string; or: any; h1: string; introHtml: string; setupTitle: string }
 const { code, hreflang, or: O, h1, introHtml, setupTitle } = Astro.props;
 const loc = dateLocale(hreflang);
 const A = orApp(code), F = orNum(loc);
-const p = F.p(OR_P);
+const p = F.pc(OR_PC);
 const X = { chips: O.chips.map((c: string) => orFill(c, { p })), src: O.src, lcd: O.lcd, fuse: O.fuse, ready: O.ready };
 const P0 = orPush(A, loc, 0);
 const cfg = { loc, A, X, o: { caps: O.caps.map((c: string) => orFill(c, { p })), short: O.short.map((c: string) => orFill(c, { p })), quiet: O.quiet.map((c: string) => orFill(c, { p })), hit: O.hit, wait: O.wait } };
