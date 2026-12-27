@@ -3,7 +3,7 @@
   "features/price-alerts": {
    "kicker": "ÖRNEK · BTC/USDT",
    "cond": [
-    "BTC 70.000 USDT veya üstü"
+    "BTC 70.000 USDT’nin üstünde"
    ],
    "cards": [
     {
@@ -24,7 +24,7 @@
       ]
      ],
      "res": [
-      "Gelmez · hedefe dokunmadı",
+      "Gelmez · hedefi geçmedi",
       false
      ]
     },
@@ -46,7 +46,7 @@
       ]
      ],
      "res": [
-      "Bildirim gelir · hedefe dokundu",
+      "Bildirim gelir · hedefi geçti",
       true
      ]
     }
@@ -55,7 +55,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "ÖRNEK · BTC/USDT",
    "cond": [
-    "BTC 85.000 USDT veya altı"
+    "BTC 85.000 USDT’nin altında"
    ],
    "cards": [
     {
@@ -76,7 +76,7 @@
       ]
      ],
      "res": [
-      "Gelmez · hedefe dokunmadı",
+      "Gelmez · hedefi geçmedi",
       false
      ]
     },
@@ -98,7 +98,7 @@
       ]
      ],
      "res": [
-      "Bildirim gelir · hedefe dokundu",
+      "Bildirim gelir · hedefi geçti",
       true
      ]
     }
@@ -279,7 +279,7 @@
   "features/price-alerts": {
    "kicker": "EXAMPLE · BTC/USDT",
    "cond": [
-    "BTC at or above 70,000 USDT"
+    "BTC above 70,000 USDT"
    ],
    "cards": [
     {
@@ -300,7 +300,7 @@
       ]
      ],
      "res": [
-      "No notification · target not touched",
+      "No notification · target not passed",
       false
      ]
     },
@@ -322,7 +322,7 @@
       ]
      ],
      "res": [
-      "Notification sent · target touched",
+      "Notification sent · target passed",
       true
      ]
     }
@@ -331,7 +331,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "EXAMPLE · BTC/USDT",
    "cond": [
-    "BTC at or below 85,000 USDT"
+    "BTC below 85,000 USDT"
    ],
    "cards": [
     {
@@ -352,7 +352,7 @@
       ]
      ],
      "res": [
-      "No notification · target not touched",
+      "No notification · target not passed",
       false
      ]
     },
@@ -374,7 +374,7 @@
       ]
      ],
      "res": [
-      "Notification sent · target touched",
+      "Notification sent · target passed",
       true
      ]
     }
@@ -555,7 +555,7 @@
   "features/price-alerts": {
    "kicker": "BEISPIEL · BTC/USDT",
    "cond": [
-    "BTC bei 70.000 USDT oder höher"
+    "BTC über 70.000 USDT"
    ],
    "cards": [
     {
@@ -576,7 +576,7 @@
       ]
      ],
      "res": [
-      "Keine Benachrichtigung · Ziel nicht berührt",
+      "Keine Benachrichtigung · Ziel nicht durchbrochen",
       false
      ]
     },
@@ -598,7 +598,7 @@
       ]
      ],
      "res": [
-      "Benachrichtigung kommt · Ziel berührt",
+      "Benachrichtigung kommt · Ziel durchbrochen",
       true
      ]
     }
@@ -607,7 +607,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "BEISPIEL · BTC/USDT",
    "cond": [
-    "BTC bei 85.000 USDT oder tiefer"
+    "BTC unter 85.000 USDT"
    ],
    "cards": [
     {
@@ -628,7 +628,7 @@
       ]
      ],
      "res": [
-      "Keine Benachrichtigung · Ziel nicht berührt",
+      "Keine Benachrichtigung · Ziel nicht durchbrochen",
       false
      ]
     },
@@ -650,7 +650,7 @@
       ]
      ],
      "res": [
-      "Benachrichtigung kommt · Ziel berührt",
+      "Benachrichtigung kommt · Ziel durchbrochen",
       true
      ]
     }
@@ -831,7 +831,7 @@
   "features/price-alerts": {
    "kicker": "EXEMPLE · BTC/USDT",
    "cond": [
-    "BTC à 70 000 USDT ou plus"
+    "BTC au-dessus de 70 000 USDT"
    ],
    "cards": [
     {
@@ -852,7 +852,7 @@
       ]
      ],
      "res": [
-      "Pas de notification · cible non touchée",
+      "Pas de notification · cible non franchie",
       false
      ]
     },
@@ -874,7 +874,7 @@
       ]
      ],
      "res": [
-      "Notification envoyée · cible touchée",
+      "Notification envoyée · cible franchie",
       true
      ]
     }
@@ -883,7 +883,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "EXEMPLE · BTC/USDT",
    "cond": [
-    "BTC à 85 000 USDT ou moins"
+    "BTC en dessous de 85 000 USDT"
    ],
    "cards": [
     {
@@ -904,7 +904,7 @@
       ]
      ],
      "res": [
-      "Pas de notification · cible non touchée",
+      "Pas de notification · cible non franchie",
       false
      ]
     },
@@ -926,7 +926,7 @@
       ]
      ],
      "res": [
-      "Notification envoyée · cible touchée",
+      "Notification envoyée · cible franchie",
       true
      ]
     }
@@ -1107,7 +1107,7 @@
   "features/price-alerts": {
    "kicker": "EJEMPLO · BTC/USDT",
    "cond": [
-    "BTC en 70.000 USDT o más"
+    "BTC por encima de 70.000 USDT"
    ],
    "cards": [
     {
@@ -1128,7 +1128,7 @@
       ]
      ],
      "res": [
-      "No llega · no tocó el objetivo",
+      "No llega · no cruzó el objetivo",
       false
      ]
     },
@@ -1150,7 +1150,7 @@
       ]
      ],
      "res": [
-      "Llega el aviso · tocó el objetivo",
+      "Llega el aviso · cruzó el objetivo",
       true
      ]
     }
@@ -1159,7 +1159,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "EJEMPLO · BTC/USDT",
    "cond": [
-    "BTC en 85.000 USDT o menos"
+    "BTC por debajo de 85.000 USDT"
    ],
    "cards": [
     {
@@ -1180,7 +1180,7 @@
       ]
      ],
      "res": [
-      "No llega · no tocó el objetivo",
+      "No llega · no cruzó el objetivo",
       false
      ]
     },
@@ -1202,7 +1202,7 @@
       ]
      ],
      "res": [
-      "Llega el aviso · tocó el objetivo",
+      "Llega el aviso · cruzó el objetivo",
       true
      ]
     }
@@ -1383,7 +1383,7 @@
   "features/price-alerts": {
    "kicker": "EXEMPLO · BTC/USDT",
    "cond": [
-    "BTC em 70.000 USDT ou mais"
+    "BTC acima de 70.000 USDT"
    ],
    "cards": [
     {
@@ -1404,7 +1404,7 @@
       ]
      ],
      "res": [
-      "Sem aviso · não tocou o alvo",
+      "Sem aviso · não cruzou o alvo",
       false
      ]
     },
@@ -1426,7 +1426,7 @@
       ]
      ],
      "res": [
-      "Você recebe o aviso · tocou o alvo",
+      "Você recebe o aviso · cruzou o alvo",
       true
      ]
     }
@@ -1435,7 +1435,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "EXEMPLO · BTC/USDT",
    "cond": [
-    "BTC em 85.000 USDT ou menos"
+    "BTC abaixo de 85.000 USDT"
    ],
    "cards": [
     {
@@ -1456,7 +1456,7 @@
       ]
      ],
      "res": [
-      "Sem aviso · não tocou o alvo",
+      "Sem aviso · não cruzou o alvo",
       false
      ]
     },
@@ -1478,7 +1478,7 @@
       ]
      ],
      "res": [
-      "Você recebe o aviso · tocou o alvo",
+      "Você recebe o aviso · cruzou o alvo",
       true
      ]
     }
@@ -1659,7 +1659,7 @@
   "features/price-alerts": {
    "kicker": "ПРИМЕР · BTC/USDT",
    "cond": [
-    "BTC 70 000 USDT или выше"
+    "BTC выше 70 000 USDT"
    ],
    "cards": [
     {
@@ -1680,7 +1680,7 @@
       ]
      ],
      "res": [
-      "Нет уведомления · цель не задета",
+      "Нет уведомления · цель не пройдена",
       false
      ]
     },
@@ -1702,7 +1702,7 @@
       ]
      ],
      "res": [
-      "Уведомление придёт · цель задета",
+      "Уведомление придёт · цель пройдена",
       true
      ]
     }
@@ -1711,7 +1711,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "ПРИМЕР · BTC/USDT",
    "cond": [
-    "BTC 85 000 USDT или ниже"
+    "BTC ниже 85 000 USDT"
    ],
    "cards": [
     {
@@ -1732,7 +1732,7 @@
       ]
      ],
      "res": [
-      "Нет уведомления · цель не задета",
+      "Нет уведомления · цель не пройдена",
       false
      ]
     },
@@ -1754,7 +1754,7 @@
       ]
      ],
      "res": [
-      "Уведомление придёт · цель задета",
+      "Уведомление придёт · цель пройдена",
       true
      ]
     }
@@ -1935,7 +1935,7 @@
   "features/price-alerts": {
    "kicker": "例 · BTC/USDT",
    "cond": [
-    "BTCが70,000 USDT以上"
+    "BTCが70,000 USDTを上回る"
    ],
    "cards": [
     {
@@ -1956,7 +1956,7 @@
       ]
      ],
      "res": [
-      "通知なし · 目標に未到達",
+      "通知なし · 目標を越えていない",
       false
      ]
     },
@@ -1978,7 +1978,7 @@
       ]
      ],
      "res": [
-      "通知が届く · 目標にタッチ",
+      "通知が届く · 目標を越えた",
       true
      ]
     }
@@ -1987,7 +1987,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "例 · BTC/USDT",
    "cond": [
-    "BTCが85,000 USDT以下"
+    "BTCが85,000 USDTを下回る"
    ],
    "cards": [
     {
@@ -2008,7 +2008,7 @@
       ]
      ],
      "res": [
-      "通知なし · 目標に未到達",
+      "通知なし · 目標を越えていない",
       false
      ]
     },
@@ -2030,7 +2030,7 @@
       ]
      ],
      "res": [
-      "通知が届く · 目標にタッチ",
+      "通知が届く · 目標を越えた",
       true
      ]
     }
@@ -2211,7 +2211,7 @@
   "features/price-alerts": {
    "kicker": "示例 · BTC/USDT",
    "cond": [
-    "BTC 达到或高于 70,000 USDT"
+    "BTC 高于 70,000 USDT"
    ],
    "cards": [
     {
@@ -2232,7 +2232,7 @@
       ]
      ],
      "res": [
-      "不通知 · 未触及目标",
+      "不通知 · 未越过目标",
       false
      ]
     },
@@ -2254,7 +2254,7 @@
       ]
      ],
      "res": [
-      "收到通知 · 触及目标",
+      "收到通知 · 越过目标",
       true
      ]
     }
@@ -2263,7 +2263,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "示例 · BTC/USDT",
    "cond": [
-    "BTC 达到或低于 85,000 USDT"
+    "BTC 低于 85,000 USDT"
    ],
    "cards": [
     {
@@ -2284,7 +2284,7 @@
       ]
      ],
      "res": [
-      "不通知 · 未触及目标",
+      "不通知 · 未越过目标",
       false
      ]
     },
@@ -2306,7 +2306,7 @@
       ]
      ],
      "res": [
-      "收到通知 · 触及目标",
+      "收到通知 · 越过目标",
       true
      ]
     }
@@ -2487,7 +2487,7 @@
   "features/price-alerts": {
    "kicker": "उदाहरण · BTC/USDT",
    "cond": [
-    "BTC 70,000 USDT या उससे ऊपर"
+    "BTC 70,000 USDT से ऊपर"
    ],
    "cards": [
     {
@@ -2508,7 +2508,7 @@
       ]
      ],
      "res": [
-      "सूचना नहीं · लक्ष्य नहीं छुआ",
+      "सूचना नहीं · लक्ष्य पार नहीं हुआ",
       false
      ]
     },
@@ -2530,7 +2530,7 @@
       ]
      ],
      "res": [
-      "सूचना आएगी · लक्ष्य छुआ",
+      "सूचना आएगी · लक्ष्य पार हुआ",
       true
      ]
     }
@@ -2539,7 +2539,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "उदाहरण · BTC/USDT",
    "cond": [
-    "BTC 85,000 USDT या उससे नीचे"
+    "BTC 85,000 USDT से नीचे"
    ],
    "cards": [
     {
@@ -2560,7 +2560,7 @@
       ]
      ],
      "res": [
-      "सूचना नहीं · लक्ष्य नहीं छुआ",
+      "सूचना नहीं · लक्ष्य पार नहीं हुआ",
       false
      ]
     },
@@ -2582,7 +2582,7 @@
       ]
      ],
      "res": [
-      "सूचना आएगी · लक्ष्य छुआ",
+      "सूचना आएगी · लक्ष्य पार हुआ",
       true
      ]
     }
@@ -2763,7 +2763,7 @@
   "features/price-alerts": {
    "kicker": "مثال · BTC/USDT",
    "cond": [
-    "BTC عند 70,000 USDT أو أعلى"
+    "BTC فوق 70,000 USDT"
    ],
    "cards": [
     {
@@ -2784,7 +2784,7 @@
       ]
      ],
      "res": [
-      "لا إشعار · لم يلمس الهدف",
+      "لا إشعار · لم يتجاوز الهدف",
       false
      ]
     },
@@ -2806,7 +2806,7 @@
       ]
      ],
      "res": [
-      "يصلك إشعار · لامس الهدف",
+      "يصلك إشعار · تجاوز الهدف",
       true
      ]
     }
@@ -2815,7 +2815,7 @@
   "coins/bitcoin-price-alert": {
    "kicker": "مثال · BTC/USDT",
    "cond": [
-    "BTC عند 85,000 USDT أو أقل"
+    "BTC تحت 85,000 USDT"
    ],
    "cards": [
     {
@@ -2836,7 +2836,7 @@
       ]
      ],
      "res": [
-      "لا إشعار · لم يلمس الهدف",
+      "لا إشعار · لم يتجاوز الهدف",
       false
      ]
     },
@@ -2858,7 +2858,7 @@
       ]
      ],
      "res": [
-      "يصلك إشعار · لامس الهدف",
+      "يصلك إشعار · تجاوز الهدف",
       true
      ]
     }
