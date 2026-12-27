@@ -1,0 +1,85 @@
+---
+/**
+ * İlk ekran, tasarım C "Şemsiye" (2026-12-27 Ahmet seçti). Aynı havaya bakan iki kişi: Zilbo EMA gibi bugüne çok bakar ve şemsiyeyi erken açar,
+ * Zilba Dede SMA gibi beş günü eşit sayar ve geç açar. Zilbe hava tabelasını tutar. Her adımda tek cümle; olayda sahne durur.
+ * JS yoksa "Hava döndü"nün sonu durur; hareket azaltmada seçilen senaryonun son hâli.
+ */
+import Zb from '../eth/Zb.astro';
+import { seBold, seDraw } from '../../lib/se-data';
+import '../../styles/se.css';
+interface Props { code: string; se: any; h1: string; introHtml: string; setupTitle: string }
+const { se: O, h1, introHtml, setupTitle } = Astro.props;
+const T = { day: O.day, who: O.who, wx: O.wx };
+const cfg = { T, start: O.start, ends: O.ends, say: O.say, caps: O.caps };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="se-h" data-se-h data-cfg={JSON.stringify(cfg)}>
+  <div class="se-bleed se-st" role="img" aria-label={O.alt}>
+    <button class="se-snd" type="button" aria-pressed="false" data-on={O.sndOn} data-off={O.sndOff}><Fragment set:html={SPK} /><span>{O.sndOff}</span></button>
+    <b class="se-tag" dir="auto">{O.tag}</b>
+    <p class="se-big" aria-hidden="true" dir="auto" set:html={seBold(O.ends[0])} />
+    <div class="se-pd" dir="ltr" aria-hidden="true"><Fragment set:html={seDraw(900, T, true).html + seDraw(374, T, true).html} /></div>
+    <Zb who="zilbo" class="se-z z0" /><Zb who="zilbe" class="se-z z1" /><Zb who="zilba" class="se-z z2" />
+  </div>
+  <div class="se-kn">
+    <span class="se-ig" role="group" aria-label={O.aria}>{O.knobs.map((k: string, i: number) => <button type="button" data-s={i} aria-pressed={String(i === 0)} dir="auto">{k}</button>)}</span>
+    <p class="se-cap" dir="auto">{O.caps[0]}</p>
+  </div>
+  <div class="se-head">
+    <p class="se-kick">{O.kicker}</p><h1>{h1}</h1>
+    <p class="se-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { sleep, zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { SE_RAIN, seBold, seDays, seDraw, seFive, seRain, type SeG } from '../../lib/se-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-se-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.se-st')!, q = <T extends Element = HTMLElement>(s: string, e: Element = S) => e.querySelector(s) as unknown as T;
+    const pd = q('.se-pd'), big = q('.se-big'), cap = q('.se-cap', r), Z = [...S.querySelectorAll<HTMLElement>('.se-z')], bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    snBind(q<HTMLButtonElement>('.se-snd')); zbPrime(r);
+    let G: SeG, si = 0, k = 0, at = -1;
+    const line = (t: string, hot = false) => { big.innerHTML = seBold(t); big.classList.remove('hot'); if (hot) { void big.offsetWidth; big.classList.add('hot'); } };
+    /* i. günün görüntüsü; -1 = başlangıç (kuru hava, şemsiyeler kapalı) */
+    const show = (i: number) => {
+      at = i; const R = SE_RAIN[si], F = seFive(R), { e, s } = i < 0 ? { e: false, s: false } : F[i], v = i < 0 ? 0 : R[i];
+      q('.days', pd).innerHTML = seDays(G, C.T, R, i); q('.rain', pd).innerHTML = seRain(G, v, e, s);
+      q('.uE', pd).classList.toggle('open', e); q('.uS', pd).classList.toggle('open', s); pd.classList.toggle('wet', !!v && !s);
+      q('.wt1', pd).textContent = i < 0 ? C.T.wx[0] : C.T.day.replace('{n}', String(i + 1));
+      q('.wt2', pd).textContent = C.T.wx[i < 0 ? 1 : v > 90 ? 3 : v ? 2 : 4];
+    };
+    const draw = () => {
+      const d = seDraw(pd.clientWidth, C.T); G = d.G; pd.innerHTML = d.html; pd.style.height = G.H + 'px';
+      Z.forEach((z, i) => { z.style.setProperty('--zs', G.zs + 'px'); z.style.left = (pd.offsetLeft + G.x[i] - G.zs / 2) + 'px'; z.style.top = (pd.offsetTop + G.fl + 1 - G.zs * .98) + 'px'; });
+      show(at); S.classList.add('js');
+    };
+    const still = () => { show(SE_RAIN[si].length - 1); line(C.ends[si]); };
+    const pick = (b: HTMLButtonElement) => { si = +b.dataset.s!; bs.forEach(x => x.setAttribute('aria-pressed', String(x === b))); cap.textContent = C.caps[si]; };
+    draw();
+    let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(draw, 120); });
+    if (zbReduce) { still(); bs.forEach(b => b.onclick = () => { pick(b); still(); }); continue; }
+    const run = async (n: number) => {
+      const ok = () => n === k, F = seFive(SE_RAIN[si]), R = SE_RAIN[si], Y = C.say;
+      show(-1); line(C.start); await sleep(1500);
+      for (let i = 0; i < R.length; i++) {
+        if (!ok()) return false;
+        const { e, s } = F[i], p = i ? F[i - 1] : { e: false, s: false }, ce = e && !p.e, cs = s && !p.s, xe = !e && p.e, xs = !s && p.s, hot = ce || cs;
+        show(i); zbPlay(Z[1], 'zilbe-el');
+        if (ce) zbPlay(Z[0], 'zilbo-sevin');
+        if (cs) zbPlay(Z[2], 'zilba-zil'); else if (R[i] && !s) zbPlay(Z[2], 'zilba-sasir');
+        line(ce && cs ? Y.both : ce ? Y.ema : cs ? Y.sma : xe ? (s ? Y.offEma : Y.offEmaOnly) : xs ? Y.offSma : R[i] ? Y.safe : Y.none, hot);
+        if (hot) snHear('crystal');
+        await sleep(hot ? 3000 : 2100);
+      }
+      if (!ok()) return false;
+      line(C.ends[si]); await sleep(5200); return ok();
+    };
+    show(-1); line(C.start);
+    const loop = async () => { const n = ++k; while (n === k) if (!await run(n)) break; };
+    bs.forEach(b => b.onclick = () => { pick(b); if (S.dataset.on) loop(); else { show(-1); line(C.start); } });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>

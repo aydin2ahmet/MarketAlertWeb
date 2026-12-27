@@ -1,0 +1,33 @@
+---
+/** Adımlar üç şemsiyenin altında: turuncu şemsiye EMA ekranı, koyu şemsiye SMA ekranı, düz şemsiye form. Damlalar kubbeye çarpıp durur.
+ * 1) Fiyat ve SMA/EMA koşulu, EMA 50 (SCR-AFRM-02), 2) aynı koşul SMA 50, 3) formda koşul, kanal ve tetikleme (SCR-AFRM-01). */
+import Zb from '../eth/Zb.astro';
+import ProgressiveShot from '../ProgressiveShot.astro';
+import { seCan, seSize, seSrc } from '../../lib/se-data';
+import '../../styles/se.css';
+interface Props { code: string; se: any; steps: string[][]; html: string[] }
+const { code, se: O, steps, html } = Astro.props;
+const who = ['zilbo', 'zilba', 'zilbe'] as const, keys = ['ema', 'sma', 'form'];
+const DR = [-118, -84, -50, -16, 18, 52, 86, 120];
+const sz = (th: 'light' | 'dark', k: string) => seSize(code, th, k);
+---
+<ol class="se-c" data-se-c>{steps.map((st, i) => <li>
+  <div class="se-tx"><h3>{st[0]}</h3><p set:html={html[i]} /></div>
+  <div class="se-sw">
+    <svg class={`se-um u${i}`} viewBox="-150 -170 300 186" aria-hidden="true"><g class="dr">{DR.map((x, j) => <path d={`M${x} -170l-4 13`} style={`--h:${Math.round(46 + 70 * (x / 135) ** 2)}px;animation-delay:-${(j * 37 % 60) / 100}s`} />)}</g><g class="cn"><path class="can" d={seCan(138)} /><path class="rb" d="M-46 -4C-42 -69 -14 -103 0 -109C14 -103 42 -69 46 -4M0 -109v-10M0 -18v34" /></g><text y="-42">{i + 1}</text></svg>
+    <div class="se-sh"><ProgressiveShot class="sh-l" src={seSrc(code, 'light', keys[i])} alt={O.stepAlts[i]} width={String(sz('light', keys[i])[0])} height={String(sz('light', keys[i])[1])} loading="lazy" decoding="async" sizes="250px" /><ProgressiveShot class="sh-d" src={seSrc(code, 'dark', keys[i])} alt="" width={String(sz('dark', keys[i])[0])} height={String(sz('dark', keys[i])[1])} loading="lazy" decoding="async" sizes="250px" /></div>
+    <Zb who={who[i]} />
+  </div>
+</li>)}</ol>
+<script>
+  import { zbPlay, zbPrime, zbReduce } from '../../lib/zb';
+  for (const c of document.querySelectorAll<HTMLElement>('[data-se-c]')) {
+    zbPrime(c);
+    if (zbReduce) continue;
+    c.classList.add('se-js');
+    for (const l of c.querySelectorAll<HTMLElement>('li')) {
+      const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); l.classList.add('in'); const z = l.querySelector<HTMLElement>('.zb'); if (z) setTimeout(() => zbPlay(z, ({ zilbe: 'zilbe-sevin', zilba: 'zilba-zil', zilbo: 'zilbo-zil' } as Record<string, string>)[z.dataset.who || 'zilbo']), 600); }, { threshold: .15 });
+      io.observe(l); setTimeout(() => l.classList.add('in'), 1500);
+    }
+  }
+</script>

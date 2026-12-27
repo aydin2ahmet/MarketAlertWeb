@@ -1,0 +1,20 @@
+---
+/** Altı madde; her birinin başında anlamı gösteren küçük damla çizimi (eşit damlalar = SMA, büyüyen damlalar = EMA). Kutu yok. */
+import '../../styles/se.css';
+interface Props { se: any; html: string[] }
+const { se: O, html } = Astro.props;
+const dr = (x: number, r: number, c = '') => `<path class="${c}" d="M${x} ${38 - r * 2.3}C${x + r * .55} ${38 - r * 1.5} ${x + r} ${38 - r * .9} ${x + r} ${38 - r * .2}A${r} ${r} 0 1 1 ${x - r} ${38 - r * .2}C${x - r} ${38 - r * .9} ${x - r * .55} ${38 - r * 1.5} ${x} ${38 - r * 2.3}z"/>`;
+const um = (x: number, r: number, c = '') => `<path class="${c}" d="M${x - r} 28C${x - r} ${28 - r * 1.1} ${x + r} ${28 - r * 1.1} ${x + r} 28z"/><path class="ln" d="M${x} ${28 - r * .82}v-4M${x} 28v12q0 5 4 5t4 -5"/>`;
+const ART = [
+  [14, 42, 70, 98, 126].map(x => dr(x, 9)).join(''),
+  [[8, 4], [28, 5.5], [52, 7.5], [82, 10], [120, 14]].map(([x, r], i) => dr(x, r, i === 4 ? 'o' : '')).join(''),
+  um(26, 20, 'o') + `<path class="ln" d="M60 26h22m-6 -6 6 6 -6 6"/>` + um(114, 20, 'd'),
+  [8, 24, 40].map(x => dr(x, 6, 'o')).join('') + '<path class="ln" d="M58 14v26"/>' + [74, 88, 102, 116, 130, 144].map(x => dr(x, 5)).join(''),
+  '<path class="ln" d="M4 40C30 40 44 10 74 10M4 28C30 28 50 26 74 24"/><path class="lo" d="M92 38C108 38 116 12 144 10"/><path class="ln" d="M92 28C112 28 124 26 144 24"/>',
+  '<rect x="8" y="14" width="16" height="22"/><path class="ln" d="M16 6v8M16 36v8"/><rect class="o" x="42" y="10" width="16" height="24"/><path class="ln" d="M50 4v6M50 34v8M78 26l8 9 16 -20"/>',
+];
+---
+<section class="guide-section se-rl"><h2>{O.rules.title}</h2>
+  <div class="se-rl6">{O.rules.rows.map((row: string[], i: number) => <div><svg viewBox="0 0 152 48" aria-hidden="true" set:html={ART[i]} /><b>{row[0]}</b><small dir="auto">{row[1]}</small><p set:html={html[i]} /></div>)}</div>
+  <p class="se-note">{O.rules.note}</p>
+</section>

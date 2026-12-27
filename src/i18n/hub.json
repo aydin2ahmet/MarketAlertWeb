@@ -77,7 +77,8 @@
     "guides/alert-not-triggering",
     "guides/android-notifications-delayed",
     "learn/what-is-rsi",
-    "learn/what-is-macd"
+    "learn/what-is-macd",
+    "learn/ema-vs-sma"
    ]
   }
  ],
@@ -174,7 +175,8 @@
    "features/percent-from-setup-alerts": "Kurduğun fiyattan %5 yükselince ya da düşünce haber ver; hedefi AI hesaplar.",
    "learn/what-is-macd": "MACD nedir, sinyal kesişimi ne anlatır, 12·26·9 ne demek.",
    "features/or-condition-alerts": "Koşullardan biri olunca çalan alarm: fiyat, RSI ya da dip, hangisi önce.",
-   "guides/support-resistance-alerts": "Seviyeyi grafikten oku, destek ya da direnç kırılınca haber al."
+   "guides/support-resistance-alerts": "Seviyeyi grafikten oku, destek ya da direnç kırılınca haber al.",
+   "learn/ema-vs-sma": "EMA ve SMA farkı, hangisi önce haber verir, alarmda hangisi seçilir."
   },
   "faq": [
    [
@@ -284,7 +286,8 @@
    "features/percent-from-setup-alerts": "Get notified when the price moves 5% from where you set the alert; the AI works out the target.",
    "learn/what-is-macd": "What MACD is, what a signal crossover means, what 12·26·9 is.",
    "features/or-condition-alerts": "An alert that fires when any one condition is met: price, RSI or the low, whichever comes first.",
-   "guides/support-resistance-alerts": "Read the level from the chart and hear when support or resistance breaks."
+   "guides/support-resistance-alerts": "Read the level from the chart and hear when support or resistance breaks.",
+   "learn/ema-vs-sma": "EMA vs SMA: the difference, which tells you first, which to pick."
   },
   "faq": [
    [
@@ -394,7 +397,8 @@
    "features/percent-from-setup-alerts": "Benachrichtigung, wenn der Kurs 5 % vom Einrichtungspreis abweicht; die KI rechnet das Ziel aus.",
    "learn/what-is-macd": "Was MACD ist, was die Signalkreuzung sagt, was 12·26·9 heißt.",
    "features/or-condition-alerts": "Alarm, der bei einer erfüllten Bedingung auslöst: Kurs, RSI oder Tief, was zuerst kommt.",
-   "guides/support-resistance-alerts": "Niveau im Chart ablesen und erfahren, wenn Unterstützung oder Widerstand bricht."
+   "guides/support-resistance-alerts": "Niveau im Chart ablesen und erfahren, wenn Unterstützung oder Widerstand bricht.",
+   "learn/ema-vs-sma": "EMA oder SMA: der Unterschied, wer zuerst reagiert, was zum Alarm passt."
   },
   "faq": [
    [
@@ -504,7 +508,8 @@
    "features/percent-from-setup-alerts": "Aviso cuando el precio se mueve un 5 % desde que creaste la alerta; la IA calcula el objetivo.",
    "learn/what-is-macd": "Qué es el MACD, qué indica el cruce con la señal y qué es 12·26·9.",
    "features/or-condition-alerts": "Alerta que suena cuando se cumple una condición: precio, RSI o mínimo, lo que llegue antes.",
-   "guides/support-resistance-alerts": "Lee el nivel en el gráfico y entérate cuando se rompa un soporte o una resistencia."
+   "guides/support-resistance-alerts": "Lee el nivel en el gráfico y entérate cuando se rompa un soporte o una resistencia.",
+   "learn/ema-vs-sma": "Diferencia entre EMA y SMA, cuál avisa antes y cuál elegir."
   },
   "faq": [
    [
@@ -614,7 +619,8 @@
    "features/percent-from-setup-alerts": "Alerte quand le prix bouge de 5 % depuis sa création ; l’IA calcule la cible.",
    "learn/what-is-macd": "Ce qu’est le MACD, ce que dit le croisement du signal, 12·26·9.",
    "features/or-condition-alerts": "Alerte qui sonne dès qu’une condition est remplie : prix, RSI ou plus bas, le premier arrivé.",
-   "guides/support-resistance-alerts": "Lis le niveau sur le graphique et sois prévenu quand un support ou une résistance casse."
+   "guides/support-resistance-alerts": "Lis le niveau sur le graphique et sois prévenu quand un support ou une résistance casse.",
+   "learn/ema-vs-sma": "EMA ou SMA : la différence, laquelle prévient d’abord, laquelle choisir."
   },
   "faq": [
    [
@@ -724,7 +730,8 @@
    "features/percent-from-setup-alerts": "Aviso quando o preço se move 5% desde que você criou o alerta; a IA calcula o alvo.",
    "learn/what-is-macd": "O que é MACD, o que o cruzamento do sinal indica, o que é 12·26·9.",
    "features/or-condition-alerts": "Alerta que toca quando uma condição ocorre: preço, RSI ou mínima, o que vier primeiro.",
-   "guides/support-resistance-alerts": "Leia o nível no gráfico e saiba quando um suporte ou uma resistência romper."
+   "guides/support-resistance-alerts": "Leia o nível no gráfico e saiba quando um suporte ou uma resistência romper.",
+   "learn/ema-vs-sma": "Diferença entre EMA e SMA, qual avisa antes e qual escolher."
   },
   "faq": [
    [
@@ -834,7 +841,8 @@
    "features/percent-from-setup-alerts": "Уведомление, когда цена изменится на 5% от цены создания; цель считает ИИ.",
    "learn/what-is-macd": "Что такое MACD, о чём говорит пересечение сигнала, что значит 12·26·9.",
    "features/or-condition-alerts": "Алерт, который срабатывает при любом условии: цена, RSI или минимум — что раньше.",
-   "guides/support-resistance-alerts": "Прочитайте уровень на графике и узнайте о пробое поддержки или сопротивления."
+   "guides/support-resistance-alerts": "Прочитайте уровень на графике и узнайте о пробое поддержки или сопротивления.",
+   "learn/ema-vs-sma": "EMA и SMA: разница, что реагирует раньше и что выбрать."
   },
   "faq": [
    [
@@ -944,7 +952,8 @@
    "features/percent-from-setup-alerts": "价格比创建提醒时变动 5% 就通知；目标价由 AI 计算。",
    "learn/what-is-macd": "MACD 是什么、信号线交叉说明什么、12·26·9 是什么意思。",
    "features/or-condition-alerts": "任一条件满足就提醒：价格、RSI 或低点，谁先到就提醒。",
-   "guides/support-resistance-alerts": "从图表读出价位，支撑或阻力被突破时收到通知。"
+   "guides/support-resistance-alerts": "从图表读出价位，支撑或阻力被突破时收到通知。",
+   "learn/ema-vs-sma": "EMA 和 SMA 的区别、哪个先有反应、提醒里选哪个。"
   },
   "faq": [
    [
@@ -1054,7 +1063,8 @@
    "features/percent-from-setup-alerts": "作成時の価格から5%動いたら通知。目標価格はAIが計算します。",
    "learn/what-is-macd": "MACDとは何か、シグナルクロスの意味、12·26·9とは。",
    "features/or-condition-alerts": "条件のどれか1つで鳴るアラート：価格、RSI、安値のうち先に来たもの。",
-   "guides/support-resistance-alerts": "チャートで水準を読み、サポートやレジスタンスを抜けたら通知。"
+   "guides/support-resistance-alerts": "チャートで水準を読み、サポートやレジスタンスを抜けたら通知。",
+   "learn/ema-vs-sma": "EMAとSMAの違い、先に反応するのはどちらか、アラートでの選び方。"
   },
   "faq": [
    [
@@ -1164,7 +1174,8 @@
    "features/percent-from-setup-alerts": "अलर्ट बनाते समय की कीमत से 5% बदलने पर सूचना; टारगेट AI निकालता है।",
    "learn/what-is-macd": "MACD क्या है, सिग्नल क्रॉस क्या बताता है, 12·26·9 का मतलब।",
    "features/or-condition-alerts": "किसी एक शर्त पर बजने वाला अलर्ट: कीमत, RSI या निम्न स्तर, जो पहले आए।",
-   "guides/support-resistance-alerts": "चार्ट से लेवल पढ़ें और सपोर्ट या रेजिस्टेंस टूटते ही सूचना पाएँ।"
+   "guides/support-resistance-alerts": "चार्ट से लेवल पढ़ें और सपोर्ट या रेजिस्टेंस टूटते ही सूचना पाएँ।",
+   "learn/ema-vs-sma": "EMA और SMA में अंतर, कौन पहले बताता है, अलर्ट में कौन सा चुनें।"
   },
   "faq": [
    [
@@ -1274,7 +1285,8 @@
    "features/percent-from-setup-alerts": "إشعار عندما يتحرك السعر 5% عن سعر إنشاء التنبيه؛ والذكاء الاصطناعي يحسب الهدف.",
    "learn/what-is-macd": "ما هو MACD، وماذا يعني تقاطع الإشارة، وما معنى 12·26·9.",
    "features/or-condition-alerts": "تنبيه يعمل عند تحقق أي شرط: السعر أو RSI أو القاع، أيّها أسبق.",
-   "guides/support-resistance-alerts": "اقرأ المستوى من الرسم البياني واعرف فور كسر الدعم أو المقاومة."
+   "guides/support-resistance-alerts": "اقرأ المستوى من الرسم البياني واعرف فور كسر الدعم أو المقاومة.",
+   "learn/ema-vs-sma": "الفرق بين EMA وSMA، وأيهما ينبّه أولًا، وأيهما تختار."
   },
   "faq": [
    [

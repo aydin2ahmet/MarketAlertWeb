@@ -252,11 +252,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA ve SMA farkı",
+      "title": "EMA ile SMA farkı nedir, hangisi seçilmeli? | MarketAlert",
+      "h1": "EMA ile SMA farkı nedir, alarmda hangisi seçilmeli?",
+      "description": "SMA son mumları eşit sayar, EMA yeni mumlara daha çok ağırlık verir ve dönüşe önce tepki verir. Farkı şemsiye örneğiyle gör, alarmında hangisini seçeceğine karar ver.",
+      "intro": "SMA (basit hareketli ortalama) son mumların düz ortalamasıdır, hepsi eşit sayılır. EMA (üssel hareketli ortalama) yeni mumlara daha çok ağırlık verir, bu yüzden fiyat dönünce önce o döner. Erken haber istiyorsan EMA, daha sakin bir çizgi istiyorsan SMA seç.",
+      "setupTitle": "EMA ya da SMA alarmı nasıl kurulur?",
+      "steps": [
+        [
+          "Koşulu aç, EMA’yı seç",
+          "Alarm oluştur’a dokun, coini seç, koşul türünden “Fiyat ve SMA/EMA”yı aç. Ortalama türü EMA, periyot 50, “Üstüne çıkarsa” ve 4h ile hazır gelir."
+        ],
+        [
+          "SMA istersen tek dokunuş",
+          "Ortalama türünde SMA’ya dokun; geri kalan her şey aynı kalır. Periyodu 2 ile 200 arasında yaz, yönü ve zaman dilimini seç, “Koşulu kaydet”e dokun."
+        ],
+        [
+          "Kanalı seç, kaydet",
+          "Formda koşulun satırı, bildirim kanalı ve tetikleme görünür. “Gözden geçir”e, sonra “Onayla ve kaydet”e dokun. İki ortalamanın birbirini kesmesini izlemek istersen [EMA kesişim alarmı](features/ema-crossover-alerts) kur."
+        ]
+      ],
+      "details": [
+        [
+          "SMA ve EMA nasıl hesaplanır?",
+          "SMA(10): son 10 kapanışı topla, 10’a böl; her mum %10 sayılır. EMA(10): son kapanışın payı 2 ÷ (10 + 1), yani yaklaşık %18; kalanı bir önceki EMA değerinden gelir. Bu yüzden EMA’da eski mumlar hiç silinmez, her mumda biraz daha az sayılır."
+        ],
+        [
+          "Şemsiye örneği alarmda neye karşılık gelir?",
+          "Yağmur fiyat hareketi, şemsiye alarmdır. Zilbo EMA gibi bugüne çok bakar, Zilba Dede SMA gibi beş günü eşit sayar. Gerçek alarmda kural şudur: önceki mum ortalamanın altında ya da ortalamaya eşit kapanmış, son mum üstünde kapanmışsa haber gelir. EMA fiyata daha yakın durduğu için dönüşte bu an çoğunlukla EMA’da daha erken gelir."
+        ],
+        [
+          "Hangisini ne zaman seçmelisin?",
+          "Dönüşü erken duymak istiyorsan EMA; bunun bedeli yatay piyasada biraz daha sık bildirimdir. Uzun periyotta sakin bir çizgi istiyorsan SMA. Çoğu zaman periyot, EMA ya da SMA seçiminden daha çok şey değiştirir: alarm çok sık çalıyorsa önce periyodu ya da zaman dilimini büyüt. EMA 200 örneği için [fiyat ortalamayı kesince alarm](features/price-crosses-moving-average) sayfasına bak."
+        ]
+      ],
+      "faq": [
+        [
+          "Kripto alarmında EMA mı SMA mı daha iyi?",
+          "Tek doğru yok. EMA erken haber verir ama yatay piyasada biraz daha sık çalar; SMA daha geç ama daha sakindir. Hangisini izliyorsan alarmı da onunla kur, böylece bildirim grafikte gördüğün çizgiyle aynı şeyi anlatır."
+        ],
+        [
+          "Hangi periyodu seçmeliyim?",
+          "Yaygın kullanılanlar kısa vade için 9 ve 21, orta vade için 50, uzun vade için 200’dür. Uygulamada 2 ile 200 arasında istediğin tam sayıyı yazabilirsin; fiyat ve ortalama koşulu 50 ile gelir."
+        ],
+        [
+          "Aynı coin için hem EMA hem SMA alarmı kurabilir miyim?",
+          "Evet. İki ayrı alarm kur: birinde EMA 50, diğerinde SMA 50 seç. Hangisinin önce haber verdiğini kendi coininde görürsün."
+        ],
+        [
+          "Mum kapanmadan alarm gelir mi?",
+          "Hayır. EMA da SMA da kapanan mumun kapanış fiyatıyla hesaplanır. Mum içinde ortalama kısa süre geçilip geri dönülürse alarm çalmaz."
+        ],
+        [
+          "EMA ve SMA alarmı ücretsiz mi?",
+          "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. Fiyat ve SMA/EMA koşulu iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alarm; EMA ve SMA alarmı, alarm başına 3 koşul. Push ve Telegram."
+        ],
+        [
+          "Pro",
+          "100 alarm; EMA ve SMA alarmı, alarm başına 5 koşul. Push, Telegram ve imzalı webhook."
+        ]
+      ],
+      "se": {
+        "kicker": "ÖĞREN · EMA · SMA · HAREKETLİ ORTALAMA",
+        "alt": "Benzetme: Zilbo EMA gibi bugüne çok bakar ve yağmur başlayınca şemsiyesini hemen açar. Zilba Dede SMA gibi son beş günü eşit sayar, bir gün ıslanır ve sonra açar. Zilbe hava tabelasını tutar.",
+        "aria": "Hava örneği",
+        "tag": "benzetme: yağmur = fiyat hareketi",
+        "who": [
+          "bugüne çok bakar",
+          "5 güne eşit bakar"
+        ],
+        "day": "{n}. gün",
+        "wx": [
+          "Hava",
+          "kuru",
+          "yağmur",
+          "sağanak",
+          "güneş"
+        ],
+        "knobs": [
+          "Hava döndü",
+          "Bir var bir yok",
+          "Tek sağanak"
+        ],
+        "caps": [
+          "Yağmur başladı: EMA aynı gün şemsiyeyi açar, SMA bir gün geç kalır.",
+          "Hava kararsızken EMA 3 kez, SMA 2 kez açar: hızlı olan daha sık seslenir.",
+          "Bir günlük sağanakta EMA açıp kapatır, SMA hiç aldırmaz."
+        ],
+        "start": "Beş gündür hava kuru.",
+        "ends": [
+          "**EMA erken davrandı**, SMA bir gün ıslandı.",
+          "EMA **3** kez açtı, SMA **2** kez.",
+          "EMA **boşuna açtı**, SMA sakin kaldı."
+        ],
+        "say": {
+          "ema": "**EMA açtı**, SMA ıslanıyor",
+          "sma": "**SMA da açtı**, bir gün geç",
+          "both": "Yine yağmur: **ikisi de açtı**",
+          "offEma": "EMA kapattı, SMA hâlâ açık",
+          "offEmaOnly": "EMA kapattı",
+          "offSma": "SMA kapattı",
+          "safe": "İkisi de kuru",
+          "none": "Bugün yağmur yok"
+        },
+        "stepAlts": [
+          "Fiyat ve SMA/EMA koşulu: ortalama türü EMA, periyot 50, üstüne çıkarsa, 4h",
+          "Aynı koşul SMA ile: ortalama türü SMA, periyot 50, üstüne çıkarsa, 4h",
+          "Alarm formu: BTC/USDT, EMA 50 4h fiyat üstüne çıkınca, bildirim kanalı ve tetikleme"
+        ],
+        "rules": {
+          "title": "EMA ve SMA arasında bilmen gereken 6 şey",
+          "rows": [
+            [
+              "SMA: hepsi eşit",
+              "10 mum · her biri %10",
+              "Yeni mum girer, en eskisi tamamen çıkar. Eski bir sıçrama listeden düşünce çizgi birden oynayabilir."
+            ],
+            [
+              "EMA: yeni mum ağır basar",
+              "10 mum · son mum %18",
+              "Son mumun payı 2 ÷ (periyot + 1). Eski mumların payı her mumda biraz azalır."
+            ],
+            [
+              "Dönüşte önce EMA",
+              "EMA erken · SMA geç",
+              "EMA fiyata daha yakın durur. Dönüşü çoğunlukla önce görür, yatay piyasada biraz daha sık çalabilir."
+            ],
+            [
+              "Periyot daha çok değiştirir",
+              "10 hızlı · 50 orta · 200 sakin",
+              "Küçük periyot hızlı, büyük periyot sakindir. EMA 200, SMA 20’den çok daha yavaştır."
+            ],
+            [
+              "Alarmda iki yerde seçilir",
+              "Fiyat ve SMA/EMA · SMA/EMA kesişimi",
+              "Fiyatın tek ortalamayı geçmesini ya da hızlı ortalamanın yavaşı kesmesini izletebilirsin."
+            ],
+            [
+              "Mum kapanınca bakılır",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Mum içindeki anlık geçişler sayılmaz; hesap kapanış fiyatıyla yapılır."
+            ]
+          ],
+          "note": "Şemsiye sahnesi bir benzetmedir; oradaki ortalamalar 5 günlük periyotla gerçekten hesaplanır. Bu sayfa yatırım tavsiyesi değildir."
+        },
+        "sndOn": "Ses açık",
+        "sndOff": "Sesi aç"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -513,11 +677,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA vs SMA",
+      "title": "EMA vs SMA: what is the difference, which one to use? | MarketAlert",
+      "h1": "EMA vs SMA: what is the difference, and which should your alert use?",
+      "description": "SMA counts recent candles equally; EMA gives new candles more weight and reacts to a turn first. See the difference with an umbrella example and pick one for your crypto alert.",
+      "intro": "SMA (simple moving average) is the plain average of recent candles, and each one counts the same. EMA (exponential moving average) gives new candles more weight, so when price turns, it turns first. Pick EMA if you want to hear early, SMA if you want a calmer line.",
+      "setupTitle": "How do you set an EMA or SMA alert?",
+      "steps": [
+        [
+          "Open the condition, choose EMA",
+          "Tap Create alert, pick a coin and open “Price vs SMA/EMA” as the condition type. It starts with average type EMA, period 50, “Crosses above” and 4h."
+        ],
+        [
+          "Prefer SMA? One tap",
+          "Tap SMA under Average type; everything else stays the same. Type a period from 2 to 200, choose the direction and timeframe, then tap “Save condition”."
+        ],
+        [
+          "Pick the channel and save",
+          "The form shows your condition, the notification channel and the trigger. Tap “Review”, then “Confirm and save”. To watch two averages cross each other, set an [EMA crossover alert](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "How are SMA and EMA calculated?",
+          "SMA(10): add the last 10 closes and divide by 10; each candle counts 10%. EMA(10): the latest close gets 2 ÷ (10 + 1), about 18%; the rest comes from the previous EMA value. So in an EMA old candles never drop out, they just count a little less with every candle."
+        ],
+        [
+          "What does the umbrella example mean for an alert?",
+          "Rain is the price move, the umbrella is the alert. Zilbo looks mostly at today, like an EMA; Zilba counts five days equally, like an SMA. In a real alert the rule is this: the previous candle closed at or below the average and the latest one closed above it. Because an EMA sits closer to price, that moment usually comes earlier with an EMA when price turns."
+        ],
+        [
+          "When should you use which?",
+          "Use EMA if you want to hear about a turn early; the cost is slightly more notifications in a sideways market. Use SMA if you want a calm line over a long period. The period often matters more than EMA or SMA: if the alert fires too often, raise the period or the timeframe first. For an EMA 200 example see [price vs moving average alert](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "Is EMA or SMA better for crypto alerts?",
+          "There is no single right answer. EMA tells you earlier but fires slightly more often in a sideways market; SMA is later but calmer. Use the one you already watch on your chart, so the notification matches the line you see."
+        ],
+        [
+          "Which period should I choose?",
+          "Common choices are 9 and 21 for the short term, 50 for the medium term and 200 for the long term. In the app you can type any whole number from 2 to 200; the price vs average condition starts with 50."
+        ],
+        [
+          "Can I set both an EMA and an SMA alert on the same coin?",
+          "Yes. Create two alerts: choose EMA 50 in one and SMA 50 in the other. You will see for yourself which one notifies you first on your coin."
+        ],
+        [
+          "Will the alert fire before the candle closes?",
+          "No. Both EMA and SMA are calculated from the closing price of closed candles. If price passes the average for a moment inside the candle and comes back, the alert does not fire."
+        ],
+        [
+          "Are EMA and SMA alerts free?",
+          "MarketAlert works with a subscription; Plus and Pro come with a 7-day free trial. The Price vs SMA/EMA condition is in both plans. You can prepare your alert without subscribing; it starts working once you start the trial."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alerts; EMA and SMA alerts, up to 3 conditions per alert. Push and Telegram."
+        ],
+        [
+          "Pro",
+          "100 alerts; EMA and SMA alerts, up to 5 conditions per alert. Push, Telegram and signed webhook."
+        ]
+      ],
+      "se": {
+        "kicker": "LEARN · EMA · SMA · MOVING AVERAGE",
+        "alt": "Analogy: Zilbo looks mostly at today, like an EMA, and opens the umbrella as soon as it rains. Zilba counts the last five days equally, like an SMA, gets wet for a day and then opens. Zilbe holds the weather sign.",
+        "aria": "Weather example",
+        "tag": "analogy: rain = price move",
+        "who": [
+          "looks mostly at today",
+          "counts 5 days equally"
+        ],
+        "day": "Day {n}",
+        "wx": [
+          "Weather",
+          "dry",
+          "rain",
+          "downpour",
+          "sun"
+        ],
+        "knobs": [
+          "Rain sets in",
+          "On and off",
+          "One downpour"
+        ],
+        "caps": [
+          "Rain starts: EMA opens the umbrella the same day, SMA is a day late.",
+          "In unsettled weather EMA opens 3 times, SMA twice: the fast one speaks up more often.",
+          "In a one-day downpour EMA opens and closes, SMA does not react at all."
+        ],
+        "start": "It has been dry for five days.",
+        "ends": [
+          "**EMA acted early**, SMA got wet for a day.",
+          "EMA opened **3** times, SMA **2** times.",
+          "EMA **opened for nothing**, SMA stayed calm."
+        ],
+        "say": {
+          "ema": "**EMA opened**, SMA is getting wet",
+          "sma": "**SMA opened too**, one day late",
+          "both": "Rain again: **both opened**",
+          "offEma": "EMA closed, SMA is still open",
+          "offEmaOnly": "EMA closed",
+          "offSma": "SMA closed",
+          "safe": "Both are dry",
+          "none": "No rain today"
+        },
+        "stepAlts": [
+          "Price vs SMA/EMA condition: average type EMA, period 50, crosses above, 4h",
+          "The same condition with SMA: average type SMA, period 50, crosses above, 4h",
+          "Alert form: BTC/USDT, price above EMA 50 on 4h, notification channel and trigger"
+        ],
+        "rules": {
+          "title": "6 things to know about EMA and SMA",
+          "rows": [
+            [
+              "SMA: all equal",
+              "10 candles · 10% each",
+              "A new candle comes in and the oldest drops out completely. When an old spike drops out, the line can move suddenly."
+            ],
+            [
+              "EMA: new candles weigh more",
+              "10 candles · latest 18%",
+              "The latest candle gets 2 ÷ (period + 1). Older candles count a little less each time."
+            ],
+            [
+              "EMA turns first",
+              "EMA early · SMA late",
+              "An EMA sits closer to price. It usually sees a turn first and can fire slightly more often in a sideways market."
+            ],
+            [
+              "The period changes more",
+              "10 fast · 50 medium · 200 calm",
+              "A small period is fast, a large one is calm. EMA 200 is far slower than SMA 20."
+            ],
+            [
+              "You choose it in two conditions",
+              "Price vs SMA/EMA · SMA/EMA cross",
+              "Watch price pass a single average, or a fast average cross a slow one."
+            ],
+            [
+              "Checked when the candle closes",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Brief moves inside the candle do not count; the closing price is used."
+            ]
+          ],
+          "note": "The umbrella scene is an analogy; its averages are really calculated with a 5-day period. This page is not investment advice."
+        },
+        "sndOn": "Sound on",
+        "sndOff": "Turn on sound"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -774,11 +1102,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA oder SMA",
+      "title": "EMA oder SMA: Unterschied und was passt? | MarketAlert",
+      "h1": "EMA oder SMA: Was ist der Unterschied, und was passt für den Alarm?",
+      "description": "Der SMA zählt alle Kerzen gleich, der EMA gewichtet neue Kerzen stärker und reagiert zuerst. Sieh den Unterschied am Regenschirm-Beispiel und wähle für deinen Krypto-Alarm.",
+      "intro": "Der SMA (einfacher gleitender Durchschnitt) ist der schlichte Mittelwert der letzten Kerzen, jede zählt gleich viel. Der EMA (exponentieller gleitender Durchschnitt) gewichtet neue Kerzen stärker und dreht deshalb zuerst, wenn der Kurs dreht. Willst du früh Bescheid wissen, nimm den EMA; willst du eine ruhigere Linie, nimm den SMA.",
+      "setupTitle": "Wie richtest du einen EMA- oder SMA-Alarm ein?",
+      "steps": [
+        [
+          "Bedingung öffnen, EMA wählen",
+          "Tippe auf Alarm erstellen, wähle einen Coin und öffne als Bedingungstyp „Preis vs. SMA/EMA“. Voreingestellt sind Durchschnittstyp EMA, Periode 50, „Kreuzt nach oben“ und 4h."
+        ],
+        [
+          "Lieber SMA? Einmal tippen",
+          "Tippe beim Durchschnittstyp auf SMA; alles andere bleibt gleich. Gib eine Periode von 2 bis 200 ein, wähle Richtung und Zeitintervall und tippe auf „Bedingung speichern“."
+        ],
+        [
+          "Kanal wählen und speichern",
+          "Das Formular zeigt deine Bedingung, den Benachrichtigungskanal und die Auslösung. Tippe auf „Prüfen“, dann auf „Bestätigen und speichern“. Sollen sich zwei Durchschnitte kreuzen, nimm den [EMA-Kreuzungsalarm](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Wie werden SMA und EMA berechnet?",
+          "SMA(10): die letzten 10 Schlusskurse addieren und durch 10 teilen; jede Kerze zählt 10 %. EMA(10): Der letzte Schlusskurs bekommt 2 ÷ (10 + 1), also rund 18 %; der Rest kommt aus dem vorherigen EMA-Wert. Beim EMA fallen alte Kerzen deshalb nie ganz weg, sie zählen nur mit jeder Kerze etwas weniger."
+        ],
+        [
+          "Was bedeutet das Regenschirm-Beispiel für den Alarm?",
+          "Der Regen ist die Kursbewegung, der Schirm ist der Alarm. Zilbo schaut wie ein EMA vor allem auf heute, Zilba zählt wie ein SMA fünf Tage gleich. Beim echten Alarm gilt: Die vorherige Kerze schloss auf oder unter dem Durchschnitt, die letzte darüber. Weil der EMA näher am Kurs liegt, kommt dieser Moment bei einer Wende meist früher."
+        ],
+        [
+          "Wann nimmst du welchen?",
+          "Nimm den EMA, wenn du eine Wende früh erfahren willst; dafür kommen in Seitwärtsphasen etwas mehr Meldungen. Nimm den SMA, wenn du über eine lange Periode eine ruhige Linie willst. Oft macht die Periode mehr aus als EMA oder SMA: Klingelt der Alarm zu oft, erhöhe zuerst Periode oder Zeitintervall. Ein Beispiel mit EMA 200 findest du beim [Alarm Preis vs. Durchschnitt](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "Ist EMA oder SMA besser für Krypto-Alarme?",
+          "Eine einzige richtige Antwort gibt es nicht. Der EMA meldet früher, klingelt seitwärts aber etwas öfter; der SMA ist später, dafür ruhiger. Nimm den, den du auch im Chart beobachtest, dann passt die Meldung zur Linie, die du siehst."
+        ],
+        [
+          "Welche Periode soll ich wählen?",
+          "Üblich sind 9 und 21 für kurzfristig, 50 für mittelfristig und 200 für langfristig. In der App kannst du jede ganze Zahl von 2 bis 200 eingeben; die Bedingung Preis vs. Durchschnitt startet mit 50."
+        ],
+        [
+          "Kann ich EMA- und SMA-Alarm für denselben Coin setzen?",
+          "Ja. Lege zwei Alarme an: einen mit EMA 50, einen mit SMA 50. So siehst du bei deinem Coin selbst, welcher sich zuerst meldet."
+        ],
+        [
+          "Kommt der Alarm, bevor die Kerze schließt?",
+          "Nein. EMA und SMA werden mit dem Schlusskurs geschlossener Kerzen berechnet. Geht der Kurs in der Kerze nur kurz über den Durchschnitt und kommt zurück, klingelt der Alarm nicht."
+        ],
+        [
+          "Sind EMA- und SMA-Alarme kostenlos?",
+          "MarketAlert funktioniert mit einem Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Die Bedingung Preis vs. SMA/EMA gibt es in beiden Plänen. Du kannst deinen Alarm auch ohne Abo vorbereiten; er startet, sobald du den Test beginnst."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 Alarme; EMA- und SMA-Alarm, bis zu 3 Bedingungen pro Alarm. Push und Telegram."
+        ],
+        [
+          "Pro",
+          "100 Alarme; EMA- und SMA-Alarm, bis zu 5 Bedingungen pro Alarm. Push, Telegram und signierter Webhook."
+        ]
+      ],
+      "se": {
+        "kicker": "LERNEN · EMA · SMA · GLEITENDER DURCHSCHNITT",
+        "alt": "Vergleich: Zilbo schaut wie ein EMA vor allem auf heute und öffnet den Schirm, sobald es regnet. Zilba zählt wie ein SMA die letzten fünf Tage gleich, wird einen Tag nass und öffnet dann. Zilbe hält das Wetterschild.",
+        "aria": "Wetterbeispiel",
+        "tag": "Regen = Kursbewegung",
+        "who": [
+          "sieht vor allem heute",
+          "zählt 5 Tage gleich"
+        ],
+        "day": "Tag {n}",
+        "wx": [
+          "Wetter",
+          "trocken",
+          "Regen",
+          "Schauer",
+          "Sonne"
+        ],
+        "knobs": [
+          "Regen setzt ein",
+          "Wechselhaft",
+          "Ein Schauer"
+        ],
+        "caps": [
+          "Es fängt an zu regnen: Der EMA öffnet am selben Tag, der SMA einen Tag später.",
+          "Bei wechselhaftem Wetter öffnet der EMA 3-mal, der SMA 2-mal: Der schnelle meldet sich öfter.",
+          "Bei einem Schauer von einem Tag öffnet und schließt der EMA, der SMA reagiert gar nicht."
+        ],
+        "start": "Seit fünf Tagen ist es trocken.",
+        "ends": [
+          "**Der EMA war früh dran**, der SMA wurde einen Tag nass.",
+          "EMA **3**-mal offen, SMA **2**-mal.",
+          "Der EMA **öffnete umsonst**, der SMA blieb ruhig."
+        ],
+        "say": {
+          "ema": "**EMA öffnet**, SMA wird nass",
+          "sma": "**SMA öffnet auch**, einen Tag später",
+          "both": "Wieder Regen: **beide öffnen**",
+          "offEma": "EMA schließt, SMA ist noch offen",
+          "offEmaOnly": "EMA schließt",
+          "offSma": "SMA schließt",
+          "safe": "Beide bleiben trocken",
+          "none": "Heute kein Regen"
+        },
+        "stepAlts": [
+          "Bedingung Preis vs. SMA/EMA: Durchschnittstyp EMA, Periode 50, kreuzt nach oben, 4h",
+          "Dieselbe Bedingung mit SMA: Durchschnittstyp SMA, Periode 50, kreuzt nach oben, 4h",
+          "Alarmformular: BTC/USDT, Preis über EMA 50 auf 4h, Benachrichtigungskanal und Auslösung"
+        ],
+        "rules": {
+          "title": "6 Dinge, die du über EMA und SMA wissen solltest",
+          "rows": [
+            [
+              "SMA: alle gleich",
+              "10 Kerzen · je 10 %",
+              "Eine neue Kerze kommt dazu, die älteste fällt ganz weg. Fällt ein alter Ausschlag heraus, kann die Linie plötzlich springen."
+            ],
+            [
+              "EMA: neue Kerzen zählen mehr",
+              "10 Kerzen · letzte 18 %",
+              "Die letzte Kerze bekommt 2 ÷ (Periode + 1). Ältere Kerzen zählen jedes Mal etwas weniger."
+            ],
+            [
+              "Der EMA dreht zuerst",
+              "EMA früh · SMA spät",
+              "Der EMA liegt näher am Kurs. Er sieht eine Wende meist zuerst und kann seitwärts etwas öfter klingeln."
+            ],
+            [
+              "Die Periode ändert mehr",
+              "10 schnell · 50 mittel · 200 ruhig",
+              "Eine kleine Periode ist schnell, eine große ruhig. EMA 200 ist viel langsamer als SMA 20."
+            ],
+            [
+              "Wählbar in zwei Bedingungen",
+              "Preis vs. SMA/EMA · SMA/EMA-Kreuzung",
+              "Beobachte, ob der Kurs einen Durchschnitt überquert oder ein schneller einen langsamen kreuzt."
+            ],
+            [
+              "Geprüft bei Kerzenschluss",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Kurze Ausschläge in der Kerze zählen nicht; gerechnet wird mit dem Schlusskurs."
+            ]
+          ],
+          "note": "Die Regenschirm-Szene ist ein Vergleich; ihre Durchschnitte werden wirklich mit einer Periode von 5 Tagen berechnet. Diese Seite ist keine Anlageberatung."
+        },
+        "sndOn": "Ton an",
+        "sndOff": "Ton einschalten"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -1035,11 +1527,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA ou SMA",
+      "title": "EMA ou SMA : quelle différence, laquelle choisir ? | MarketAlert",
+      "h1": "EMA ou SMA : quelle différence, et laquelle choisir pour une alerte ?",
+      "description": "La SMA compte toutes les bougies à égalité ; l’EMA donne plus de poids aux nouvelles et réagit d’abord. Voyez la différence avec un parapluie et choisissez pour votre alerte.",
+      "intro": "La SMA (moyenne mobile simple, MMS) est la moyenne des dernières bougies, toutes comptées à égalité. L’EMA (moyenne mobile exponentielle, MME) donne plus de poids aux nouvelles bougies : quand le prix se retourne, elle tourne la première. Pour être prévenu tôt, prenez l’EMA ; pour une ligne plus calme, la SMA.",
+      "setupTitle": "Comment créer une alerte EMA ou SMA ?",
+      "steps": [
+        [
+          "Ouvrez la condition, choisissez EMA",
+          "Touchez Créer une alerte, choisissez une crypto et ouvrez « Prix vs SMA/EMA » comme type de condition. Elle s’ouvre avec le type EMA, la période 50, « Croise à la hausse » et 4h."
+        ],
+        [
+          "Plutôt SMA ? Un seul geste",
+          "Touchez SMA dans Type de moyenne ; le reste ne change pas. Saisissez une période de 2 à 200, choisissez le sens et l’intervalle, puis touchez « Enregistrer la condition »."
+        ],
+        [
+          "Choisissez le canal, enregistrez",
+          "Le formulaire montre votre condition, le canal de notification et le déclenchement. Touchez « Relire », puis « Confirmer et enregistrer ». Pour suivre le croisement de deux moyennes, créez une [alerte croisement d’EMA](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Comment calcule-t-on la SMA et l’EMA ?",
+          "SMA(10) : on additionne les 10 dernières clôtures et on divise par 10 ; chaque bougie compte pour 10 %. EMA(10) : la dernière clôture pèse 2 ÷ (10 + 1), soit environ 18 % ; le reste vient de la valeur précédente de l’EMA. Dans une EMA, les anciennes bougies ne sortent donc jamais, elles comptent juste un peu moins à chaque bougie."
+        ],
+        [
+          "Que veut dire l’exemple du parapluie pour une alerte ?",
+          "La pluie est le mouvement du prix, le parapluie est l’alerte. Zilbo regarde surtout aujourd’hui, comme une EMA ; Zilba compte cinq jours à égalité, comme une SMA. Dans la vraie alerte, la règle est la suivante : la bougie précédente a clôturé sur la moyenne ou en dessous, et la dernière au-dessus. Comme l’EMA reste plus près du prix, ce moment arrive en général plus tôt lors d’un retournement."
+        ],
+        [
+          "Quand choisir l’une ou l’autre ?",
+          "Prenez l’EMA pour être prévenu tôt d’un retournement ; en contrepartie, vous recevrez un peu plus de notifications dans un marché sans tendance. Prenez la SMA pour une ligne calme sur une longue période. Souvent, la période change plus de choses que le choix entre EMA et SMA : si l’alerte sonne trop, augmentez d’abord la période ou l’intervalle. Exemple avec l’EMA 200 sur la page [alerte prix et moyenne mobile](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "EMA ou SMA : laquelle est la meilleure pour une alerte crypto ?",
+          "Il n’y a pas une seule bonne réponse. L’EMA prévient plus tôt mais sonne un peu plus dans un marché sans tendance ; la SMA est plus tardive et plus calme. Prenez celle que vous suivez sur votre graphique : la notification correspondra à la ligne que vous voyez."
+        ],
+        [
+          "Quelle période choisir ?",
+          "Les plus courantes sont 9 et 21 à court terme, 50 à moyen terme et 200 à long terme. Dans l’application, vous pouvez saisir tout nombre entier de 2 à 200 ; la condition prix et moyenne s’ouvre avec 50."
+        ],
+        [
+          "Puis-je créer une alerte EMA et une alerte SMA sur la même crypto ?",
+          "Oui. Créez deux alertes : EMA 50 dans l’une, SMA 50 dans l’autre. Vous verrez sur votre crypto laquelle vous prévient d’abord."
+        ],
+        [
+          "L’alerte peut-elle sonner avant la clôture de la bougie ?",
+          "Non. L’EMA et la SMA sont calculées avec le prix de clôture des bougies fermées. Si le prix passe la moyenne un instant dans la bougie puis revient, l’alerte ne sonne pas."
+        ],
+        [
+          "Les alertes EMA et SMA sont-elles gratuites ?",
+          "MarketAlert fonctionne par abonnement ; Plus et Pro s’essaient gratuitement pendant 7 jours. La condition Prix vs SMA/EMA est dans les deux formules. Vous pouvez préparer votre alerte sans vous abonner ; elle commence à fonctionner dès que vous lancez l’essai."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertes ; alertes EMA et SMA, jusqu’à 3 conditions par alerte. Push et Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertes ; alertes EMA et SMA, jusqu’à 5 conditions par alerte. Push, Telegram et webhook signé."
+        ]
+      ],
+      "se": {
+        "kicker": "APPRENDRE · EMA · SMA · MOYENNE MOBILE",
+        "alt": "Comparaison : Zilbo regarde surtout aujourd’hui, comme une EMA, et ouvre son parapluie dès qu’il pleut. Zilba compte les cinq derniers jours à égalité, comme une SMA, se mouille un jour puis ouvre. Zilbe tient le panneau météo.",
+        "aria": "Exemple météo",
+        "tag": "comparaison : pluie = mouvement du prix",
+        "who": [
+          "regarde surtout le jour",
+          "5 jours à égalité"
+        ],
+        "day": "Jour {n}",
+        "wx": [
+          "Météo",
+          "sec",
+          "pluie",
+          "averse",
+          "soleil"
+        ],
+        "knobs": [
+          "Il pleut",
+          "Temps instable",
+          "Une averse"
+        ],
+        "caps": [
+          "La pluie commence : l’EMA ouvre le jour même, la SMA un jour plus tard.",
+          "Par temps instable, l’EMA ouvre 3 fois et la SMA 2 fois : la plus rapide se manifeste plus souvent.",
+          "Pour une averse d’un jour, l’EMA ouvre puis ferme ; la SMA ne bouge pas."
+        ],
+        "start": "Cinq jours sans pluie.",
+        "ends": [
+          "**L’EMA a réagi tôt**, la SMA s’est mouillée un jour.",
+          "L’EMA a ouvert **3** fois, la SMA **2** fois.",
+          "L’EMA **a ouvert pour rien**, la SMA est restée calme."
+        ],
+        "say": {
+          "ema": "**L’EMA ouvre**, la SMA se mouille",
+          "sma": "**La SMA ouvre aussi**, un jour plus tard",
+          "both": "Encore la pluie : **les deux ouvrent**",
+          "offEma": "L’EMA ferme, la SMA reste ouverte",
+          "offEmaOnly": "L’EMA ferme",
+          "offSma": "La SMA ferme",
+          "safe": "Les deux sont au sec",
+          "none": "Pas de pluie aujourd’hui"
+        },
+        "stepAlts": [
+          "Condition Prix vs SMA/EMA : type EMA, période 50, croise à la hausse, 4h",
+          "La même condition avec SMA : type SMA, période 50, croise à la hausse, 4h",
+          "Formulaire d’alerte : BTC/USDT, prix au-dessus de l’EMA 50 en 4h, canal et déclenchement"
+        ],
+        "rules": {
+          "title": "6 choses à savoir sur l’EMA et la SMA",
+          "rows": [
+            [
+              "SMA : toutes égales",
+              "10 bougies · 10 % chacune",
+              "Une nouvelle bougie entre, la plus ancienne sort complètement. Quand un ancien pic sort, la ligne peut bouger d’un coup."
+            ],
+            [
+              "EMA : les nouvelles pèsent plus",
+              "10 bougies · dernière 18 %",
+              "La dernière bougie pèse 2 ÷ (période + 1). Les anciennes comptent un peu moins à chaque fois."
+            ],
+            [
+              "L’EMA tourne la première",
+              "EMA tôt · SMA tard",
+              "L’EMA reste plus près du prix. Elle voit en général le retournement d’abord et peut sonner un peu plus sans tendance."
+            ],
+            [
+              "La période change davantage",
+              "10 rapide · 50 moyen · 200 calme",
+              "Une petite période est rapide, une grande est calme. L’EMA 200 est bien plus lente que la SMA 20."
+            ],
+            [
+              "Au choix dans deux conditions",
+              "Prix vs SMA/EMA · Croisement SMA/EMA",
+              "Suivez le prix qui passe une moyenne, ou une moyenne rapide qui croise une lente."
+            ],
+            [
+              "Vérifié à la clôture",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Les passages brefs dans la bougie ne comptent pas ; c’est le prix de clôture qui sert."
+            ]
+          ],
+          "note": "La scène du parapluie est une comparaison ; ses moyennes sont réellement calculées sur une période de 5 jours. Cette page n’est pas un conseil en investissement."
+        },
+        "sndOn": "Son activé",
+        "sndOff": "Activer le son"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -1296,11 +1952,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA o SMA",
+      "title": "Diferencia entre EMA y SMA: ¿cuál usar? | MarketAlert",
+      "h1": "¿Cuál es la diferencia entre EMA y SMA, y cuál conviene en una alerta?",
+      "description": "La SMA cuenta igual todas las velas; la EMA da más peso a las nuevas y reacciona antes. Mira la diferencia con un ejemplo de paraguas y elige la de tu alerta cripto.",
+      "intro": "La SMA (media móvil simple) es el promedio de las últimas velas y todas cuentan igual. La EMA (media móvil exponencial) da más peso a las velas nuevas, por eso gira primero cuando gira el precio. Si quieres enterarte pronto, elige EMA; si prefieres una línea más tranquila, elige SMA.",
+      "setupTitle": "¿Cómo se crea una alerta de EMA o SMA?",
+      "steps": [
+        [
+          "Abre la condición y elige EMA",
+          "Toca Crear alerta, elige una moneda y abre «Precio vs SMA/EMA» como tipo de condición. Viene con tipo de media EMA, periodo 50, «Cruza al alza» y 4h."
+        ],
+        [
+          "¿Prefieres SMA? Un toque",
+          "Toca SMA en Tipo de media; lo demás no cambia. Escribe un periodo de 2 a 200, elige la dirección y el intervalo, y toca «Guardar condición»."
+        ],
+        [
+          "Elige el canal y guarda",
+          "El formulario muestra tu condición, el canal de notificación y la activación. Toca «Revisar» y luego «Confirmar y guardar». Si quieres vigilar el cruce de dos medias, crea una [alerta de cruce de EMA](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "¿Cómo se calculan la SMA y la EMA?",
+          "SMA(10): suma los últimos 10 cierres y divide entre 10; cada vela cuenta un 10 %. EMA(10): el último cierre pesa 2 ÷ (10 + 1), cerca del 18 %; el resto viene del valor anterior de la EMA. Por eso en la EMA las velas antiguas nunca desaparecen, solo cuentan un poco menos con cada vela."
+        ],
+        [
+          "¿Qué significa el ejemplo del paraguas en una alerta?",
+          "La lluvia es el movimiento del precio y el paraguas es la alerta. Zilbo mira sobre todo el día de hoy, como una EMA; Zilba cuenta cinco días por igual, como una SMA. En la alerta real la regla es esta: la vela anterior cerró en la media o por debajo y la última cerró por encima. Como la EMA va más cerca del precio, en un giro ese momento suele llegar antes."
+        ],
+        [
+          "¿Cuándo usar cada una?",
+          "Usa la EMA si quieres enterarte pronto de un giro; a cambio recibirás algo más de avisos en un mercado lateral. Usa la SMA si quieres una línea tranquila en un periodo largo. Muchas veces el periodo cambia más que elegir EMA o SMA: si la alerta suena demasiado, sube primero el periodo o el intervalo. Verás un ejemplo con la EMA 200 en [alerta de precio y media móvil](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "¿Es mejor EMA o SMA para alertas de criptomonedas?",
+          "No hay una única respuesta. La EMA avisa antes, pero suena un poco más en un mercado lateral; la SMA llega más tarde y es más tranquila. Usa la misma que miras en tu gráfico, así el aviso coincide con la línea que ves."
+        ],
+        [
+          "¿Qué periodo elijo?",
+          "Los más habituales son 9 y 21 para corto plazo, 50 para medio plazo y 200 para largo plazo. En la app puedes escribir cualquier número entero de 2 a 200; la condición de precio y media empieza en 50."
+        ],
+        [
+          "¿Puedo tener una alerta de EMA y otra de SMA en la misma moneda?",
+          "Sí. Crea dos alertas: una con EMA 50 y otra con SMA 50. Así verás en tu propia moneda cuál avisa primero."
+        ],
+        [
+          "¿Puede sonar antes de que cierre la vela?",
+          "No. La EMA y la SMA se calculan con el precio de cierre de velas cerradas. Si el precio pasa la media un momento dentro de la vela y vuelve, la alerta no suena."
+        ],
+        [
+          "¿Las alertas de EMA y SMA son gratis?",
+          "MarketAlert funciona con suscripción; Plus y Pro se pueden probar gratis 7 días. La condición Precio vs SMA/EMA está en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alertas de EMA y SMA, hasta 3 condiciones por alerta. Push y Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alertas de EMA y SMA, hasta 5 condiciones por alerta. Push, Telegram y webhook firmado."
+        ]
+      ],
+      "se": {
+        "kicker": "APRENDE · EMA · SMA · MEDIA MÓVIL",
+        "alt": "Comparación: Zilbo mira sobre todo el día de hoy, como una EMA, y abre el paraguas en cuanto llueve. Zilba cuenta igual los últimos cinco días, como una SMA, se moja un día y luego abre. Zilbe sostiene el cartel del tiempo.",
+        "aria": "Ejemplo del tiempo",
+        "tag": "comparación: lluvia = movimiento del precio",
+        "who": [
+          "mira sobre todo hoy",
+          "cuenta 5 días igual"
+        ],
+        "day": "Día {n}",
+        "wx": [
+          "Tiempo",
+          "seco",
+          "lluvia",
+          "chaparrón",
+          "sol"
+        ],
+        "knobs": [
+          "Empieza a llover",
+          "A ratos",
+          "Un chaparrón"
+        ],
+        "caps": [
+          "Empieza a llover: la EMA abre el paraguas el mismo día, la SMA un día después.",
+          "Con tiempo inestable la EMA abre 3 veces y la SMA 2: la rápida avisa más a menudo.",
+          "En un chaparrón de un día la EMA abre y cierra; la SMA ni se inmuta."
+        ],
+        "start": "Lleva cinco días sin llover.",
+        "ends": [
+          "**La EMA se adelantó**, la SMA se mojó un día.",
+          "La EMA abrió **3** veces, la SMA **2**.",
+          "La EMA **abrió para nada**, la SMA siguió tranquila."
+        ],
+        "say": {
+          "ema": "**La EMA abrió**, la SMA se moja",
+          "sma": "**La SMA también abrió**, un día tarde",
+          "both": "Llueve otra vez: **abren las dos**",
+          "offEma": "La EMA cerró, la SMA sigue abierta",
+          "offEmaOnly": "La EMA cerró",
+          "offSma": "La SMA cerró",
+          "safe": "Las dos están secas",
+          "none": "Hoy no llueve"
+        },
+        "stepAlts": [
+          "Condición Precio vs SMA/EMA: tipo de media EMA, periodo 50, cruza al alza, 4h",
+          "La misma condición con SMA: tipo de media SMA, periodo 50, cruza al alza, 4h",
+          "Formulario de alerta: BTC/USDT, precio por encima de la EMA 50 en 4h, canal y activación"
+        ],
+        "rules": {
+          "title": "6 cosas que conviene saber sobre EMA y SMA",
+          "rows": [
+            [
+              "SMA: todas iguales",
+              "10 velas · 10 % cada una",
+              "Entra una vela nueva y la más antigua sale del todo. Cuando sale un pico antiguo, la línea puede moverse de golpe."
+            ],
+            [
+              "EMA: pesan más las nuevas",
+              "10 velas · la última 18 %",
+              "La última vela pesa 2 ÷ (periodo + 1). Las antiguas cuentan un poco menos cada vez."
+            ],
+            [
+              "La EMA gira primero",
+              "EMA pronto · SMA tarde",
+              "La EMA va más cerca del precio. Suele ver antes el giro y puede sonar algo más en un mercado lateral."
+            ],
+            [
+              "El periodo cambia más",
+              "10 rápido · 50 medio · 200 tranquilo",
+              "Un periodo pequeño es rápido; uno grande, tranquilo. La EMA 200 es mucho más lenta que la SMA 20."
+            ],
+            [
+              "Se elige en dos condiciones",
+              "Precio vs SMA/EMA · Cruce SMA/EMA",
+              "Vigila si el precio pasa una media o si una media rápida cruza una lenta."
+            ],
+            [
+              "Se mira al cerrar la vela",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Los movimientos breves dentro de la vela no cuentan; se usa el precio de cierre."
+            ]
+          ],
+          "note": "La escena del paraguas es una comparación; sus medias se calculan de verdad con un periodo de 5 días. Esta página no es asesoramiento de inversión."
+        },
+        "sndOn": "Sonido activado",
+        "sndOff": "Activar sonido"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -1557,11 +2377,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA ou SMA",
+      "title": "Diferença entre EMA e SMA: qual usar? | MarketAlert",
+      "h1": "Qual é a diferença entre EMA e SMA, e qual usar no alerta?",
+      "description": "A SMA conta todos os candles igual; a EMA dá mais peso aos novos e reage primeiro. Veja a diferença com um exemplo de guarda-chuva e escolha a do seu alerta cripto.",
+      "intro": "A SMA (média móvel simples, MMS) é a média dos últimos candles, e todos contam igual. A EMA (média móvel exponencial, MME) dá mais peso aos candles novos, por isso vira primeiro quando o preço vira. Quer saber cedo? Escolha EMA. Quer uma linha mais calma? Escolha SMA.",
+      "setupTitle": "Como criar um alerta de EMA ou SMA?",
+      "steps": [
+        [
+          "Abra a condição e escolha EMA",
+          "Toque em Criar alerta, escolha uma moeda e abra “Preço vs SMA/EMA” como tipo de condição. Ela já vem com tipo de média EMA, período 50, “Cruza para cima” e 4h."
+        ],
+        [
+          "Prefere SMA? Um toque",
+          "Toque em SMA em Tipo de média; o resto não muda. Digite um período de 2 a 200, escolha a direção e o intervalo e toque em “Salvar condição”."
+        ],
+        [
+          "Escolha o canal e salve",
+          "O formulário mostra sua condição, o canal de notificação e o disparo. Toque em “Revisar” e depois em “Confirmar e salvar”. Para acompanhar duas médias se cruzando, crie um [alerta de cruzamento de EMA](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Como a SMA e a EMA são calculadas?",
+          "SMA(10): some os últimos 10 fechamentos e divida por 10; cada candle conta 10%. EMA(10): o último fechamento pesa 2 ÷ (10 + 1), cerca de 18%; o resto vem do valor anterior da EMA. Por isso, na EMA os candles antigos nunca saem, só contam um pouco menos a cada candle."
+        ],
+        [
+          "O que o exemplo do guarda-chuva quer dizer no alerta?",
+          "A chuva é o movimento do preço e o guarda-chuva é o alerta. Zilbo olha mais para hoje, como uma EMA; Zilba conta cinco dias igual, como uma SMA. No alerta de verdade a regra é esta: o candle anterior fechou na média ou abaixo dela e o último fechou acima. Como a EMA fica mais perto do preço, em uma virada esse momento costuma chegar antes."
+        ],
+        [
+          "Quando usar cada uma?",
+          "Use EMA se quiser saber cedo de uma virada; em troca, você recebe um pouco mais de avisos em mercado lateral. Use SMA se quiser uma linha calma em um período longo. Muitas vezes o período muda mais do que a escolha entre EMA e SMA: se o alerta toca demais, aumente primeiro o período ou o intervalo. Veja um exemplo com a EMA 200 em [alerta de preço e média móvel](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "EMA ou SMA: qual é melhor para alertas de cripto?",
+          "Não existe uma única resposta certa. A EMA avisa antes, mas toca um pouco mais em mercado lateral; a SMA chega depois e é mais calma. Use a mesma que você acompanha no gráfico, assim o aviso combina com a linha que você vê."
+        ],
+        [
+          "Qual período devo escolher?",
+          "Os mais comuns são 9 e 21 para curto prazo, 50 para médio prazo e 200 para longo prazo. No app você pode digitar qualquer número inteiro de 2 a 200; a condição de preço e média começa em 50."
+        ],
+        [
+          "Posso ter um alerta de EMA e outro de SMA na mesma moeda?",
+          "Sim. Crie dois alertas: um com EMA 50 e outro com SMA 50. Você vê na sua própria moeda qual avisa primeiro."
+        ],
+        [
+          "O alerta pode tocar antes de o candle fechar?",
+          "Não. A EMA e a SMA são calculadas com o preço de fechamento de candles fechados. Se o preço passar da média por um instante dentro do candle e voltar, o alerta não toca."
+        ],
+        [
+          "Alertas de EMA e SMA são grátis?",
+          "O MarketAlert funciona por assinatura; Plus e Pro podem ser testados grátis por 7 dias. A condição Preço vs SMA/EMA está nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alertas de EMA e SMA, até 3 condições por alerta. Push e Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alertas de EMA e SMA, até 5 condições por alerta. Push, Telegram e webhook assinado."
+        ]
+      ],
+      "se": {
+        "kicker": "APRENDA · EMA · SMA · MÉDIA MÓVEL",
+        "alt": "Comparação: Zilbo olha mais para hoje, como uma EMA, e abre o guarda-chuva assim que chove. Zilba conta igual os últimos cinco dias, como uma SMA, se molha um dia e depois abre. Zilbe segura a placa do tempo.",
+        "aria": "Exemplo do tempo",
+        "tag": "comparação: chuva = movimento do preço",
+        "who": [
+          "olha mais para hoje",
+          "conta 5 dias igual"
+        ],
+        "day": "Dia {n}",
+        "wx": [
+          "Tempo",
+          "seco",
+          "chuva",
+          "temporal",
+          "sol"
+        ],
+        "knobs": [
+          "Chuva chegou",
+          "Vai e volta",
+          "Um temporal"
+        ],
+        "caps": [
+          "Começa a chover: a EMA abre o guarda-chuva no mesmo dia, a SMA um dia depois.",
+          "Com tempo instável, a EMA abre 3 vezes e a SMA 2: a rápida avisa mais vezes.",
+          "Em um temporal de um dia, a EMA abre e fecha; a SMA nem liga."
+        ],
+        "start": "Faz cinco dias que não chove.",
+        "ends": [
+          "**A EMA agiu cedo**, a SMA se molhou um dia.",
+          "A EMA abriu **3** vezes, a SMA **2**.",
+          "A EMA **abriu à toa**, a SMA ficou tranquila."
+        ],
+        "say": {
+          "ema": "**A EMA abriu**, a SMA está se molhando",
+          "sma": "**A SMA também abriu**, um dia depois",
+          "both": "Chuva de novo: **as duas abriram**",
+          "offEma": "A EMA fechou, a SMA segue aberta",
+          "offEmaOnly": "A EMA fechou",
+          "offSma": "A SMA fechou",
+          "safe": "As duas estão secas",
+          "none": "Hoje não choveu"
+        },
+        "stepAlts": [
+          "Condição Preço vs SMA/EMA: tipo de média EMA, período 50, cruza para cima, 4h",
+          "A mesma condição com SMA: tipo de média SMA, período 50, cruza para cima, 4h",
+          "Formulário do alerta: BTC/USDT, preço acima da EMA 50 em 4h, canal e disparo"
+        ],
+        "rules": {
+          "title": "6 coisas para saber sobre EMA e SMA",
+          "rows": [
+            [
+              "SMA: todos iguais",
+              "10 candles · 10% cada",
+              "Entra um candle novo e o mais antigo sai por completo. Quando um pico antigo sai, a linha pode se mover de repente."
+            ],
+            [
+              "EMA: os novos pesam mais",
+              "10 candles · último 18%",
+              "O último candle pesa 2 ÷ (período + 1). Os antigos contam um pouco menos a cada vez."
+            ],
+            [
+              "A EMA vira primeiro",
+              "EMA cedo · SMA tarde",
+              "A EMA fica mais perto do preço. Costuma ver a virada antes e pode tocar um pouco mais em mercado lateral."
+            ],
+            [
+              "O período muda mais",
+              "10 rápido · 50 médio · 200 calmo",
+              "Período pequeno é rápido, período grande é calmo. A EMA 200 é bem mais lenta que a SMA 20."
+            ],
+            [
+              "Você escolhe em duas condições",
+              "Preço vs SMA/EMA · Cruz. SMA/EMA",
+              "Acompanhe o preço passando de uma média ou uma média rápida cruzando a lenta."
+            ],
+            [
+              "Vale o candle fechado",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Movimentos rápidos dentro do candle não contam; vale o preço de fechamento."
+            ]
+          ],
+          "note": "A cena do guarda-chuva é uma comparação; as médias dela são calculadas de verdade com período de 5 dias. Esta página não é recomendação de investimento."
+        },
+        "sndOn": "Som ligado",
+        "sndOff": "Ligar som"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -1818,11 +2802,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA или SMA",
+      "title": "EMA и SMA: в чём разница и что выбрать? | MarketAlert",
+      "h1": "EMA и SMA: в чём разница и что выбрать для оповещения?",
+      "description": "SMA считает все свечи одинаково, EMA даёт новым свечам больший вес и реагирует первой. Посмотрите разницу на примере с зонтом и выберите среднюю для крипто-оповещения.",
+      "intro": "SMA (простая скользящая средняя) — обычное среднее последних свечей, все они весят одинаково. EMA (экспоненциальная скользящая средняя) даёт новым свечам больший вес, поэтому при развороте цены поворачивает первой. Хотите узнавать раньше — берите EMA, хотите более спокойную линию — SMA.",
+      "setupTitle": "Как настроить оповещение по EMA или SMA?",
+      "steps": [
+        [
+          "Откройте условие, выберите EMA",
+          "Нажмите «Создать оповещение», выберите монету и откройте тип условия «Цена и SMA/EMA». Сразу стоят тип средней EMA, период 50, «Пересекает вверх» и 4h."
+        ],
+        [
+          "Нужна SMA? Одно касание",
+          "Нажмите SMA в поле «Тип средней»; остальное не меняется. Введите период от 2 до 200, выберите направление и таймфрейм и нажмите «Сохранить условие»."
+        ],
+        [
+          "Выберите канал и сохраните",
+          "В форме видны условие, канал уведомлений и срабатывание. Нажмите «Проверить», затем «Подтвердить и сохранить». Чтобы следить за пересечением двух средних, создайте [оповещение о пересечении EMA](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "Как считаются SMA и EMA?",
+          "SMA(10): сложите 10 последних закрытий и разделите на 10; каждая свеча весит 10 %. EMA(10): последнее закрытие весит 2 ÷ (10 + 1), то есть около 18 %; остальное берётся из предыдущего значения EMA. Поэтому в EMA старые свечи никогда не выпадают, просто с каждой свечой весят чуть меньше."
+        ],
+        [
+          "Что пример с зонтом значит для оповещения?",
+          "Дождь — это движение цены, зонт — оповещение. Зилбо, как EMA, смотрит в основном на сегодня; Зилба, как SMA, считает пять дней одинаково. В настоящем оповещении правило такое: предыдущая свеча закрылась на средней или ниже неё, а последняя — выше. EMA держится ближе к цене, поэтому при развороте этот момент обычно наступает раньше."
+        ],
+        [
+          "Когда что выбирать?",
+          "Берите EMA, если хотите раньше узнать о развороте; взамен в боковике уведомлений будет чуть больше. Берите SMA, если нужна спокойная линия на длинном периоде. Часто период меняет больше, чем выбор между EMA и SMA: если оповещение срабатывает слишком часто, сначала увеличьте период или таймфрейм. Пример с EMA 200 — на странице [оповещение по цене и средней](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "Что лучше для крипто-оповещений: EMA или SMA?",
+          "Единственно верного ответа нет. EMA сообщает раньше, но в боковике срабатывает чуть чаще; SMA позже, зато спокойнее. Берите ту среднюю, за которой следите на графике: тогда уведомление совпадёт с линией, которую вы видите."
+        ],
+        [
+          "Какой период выбрать?",
+          "Чаще всего берут 9 и 21 для короткого срока, 50 для среднего и 200 для длинного. В приложении можно ввести любое целое число от 2 до 200; условие «Цена и SMA/EMA» открывается с периодом 50."
+        ],
+        [
+          "Можно поставить и EMA, и SMA на одну монету?",
+          "Да. Создайте два оповещения: в одном EMA 50, в другом SMA 50. Вы сами увидите на своей монете, какое придёт первым."
+        ],
+        [
+          "Сработает ли оповещение до закрытия свечи?",
+          "Нет. EMA и SMA считаются по цене закрытия закрытых свечей. Если внутри свечи цена ненадолго перешла среднюю и вернулась, оповещение не сработает."
+        ],
+        [
+          "Оповещения по EMA и SMA бесплатные?",
+          "MarketAlert работает по подписке; Plus и Pro можно бесплатно попробовать 7 дней. Условие «Цена и SMA/EMA» есть в обоих планах. Подготовить алерт можно и без подписки; он начнёт работать, когда вы запустите пробный период."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 алертов; оповещения по EMA и SMA, до 3 условий в алерте. Push и Telegram."
+        ],
+        [
+          "Pro",
+          "100 алертов; оповещения по EMA и SMA, до 5 условий в алерте. Push, Telegram и подписанный вебхук."
+        ]
+      ],
+      "se": {
+        "kicker": "УЧИМСЯ · EMA · SMA · СКОЛЬЗЯЩАЯ СРЕДНЯЯ",
+        "alt": "Сравнение: Зилбо, как EMA, смотрит в основном на сегодня и открывает зонт, как только пошёл дождь. Зилба, как SMA, считает последние пять дней одинаково, один день мокнет и потом открывает. Зилбе держит табличку с погодой.",
+        "aria": "Пример с погодой",
+        "tag": "сравнение: дождь = движение цены",
+        "who": [
+          "смотрит на сегодня",
+          "все 5 дней равны"
+        ],
+        "day": "День {n}",
+        "wx": [
+          "Погода",
+          "сухо",
+          "дождь",
+          "ливень",
+          "солнце"
+        ],
+        "knobs": [
+          "Пошёл дождь",
+          "То есть, то нет",
+          "Один ливень"
+        ],
+        "caps": [
+          "Пошёл дождь: EMA открывает зонт в тот же день, SMA — на день позже.",
+          "В переменчивую погоду EMA открывает 3 раза, SMA — 2: быстрая подаёт голос чаще.",
+          "При ливне на один день EMA открывает и закрывает, а SMA не реагирует."
+        ],
+        "start": "Пять дней сухо.",
+        "ends": [
+          "**EMA успела раньше**, SMA день мокла.",
+          "EMA открыла **3** раза, SMA — **2**.",
+          "EMA **открыла зря**, SMA осталась спокойной."
+        ],
+        "say": {
+          "ema": "**EMA открыла**, SMA мокнет",
+          "sma": "**SMA тоже открыла**, на день позже",
+          "both": "Снова дождь: **открыли обе**",
+          "offEma": "EMA закрыла, у SMA ещё открыт",
+          "offEmaOnly": "EMA закрыла",
+          "offSma": "SMA закрыла",
+          "safe": "Обе сухие",
+          "none": "Сегодня без дождя"
+        },
+        "stepAlts": [
+          "Условие «Цена и SMA/EMA»: тип средней EMA, период 50, пересекает вверх, 4h",
+          "То же условие с SMA: тип средней SMA, период 50, пересекает вверх, 4h",
+          "Форма оповещения: BTC/USDT, цена выше EMA 50 на 4h, канал и срабатывание"
+        ],
+        "rules": {
+          "title": "6 вещей, которые стоит знать об EMA и SMA",
+          "rows": [
+            [
+              "SMA: все равны",
+              "10 свечей · по 10 %",
+              "Новая свеча входит, самая старая выпадает целиком. Когда выпадает старый скачок, линия может резко сдвинуться."
+            ],
+            [
+              "EMA: новые весят больше",
+              "10 свечей · последняя 18 %",
+              "Вес последней свечи — 2 ÷ (период + 1). Старые с каждым разом весят чуть меньше."
+            ],
+            [
+              "EMA поворачивает первой",
+              "EMA раньше · SMA позже",
+              "EMA ближе к цене. Обычно она первой видит разворот, а в боковике может срабатывать чуть чаще."
+            ],
+            [
+              "Период меняет больше",
+              "10 быстро · 50 средне · 200 спокойно",
+              "Малый период быстрый, большой — спокойный. EMA 200 намного медленнее SMA 20."
+            ],
+            [
+              "Выбирается в двух условиях",
+              "Цена и SMA/EMA · Пересеч. SMA/EMA",
+              "Следите, как цена проходит одну среднюю или как быстрая средняя пересекает медленную."
+            ],
+            [
+              "Проверка при закрытии свечи",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "Короткие движения внутри свечи не считаются; берётся цена закрытия."
+            ]
+          ],
+          "note": "Сцена с зонтом — это сравнение; средние в ней действительно рассчитаны с периодом 5 дней. Страница не является инвестиционной рекомендацией."
+        },
+        "sndOn": "Звук включён",
+        "sndOff": "Включить звук"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -2079,11 +3227,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA 与 SMA 的区别",
+      "title": "EMA 和 SMA 的区别是什么，该选哪个？| MarketAlert",
+      "h1": "EMA 和 SMA 有什么区别，提醒里该选哪个？",
+      "description": "SMA 把最近的 K 线同等看待，EMA 给新 K 线更大的权重，转向时先有反应。用雨伞的例子看懂 EMA 与 SMA 的区别，再决定你的加密货币均线提醒用哪一个。",
+      "intro": "SMA（简单移动平均线）是最近若干根 K 线的普通平均，每根同样重要。EMA（指数移动平均线）给新 K 线更大的权重，所以价格转向时它先转。想早点知道就选 EMA，想要更平稳的线就选 SMA。",
+      "setupTitle": "怎样设置 EMA 或 SMA 提醒？",
+      "steps": [
+        [
+          "打开条件，选择 EMA",
+          "点“创建提醒”，选择币种，条件类型选“价格与SMA/EMA”。默认是均线类型 EMA、周期 50、“上穿”和 4h。"
+        ],
+        [
+          "想用 SMA？点一下就行",
+          "在“均线类型”里点 SMA，其他都不变。输入 2 到 200 之间的周期，选择方向和时间周期，点“保存条件”。"
+        ],
+        [
+          "选择渠道并保存",
+          "表单会显示你的条件、通知渠道和触发方式。点“检查”，再点“确认并保存”。如果想看两条均线互相交叉，可以设置 [EMA 交叉提醒](features/ema-crossover-alerts)。"
+        ]
+      ],
+      "details": [
+        [
+          "SMA 和 EMA 怎么计算？",
+          "SMA(10)：把最近 10 个收盘价相加再除以 10，每根 K 线占 10%。EMA(10)：最新收盘价占 2 ÷ (10 + 1)，约 18%；其余来自上一个 EMA 值。所以在 EMA 里旧 K 线不会突然消失，只是每过一根就少算一点。"
+        ],
+        [
+          "雨伞的例子对应提醒里的什么？",
+          "雨是价格变动，伞是提醒。Zilbo 像 EMA，主要看今天；Zilba 像 SMA，五天同等看待。真正的提醒规则是：上一根 K 线收在均线或均线以下，最新一根收在均线以上。EMA 离价格更近，所以转向时这一刻通常更早到来。"
+        ],
+        [
+          "什么时候用哪一个？",
+          "想早点知道转向就用 EMA，代价是横盘时通知会稍多一些。想在长周期上看平稳的线就用 SMA。很多时候周期的影响比 EMA 或 SMA 的选择更大：提醒太频繁时，先调大周期或时间周期。EMA 200 的例子见[价格与均线提醒](features/price-crosses-moving-average)。"
+        ]
+      ],
+      "faq": [
+        [
+          "加密货币提醒用 EMA 好还是 SMA 好？",
+          "没有唯一答案。EMA 通知更早，但横盘时会稍微多响几次；SMA 晚一些，但更平稳。用你平时在图上看的那一条，这样通知和你看到的线就一致。"
+        ],
+        [
+          "周期该选多少？",
+          "常用的是短期 9 和 21、中期 50、长期 200。在应用里可以输入 2 到 200 之间的任意整数；“价格与SMA/EMA”条件默认是 50。"
+        ],
+        [
+          "同一个币可以同时设 EMA 和 SMA 提醒吗？",
+          "可以。建两个提醒：一个选 EMA 50，另一个选 SMA 50。你可以在自己的币上看到哪一个先通知。"
+        ],
+        [
+          "K 线没收盘会提醒吗？",
+          "不会。EMA 和 SMA 都用已收盘 K 线的收盘价计算。如果价格在 K 线内短暂越过均线又回来，提醒不会触发。"
+        ],
+        [
+          "EMA 和 SMA 提醒免费吗？",
+          "MarketAlert 采用订阅制；Plus 和 Pro 可免费试用 7 天。“价格与SMA/EMA”条件两个方案都有。不订阅也可以先准备好提醒；开始试用后就会运行。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 个提醒；EMA 和 SMA 提醒，每个提醒最多 3 个条件。推送和 Telegram。"
+        ],
+        [
+          "Pro",
+          "100 个提醒；EMA 和 SMA 提醒，每个提醒最多 5 个条件。推送、Telegram 和签名 Webhook。"
+        ]
+      ],
+      "se": {
+        "kicker": "学习 · EMA · SMA · 移动平均线",
+        "alt": "比喻：Zilbo 像 EMA，主要看今天，一下雨就撑伞。Zilba 像 SMA，把最近五天同等看待，淋了一天才撑伞。Zilbe 举着天气牌。",
+        "aria": "天气例子",
+        "tag": "比喻：雨 = 价格变动",
+        "who": [
+          "主要看今天",
+          "五天同等看待"
+        ],
+        "day": "第 {n} 天",
+        "wx": [
+          "天气",
+          "干燥",
+          "下雨",
+          "暴雨",
+          "晴天"
+        ],
+        "knobs": [
+          "开始下雨",
+          "时下时停",
+          "一场暴雨"
+        ],
+        "caps": [
+          "开始下雨：EMA 当天就撑伞，SMA 晚了一天。",
+          "天气多变时 EMA 撑伞 3 次，SMA 2 次：快的那个出声更多。",
+          "只下一天的暴雨，EMA 撑开又收起，SMA 没有反应。"
+        ],
+        "start": "已经五天没下雨。",
+        "ends": [
+          "**EMA 动作更早**，SMA 淋了一天。",
+          "EMA 撑伞 **3** 次，SMA **2** 次。",
+          "EMA **白撑了一次**，SMA 很平静。"
+        ],
+        "say": {
+          "ema": "**EMA 撑伞了**，SMA 在淋雨",
+          "sma": "**SMA 也撑伞了**，晚了一天",
+          "both": "又下雨了：**两个都撑伞**",
+          "offEma": "EMA 收伞，SMA 还撑着",
+          "offEmaOnly": "EMA 收伞了",
+          "offSma": "SMA 收伞了",
+          "safe": "两个都没淋湿",
+          "none": "今天没下雨"
+        },
+        "stepAlts": [
+          "“价格与SMA/EMA”条件：均线类型 EMA，周期 50，上穿，4h",
+          "同样的条件改用 SMA：均线类型 SMA，周期 50，上穿，4h",
+          "提醒表单：BTC/USDT，4h 价格上穿 EMA 50，通知渠道和触发方式"
+        ],
+        "rules": {
+          "title": "关于 EMA 和 SMA 要知道的 6 件事",
+          "rows": [
+            [
+              "SMA：每根一样",
+              "10 根 · 每根 10%",
+              "新 K 线进来，最旧的完全离开。旧的尖峰离开时，线可能突然移动。"
+            ],
+            [
+              "EMA：新的更重",
+              "10 根 · 最新一根 18%",
+              "最新一根占 2 ÷（周期 + 1）。旧 K 线每次都少算一点。"
+            ],
+            [
+              "EMA 先转向",
+              "EMA 早 · SMA 晚",
+              "EMA 离价格更近，通常先看到转向；横盘时可能稍微多响几次。"
+            ],
+            [
+              "周期影响更大",
+              "10 快 · 50 中 · 200 稳",
+              "小周期快，大周期稳。EMA 200 比 SMA 20 慢得多。"
+            ],
+            [
+              "两种条件里都能选",
+              "价格与SMA/EMA · SMA/EMA交叉",
+              "可以看价格越过一条均线，也可以看快线穿过慢线。"
+            ],
+            [
+              "K 线收盘时检查",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "K 线内的短暂波动不算，用的是收盘价。"
+            ]
+          ],
+          "note": "雨伞场景是比喻，其中的平均值确实按 5 天周期计算。本页不构成投资建议。"
+        },
+        "sndOn": "声音已开",
+        "sndOff": "打开声音"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -2340,11 +3652,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMAとSMAの違い",
+      "title": "EMAとSMAの違いは？どちらを使う？ | MarketAlert",
+      "h1": "EMAとSMAの違いは？アラートではどちらを選ぶ？",
+      "description": "SMAは直近のローソク足を同じ重さで数え、EMAは新しい足を重く見るので先に反応します。傘のたとえで移動平均線の違いを見て、仮想通貨アラートに合う方を選べます。",
+      "intro": "SMA（単純移動平均線）は直近のローソク足のふつうの平均で、どの足も同じ重さです。EMA（指数平滑移動平均線）は新しい足を重く見るので、価格が向きを変えると先に曲がります。早く知りたいならEMA、落ち着いた線がよければSMAを選びます。",
+      "setupTitle": "EMA・SMAアラートの作り方",
+      "steps": [
+        [
+          "条件を開いてEMAを選ぶ",
+          "「アラートを作成」をタップしてコインを選び、条件の種類で「価格とSMA/EMA」を開きます。最初は平均の種類 EMA、期間 50、「上抜け」、4h になっています。"
+        ],
+        [
+          "SMAにするならワンタップ",
+          "「平均の種類」で SMA をタップします。ほかはそのままです。期間を 2〜200 で入力し、方向と時間足を選んで「条件を保存」をタップします。"
+        ],
+        [
+          "チャネルを選んで保存",
+          "フォームに条件、通知チャネル、トリガーが表示されます。「確認」、続けて「確認して保存」をタップします。2本の平均線どうしの交差を見たいときは[EMAクロスアラート](features/ema-crossover-alerts)を使います。"
+        ]
+      ],
+      "details": [
+        [
+          "SMAとEMAの計算方法は？",
+          "SMA(10) は直近10本の終値を足して10で割ります。1本の重さは10%です。EMA(10) は最新の終値の重さが 2 ÷ (10 + 1)、約18%で、残りは1つ前のEMAの値から来ます。そのためEMAでは古い足が急に消えることはなく、1本ごとに少しずつ軽くなります。"
+        ],
+        [
+          "傘のたとえはアラートの何にあたる？",
+          "雨は価格の動き、傘はアラートです。ZilboはEMAのように今日を重く見て、ZilbaはSMAのように5日を同じ重さで見ます。実際のアラートのルールは、1つ前の足が平均線以下で確定し、最新の足が平均線より上で確定したら通知、です。EMAは価格の近くを動くので、向きが変わるときはこの瞬間がたいてい早く来ます。"
+        ],
+        [
+          "どんなときにどちらを使う？",
+          "向きの変化を早く知りたいならEMAです。その代わり、横ばいの相場では通知が少し多くなります。長い期間で落ち着いた線を見たいならSMAです。EMAかSMAかよりも期間の影響の方が大きいことも多く、鳴りすぎるときはまず期間か時間足を大きくします。EMA 200 の例は[価格と移動平均のアラート](features/price-crosses-moving-average)にあります。"
+        ]
+      ],
+      "faq": [
+        [
+          "仮想通貨のアラートにはEMAとSMAのどちらがいい？",
+          "正解は1つではありません。EMAは早く知らせますが、横ばいでは少し多く鳴ります。SMAは遅めですが落ち着いています。ふだんチャートで見ている方を選ぶと、通知と見ている線が一致します。"
+        ],
+        [
+          "期間はいくつにすればいい？",
+          "よく使われるのは短期の9と21、中期の50、長期の200です。アプリでは2〜200の整数を入力でき、「価格とSMA/EMA」条件は50から始まります。"
+        ],
+        [
+          "同じコインにEMAとSMAの両方を設定できる？",
+          "できます。アラートを2つ作り、片方でEMA 50、もう片方でSMA 50を選びます。どちらが先に知らせるか、自分のコインで確かめられます。"
+        ],
+        [
+          "足が確定する前に鳴ることはある？",
+          "ありません。EMAもSMAも確定した足の終値で計算します。足の途中で一瞬平均線を超えて戻った場合は鳴りません。"
+        ],
+        [
+          "EMA・SMAアラートは無料？",
+          "MarketAlert はサブスクリプションで利用します。Plus と Pro は 7 日間無料で試せます。「価格とSMA/EMA」条件はどちらのプランにもあります。登録しなくてもアラートの準備はでき、無料体験を始めると動き出します。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "アラート20件。EMA・SMAアラート、1アラートあたり最大3条件。プッシュとTelegram。"
+        ],
+        [
+          "Pro",
+          "アラート100件。EMA・SMAアラート、1アラートあたり最大5条件。プッシュ、Telegram、署名付きWebhook。"
+        ]
+      ],
+      "se": {
+        "kicker": "学ぶ · EMA · SMA · 移動平均線",
+        "alt": "たとえ：ZilboはEMAのように今日を重く見て、雨が降るとすぐ傘を開く。ZilbaはSMAのように直近5日を同じ重さで見て、1日ぬれてから開く。Zilbeは天気の札を持っている。",
+        "aria": "天気の例",
+        "tag": "たとえ：雨 = 価格の動き",
+        "who": [
+          "今日を重く見る",
+          "5日を同じ重さで見る"
+        ],
+        "day": "{n}日目",
+        "wx": [
+          "天気",
+          "乾燥",
+          "雨",
+          "大雨",
+          "晴れ"
+        ],
+        "knobs": [
+          "雨が続く",
+          "降ったりやんだり",
+          "大雨は1日"
+        ],
+        "caps": [
+          "雨が降り始めると、EMAはその日に傘を開き、SMAは1日遅れます。",
+          "不安定な天気ではEMAが3回、SMAが2回開きます。速い方がよく声を上げます。",
+          "1日だけの大雨では、EMAは開いて閉じ、SMAは反応しません。"
+        ],
+        "start": "5日間、雨は降っていません。",
+        "ends": [
+          "**EMAは早く動き**、SMAは1日ぬれました。",
+          "EMAは**3**回、SMAは**2**回開きました。",
+          "EMAは**むだに開き**、SMAは落ち着いたまま。"
+        ],
+        "say": {
+          "ema": "**EMAが開いた**。SMAはぬれている",
+          "sma": "**SMAも開いた**。1日遅れ",
+          "both": "また雨：**どちらも開いた**",
+          "offEma": "EMAは閉じ、SMAはまだ開いている",
+          "offEmaOnly": "EMAが閉じた",
+          "offSma": "SMAが閉じた",
+          "safe": "どちらもぬれていない",
+          "none": "今日は雨なし"
+        },
+        "stepAlts": [
+          "「価格とSMA/EMA」条件：平均の種類 EMA、期間 50、上抜け、4h",
+          "同じ条件をSMAで：平均の種類 SMA、期間 50、上抜け、4h",
+          "アラートのフォーム：BTC/USDT、4hで価格がEMA 50を上抜け、通知チャネルとトリガー"
+        ],
+        "rules": {
+          "title": "EMAとSMAで知っておきたい6つのこと",
+          "rows": [
+            [
+              "SMA：どれも同じ重さ",
+              "10本 · 1本10%",
+              "新しい足が入り、一番古い足は完全に外れます。昔の急騰が外れると線が急に動くことがあります。"
+            ],
+            [
+              "EMA：新しい足が重い",
+              "10本 · 最新は18%",
+              "最新の足の重さは 2 ÷（期間 + 1）。古い足は毎回少しずつ軽くなります。"
+            ],
+            [
+              "先に曲がるのはEMA",
+              "EMAは早め · SMAは遅め",
+              "EMAは価格の近くを動きます。向きの変化にたいてい先に気づき、横ばいでは少し多く鳴ることがあります。"
+            ],
+            [
+              "期間の方が影響は大きい",
+              "10 速い · 50 中間 · 200 ゆっくり",
+              "短い期間は速く、長い期間は落ち着いています。EMA 200はSMA 20よりずっとゆっくりです。"
+            ],
+            [
+              "選べる条件は2つ",
+              "価格とSMA/EMA · SMA/EMAクロス",
+              "価格が1本の平均線を超えるところ、または速い線が遅い線を横切るところを見張れます。"
+            ],
+            [
+              "足の確定時に判定",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "足の途中の一瞬の動きは数えません。終値で計算します。"
+            ]
+          ],
+          "note": "傘の場面はたとえですが、平均は5日の期間で実際に計算しています。このページは投資助言ではありません。"
+        },
+        "sndOn": "サウンドオン",
+        "sndOff": "サウンドをオン"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -2601,11 +4077,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "EMA और SMA में अंतर",
+      "title": "EMA और SMA में अंतर क्या है, कौन सा चुनें? | MarketAlert",
+      "h1": "EMA और SMA में क्या अंतर है, और अलर्ट में कौन सा चुनें?",
+      "description": "SMA हर कैंडल को बराबर गिनता है, EMA नई कैंडल को ज़्यादा वज़न देता है और पहले प्रतिक्रिया करता है। छाते के उदाहरण से EMA vs SMA समझें और क्रिप्टो अलर्ट के लिए चुनें।",
+      "intro": "SMA (सिंपल मूविंग एवरेज) पिछली कैंडलों का सीधा औसत है, जिसमें हर कैंडल बराबर गिनी जाती है। EMA (एक्सपोनेंशियल मूविंग एवरेज) नई कैंडलों को ज़्यादा वज़न देता है, इसलिए कीमत मुड़ने पर वह पहले मुड़ता है। जल्दी खबर चाहिए तो EMA चुनें, शांत लाइन चाहिए तो SMA।",
+      "setupTitle": "EMA या SMA अलर्ट कैसे लगाएँ?",
+      "steps": [
+        [
+          "शर्त खोलें, EMA चुनें",
+          "“अलर्ट बनाएँ” पर टैप करें, कॉइन चुनें और शर्त के प्रकार में “कीमत बनाम SMA/EMA” खोलें। शुरू में एवरेज का प्रकार EMA, अवधि 50, “ऊपर क्रॉस करे” और 4h चुना रहता है।"
+        ],
+        [
+          "SMA चाहिए? बस एक टैप",
+          "“एवरेज का प्रकार” में SMA पर टैप करें; बाकी सब वही रहता है। 2 से 200 के बीच अवधि लिखें, दिशा और टाइमफ़्रेम चुनें, फिर “शर्त सहेजें” पर टैप करें।"
+        ],
+        [
+          "चैनल चुनें और सहेजें",
+          "फ़ॉर्म में आपकी शर्त, सूचना चैनल और ट्रिगर दिखते हैं। “समीक्षा करें” पर, फिर “पुष्टि करें और सहेजें” पर टैप करें। दो एवरेज का आपस में क्रॉस देखना हो तो [EMA क्रॉसओवर अलर्ट](features/ema-crossover-alerts) लगाएँ।"
+        ]
+      ],
+      "details": [
+        [
+          "SMA और EMA की गणना कैसे होती है?",
+          "SMA(10): पिछली 10 क्लोज़िंग जोड़ें और 10 से भाग दें; हर कैंडल का हिस्सा 10% है। EMA(10): ताज़ा क्लोज़िंग का हिस्सा 2 ÷ (10 + 1), यानी करीब 18% है; बाकी पिछली EMA वैल्यू से आता है। इसलिए EMA में पुरानी कैंडल कभी पूरी तरह नहीं हटती, हर कैंडल के साथ थोड़ी कम गिनी जाती है।"
+        ],
+        [
+          "छाते का उदाहरण अलर्ट में क्या बताता है?",
+          "बारिश कीमत की चाल है और छाता अलर्ट है। Zilbo EMA की तरह ज़्यादातर आज को देखता है, Zilba SMA की तरह पाँच दिन बराबर गिनता है। असली अलर्ट का नियम यह है: पिछली कैंडल एवरेज पर या उसके नीचे बंद हुई हो और ताज़ा कैंडल उसके ऊपर बंद हो। EMA कीमत के ज़्यादा पास रहता है, इसलिए मोड़ पर यह पल आम तौर पर पहले आता है।"
+        ],
+        [
+          "कब कौन सा चुनें?",
+          "मोड़ की खबर जल्दी चाहिए तो EMA; बदले में साइडवेज़ बाज़ार में सूचनाएँ थोड़ी ज़्यादा आएँगी। लंबी अवधि पर शांत लाइन चाहिए तो SMA। कई बार EMA या SMA से ज़्यादा फ़र्क अवधि से पड़ता है: अलर्ट बहुत बार बजे तो पहले अवधि या टाइमफ़्रेम बढ़ाएँ। EMA 200 का उदाहरण [कीमत और मूविंग एवरेज अलर्ट](features/price-crosses-moving-average) पेज पर है।"
+        ]
+      ],
+      "faq": [
+        [
+          "क्रिप्टो अलर्ट के लिए EMA बेहतर है या SMA?",
+          "इसका एक ही सही जवाब नहीं है। EMA पहले बताता है पर साइडवेज़ बाज़ार में थोड़ा ज़्यादा बजता है; SMA देर से बताता है पर शांत रहता है। जो लाइन आप चार्ट पर देखते हैं वही चुनें, ताकि सूचना उसी लाइन से मेल खाए।"
+        ],
+        [
+          "कौन सी अवधि चुनूँ?",
+          "आम तौर पर छोटी अवधि के लिए 9 और 21, मध्यम के लिए 50 और लंबी के लिए 200 इस्तेमाल होते हैं। ऐप में 2 से 200 के बीच कोई भी पूरी संख्या लिख सकते हैं; “कीमत बनाम SMA/EMA” शर्त 50 से शुरू होती है।"
+        ],
+        [
+          "क्या एक ही कॉइन पर EMA और SMA दोनों अलर्ट लगा सकते हैं?",
+          "हाँ। दो अलर्ट बनाएँ: एक में EMA 50, दूसरे में SMA 50। आप अपने कॉइन पर खुद देखेंगे कि कौन सा पहले सूचना देता है।"
+        ],
+        [
+          "क्या कैंडल बंद होने से पहले अलर्ट आएगा?",
+          "नहीं। EMA और SMA दोनों बंद हो चुकी कैंडल की क्लोज़िंग कीमत से निकलते हैं। कैंडल के भीतर कीमत पल भर के लिए एवरेज पार करके लौट आए तो अलर्ट नहीं बजता।"
+        ],
+        [
+          "क्या EMA और SMA अलर्ट मुफ़्त हैं?",
+          "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro को 7 दिन मुफ़्त आज़मा सकते हैं। कीमत बनाम SMA/EMA शर्त दोनों प्लान में है। सब्सक्राइब किए बिना भी अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह चलने लगता है।"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 अलर्ट; EMA और SMA अलर्ट, हर अलर्ट में 3 शर्तें तक। पुश और Telegram।"
+        ],
+        [
+          "Pro",
+          "100 अलर्ट; EMA और SMA अलर्ट, हर अलर्ट में 5 शर्तें तक। पुश, Telegram और साइन किया हुआ वेबहुक।"
+        ]
+      ],
+      "se": {
+        "kicker": "सीखें · EMA · SMA · मूविंग एवरेज",
+        "alt": "उदाहरण: Zilbo EMA की तरह ज़्यादातर आज को देखता है और बारिश होते ही छाता खोलता है। Zilba SMA की तरह पिछले पाँच दिन बराबर गिनता है, एक दिन भीगता है और फिर खोलता है। Zilbe मौसम का बोर्ड पकड़े है।",
+        "aria": "मौसम का उदाहरण",
+        "tag": "उदाहरण: बारिश = कीमत की चाल",
+        "who": [
+          "ज़्यादातर आज को देखे",
+          "5 दिन बराबर गिने"
+        ],
+        "day": "दिन {n}",
+        "wx": [
+          "मौसम",
+          "सूखा",
+          "बारिश",
+          "तेज़ बारिश",
+          "धूप"
+        ],
+        "knobs": [
+          "बारिश शुरू",
+          "कभी हाँ, कभी ना",
+          "एक तेज़ बारिश"
+        ],
+        "caps": [
+          "बारिश शुरू: EMA उसी दिन छाता खोलता है, SMA एक दिन बाद।",
+          "बदलते मौसम में EMA 3 बार खोलता है, SMA 2 बार: तेज़ वाला ज़्यादा बार बोलता है।",
+          "एक दिन की तेज़ बारिश में EMA खोलकर बंद करता है, SMA पर कोई असर नहीं।"
+        ],
+        "start": "पाँच दिन से मौसम सूखा है।",
+        "ends": [
+          "**EMA ने जल्दी की**, SMA एक दिन भीगा।",
+          "EMA ने **3** बार खोला, SMA ने **2** बार।",
+          "EMA ने **बेवजह खोला**, SMA शांत रहा।"
+        ],
+        "say": {
+          "ema": "**EMA ने खोला**, SMA भीग रहा है",
+          "sma": "**SMA ने भी खोला**, एक दिन बाद",
+          "both": "फिर बारिश: **दोनों ने खोला**",
+          "offEma": "EMA ने बंद किया, SMA का अभी खुला है",
+          "offEmaOnly": "EMA ने बंद किया",
+          "offSma": "SMA ने बंद किया",
+          "safe": "दोनों सूखे हैं",
+          "none": "आज बारिश नहीं"
+        },
+        "stepAlts": [
+          "“कीमत बनाम SMA/EMA” शर्त: एवरेज का प्रकार EMA, अवधि 50, ऊपर क्रॉस करे, 4h",
+          "वही शर्त SMA के साथ: एवरेज का प्रकार SMA, अवधि 50, ऊपर क्रॉस करे, 4h",
+          "अलर्ट फ़ॉर्म: BTC/USDT, 4h पर कीमत EMA 50 के ऊपर, सूचना चैनल और ट्रिगर"
+        ],
+        "rules": {
+          "title": "EMA और SMA के बारे में 6 ज़रूरी बातें",
+          "rows": [
+            [
+              "SMA: सब बराबर",
+              "10 कैंडल · हर एक 10%",
+              "नई कैंडल आती है और सबसे पुरानी पूरी तरह हट जाती है। पुराना उछाल हटने पर लाइन अचानक हिल सकती है।"
+            ],
+            [
+              "EMA: नई कैंडल भारी",
+              "10 कैंडल · ताज़ा 18%",
+              "ताज़ा कैंडल का हिस्सा 2 ÷ (अवधि + 1) है। पुरानी कैंडल हर बार थोड़ी कम गिनी जाती है।"
+            ],
+            [
+              "पहले EMA मुड़ता है",
+              "EMA जल्दी · SMA देर से",
+              "EMA कीमत के पास रहता है। मोड़ आम तौर पर पहले देखता है और साइडवेज़ में थोड़ा ज़्यादा बज सकता है।"
+            ],
+            [
+              "अवधि से ज़्यादा फ़र्क",
+              "10 तेज़ · 50 मध्यम · 200 शांत",
+              "छोटी अवधि तेज़ है, बड़ी अवधि शांत। EMA 200, SMA 20 से बहुत धीमा है।"
+            ],
+            [
+              "दो शर्तों में चुन सकते हैं",
+              "कीमत बनाम SMA/EMA · SMA/EMA क्रॉस",
+              "कीमत का एक एवरेज पार करना या तेज़ एवरेज का धीमे को काटना देख सकते हैं।"
+            ],
+            [
+              "कैंडल बंद होने पर जाँच",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "कैंडल के भीतर की पल भर की चाल नहीं गिनी जाती; क्लोज़िंग कीमत ली जाती है।"
+            ]
+          ],
+          "note": "छाते वाला दृश्य एक उदाहरण है; उसके औसत सच में 5 दिन की अवधि से निकाले गए हैं। यह पेज निवेश सलाह नहीं है।"
+        },
+        "sndOn": "आवाज़ चालू",
+        "sndOff": "आवाज़ चालू करें"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   },
@@ -2862,11 +4502,175 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
         "features/ema-crossover-alerts",
         "features/all-coins-alerts",
         "features/repeating-alerts"
+      ]
+    },
+    "ema-vs-sma": {
+      "link": "الفرق بين EMA وSMA",
+      "title": "ما الفرق بين EMA وSMA وأيهما تختار؟ | MarketAlert",
+      "h1": "ما الفرق بين EMA وSMA، وأيهما تختار للتنبيه؟",
+      "description": "يحسب SMA كل الشموع بالتساوي، بينما يعطي EMA الشموع الجديدة وزنًا أكبر فيتفاعل أولًا. شاهد الفرق بين المتوسطين بمثال المظلة واختر الأنسب لتنبيه العملات الرقمية.",
+      "intro": "SMA (المتوسط المتحرك البسيط) هو متوسط عادي لآخر الشموع، وكلها تُحسب بالتساوي. أما EMA (المتوسط المتحرك الأسي) فيعطي الشموع الجديدة وزنًا أكبر، لذلك ينعطف أولًا عندما ينعطف السعر. إن أردت أن تعرف مبكرًا فاختر EMA، وإن أردت خطًا أهدأ فاختر SMA.",
+      "setupTitle": "كيف تنشئ تنبيه EMA أو SMA؟",
+      "steps": [
+        [
+          "افتح الشرط واختر EMA",
+          "اضغط «إنشاء تنبيه» واختر عملة، ثم افتح نوع الشرط «السعر مقابل SMA/EMA». يأتي جاهزًا بنوع المتوسط EMA والفترة 50 و«يتقاطع صعودًا» و4h."
+        ],
+        [
+          "تفضّل SMA؟ ضغطة واحدة",
+          "اضغط SMA في «نوع المتوسط» ويبقى كل شيء آخر كما هو. اكتب فترة من 2 إلى 200، واختر الاتجاه والإطار الزمني، ثم اضغط «حفظ الشرط»."
+        ],
+        [
+          "اختر القناة واحفظ",
+          "يعرض النموذج شرطك وقناة الإشعار وطريقة التشغيل. اضغط «مراجعة» ثم «تأكيد وحفظ». وإن أردت متابعة تقاطع متوسطين معًا فأنشئ [تنبيه تقاطع EMA](features/ema-crossover-alerts)."
+        ]
+      ],
+      "details": [
+        [
+          "كيف يُحسب SMA وEMA؟",
+          "SMA(10): اجمع آخر 10 أسعار إغلاق واقسمها على 10، فتكون حصة كل شمعة 10%. EMA(10): حصة آخر إغلاق هي 2 ÷ (10 + 1) أي نحو 18%، والباقي يأتي من قيمة EMA السابقة. لذلك لا تختفي الشموع القديمة من EMA أبدًا، بل تقل حصتها قليلًا مع كل شمعة."
+        ],
+        [
+          "ماذا يعني مثال المظلة في التنبيه؟",
+          "المطر هو حركة السعر والمظلة هي التنبيه. ينظر Zilbo إلى اليوم أكثر مثل EMA، ويحسب Zilba خمسة أيام بالتساوي مثل SMA. قاعدة التنبيه الحقيقي هي: أغلقت الشمعة السابقة عند المتوسط أو تحته، ثم أغلقت الشمعة الأخيرة فوقه. ولأن EMA أقرب إلى السعر، تأتي هذه اللحظة عادةً أبكر عند الانعطاف."
+        ],
+        [
+          "متى تستخدم كلًّا منهما؟",
+          "استخدم EMA إذا أردت معرفة الانعطاف مبكرًا، والمقابل إشعارات أكثر قليلًا في السوق العرضي. واستخدم SMA إذا أردت خطًا هادئًا على فترة طويلة. كثيرًا ما تؤثر الفترة أكثر من الاختيار بين EMA وSMA: إذا كثرت التنبيهات فزد الفترة أو الإطار الزمني أولًا. تجد مثالًا على EMA 200 في صفحة [تنبيه السعر والمتوسط المتحرك](features/price-crosses-moving-average)."
+        ]
+      ],
+      "faq": [
+        [
+          "أيهما أفضل لتنبيهات العملات الرقمية: EMA أم SMA؟",
+          "لا توجد إجابة واحدة صحيحة. يخبرك EMA أبكر لكنه يعمل أكثر قليلًا في السوق العرضي، أما SMA فيتأخر لكنه أهدأ. اختر المتوسط الذي تتابعه على الرسم البياني ليطابق الإشعار الخط الذي تراه."
+        ],
+        [
+          "ما الفترة المناسبة؟",
+          "الأكثر شيوعًا 9 و21 للمدى القصير، و50 للمتوسط، و200 للطويل. يمكنك في التطبيق كتابة أي عدد صحيح من 2 إلى 200، ويبدأ شرط «السعر مقابل SMA/EMA» بالقيمة 50."
+        ],
+        [
+          "هل يمكنني إنشاء تنبيه EMA وتنبيه SMA للعملة نفسها؟",
+          "نعم. أنشئ تنبيهين: اختر EMA 50 في الأول وSMA 50 في الثاني، وسترى بنفسك أيهما يخبرك أولًا."
+        ],
+        [
+          "هل يعمل التنبيه قبل إغلاق الشمعة؟",
+          "لا. يُحسب EMA وSMA بسعر إغلاق الشموع المغلقة. إذا تجاوز السعر المتوسط لحظة داخل الشمعة ثم عاد فلن يعمل التنبيه."
+        ],
+        [
+          "هل تنبيهات EMA وSMA مجانية؟",
+          "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. شرط «السعر مقابل SMA/EMA» موجود في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عند بدء التجربة."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 تنبيهًا؛ تنبيهات EMA وSMA، حتى 3 شروط لكل تنبيه. إشعارات فورية وTelegram."
+        ],
+        [
+          "Pro",
+          "100 تنبيه؛ تنبيهات EMA وSMA، حتى 5 شروط لكل تنبيه. إشعارات فورية وTelegram وويب هوك موقّع."
+        ]
+      ],
+      "se": {
+        "kicker": "تعلّم · EMA · SMA · المتوسط المتحرك",
+        "alt": "تشبيه: ينظر Zilbo إلى اليوم أكثر مثل EMA ويفتح مظلته فور نزول المطر. ويحسب Zilba آخر خمسة أيام بالتساوي مثل SMA فيبتل يومًا ثم يفتحها. ويحمل Zilbe لوحة الطقس.",
+        "aria": "مثال الطقس",
+        "tag": "تشبيه: المطر = حركة السعر",
+        "who": [
+          "ينظر إلى اليوم أكثر",
+          "يحسب 5 أيام بالتساوي"
+        ],
+        "day": "اليوم {n}",
+        "wx": [
+          "الطقس",
+          "جاف",
+          "مطر",
+          "مطر غزير",
+          "شمس"
+        ],
+        "knobs": [
+          "بدأ المطر",
+          "متقطع",
+          "يوم غزير"
+        ],
+        "caps": [
+          "بدأ المطر: يفتح EMA المظلة في اليوم نفسه، ويتأخر SMA يومًا.",
+          "في الطقس المتقلب يفتح EMA ثلاث مرات وSMA مرتين: الأسرع ينبّه أكثر.",
+          "في مطر غزير ليوم واحد يفتح EMA ثم يغلق، ولا يتأثر SMA."
+        ],
+        "start": "الطقس جاف منذ خمسة أيام.",
+        "ends": [
+          "**تصرّف EMA مبكرًا**، وابتلّ SMA يومًا.",
+          "فتح EMA **3** مرات وSMA **مرتين**.",
+          "**فتح EMA بلا داعٍ**، وبقي SMA هادئًا."
+        ],
+        "say": {
+          "ema": "**فتح EMA**، وSMA يبتلّ",
+          "sma": "**فتح SMA أيضًا**، متأخرًا يومًا",
+          "both": "مطر من جديد: **فتح الاثنان**",
+          "offEma": "أغلق EMA، وما زالت مظلة SMA مفتوحة",
+          "offEmaOnly": "أغلق EMA",
+          "offSma": "أغلق SMA",
+          "safe": "الاثنان جافّان",
+          "none": "لا مطر اليوم"
+        },
+        "stepAlts": [
+          "شرط «السعر مقابل SMA/EMA»: نوع المتوسط EMA، الفترة 50، يتقاطع صعودًا، 4h",
+          "الشرط نفسه مع SMA: نوع المتوسط SMA، الفترة 50، يتقاطع صعودًا، 4h",
+          "نموذج التنبيه: BTC/USDT، السعر فوق EMA 50 على 4h، قناة الإشعار وطريقة التشغيل"
+        ],
+        "rules": {
+          "title": "6 أشياء تعرفها عن EMA وSMA",
+          "rows": [
+            [
+              "SMA: الكل متساوٍ",
+              "10 شموع · 10% لكل شمعة",
+              "تدخل شمعة جديدة وتخرج الأقدم بالكامل. عندما تخرج قفزة قديمة قد يتحرك الخط فجأة."
+            ],
+            [
+              "EMA: الجديد أثقل",
+              "10 شموع · الأخيرة 18%",
+              "حصة الشمعة الأخيرة 2 ÷ (الفترة + 1). وتقل حصة الشموع القديمة قليلًا في كل مرة."
+            ],
+            [
+              "EMA ينعطف أولًا",
+              "EMA مبكر · SMA متأخر",
+              "EMA أقرب إلى السعر، فيرى الانعطاف أولًا في العادة، وقد يعمل أكثر قليلًا في السوق العرضي."
+            ],
+            [
+              "الفترة تؤثر أكثر",
+              "10 سريع · 50 متوسط · 200 هادئ",
+              "الفترة القصيرة سريعة والطويلة هادئة. EMA 200 أبطأ بكثير من SMA 20."
+            ],
+            [
+              "تختاره في شرطين",
+              "السعر مقابل SMA/EMA · تقاطع SMA/EMA",
+              "تابع تجاوز السعر لمتوسط واحد، أو تقاطع متوسط سريع مع بطيء."
+            ],
+            [
+              "يُفحص عند إغلاق الشمعة",
+              "1m · 5m · 15m · 1h · 4h · 1d",
+              "الحركات العابرة داخل الشمعة لا تُحسب، ويُعتمد سعر الإغلاق."
+            ]
+          ],
+          "note": "مشهد المظلة تشبيه، ومتوسطاته محسوبة فعلًا بفترة 5 أيام. هذه الصفحة ليست نصيحة استثمارية."
+        },
+        "sndOn": "الصوت مفعّل",
+        "sndOff": "شغّل الصوت"
+      },
+      "related": [
+        "features/price-crosses-moving-average",
+        "features/ema-crossover-alerts",
+        "features/golden-cross-death-cross-alerts",
+        "learn/what-is-macd",
+        "learn/what-is-rsi",
+        "features/all-coins-alerts"
       ]
     }
   }
