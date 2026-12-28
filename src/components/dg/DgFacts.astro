@@ -1,0 +1,12 @@
+---
+/** "Dogecoin hakkında 6 hap bilgi": sahnede alarmdan sonra sırayla geçen kısa cümlelerin tam hâli. Kaynaklar altta. */
+import '../../styles/dg.css';
+interface Props { dg: any; srcHtml: string }
+const { dg, srcHtml } = Astro.props;
+const n = dg.facts.length;
+---
+<section class="dg-f guide-section" id="facts">
+  <h2>{dg.factsT}</h2>
+  <ol class="dg-f6">{dg.facts.map((f: string[], i: number) => <li><span class="no" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span><b>{f[0]}</b><small>{f[1]}</small><p>{f[2]}</p></li>)}</ol>
+  <p class="dg-src" set:html={srcHtml} />
+</section>

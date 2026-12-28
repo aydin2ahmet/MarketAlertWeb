@@ -1,0 +1,123 @@
+/* Dogecoin fiyat alarmı sayfası (43. gün): tasarım A "Bekçi köpek" (2026-12-28 Ahmet). Uçurtma = fiyat, turuncu ip = hedef; ip geçilince köpek uyanıp havlar. Önek: dg- */
+.dg-bleed { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden; }
+.dg-st { height: 590px; }
+.dg-snd { position: absolute; inset-inline-start: max(14px, calc(50% - 540px)); top: 14px; z-index: 10; display: inline-flex; gap: 6px; align-items: center; font: 800 12.5px var(--mono); border: 1.5px solid var(--tx); border-radius: 999px; padding: 6px 12px; background: var(--bg); color: var(--tx); cursor: pointer; }
+.dg-snd svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dg-snd[aria-pressed=true] { background: var(--pri); color: var(--priText); }
+.dg-snd:not([aria-pressed=true]) { animation: dg-pulse 1.4s ease-in-out infinite; }
+.dg-snd:focus-visible { outline: 2px solid var(--tx); outline-offset: 3px; }
+@keyframes dg-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--pri) 30%, transparent); } }
+.dg-ff { position: absolute; z-index: 5; inset-inline-end: max(14px, calc(50% - 540px)); top: 20px; font: 800 11.5px var(--mono); color: var(--mut); white-space: nowrap; }
+/* sahne */
+.dg-big { position: absolute; z-index: 7; left: 50%; top: 54px; transform: translateX(-50%); width: min(900px, calc(100% - 20px)); margin: 0; text-align: center; font: 600 21px/1.25 var(--disp); color: var(--tx); text-wrap: balance; }
+.dg-big b { font-weight: 800; background: color-mix(in srgb, var(--pri) 38%, transparent); border-radius: 6px; padding: 0 5px; }
+.dg-big i { font: 800 11px var(--mono); border: 1.5px solid var(--tx); border-radius: 999px; padding: 2px 8px; vertical-align: 2px; margin-inline-end: 4px; white-space: nowrap; }
+:lang(ar) .dg-big i, :lang(hi) .dg-big i, :lang(ja) .dg-big i, :lang(zh) .dg-big i, :lang(ru) .dg-big i, :lang(ar) .dg-ff, :lang(hi) .dg-ff, :lang(ja) .dg-ff, :lang(zh) .dg-ff, :lang(ru) .dg-ff { font-family: var(--f); }
+.dg-big.hot { animation: dg-hot .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes dg-hot { from { transform: translateX(-50%) scale(.9); } }
+.dg-pd { position: absolute; left: calc(50% - 450px); top: 108px; width: 900px; height: 440px; direction: ltr; }
+.dg-pd svg { display: block; overflow: visible; }
+.dg-pd > .m { display: none; }
+.dg-pd .ink { fill: none; stroke: var(--tx); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.dg-pd .ink.fill { fill: var(--bg); }
+.dg-pd .thin { fill: none; stroke: var(--tx); stroke-width: 1.2; opacity: .42; stroke-linecap: round; stroke-linejoin: round; }
+.dg-pd text { font: 800 12px var(--mono), var(--f); fill: var(--tx); text-anchor: middle; }
+.dg-pd .tk { text-anchor: end; font-size: 10.5px; fill: var(--mut); }
+.dg-pd .roof { fill: var(--tx); } .dg-pd .hole { fill: #26262c; }
+.dg-pd .str { fill: none; stroke: var(--tx); stroke-width: 1.4; }
+.dg-pd .kt1 { fill: color-mix(in srgb, var(--pri) 30%, var(--bg)); } .dg-pd .kt2 { fill: var(--pri); }
+.dg-pd .rop { fill: none; stroke: var(--pri); stroke-width: 3.4; stroke-dasharray: 9 6; stroke-linecap: round; }
+.dg-pd .rlr { fill: var(--pri); } .dg-pd .rlt { fill: var(--priText); }
+.dg-pd.hit .rop { stroke-dasharray: none; }
+.dg-pd .rg { fill: none; stroke: var(--pri); stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.dg-pd.hit .rg { animation: dg-ring 1s ease-out 3; }
+@keyframes dg-ring { from { opacity: .9; } to { opacity: 0; transform: scale(5); } }
+/* karakterler: ölçüler lib/dg-data dgGeo ile aynı */
+.dg-pd .zb { position: absolute; z-index: 4; --zs: 140px; top: calc(437px - var(--zs) * .98); }
+.dg-zo { left: calc(42% - var(--zs) / 2); } .dg-za { left: calc(60% - var(--zs) / 2); } .dg-ze { left: calc(79% - var(--zs) / 2); }
+/* shiba */
+.dog { --fur: color-mix(in srgb, var(--pri) 62%, var(--bg)); --crm: #fff6e6; --ik: #1a1a1a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .dog { --fur: #f3bd68; --ik: #120d06; } }
+:root[data-theme=dark] .dog { --fur: #f3bd68; --ik: #120d06; }
+.dog .ink { stroke: var(--ik); } .dog .ink.fur { fill: var(--fur); } .dog .crm, .dog .ink.crmf { fill: var(--crm); }
+.dog .ln { fill: none; stroke: var(--ik); stroke-width: 2; stroke-linecap: round; } .dog .blk, .dog .col { fill: var(--ik); } .dog .hl { fill: #fff; }
+.dog .inr { fill: color-mix(in srgb, var(--ik) 34%, var(--fur)); }
+.dog .mth { fill: #5b1d14; stroke: var(--ik); stroke-width: 2.2; opacity: 0; } .dog .tng { fill: #ef8a7d; opacity: 0; }
+.dog .eyc { fill: none; stroke: var(--ik); stroke-width: 2.4; stroke-linecap: round; opacity: 0; } .dog .cb .ink.fill { fill: #ffd36b; }
+.dog.slp .d-sit, .dog.sit .d-lie, .dog.brk .d-lie { display: none; }
+.dog.slp .eyo { opacity: 0; } .dog.slp .eyc { opacity: 1; }
+.dog.slp .brt { animation: dg-br 2.6s ease-in-out infinite; }
+@keyframes dg-br { 50% { transform: translateY(-2.5px); } }
+.dg-pd .zz { opacity: 0; } .dg-pd:has(.dog.slp) .zz { opacity: 1; }
+.zz text { animation: dg-zz 2.4s ease-in-out infinite; } .zz text:nth-child(2) { animation-delay: .4s; } .zz text:nth-child(3) { animation-delay: .8s; }
+@keyframes dg-zz { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+.dog.brk .mth, .dog.brk .tng { opacity: 1; }
+.dog.brk .hdg { transform-origin: 0 0; transform: rotate(-12deg); animation: dg-hv .42s ease-in-out infinite; }
+@keyframes dg-hv { 0%, 100% { transform: rotate(-6deg); } 45% { transform: rotate(-19deg) translateY(-3px); } }
+.dog.brk .cb { animation: dg-cb .16s ease-in-out infinite alternate; }
+@keyframes dg-cb { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.dog.sit .tlg, .dog.brk .tlg { animation: dg-wg .26s ease-in-out infinite alternate; transform-origin: 4px 4px; }
+@keyframes dg-wg { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+.dg-pd .woof { opacity: 0; } .dg-pd.hit .woof { opacity: 1; }
+.dg-pd .woof text { font: 800 21px var(--disp); text-anchor: start; }
+.hit .woof text { animation: dg-wf .42s ease-in-out infinite alternate; }
+@keyframes dg-wf { from { opacity: .35; } to { opacity: 1; } }
+/* bildirim */
+.dg-pp { position: absolute; z-index: 8; left: 50%; top: 92px; width: min(360px, 90vw); transform: translate(-50%, -24px) scale(.92); opacity: 0; transition: .45s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; background: color-mix(in srgb, var(--sf) 94%, transparent); border: 1.5px solid var(--pri); border-radius: 18px; padding: 10px 12px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45); text-align: start; font-size: 13.5px; line-height: 1.35; }
+.dg-pp.on { opacity: 1; transform: translate(-50%, 0); }
+.dg-pp img { width: 34px; height: 34px; border-radius: 9px; }
+.dg-pp .h { display: flex; justify-content: space-between; color: var(--mut); font-size: 12px; }
+.dg-pp strong { display: block; font-weight: 700; }
+.dg-pp .b { display: block; font: 600 12px var(--mono); color: var(--mut); }
+/* düğmeler ve başlık */
+.dg-kn { display: grid; justify-items: center; gap: 6px; padding: 8px 16px 0; position: relative; z-index: 5; }
+.dg-ig { display: inline-flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 2px; border: 1.5px solid var(--tx); border-radius: 22px; padding: 3px; background: var(--bg); max-width: 100%; direction: ltr; }
+.dg-ig button { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: var(--tx); cursor: pointer; font: 800 13px var(--mono); white-space: nowrap; }
+.dg-ig button[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+.dg-ig button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.dg-cap { margin: 0; font: 600 12.5px var(--mono); color: var(--mut); text-align: center; text-wrap: balance; max-width: 720px; }
+.dg-head { max-width: 860px; margin: 30px auto 0; text-align: center; }
+.dg-head h1 { font-size: clamp(32px, 4.2vw, 54px); text-wrap: balance; }
+:lang(ja) .dg-head h1, :lang(zh) .dg-head h1 { word-break: auto-phrase; }
+.dg-kick { font: 600 12px/1.6 var(--mono); color: var(--cat3); margin: 0 0 14px; }
+.dg-intro { color: var(--mut); font-size: 18px; margin: 16px auto 20px; max-width: 720px; }
+/* hap bilgiler: Dogecoin hakkında 6 hap bilgi */
+.dg-f { margin-top: 56px; }
+.dg-f h2 { margin-bottom: 18px; }
+.dg-f6 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.dg-f6 li { border-top: 2px solid var(--tx); padding: 14px 4px 10px; display: grid; align-content: start; gap: 4px; }
+.dg-f6 .no { justify-self: start; font: 800 12px var(--mono); color: var(--mut); border: 1.5px solid currentColor; border-radius: 6px; padding: 2px 7px; margin-bottom: 6px; }
+.dg-f6 b { display: block; font: 800 26px/1.1 var(--disp); color: var(--pri); }
+.dg-f6 small { display: block; font: 700 12px var(--mono); color: var(--mut); text-transform: uppercase; letter-spacing: .05em; margin: 2px 0 6px; }
+:lang(ar) .dg-f6 small, :lang(hi) .dg-f6 small, :lang(ja) .dg-f6 small, :lang(zh) .dg-f6 small, :lang(ru) .dg-f6 small { font-family: var(--f); letter-spacing: 0; }
+.dg-f6 p { margin: 0; color: var(--mut); font-size: 15px; }
+.dg-src { margin: 16px 0 0; font-size: 13px; color: var(--mut); }
+@media (max-width: 900px) { .dg-f6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* adımlar */
+.dg-sh { position: relative; width: 100%; border-radius: 30px; border: 7px solid var(--frame); overflow: hidden; background: var(--sf); box-shadow: var(--shadow); }
+.dg-sh img { display: block; width: 100%; height: auto; }
+.dg-c ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.dg-c li { position: relative; }
+.dg-n { font: 800 13px var(--mono); color: var(--pri); }
+.dg-c h3 { margin: 6px 0; font-size: 19px; }
+.dg-c p { color: var(--mut); margin: 0 0 18px; }
+.dg-rise { position: relative; width: 240px; transition: opacity .9s, transform .9s cubic-bezier(.2, 1.1, .3, 1); }
+.dg-js .dg-rise:not(.in) { opacity: 0; transform: translateY(40px); }
+.dg-rise .zb { position: absolute; --zs: 80px; inset-inline-end: -76px; bottom: -8px; }
+@media (max-width: 900px) { .dg-c ol { grid-template-columns: 1fr; } .dg-c li { display: grid; justify-items: center; text-align: center; } }
+@media (max-width: 760px) {
+  .dg-st { height: 584px; }
+  .dg-snd { inset-inline-start: 12px; top: 12px; font-size: 11.5px; padding: 5px 10px; }
+  .dg-ff { inset-inline-end: 12px; top: 19px; font-size: 10px; }
+  .dg-big { top: 50px; font-size: 18px; }
+  .dg-pd { left: 8px; width: calc(100% - 16px); top: 118px; }
+  .dg-pd > .m { display: block; } .dg-pd > .d { display: none; }
+  .dg-pd > svg.m { width: 100%; height: 440px; }
+  .dg-pd .zb { --zs: min(90px, calc((100vw - 16px) * .24)); }
+  .dg-zo { left: calc(52.5% - var(--zs) / 2); } .dg-za { left: calc(72% - var(--zs) / 2); } .dg-ze { left: calc(90.5% - var(--zs) / 2); }
+  .dg-pp { top: 98px; font-size: 12.5px; } .dg-pp .b { font-size: 11px; }
+  .dg-ig button { min-width: 0; height: 34px; padding: 0 9px; font-size: 12px; }
+  .dg-rise .zb { --zs: 64px; inset-inline-end: -59px; }
+  .dg-f6 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .dg-st *, .dg-snd { animation: none !important; transition: none !important; } }

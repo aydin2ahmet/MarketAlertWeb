@@ -1,0 +1,92 @@
+---
+/**
+ * İlk ekran, tasarım A "Bekçi köpek" (2026-12-28, Ahmet). Zilbe'nin uçurtmasının yüksekliği DOGE'nin fiyatı (örnek, lib/dg-data),
+ * turuncu ip hedef. Köpek kulübenin önünde uyur; uçurtma ipi geçince uyanıp havlar, Zilba zili çalar, push gelir. Üstte her adım için
+ * tek düz cümle; alarmdan sonra bir hap bilgi. Düğmeler: 0,05 $ üstü, 0,047 $ altı, 15 dakikada %3. JS yoksa ya da hareket
+ * azaltma açıksa seçilen düğmenin son hâli (alarm çaldı) durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { DG_C, dgHit, dgPush, dgSay, dgScene } from '../../lib/dg-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/dg.css';
+interface Props { code: string; hreflang: string; dg: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, dg, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang), T = dg.scene, s = DG_C[0], hit = dgHit(s);
+const pushes = DG_C.map(c => dgPush(code, loc, c)), [pt, pb] = pushes[0];
+const cfg = { loc, T, hints: dg.hints, short: dg.short, hb: dg.hb, pushes };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const svg = (W: number, c: string) => dgScene(W, s, hit, T, loc, 'brk').replace('<svg ', `<svg class="${c}" `);
+---
+<section class="dg-h" data-dg-h data-cfg={JSON.stringify(cfg)}>
+  <div class="dg-bleed dg-st" role="img" aria-label={dg.alt}>
+    <button class="dg-snd" type="button" aria-pressed="false" data-on={dg.sndOn} data-off={dg.sndOff}><Fragment set:html={SPK} /><span>{dg.sndOff}</span></button>
+    <b class="dg-ff" aria-hidden="true">{dg.ff}</b>
+    <p class="dg-big" aria-hidden="true" set:html={dgSay(T, loc, s, hit)} />
+    <div class="dg-pd hit" aria-hidden="true"><Fragment set:html={svg(900, 'd') + svg(374, 'm')} /><Zb who="zilbo" class="dg-zo" /><Zb who="zilba" class="dg-za" /><Zb who="zilbe" class="dg-ze" /></div>
+    <div class="dg-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{dg.now}</span></div><strong dir="auto">{pt}</strong><span class="b" dir="ltr">{pb}</span></div></div>
+  </div>
+  <div class="dg-kn">
+    <span class="dg-ig" role="group" aria-label={dg.aria}>{dg.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="dg-cap">{dg.hints[0]}</p>
+  </div>
+  <div class="dg-head">
+    <p class="dg-kick">{dg.kicker}</p><h1>{h1}</h1>
+    <p class="dg-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { DG_C, dgGeo, dgHit, dgPose, dgSay, dgScene } from '../../lib/dg-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-dg-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.dg-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const pd = q('.dg-pd'), big = q('.dg-big'), pp = q('.dg-pp'), cap = q('.dg-cap', r), zo = q('.dg-zo'), za = q('.dg-za'), ze = q('.dg-ze');
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    let si = 0, k = 0, fi = 0;
+    snBind(q('.dg-snd') as HTMLButtonElement);
+    zbPrime(r);
+    const draw = (i: number, dog: 'slp' | 'brk') => { pd.querySelectorAll(':scope > svg').forEach(e => e.remove()); pd.insertAdjacentHTML('afterbegin', dgScene(pd.clientWidth, DG_C[si], i, C.T, C.loc, dog)); };
+    const push = () => { q('strong', pp).textContent = C.pushes[si][0]; q('.b', pp).textContent = C.pushes[si][1]; };
+    const pick = (i: number) => { si = i; bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); cap.textContent = C.hints[i]; };
+    const still = () => { const s = DG_C[si], h = dgHit(s); draw(h, 'brk'); big.innerHTML = dgSay(C.T, C.loc, s, h); push(); };
+    if (zbReduce) { still(); bs.forEach((b, i) => b.onclick = () => { pick(i); still(); }); addEventListener('resize', still); continue; }
+    const at = (x: number) => {
+      const p = dgPose(dgGeo(pd.clientWidth), DG_C[si], x, C.loc);
+      q('.kite', pd).setAttribute('transform', p.kite); q('.str', pd).setAttribute('d', p.str); q('.rop', pd).setAttribute('d', p.rope);
+      q('.rlb', pd).setAttribute('transform', p.tag); q('.kp', pd).textContent = p.price;
+    };
+    const dog = (c: string) => q('.dog', pd).setAttribute('class', `dog ${c}`);
+    const tween = (i: number, ok: () => boolean) => new Promise<void>(done => {
+      const t0 = performance.now();
+      const f = (now: number) => { if (!ok()) return done(); const p = Math.min(1, Math.max(0, now - t0) / 650); at(i - 1 + p * p * (3 - 2 * p)); if (p < 1) requestAnimationFrame(f); else done(); };
+      requestAnimationFrame(f);
+    });
+    const run = async (n: number) => {
+      const ok = () => n === k, s = DG_C[si], h = dgHit(s), say = (i: number) => { big.innerHTML = dgSay(C.T, C.loc, s, i); };
+      pp.classList.remove('on'); big.classList.remove('hot'); pd.classList.remove('hit'); draw(0, 'slp'); say(0);
+      await sleep(1500);
+      for (let i = 1; i <= h; i++) {
+        if (!ok()) return;
+        await tween(i, ok); if (!ok()) return;
+        say(i);
+        if (i < h) { if (i % 3 === 1) zbPlay(ze, 'zilbe-el'); await sleep(750); }
+      }
+      dog('brk'); pd.classList.add('hit'); big.classList.add('hot'); push(); pp.classList.add('on'); snHear('crystal');
+      zbPlay(zo, 'zilbo-sevin'); zbPlay(za, 'zilba-zil'); zbPlay(ze, 'zilbe-sevin');
+      await sleep(1800); if (ok()) zbPlay(za, 'zilba-zil');
+      await sleep(3400); if (!ok()) return;
+      pp.classList.remove('on'); big.classList.remove('hot'); pd.classList.remove('hit'); dog('sit');
+      big.innerHTML = `<i>${C.hb}</i> ${C.short[fi++ % C.short.length]}`; zbPlay(zo, 'zilbo-el');
+      await sleep(4600);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { pick(i); if (S.dataset.on) loop(); });
+    let rz = 0;
+    let w = pd.clientWidth;
+    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { if (pd.clientWidth !== w && S.dataset.on) { w = pd.clientWidth; loop(); } }, 150); });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>
