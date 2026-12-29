@@ -1,0 +1,94 @@
+---
+/**
+ * İlk ekran, tasarım C "Hız treni" (2026-12-29, Ahmet). Trenin yüksekliği fiyat, turuncu çizgi son 24 saatin zirvesi, yolcular hacim
+ * (1 kat = 2 yolcu; turuncu vagona biri binince 3 kat aşılmış demek). Düğmeler: ikisi birden (alarm çalar), yalnız zirve, yalnız hacim
+ * (sessiz). Düğmeye dokunulmadıkça üç durum sırayla oynar. JS yoksa ya da hareket azaltma açıksa seçilen düğmenin son hâli durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { BV_C, bvEnd, bvPush, bvSay, bvScene } from '../../lib/bv-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/bv.css';
+interface Props { code: string; hreflang: string; bv: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, bv, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang), T = bv.scene, s = BV_C[0], end = bvEnd(s);
+const [pt, pb] = bvPush(code, loc);
+const cfg = { loc, T, hints: bv.hints };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const svg = (W: number, c: string) => bvScene(W, s, end, T, loc).replace('<svg ', `<svg class="${c}" `);
+---
+<section class="bv-h" data-bv-h data-cfg={JSON.stringify(cfg)}>
+  <div class="bv-bleed bv-st" role="img" aria-label={bv.alt}>
+    <button class="bv-snd" type="button" aria-pressed="false" data-on={bv.sndOn} data-off={bv.sndOff}><Fragment set:html={SPK} /><span>{bv.sndOff}</span></button>
+    <b class="bv-ff" aria-hidden="true">{bv.ff}</b>
+    <p class="bv-big" aria-hidden="true" set:html={bvSay(T, loc, s, end)} />
+    <p class="bv-ck" aria-hidden="true"><span class="k1 ok"><u>✓</u>{bv.checks[0]}</span><i>{bv.and}</i><span class="k2 ok"><u>✓</u>{bv.checks[1]}</span></p>
+    <div class="bv-pd hit" aria-hidden="true"><Fragment set:html={svg(900, 'd') + svg(374, 'm')} /><Zb who="zilbo" class="bv-zo" /><Zb who="zilba" class="bv-za" /><Zb who="zilbe" class="bv-ze" /></div>
+    <div class="bv-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{bv.now}</span></div><strong dir="auto">{pt}</strong><span class="b" dir="auto">{pb}</span></div></div>
+  </div>
+  <div class="bv-kn">
+    <span class="bv-ig" role="group" aria-label={bv.aria}>{bv.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="bv-cap">{bv.hints[0]}</p>
+  </div>
+  <div class="bv-head">
+    <p class="bv-kick">{bv.kicker}</p><h1>{h1}</h1>
+    <p class="bv-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { BV_C, bvEnd, bvGeo, bvOk, bvPose, bvRide, bvSay, bvScene } from '../../lib/bv-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-bv-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.bv-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const pd = q('.bv-pd'), big = q('.bv-big'), pp = q('.bv-pp'), cap = q('.bv-cap', r), k1 = q('.k1'), k2 = q('.k2');
+    const Z = [q('.bv-zo'), q('.bv-za'), q('.bv-ze')], N = ['zilbo', 'zilba', 'zilbe'];
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    let si = 0, k = 0, auto = true;
+    snBind(q('.bv-snd') as HTMLButtonElement);
+    zbPrime(r);
+    const draw = (i: number) => { pd.querySelectorAll(':scope > svg').forEach(e => e.remove()); pd.insertAdjacentHTML('afterbegin', bvScene(pd.clientWidth, BV_C[si], i, C.T, C.loc)); };
+    const pick = (i: number) => { si = i; bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); cap.textContent = C.hints[i]; };
+    const say = (i: number) => { const s = BV_C[si], [a, b] = bvOk(s, i); big.innerHTML = bvSay(C.T, C.loc, s, i); k1.classList.toggle('ok', a); k2.classList.toggle('ok', b); };
+    const end = () => { const on = BV_C[si].k === 'both'; pd.classList.toggle('hit', on); pp.classList.toggle('on', on); S.classList.toggle('sil', !on); };
+    const still = () => { const e = bvEnd(BV_C[si]); draw(e); say(e); end(); };
+    if (zbReduce) { still(); bs.forEach((b, i) => b.onclick = () => { pick(i); still(); }); addEventListener('resize', still); continue; }
+    const tween = (i: number, ok: () => boolean) => new Promise<void>(done => {
+      const G = bvGeo(pd.clientWidth), cars = [...pd.querySelectorAll('.car')], tg = q('.tg', pd), tx = q('.tg text', pd), t0 = performance.now(), s = BV_C[si];
+      const f = (now: number) => {
+        if (!ok()) return done();
+        const p = Math.min(1, Math.max(0, now - t0) / 1100), P = bvPose(G, C.T, s, p < 1 ? i - 1 + p * p * (3 - 2 * p) : i, C.loc);
+        cars.forEach(c => c.setAttribute('transform', P.cars[+(c as HTMLElement).dataset.k!]));
+        tg.setAttribute('transform', P.tag); tg.classList.toggle('up', P.up); tx.textContent = P.price;
+        if (p < 1) requestAnimationFrame(f); else done();
+      };
+      requestAnimationFrame(f);
+    });
+    const ride = (i: number) => { const n = bvRide(BV_C[si], i); pd.querySelectorAll<HTMLElement>('.rd').forEach(e => e.classList.toggle('in', +e.dataset.i! < n)); };
+    const run = async (n: number) => {
+      const ok = () => n === k, s = BV_C[si], e = bvEnd(s);
+      pp.classList.remove('on'); big.classList.remove('hot'); pd.classList.remove('hit'); S.classList.remove('sil'); draw(0); say(0);
+      await sleep(1500);
+      for (let i = 1; i <= e; i++) {
+        if (!ok()) return;
+        ride(i); await tween(i, ok); if (!ok()) return;
+        say(i);
+        if (i < e) { zbPlay(Z[i % 3], `${N[i % 3]}-el`); await sleep(900); }
+      }
+      big.classList.add('hot'); end();
+      if (s.k === 'both') {
+        snHear('crystal'); zbPlay(Z[0], 'zilbo-zil'); zbPlay(Z[1], 'zilba-sevin'); zbPlay(Z[2], 'zilbe-sevin');
+        await sleep(1800); if (ok()) zbPlay(Z[0], 'zilbo-zil');
+        await sleep(3800);
+      } else { zbPlay(Z[1], 'zilba-sasir'); await sleep(4600); }
+      if (ok() && auto) pick((si + 1) % BV_C.length);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { auto = false; pick(i); if (S.dataset.on) loop(); });
+    let rz = 0, w = pd.clientWidth;
+    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { if (pd.clientWidth !== w && S.dataset.on) { w = pd.clientWidth; loop(); } }, 150); });
+    new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>

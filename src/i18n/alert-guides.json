@@ -251,7 +251,7 @@
         ],
         [
           "Bir kez mi bildirir, her kırılımda mı?",
-          "Tek coinde ister bir kez, ister tekrarlı kurarsın. Tekrarlıda iki bildirim arasında beklenecek süreyi seçersin, en az 10 dakika. Tüm coinlerde alarm hep tekrarlıdır. Tekrarlı alarm Plus ve Pro’da."
+          "Tek coinde ister bir kez, ister tekrarlı kurarsın. Tekrarlıda iki bildirim arasında beklenecek süreyi seçersin, en az 15 dakika. Tüm coinlerde alarm hep tekrarlıdır. Tekrarlı alarm Plus ve Pro’da."
         ],
         [
           "Fiyat zirveye dokunup dönerse bildirim gelir mi?",
@@ -267,6 +267,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -1319,6 +1320,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "Hacimli kırılım alarmı",
+      "title": "Hacimli kırılım alarmı: 24 saatlik zirve + hacim | MarketAlert",
+      "h1": "Fiyat zirveyi hacimle kırınca nasıl haber alırım?",
+      "description": "Binance coini 24 saatin zirvesini yüksek hacimle kırınca bildirim al. 24s tepe ve hacim artışını VE ile bağla, hacimsiz kırılımlarda alarm sessiz kalsın.",
+      "intro": "Bir alarma iki koşul koy: [24 saatin zirvesi](features/24h-high-low-alerts) ve [hacim artışı](features/volume-spike-alerts). “Hepsi · VE” seçiliyken alarm yalnız ikisi aynı anda olunca çalar. Zirve sönük bir hacimle geçilirse telefonun sessiz kalır.",
+      "setupTitle": "Üç adımda kur",
+      "steps": [
+        [
+          "“24s tepe/dip”i seç",
+          "Alarm oluştur’da coini seç, koşul olarak “24s tepe/dip”e dokun ve “Yeni tepe”yi işaretle. “Koşulu kaydet” ile forma dönersin."
+        ],
+        [
+          "“Hacim artışı”nı ekle",
+          "Koşullar kartındaki + ile ikinci koşulu ekle: “Hacim artışı”. Örnekte 5 dakikalık mum, 20 mumluk ortalama ve 3 kat seçili; hepsini değiştirebilirsin."
+        ],
+        [
+          "“Hepsi · VE” ile bağla, kaydet",
+          "İkinci koşul gelince kartın üstünde seçenek çıkar; “Hepsi · VE”ye dokun. “Gözden geçir”, sonra “Onayla ve kaydet”. İkisi birden olunca bildirim gelir."
+        ]
+      ],
+      "details": [
+        [
+          "Zirve önce geçilir, hacim sonra gelirse?",
+          "Alarm o an yeniden zirve olup olmadığına bakar. Hacim geldiği anda fiyat yeni bir zirve yapmıyorsa sessiz kalır; o sırada yeni zirve de yaparsa çalar."
+        ],
+        [
+          "Hangi mum ve kaç kat?",
+          "5 dakikalık mum hacmi erken görür ama daha sık çalabilir. 15 dakika ya da 1 saat daha seyrek ve daha geç haber verir. Çok bildirim gelirse katı 3’ten 4’e ya da 5’e çıkar."
+        ],
+        [
+          "Tüm coinlerde kurulur mu?",
+          "Evet. Coin yerine [tüm coinleri](features/all-coins-alerts) seçersen tek alarm listeyi tarar. Zirve ve hacim her zaman aynı coinde aranır; bir coinin zirvesi başka coinin hacmiyle eşleşmez."
+        ]
+      ],
+      "faq": [
+        [
+          "Bu alarm hangi planda var?",
+          "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. Hacimli kırılım alarmı iki planda da var: Plus alarm başına 3, Pro 5 koşula kadar. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+        ],
+        [
+          "Her kırılımda yeniden çalar mı?",
+          "Tek coinde “Bir kez” ya da “Tekrarla” seçersin. Tekrarla’da iki bildirim arasındaki süreyi sen belirlersin, en az 15 dakika. Tüm coinlerde alarm hep tekrarlıdır."
+        ],
+        [
+          "24 saatin dibi için de kurabilir miyim?",
+          "Evet. İlk koşulda “Yeni tepe” yerine “Yeni dip”i seç; hacim koşulu aynı kalır."
+        ],
+        [
+          "Uygulama kapalıyken çalışır mı?",
+          "Evet. Takip MarketAlert sunucularında yapılır; bildirim uygulama kapalıyken de gelir."
+        ],
+        [
+          "Hacimli kırılım fiyatın yükseleceğini gösterir mi?",
+          "Hayır. Alarm yalnız iki koşulun aynı anda olduğunu haber verir. Yatırım tavsiyesi vermez, işlem açmaz."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "Alarm başına 3 koşula kadar VE / VEYA; push ve Telegram."
+        ],
+        [
+          "Pro",
+          "Alarm başına 5 koşula kadar VE / VEYA; push, Telegram ve webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "24 SAATİN ZİRVESİ + HACİM · VE · PLUS / PRO",
+        "alt": "Kareli zeminde kafes iskeleli bir hız treni. Trenin yüksekliği fiyatı, turuncu çizgi son 24 saatin zirvesini, yolcular hacmi gösterir. Tren çizgiyi dolu vagonlarla geçince Zilbo zili çalar ve bildirim gelir; vagonlar boşsa ya da tren çizgiye yetişmezse alarm sessiz kalır.",
+        "ff": "örnek değerler · 1 adım = 5 dk",
+        "sndOn": "Ses açık",
+        "sndOff": "Sesi aç",
+        "now": "şimdi",
+        "aria": "Ne olsun?",
+        "checks": [
+          "zirve geçildi",
+          "hacim 3 katı aştı"
+        ],
+        "knobs": [
+          "Zirve + hacim",
+          "Yalnız zirve",
+          "Yalnız hacim"
+        ],
+        "hints": [
+          "İkisi birden oldu: alarm çalar",
+          "Zirve geçildi ama hacim yok: sessiz",
+          "Hacim var ama zirve geçilmedi: sessiz"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "tag": "24 saat zirvesi {p}",
+          "start": "Tren {p} yüksekliğinde, {n} yolcu var.",
+          "step": "Tren {p}, {n} yolcu. Zirveye {d} var.",
+          "both": "Zirve geçildi, turuncu vagonda yolcu var: <b>alarm çaldı</b>",
+          "peak": "Zirve geçildi ama trende {n} yolcu var: <b>alarm sessiz</b>",
+          "vol": "Tren dolu ama zirveye yetişmedi: <b>alarm sessiz</b>"
+        },
+        "stepAlts": [
+          "Uygulamada 24s tepe/dip koşulu: “Yeni tepe” seçili",
+          "Uygulamada Hacim artışı koşulu: 5m, SMA 20, 3 kat",
+          "Uygulamada alarm formu: 24s zirve ve hacim koşulu “Hepsi · VE” ile bağlı"
+        ],
+        "rules": {
+          "title": "Alarm neye bakar?",
+          "rows": [
+            [
+              "Yeni zirve",
+              "Her dakika kapanınca o dakikanın en yüksek fiyatı, önceki 24 saatin zirvesiyle karşılaştırılır. Eşit olması yetmez, geçmesi gerekir."
+            ],
+            [
+              "3 kat hacim",
+              "Son kapanan mumda ne kadar alınıp satıldığına bakılır. 20 mumluk ortalamanın 3 katını aşarsa koşul sağlanır."
+            ],
+            [
+              "VE = ikisi birden",
+              "İki koşul aynı coinde ve aynı anda sağlanmalı. Biri eksikse bildirim gelmez."
+            ],
+            [
+              "5 dakika",
+              "Hacim mum kapanınca ölçülür. Kısa mum daha erken haber verir, daha sık da çalabilir."
+            ],
+            [
+              "Tüm coinler",
+              "Her coin kendi zirvesi ve kendi hacim ortalamasıyla ölçülür."
+            ],
+            [
+              "Yön söylemez",
+              "Hacimli zirve, fiyatın çıkmaya devam edeceği anlamına gelmez. Alarm yalnız olanı bildirir."
+            ]
+          ]
+        },
+        "and": "VE"
+      }
     }
   },
   "de": {
@@ -1569,7 +1714,7 @@
         ],
         [
           "Meldet er sich einmal oder bei jedem Bruch?",
-          "Für einen Coin wählst du einmal oder wiederholt. Bei Wiederholung legst du die Wartezeit zwischen zwei Benachrichtigungen fest, mindestens 10 Minuten. Bei allen Coins wiederholt er sich immer. Wiederholte Alarme gibt es bei Plus und Pro."
+          "Für einen Coin wählst du einmal oder wiederholt. Bei Wiederholung legst du die Wartezeit zwischen zwei Benachrichtigungen fest, mindestens 15 Minuten. Bei allen Coins wiederholt er sich immer. Wiederholte Alarme gibt es bei Plus und Pro."
         ],
         [
           "Kommt eine Nachricht, wenn der Preis das Hoch nur berührt?",
@@ -1585,6 +1730,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -2637,6 +2783,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "Ausbruch-mit-Volumen-Alarm",
+      "title": "Ausbruch mit Volumen: Alarm für 24h-Hoch + Volumen | MarketAlert",
+      "h1": "Wie werde ich benachrichtigt, wenn der Kurs das Hoch mit Volumen bricht?",
+      "description": "Erhalte eine Benachrichtigung, wenn ein Binance-Coin sein 24h-Hoch mit hohem Volumen bricht. Beide Bedingungen mit UND verbinden, Ausbrüche ohne Volumen bleiben still.",
+      "intro": "Gib einem Alarm zwei Bedingungen: das [24h-Hoch](features/24h-high-low-alerts) und einen [Volumenanstieg](features/volume-spike-alerts). Mit „Alle · UND“ löst der Alarm nur aus, wenn beides im selben Moment eintritt. Bricht das Hoch bei dünnem Volumen, bleibt dein Handy still.",
+      "setupTitle": "In drei Schritten einrichten",
+      "steps": [
+        [
+          "„24h Hoch/Tief“ wählen",
+          "Wähle unter „Alarm erstellen“ den Coin, tippe als Bedingung auf „24h Hoch/Tief“ und markiere „Neues Hoch“. Mit „Bedingung speichern“ kommst du zurück zum Formular."
+        ],
+        [
+          "„Volumenanstieg“ hinzufügen",
+          "Füge mit + auf der Karte Bedingungen die zweite hinzu: „Volumenanstieg“. Im Beispiel sind 5-Minuten-Kerzen, ein Schnitt aus 20 Kerzen und Faktor 3 gewählt; alles lässt sich ändern."
+        ],
+        [
+          "Mit „Alle · UND“ verbinden und speichern",
+          "Nach der zweiten Bedingung erscheint über der Karte eine Auswahl; tippe auf „Alle · UND“. Dann „Prüfen“ und „Bestätigen und speichern“. Tritt beides zusammen ein, kommt die Benachrichtigung."
+        ]
+      ],
+      "details": [
+        [
+          "Was, wenn erst das Hoch bricht und das Volumen später kommt?",
+          "Dann prüft der Alarm in diesem Moment erneut, ob es ein neues Hoch gibt. Macht der Kurs beim Eintreffen des Volumens kein neues Hoch, bleibt er still; macht er gerade ein weiteres, löst er aus."
+        ],
+        [
+          "Welche Kerze und welcher Faktor?",
+          "5-Minuten-Kerzen zeigen Volumen früh, können aber öfter auslösen. 15 Minuten oder 1 Stunde melden seltener und später. Kommen zu viele Benachrichtigungen, erhöhe den Faktor von 3 auf 4 oder 5."
+        ],
+        [
+          "Geht das für alle Coins?",
+          "Ja. Wähle statt eines Coins [alle Coins](features/all-coins-alerts), dann prüft ein Alarm die ganze Liste. Hoch und Volumen werden immer am selben Coin geprüft, nie über zwei Coins hinweg."
+        ]
+      ],
+      "faq": [
+        [
+          "In welchem Plan gibt es diesen Alarm?",
+          "MarketAlert funktioniert mit einem Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Den Ausbruch-mit-Volumen-Alarm gibt es in beiden Plänen: bei Plus bis zu 3, bei Pro bis zu 5 Bedingungen pro Alarm. Deinen Alarm kannst du auch ohne Abo vorbereiten; er startet, sobald du den Test beginnst."
+        ],
+        [
+          "Löst er bei jedem Ausbruch erneut aus?",
+          "Für einen Coin wählst du „Einmal“ oder „Wiederholen“. Bei Wiederholen legst du die Zeit zwischen zwei Benachrichtigungen fest, mindestens 15 Minuten. Bei allen Coins wiederholt er sich immer."
+        ],
+        [
+          "Geht das auch für das 24h-Tief?",
+          "Ja. Wähle in der ersten Bedingung „Neues Tief“ statt „Neues Hoch“; die Volumenbedingung bleibt gleich."
+        ],
+        [
+          "Funktioniert es bei geschlossener App?",
+          "Ja. Die Server von MarketAlert beobachten den Markt, die Benachrichtigung kommt auch bei geschlossener App."
+        ],
+        [
+          "Heißt ein Ausbruch mit Volumen, dass der Kurs steigt?",
+          "Nein. Der Alarm meldet nur, dass beide Bedingungen gleichzeitig eingetreten sind. Er ist keine Anlageberatung und handelt nicht."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "UND / ODER mit bis zu 3 Bedingungen pro Alarm; Push und Telegram."
+        ],
+        [
+          "Pro",
+          "UND / ODER mit bis zu 5 Bedingungen pro Alarm; Push, Telegram und Webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "24H-HOCH + VOLUMEN · UND · PLUS / PRO",
+        "alt": "Eine Achterbahn auf einem Gittergerüst vor kariertem Hintergrund. Die Höhe des Zuges ist der Kurs, die orange Linie das 24h-Hoch, die Fahrgäste sind das Volumen. Fährt der Zug voll besetzt über die Linie, läutet Zilbo die Glocke und die Benachrichtigung kommt; sind die Wagen fast leer oder erreicht der Zug die Linie nicht, bleibt der Alarm still.",
+        "ff": "Beispiel · 1 Schritt = 5 Min.",
+        "sndOn": "Ton an",
+        "sndOff": "Ton einschalten",
+        "now": "jetzt",
+        "aria": "Was passiert?",
+        "checks": [
+          "Hoch gebrochen",
+          "Volumen über 3×"
+        ],
+        "knobs": [
+          "Hoch + Volumen",
+          "Nur Hoch",
+          "Nur Volumen"
+        ],
+        "hints": [
+          "Beides eingetreten: der Alarm löst aus",
+          "Hoch gebrochen, aber kein Volumen: still",
+          "Volumen da, aber kein neues Hoch: still"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "tag": "24h-Hoch {p}",
+          "start": "Der Zug ist auf {p}, {n} Fahrgäste.",
+          "step": "Zug auf {p}, {n} Fahrgäste. Noch {d} bis zum Hoch.",
+          "both": "Hoch gebrochen, Fahrgast im orangen Wagen: <b>Alarm ausgelöst</b>",
+          "peak": "Hoch gebrochen, aber nur {n} Fahrgäste: <b>Alarm bleibt still</b>",
+          "vol": "Zug ist voll, aber unter dem Hoch: <b>Alarm bleibt still</b>"
+        },
+        "stepAlts": [
+          "Bedingung 24h Hoch/Tief in der App: „Neues Hoch“ gewählt",
+          "Bedingung Volumenanstieg in der App: 5m, SMA 20, Faktor 3",
+          "Alarmformular in der App: 24h-Hoch und Volumen mit „Alle · UND“ verbunden"
+        ],
+        "rules": {
+          "title": "Was prüft der Alarm?",
+          "rows": [
+            [
+              "Neues Hoch",
+              "Nach jeder Minute wird deren höchster Kurs mit dem Hoch der 24 Stunden davor verglichen. Gleichstand reicht nicht, der Kurs muss darüber liegen."
+            ],
+            [
+              "3× Volumen",
+              "Gezählt wird, wie viel in der letzten geschlossenen Kerze gehandelt wurde. Liegt das über dem 3-Fachen des Schnitts aus 20 Kerzen, ist die Bedingung erfüllt."
+            ],
+            [
+              "UND = beides zusammen",
+              "Beide Bedingungen müssen am selben Coin im selben Moment erfüllt sein. Fehlt eine, kommt nichts."
+            ],
+            [
+              "5 Minuten",
+              "Das Volumen wird beim Kerzenschluss gemessen. Kurze Kerzen melden früher und können öfter auslösen."
+            ],
+            [
+              "Alle Coins",
+              "Jeder Coin wird an seinem eigenen Hoch und seinem eigenen Volumenschnitt gemessen."
+            ],
+            [
+              "Keine Richtung",
+              "Ein Hoch mit viel Volumen heißt nicht, dass der Kurs weiter steigt. Der Alarm meldet nur, was passiert ist."
+            ]
+          ]
+        },
+        "and": "UND"
+      }
     }
   },
   "fr": {
@@ -2887,7 +3177,7 @@
         ],
         [
           "Prévient-elle une fois ou à chaque cassure ?",
-          "Pour une crypto, vous choisissez une fois ou répéter. En mode répété, vous choisissez le délai entre deux notifications, 10 minutes au minimum. Sur toutes les cryptos, elle se répète toujours. Les alertes répétées sont dans Plus et Pro."
+          "Pour une crypto, vous choisissez une fois ou répéter. En mode répété, vous choisissez le délai entre deux notifications, 15 minutes au minimum. Sur toutes les cryptos, elle se répète toujours. Les alertes répétées sont dans Plus et Pro."
         ],
         [
           "Si le prix touche le plus haut puis repart, suis-je prévenu ?",
@@ -2903,6 +3193,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -3955,6 +4246,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "Alerte cassure avec volume",
+      "title": "Alerte cassure avec volume : plus haut 24 h + volume | MarketAlert",
+      "h1": "Comment être prévenu quand le prix casse son plus haut avec du volume ?",
+      "description": "Reçois une notification quand une crypto Binance casse son plus haut 24 h avec un fort volume. Relie les deux conditions avec ET ; sans volume, l’alerte reste muette.",
+      "intro": "Mets deux conditions dans une alerte : le [plus haut 24 h](features/24h-high-low-alerts) et une [hausse du volume](features/volume-spike-alerts). Avec « Toutes · ET », l’alerte sonne seulement quand les deux arrivent au même moment. Si le plus haut est cassé avec peu de volume, ton téléphone reste silencieux.",
+      "setupTitle": "Crée-la en trois étapes",
+      "steps": [
+        [
+          "Choisis « Haut/bas 24 h »",
+          "Dans Créer une alerte, choisis la crypto, touche « Haut/bas 24 h » comme condition et coche « Nouveau plus haut ». « Enregistrer la condition » te ramène au formulaire."
+        ],
+        [
+          "Ajoute « Hausse du volume »",
+          "Avec + sur la carte Conditions, ajoute la deuxième : « Hausse du volume ». L’exemple utilise des bougies de 5 minutes, une moyenne de 20 bougies et 3 fois ; tu peux tout changer."
+        ],
+        [
+          "Relie avec « Toutes · ET » et enregistre",
+          "Dès la deuxième condition, un choix apparaît au-dessus de la carte ; touche « Toutes · ET ». Puis « Relire » et « Confirmer et enregistrer ». Quand les deux arrivent ensemble, la notification part."
+        ]
+      ],
+      "details": [
+        [
+          "Et si le plus haut casse d’abord et que le volume vient après ?",
+          "À ce moment, l’alerte regarde à nouveau s’il y a un nouveau plus haut. Si le prix n’en fait pas quand le volume arrive, elle reste muette ; s’il en fait un autre juste à ce moment, elle sonne."
+        ],
+        [
+          "Quelle bougie et combien de fois la moyenne ?",
+          "Les bougies de 5 minutes voient le volume tôt mais peuvent sonner plus souvent. 15 minutes ou 1 heure préviennent moins souvent et plus tard. Si tu reçois trop de notifications, passe de 3 à 4 ou 5 fois."
+        ],
+        [
+          "Est-ce possible sur toutes les cryptos ?",
+          "Oui. Choisis [toutes les cryptos](features/all-coins-alerts) au lieu d’une seule et une alerte parcourt la liste. Le plus haut et le volume sont toujours vérifiés sur la même crypto."
+        ]
+      ],
+      "faq": [
+        [
+          "Dans quelle formule est cette alerte ?",
+          "MarketAlert fonctionne avec un abonnement ; Plus et Pro peuvent être essayés gratuitement pendant 7 jours. L’alerte cassure avec volume est dans les deux formules : jusqu’à 3 conditions par alerte avec Plus, jusqu’à 5 avec Pro. Tu peux préparer ton alerte sans t’abonner ; elle commence à fonctionner quand tu lances l’essai."
+        ],
+        [
+          "Sonne-t-elle à chaque cassure ?",
+          "Pour une crypto, tu choisis « Une fois » ou « Répéter ». Avec Répéter, tu fixes le délai entre deux notifications, au moins 15 minutes. Sur toutes les cryptos, elle se répète toujours."
+        ],
+        [
+          "Puis-je faire pareil avec le plus bas 24 h ?",
+          "Oui. Dans la première condition, choisis « Nouveau plus bas » au lieu de « Nouveau plus haut » ; la condition de volume ne change pas."
+        ],
+        [
+          "Fonctionne-t-elle quand l’app est fermée ?",
+          "Oui. La surveillance se fait sur les serveurs de MarketAlert ; la notification arrive même app fermée."
+        ],
+        [
+          "Une cassure avec volume veut-elle dire que le prix va monter ?",
+          "Non. L’alerte dit seulement que les deux conditions sont arrivées en même temps. Ce n’est pas un conseil en investissement et elle ne passe aucun ordre."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "ET / OU avec jusqu’à 3 conditions par alerte ; push et Telegram."
+        ],
+        [
+          "Pro",
+          "ET / OU avec jusqu’à 5 conditions par alerte ; push, Telegram et webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "PLUS HAUT 24 H + VOLUME · ET · PLUS / PRO",
+        "alt": "Des montagnes russes sur une charpente en treillis, fond quadrillé. La hauteur du train est le prix, la ligne orange le plus haut 24 h et les passagers le volume. Quand le train franchit la ligne bien rempli, Zilbo sonne la cloche et la notification arrive ; si les wagons sont presque vides ou si le train n’atteint pas la ligne, l’alerte reste muette.",
+        "ff": "exemple · 1 pas = 5 min",
+        "sndOn": "Son activé",
+        "sndOff": "Activer le son",
+        "now": "maintenant",
+        "aria": "Que se passe-t-il ?",
+        "checks": [
+          "plus haut cassé",
+          "volume au-delà de 3×"
+        ],
+        "knobs": [
+          "Haut + volume",
+          "Haut seul",
+          "Volume seul"
+        ],
+        "hints": [
+          "Les deux sont arrivés : l’alerte sonne",
+          "Plus haut cassé mais sans volume : silence",
+          "Du volume mais pas de plus haut : silence"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "tag": "Plus haut 24 h {p}",
+          "start": "Le train est à {p} avec {n} passagers.",
+          "step": "Train à {p}, {n} passagers. Encore {d} avant le plus haut.",
+          "both": "Plus haut cassé, un passager dans le wagon orange : <b>l’alerte a sonné</b>",
+          "peak": "Plus haut cassé, mais {n} passagers seulement : <b>alerte muette</b>",
+          "vol": "Train plein, mais sous le plus haut : <b>alerte muette</b>"
+        },
+        "stepAlts": [
+          "Condition Haut/bas 24 h dans l’app : « Nouveau plus haut » choisi",
+          "Condition Hausse du volume dans l’app : 5m, SMA 20, 3 fois",
+          "Formulaire dans l’app : plus haut 24 h et volume reliés par « Toutes · ET »"
+        ],
+        "rules": {
+          "title": "Que regarde l’alerte ?",
+          "rows": [
+            [
+              "Nouveau plus haut",
+              "À la fin de chaque minute, son prix le plus haut est comparé au plus haut des 24 heures précédentes. L’égaler ne suffit pas, il faut le dépasser."
+            ],
+            [
+              "Volume 3×",
+              "Elle regarde combien a été échangé dans la dernière bougie close. La condition est remplie au-delà de 3 fois la moyenne de 20 bougies."
+            ],
+            [
+              "ET = les deux ensemble",
+              "Les deux conditions doivent être remplies sur la même crypto au même moment. S’il en manque une, rien n’arrive."
+            ],
+            [
+              "5 minutes",
+              "Le volume est mesuré à la clôture de la bougie. Une bougie courte prévient plus tôt et peut aussi sonner plus souvent."
+            ],
+            [
+              "Toutes les cryptos",
+              "Chaque crypto est mesurée avec son propre plus haut et sa propre moyenne de volume."
+            ],
+            [
+              "Pas de direction",
+              "Un plus haut avec du volume ne veut pas dire que le prix va continuer à monter. L’alerte dit seulement ce qui s’est passé."
+            ]
+          ]
+        },
+        "and": "ET"
+      }
     }
   },
   "es": {
@@ -4205,7 +4640,7 @@
         ],
         [
           "¿Avisa una vez o en cada ruptura?",
-          "Para una moneda eliges una vez o repetir. Al repetir, eliges cuánto esperar entre dos avisos, como mínimo 10 minutos. En todas las monedas siempre se repite. Las alertas repetidas están en Plus y Pro."
+          "Para una moneda eliges una vez o repetir. Al repetir, eliges cuánto esperar entre dos avisos, como mínimo 15 minutos. En todas las monedas siempre se repite. Las alertas repetidas están en Plus y Pro."
         ],
         [
           "Si el precio toca el máximo y se da la vuelta, ¿recibo aviso?",
@@ -4221,6 +4656,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -5273,6 +5709,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "Alertas de ruptura con volumen",
+      "title": "Alerta de ruptura con volumen: máximo 24 h + volumen | MarketAlert",
+      "h1": "¿Cómo recibo un aviso cuando el precio rompe el máximo con volumen?",
+      "description": "Recibe una notificación cuando una moneda de Binance rompe su máximo de 24 h con mucho volumen. Une las dos condiciones con Y; las rupturas sin volumen no suenan.",
+      "intro": "Pon dos condiciones en una alerta: el [máximo de 24 horas](features/24h-high-low-alerts) y un [aumento de volumen](features/volume-spike-alerts). Con “Todas · Y” la alerta suena solo cuando ocurren las dos en el mismo momento. Si el máximo se rompe con poco volumen, tu teléfono sigue en silencio.",
+      "setupTitle": "Configúrala en tres pasos",
+      "steps": [
+        [
+          "Elige “Máx./mín. 24 h”",
+          "En Crear alerta elige la moneda, toca “Máx./mín. 24 h” como condición y marca “Nuevo máximo”. Con “Guardar condición” vuelves al formulario."
+        ],
+        [
+          "Añade “Aumento de volumen”",
+          "Con + en la tarjeta Condiciones añade la segunda: “Aumento de volumen”. En el ejemplo hay velas de 5 minutos, media de 20 velas y 3 veces; puedes cambiarlo todo."
+        ],
+        [
+          "Únelas con “Todas · Y” y guarda",
+          "Al añadir la segunda condición aparece una opción sobre la tarjeta; toca “Todas · Y”. Después “Revisar” y “Confirmar y guardar”. Cuando ocurren las dos a la vez, llega la notificación."
+        ]
+      ],
+      "details": [
+        [
+          "¿Y si el máximo se rompe antes y el volumen llega después?",
+          "En ese momento la alerta vuelve a mirar si hay un nuevo máximo. Si el precio no marca otro máximo cuando llega el volumen, sigue en silencio; si lo marca justo entonces, suena."
+        ],
+        [
+          "¿Qué vela y cuántas veces la media?",
+          "Las velas de 5 minutos ven el volumen pronto, pero pueden sonar más a menudo. Con 15 minutos o 1 hora avisa menos y más tarde. Si llegan demasiadas notificaciones, sube el multiplicador de 3 a 4 o 5."
+        ],
+        [
+          "¿Funciona con todas las monedas?",
+          "Sí. Elige [todas las monedas](features/all-coins-alerts) en lugar de una y una sola alerta revisa la lista. El máximo y el volumen se miran siempre en la misma moneda."
+        ]
+      ],
+      "faq": [
+        [
+          "¿En qué plan está esta alerta?",
+          "MarketAlert funciona con suscripción; Plus y Pro se pueden probar gratis 7 días. La alerta de ruptura con volumen está en los dos planes: hasta 3 condiciones por alerta en Plus y hasta 5 en Pro. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+        ],
+        [
+          "¿Suena otra vez en cada ruptura?",
+          "Para una moneda eliges “Una vez” o “Repetir”. Con Repetir decides cuánto esperar entre dos avisos, como mínimo 15 minutos. En todas las monedas siempre se repite."
+        ],
+        [
+          "¿Puedo hacer lo mismo con el mínimo de 24 horas?",
+          "Sí. En la primera condición elige “Nuevo mínimo” en lugar de “Nuevo máximo”; la condición de volumen no cambia."
+        ],
+        [
+          "¿Funciona con la app cerrada?",
+          "Sí. La vigilancia se hace en los servidores de MarketAlert y la notificación llega aunque la app esté cerrada."
+        ],
+        [
+          "¿Una ruptura con volumen significa que el precio va a subir?",
+          "No. La alerta solo dice que las dos condiciones ocurrieron a la vez. No es asesoramiento de inversión y no opera."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "Y / O con hasta 3 condiciones por alerta; push y Telegram."
+        ],
+        [
+          "Pro",
+          "Y / O con hasta 5 condiciones por alerta; push, Telegram y webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "MÁXIMO DE 24 H + VOLUMEN · Y · PLUS / PRO",
+        "alt": "Una montaña rusa sobre una estructura de celosía en fondo cuadriculado. La altura del tren es el precio, la línea naranja es el máximo de 24 horas y los pasajeros son el volumen. Cuando el tren cruza la línea lleno, Zilbo toca la campana y llega la notificación; si va casi vacío o no alcanza la línea, la alerta sigue en silencio.",
+        "ff": "ejemplo · 1 paso = 5 min",
+        "sndOn": "Sonido activado",
+        "sndOff": "Activar sonido",
+        "now": "ahora",
+        "aria": "¿Qué ocurre?",
+        "checks": [
+          "máximo roto",
+          "volumen más de 3×"
+        ],
+        "knobs": [
+          "Máximo + vol.",
+          "Solo máximo",
+          "Solo volumen"
+        ],
+        "hints": [
+          "Ocurrieron las dos: la alerta suena",
+          "Máximo roto pero sin volumen: silencio",
+          "Hay volumen pero no nuevo máximo: silencio"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "tag": "Máximo 24 h {p}",
+          "start": "El tren está a {p} con {n} pasajeros.",
+          "step": "Tren a {p}, {n} pasajeros. Faltan {d} para el máximo.",
+          "both": "Máximo roto y pasajero en el vagón naranja: <b>la alerta sonó</b>",
+          "peak": "Máximo roto, pero solo {n} pasajeros: <b>alerta en silencio</b>",
+          "vol": "Tren lleno, pero bajo el máximo: <b>alerta en silencio</b>"
+        },
+        "stepAlts": [
+          "Condición Máx./mín. 24 h en la app: “Nuevo máximo” elegido",
+          "Condición Aumento de volumen en la app: 5m, SMA 20, 3 veces",
+          "Formulario en la app: máximo de 24 h y volumen unidos con “Todas · Y”"
+        ],
+        "rules": {
+          "title": "¿Qué mira la alerta?",
+          "rows": [
+            [
+              "Nuevo máximo",
+              "Al cerrar cada minuto se compara su precio más alto con el máximo de las 24 horas anteriores. Igualarlo no basta, tiene que superarlo."
+            ],
+            [
+              "Volumen 3×",
+              "Mira cuánto se negoció en la última vela cerrada. Se cumple cuando supera 3 veces la media de 20 velas."
+            ],
+            [
+              "Y = las dos a la vez",
+              "Las dos condiciones deben cumplirse en la misma moneda y en el mismo momento. Si falta una, no llega nada."
+            ],
+            [
+              "5 minutos",
+              "El volumen se mide al cerrar la vela. Una vela corta avisa antes y también puede sonar más a menudo."
+            ],
+            [
+              "Todas las monedas",
+              "Cada moneda se mide con su propio máximo y su propia media de volumen."
+            ],
+            [
+              "No dice la dirección",
+              "Un máximo con volumen no significa que el precio siga subiendo. La alerta solo cuenta lo que pasó."
+            ]
+          ]
+        },
+        "and": "Y"
+      }
     }
   },
   "pt-br": {
@@ -5523,7 +6103,7 @@
         ],
         [
           "Ele avisa uma vez ou a cada rompimento?",
-          "Para uma moeda você escolhe uma vez ou repetir. Ao repetir, você escolhe quanto esperar entre dois avisos, no mínimo 10 minutos. Em todas as moedas ele sempre se repete. Alertas repetidos estão no Plus e no Pro."
+          "Para uma moeda você escolhe uma vez ou repetir. Ao repetir, você escolhe quanto esperar entre dois avisos, no mínimo 15 minutos. Em todas as moedas ele sempre se repete. Alertas repetidos estão no Plus e no Pro."
         ],
         [
           "Se o preço encostar na máxima e voltar, recebo aviso?",
@@ -5539,6 +6119,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -6591,6 +7172,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "Alertas de rompimento com volume",
+      "title": "Alerta de rompimento com volume: máxima 24 h + volume | MarketAlert",
+      "h1": "Como ser avisado quando o preço rompe a máxima com volume?",
+      "description": "Receba uma notificação quando uma moeda da Binance rompe a máxima de 24 h com volume alto. Junte as duas condições com E; rompimentos sem volume não tocam.",
+      "intro": "Coloque duas condições em um alerta: a [máxima de 24 horas](features/24h-high-low-alerts) e uma [alta de volume](features/volume-spike-alerts). Com “Todas · E”, o alerta toca só quando as duas acontecem no mesmo momento. Se a máxima for rompida com pouco volume, seu celular fica em silêncio.",
+      "setupTitle": "Crie em três passos",
+      "steps": [
+        [
+          "Escolha “Máx./mín. 24 h”",
+          "Em Criar alerta, escolha a moeda, toque em “Máx./mín. 24 h” como condição e marque “Nova máxima”. “Salvar condição” leva você de volta ao formulário."
+        ],
+        [
+          "Adicione “Alta de volume”",
+          "Com o + no cartão Condições, adicione a segunda: “Alta de volume”. No exemplo estão velas de 5 minutos, média de 20 velas e 3 vezes; dá para mudar tudo."
+        ],
+        [
+          "Junte com “Todas · E” e salve",
+          "Com a segunda condição, aparece uma escolha acima do cartão; toque em “Todas · E”. Depois “Revisar” e “Confirmar e salvar”. Quando as duas acontecem juntas, chega a notificação."
+        ]
+      ],
+      "details": [
+        [
+          "E se a máxima for rompida antes e o volume vier depois?",
+          "Nesse momento o alerta verifica de novo se há uma nova máxima. Se o preço não fizer outra máxima quando o volume chegar, ele fica em silêncio; se fizer naquele instante, ele toca."
+        ],
+        [
+          "Qual vela e quantas vezes a média?",
+          "Velas de 5 minutos enxergam o volume cedo, mas podem tocar com mais frequência. 15 minutos ou 1 hora avisam menos e mais tarde. Se chegarem notificações demais, aumente o multiplicador de 3 para 4 ou 5."
+        ],
+        [
+          "Funciona com todas as moedas?",
+          "Sim. Escolha [todas as moedas](features/all-coins-alerts) em vez de uma e um único alerta percorre a lista. A máxima e o volume são sempre verificados na mesma moeda."
+        ]
+      ],
+      "faq": [
+        [
+          "Em qual plano está este alerta?",
+          "O MarketAlert funciona por assinatura; Plus e Pro podem ser testados grátis por 7 dias. O alerta de rompimento com volume está nos dois planos: até 3 condições por alerta no Plus e até 5 no Pro. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
+        ],
+        [
+          "Ele toca de novo a cada rompimento?",
+          "Para uma moeda você escolhe “Uma vez” ou “Repetir”. Em Repetir, você define a espera entre dois avisos, no mínimo 15 minutos. Em todas as moedas ele sempre se repete."
+        ],
+        [
+          "Dá para fazer o mesmo com a mínima de 24 horas?",
+          "Sim. Na primeira condição, escolha “Nova mínima” em vez de “Nova máxima”; a condição de volume continua igual."
+        ],
+        [
+          "Funciona com o app fechado?",
+          "Sim. O monitoramento é feito nos servidores do MarketAlert, e a notificação chega mesmo com o app fechado."
+        ],
+        [
+          "Rompimento com volume quer dizer que o preço vai subir?",
+          "Não. O alerta só informa que as duas condições aconteceram ao mesmo tempo. Não é recomendação de investimento e não opera."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "E / OU com até 3 condições por alerta; push e Telegram."
+        ],
+        [
+          "Pro",
+          "E / OU com até 5 condições por alerta; push, Telegram e webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "MÁXIMA DE 24 H + VOLUME · E · PLUS / PRO",
+        "alt": "Uma montanha-russa sobre estrutura treliçada em fundo quadriculado. A altura do trem é o preço, a linha laranja é a máxima de 24 horas e os passageiros são o volume. Quando o trem cruza a linha cheio, Zilbo toca o sino e a notificação chega; se os vagões estão quase vazios ou o trem não alcança a linha, o alerta fica em silêncio.",
+        "ff": "exemplo · 1 passo = 5 min",
+        "sndOn": "Som ligado",
+        "sndOff": "Ligar som",
+        "now": "agora",
+        "aria": "O que acontece?",
+        "checks": [
+          "máxima rompida",
+          "volume acima de 3×"
+        ],
+        "knobs": [
+          "Máxima + vol.",
+          "Só máxima",
+          "Só volume"
+        ],
+        "hints": [
+          "As duas aconteceram: o alerta toca",
+          "Máxima rompida, mas sem volume: silêncio",
+          "Tem volume, mas sem nova máxima: silêncio"
+        ],
+        "scene": {
+          "usd": "US$ {0}",
+          "tag": "Máxima 24 h {p}",
+          "start": "O trem está em {p} com {n} passageiros.",
+          "step": "Trem em {p}, {n} passageiros. Faltam {d} até a máxima.",
+          "both": "Máxima rompida, passageiro no vagão laranja: <b>o alerta tocou</b>",
+          "peak": "Máxima rompida, mas só {n} passageiros: <b>alerta em silêncio</b>",
+          "vol": "Trem cheio, mas abaixo da máxima: <b>alerta em silêncio</b>"
+        },
+        "stepAlts": [
+          "Condição Máx./mín. 24 h no app: “Nova máxima” escolhida",
+          "Condição Alta de volume no app: 5m, SMA 20, 3 vezes",
+          "Formulário no app: máxima de 24 h e volume unidos com “Todas · E”"
+        ],
+        "rules": {
+          "title": "O que o alerta verifica?",
+          "rows": [
+            [
+              "Nova máxima",
+              "Ao fechar cada minuto, o preço mais alto dele é comparado com a máxima das 24 horas anteriores. Igualar não basta, precisa passar."
+            ],
+            [
+              "Volume 3×",
+              "Verifica quanto foi negociado na última vela fechada. A condição vale quando passa de 3 vezes a média de 20 velas."
+            ],
+            [
+              "E = as duas juntas",
+              "As duas condições precisam valer na mesma moeda e no mesmo momento. Se faltar uma, nada chega."
+            ],
+            [
+              "5 minutos",
+              "O volume é medido no fechamento da vela. Uma vela curta avisa antes e também pode tocar mais vezes."
+            ],
+            [
+              "Todas as moedas",
+              "Cada moeda é medida pela própria máxima e pela própria média de volume."
+            ],
+            [
+              "Não indica direção",
+              "Uma máxima com volume não significa que o preço vai continuar subindo. O alerta só conta o que aconteceu."
+            ]
+          ]
+        },
+        "and": "E"
+      }
     }
   },
   "ru": {
@@ -6841,7 +7566,7 @@
         ],
         [
           "Оно сработает один раз или при каждом пробое?",
-          "Для одной монеты можно выбрать один раз или повтор. При повторе вы выбираете паузу между двумя уведомлениями, не меньше 10 минут. По всем монетам оповещение всегда повторяется. Повторяющиеся оповещения доступны в Plus и Pro."
+          "Для одной монеты можно выбрать один раз или повтор. При повторе вы выбираете паузу между двумя уведомлениями, не меньше 15 минут. По всем монетам оповещение всегда повторяется. Повторяющиеся оповещения доступны в Plus и Pro."
         ],
         [
           "Если цена коснулась максимума и развернулась, придёт уведомление?",
@@ -6857,6 +7582,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -7909,6 +8635,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "Алерт на пробой с объёмом",
+      "title": "Алерт на пробой с объёмом: максимум 24 ч + объём | MarketAlert",
+      "h1": "Как узнать, что цена пробила максимум на объёме?",
+      "description": "Получайте уведомление, когда монета на Binance пробивает максимум за 24 часа на высоком объёме. Свяжите два условия через И: пробой без объёма останется без сигнала.",
+      "intro": "Поставьте в один алерт два условия: [максимум за 24 часа](features/24h-high-low-alerts) и [всплеск объёма](features/volume-spike-alerts). С вариантом «Все · И» алерт срабатывает, только когда оба выполнены в один момент. Если максимум пробит на слабом объёме, телефон молчит.",
+      "setupTitle": "Настройка за три шага",
+      "steps": [
+        [
+          "Выберите «Макс./мин. 24 ч»",
+          "В «Создать оповещение» выберите монету, нажмите условие «Макс./мин. 24 ч» и отметьте «Новый максимум». Кнопка «Сохранить условие» вернёт вас в форму."
+        ],
+        [
+          "Добавьте «Всплеск объёма»",
+          "Кнопкой + на карточке «Условия» добавьте второе: «Всплеск объёма». В примере свечи 5 минут, среднее за 20 свечей и множитель 3; всё можно изменить."
+        ],
+        [
+          "Свяжите через «Все · И» и сохраните",
+          "После второго условия над карточкой появится выбор; нажмите «Все · И». Затем «Проверить» и «Подтвердить и сохранить». Когда оба выполнятся вместе, придёт уведомление."
+        ]
+      ],
+      "details": [
+        [
+          "Что, если сначала пробит максимум, а объём пришёл позже?",
+          "В этот момент алерт снова смотрит, есть ли новый максимум. Если при появлении объёма цена не обновляет максимум, он молчит; если обновляет прямо тогда, срабатывает."
+        ],
+        [
+          "Какую свечу и какой множитель выбрать?",
+          "Свечи 5 минут показывают объём раньше, но могут срабатывать чаще. 15 минут или 1 час сообщают реже и позже. Если уведомлений слишком много, поднимите множитель с 3 до 4 или 5."
+        ],
+        [
+          "Можно ли поставить на все монеты?",
+          "Да. Выберите [все монеты](features/all-coins-alerts) вместо одной, и один алерт проверит весь список. Максимум и объём всегда проверяются на одной и той же монете."
+        ]
+      ],
+      "faq": [
+        [
+          "В каком тарифе есть этот алерт?",
+          "MarketAlert работает по подписке; Plus и Pro можно попробовать бесплатно 7 дней. Алерт на пробой с объёмом есть в обоих тарифах: в Plus до 3 условий на алерт, в Pro до 5. Оповещение можно подготовить и без подписки; оно начнёт работать, когда вы запустите пробный период."
+        ],
+        [
+          "Сработает ли он при каждом пробое?",
+          "Для одной монеты выберите «Один раз» или «Повторять». При повторе вы задаёте паузу между уведомлениями, не меньше 15 минут. По всем монетам алерт всегда повторяется."
+        ],
+        [
+          "Можно ли так же следить за минимумом за 24 часа?",
+          "Да. В первом условии выберите «Новый минимум» вместо «Новый максимум»; условие объёма остаётся прежним."
+        ],
+        [
+          "Работает ли это при закрытом приложении?",
+          "Да. За рынком следят серверы MarketAlert, и уведомление приходит даже при закрытом приложении."
+        ],
+        [
+          "Значит ли пробой на объёме, что цена вырастет?",
+          "Нет. Алерт сообщает только, что оба условия выполнились одновременно. Это не инвестиционная рекомендация, и сделок он не открывает."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "И / ИЛИ до 3 условий на алерт; push и Telegram."
+        ],
+        [
+          "Pro",
+          "И / ИЛИ до 5 условий на алерт; push, Telegram и webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "МАКСИМУМ ЗА 24 Ч + ОБЪЁМ · И · PLUS / PRO",
+        "alt": "Американские горки на решётчатом каркасе, фон в клетку. Высота поезда — цена, оранжевая линия — максимум за 24 часа, пассажиры — объём. Когда полный поезд пересекает линию, Zilbo звонит в колокольчик и приходит уведомление; если вагоны почти пусты или поезд не дотянул до линии, алерт молчит.",
+        "ff": "пример · 1 шаг = 5 мин",
+        "sndOn": "Звук включён",
+        "sndOff": "Включить звук",
+        "now": "сейчас",
+        "aria": "Что произойдёт?",
+        "checks": [
+          "максимум пробит",
+          "объём больше 3×"
+        ],
+        "knobs": [
+          "Макс. + объём",
+          "Только макс.",
+          "Только объём"
+        ],
+        "hints": [
+          "Выполнены оба: алерт срабатывает",
+          "Максимум пробит, но объёма нет: тишина",
+          "Объём есть, но максимум не пробит: тишина"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "tag": "Максимум 24 ч {p}",
+          "start": "Поезд на высоте {p}, пассажиров: {n}.",
+          "step": "Поезд на {p}, пассажиров: {n}. До максимума {d}.",
+          "both": "Максимум пробит, в оранжевом вагоне пассажир: <b>алерт сработал</b>",
+          "peak": "Максимум пробит, но пассажиров всего {n}: <b>алерт молчит</b>",
+          "vol": "Поезд полон, но ниже максимума: <b>алерт молчит</b>"
+        },
+        "stepAlts": [
+          "Условие «Макс./мин. 24 ч» в приложении: выбран «Новый максимум»",
+          "Условие «Всплеск объёма» в приложении: 5m, SMA 20, множитель 3",
+          "Форма в приложении: максимум за 24 ч и объём связаны через «Все · И»"
+        ],
+        "rules": {
+          "title": "Что проверяет алерт?",
+          "rows": [
+            [
+              "Новый максимум",
+              "После закрытия каждой минуты её высшая цена сравнивается с максимумом предыдущих 24 часов. Равенства мало, нужно превысить."
+            ],
+            [
+              "Объём 3×",
+              "Проверяется, сколько наторговали в последней закрытой свече. Условие выполнено, если это больше 3 средних за 20 свечей."
+            ],
+            [
+              "И = оба вместе",
+              "Оба условия должны выполняться на одной монете в один момент. Если одного нет, уведомления не будет."
+            ],
+            [
+              "5 минут",
+              "Объём измеряется при закрытии свечи. Короткая свеча сообщает раньше и может срабатывать чаще."
+            ],
+            [
+              "Все монеты",
+              "Каждая монета сравнивается со своим максимумом и своим средним объёмом."
+            ],
+            [
+              "Без прогноза",
+              "Максимум на объёме не значит, что рост продолжится. Алерт сообщает только о том, что произошло."
+            ]
+          ]
+        },
+        "and": "И"
+      }
     }
   },
   "ja": {
@@ -8159,7 +9029,7 @@
         ],
         [
           "通知は1回？更新のたび？",
-          "1つのコインでは1回だけか繰り返しを選べます。繰り返しでは2回の通知の間の待ち時間を選びます（10分以上）。全コインでは常に繰り返しです。繰り返しはPlusとProで使えます。"
+          "1つのコインでは1回だけか繰り返しを選べます。繰り返しでは2回の通知の間の待ち時間を選びます（15分以上）。全コインでは常に繰り返しです。繰り返しはPlusとProで使えます。"
         ],
         [
           "価格が高値に触れて戻ったら通知は来る？",
@@ -8175,6 +9045,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -9227,6 +10098,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "出来高を伴うブレイクアウト通知",
+      "title": "出来高を伴う高値ブレイクを通知：24時間高値＋出来高 | MarketAlert",
+      "h1": "出来高を伴って高値を更新したとき、どうすれば通知が届く？",
+      "description": "Binance のコインが高い出来高で24時間高値を更新したら通知。24時間高値と出来高の急増を「かつ」でつなげば、出来高のない更新では鳴りません。",
+      "intro": "1つのアラートに条件を2つ入れます。[24時間高値](features/24h-high-low-alerts)と[出来高の急増](features/volume-spike-alerts)です。「すべて · かつ」を選ぶと、2つが同じ瞬間に起きたときだけ鳴ります。出来高が少ないまま高値を更新しても、スマホは静かなままです。",
+      "setupTitle": "3ステップで設定",
+      "steps": [
+        [
+          "「24h高値/安値」を選ぶ",
+          "「アラートを作成」でコインを選び、条件で「24h高値/安値」をタップして「新高値」を選びます。「条件を保存」でフォームに戻ります。"
+        ],
+        [
+          "「出来高の急増」を追加",
+          "「条件」カードの + で2つ目の条件「出来高の急増」を追加します。例は5分足、20本の平均、3倍です。どれも変更できます。"
+        ],
+        [
+          "「すべて · かつ」でつないで保存",
+          "2つ目の条件を入れるとカードの上に選択肢が出るので「すべて · かつ」をタップします。続いて「確認」、「確認して保存」。両方が同時に起きると通知が届きます。"
+        ]
+      ],
+      "details": [
+        [
+          "先に高値を更新し、あとから出来高が増えたら？",
+          "その瞬間にもう一度、新高値かどうかを確認します。出来高が増えたときに高値を更新していなければ静かなまま、ちょうど更新していれば鳴ります。"
+        ],
+        [
+          "どの足で何倍にする？",
+          "5分足は出来高に早く気づけますが、鳴る回数が増えることもあります。15分足や1時間足は回数が少なく、通知は遅めです。通知が多すぎるときは、倍率を3から4や5に上げます。"
+        ],
+        [
+          "全コインでも使えますか？",
+          "はい。1つのコインの代わりに[全コイン](features/all-coins-alerts)を選ぶと、1つのアラートで一覧を調べます。高値と出来高は必ず同じコインで確認します。"
+        ]
+      ],
+      "faq": [
+        [
+          "どのプランで使えますか？",
+          "MarketAlert はサブスクリプションで利用します。Plus と Pro はどちらも7日間無料でお試しいただけます。出来高を伴うブレイクアウト通知は両方のプランにあり、Plus は1アラートあたり3条件まで、Pro は5条件までです。サブスクリプションなしでもアラートを用意でき、トライアルを開始すると動き始めます。"
+        ],
+        [
+          "高値を更新するたびに鳴りますか？",
+          "1つのコインでは「1回のみ」か「繰り返す」を選びます。繰り返しでは通知の間隔を決められます（15分以上）。全コインでは常に繰り返しです。"
+        ],
+        [
+          "24時間安値でも設定できますか？",
+          "はい。1つ目の条件で「新高値」の代わりに「新安値」を選びます。出来高の条件はそのままです。"
+        ],
+        [
+          "アプリを閉じていても動きますか？",
+          "はい。監視は MarketAlert のサーバーで行うので、アプリを閉じていても通知が届きます。"
+        ],
+        [
+          "出来高を伴う更新なら価格は上がりますか？",
+          "いいえ。アラートは2つの条件が同時に起きたことを知らせるだけです。投資助言ではなく、取引も行いません。"
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "1アラートあたり3条件までの かつ / または；プッシュと Telegram。"
+        ],
+        [
+          "Pro",
+          "1アラートあたり5条件までの かつ / または；プッシュ、Telegram、webhook。"
+        ]
+      ],
+      "bv": {
+        "kicker": "24時間高値 + 出来高 · かつ · PLUS / PRO",
+        "alt": "方眼の背景に、トラス構造のジェットコースター。列車の高さが価格、オレンジの線が24時間高値、乗客が出来高です。満員の列車が線を越えると Zilbo がベルを鳴らして通知が届きます。車両がほぼ空のときや線に届かないときは、アラートは静かなままです。",
+        "ff": "例の値 · 1歩 = 5分",
+        "sndOn": "音オン",
+        "sndOff": "音を出す",
+        "now": "今",
+        "aria": "何が起きる？",
+        "checks": [
+          "高値を更新",
+          "出来高が3倍超"
+        ],
+        "knobs": [
+          "高値＋出来高",
+          "高値だけ",
+          "出来高だけ"
+        ],
+        "hints": [
+          "両方が起きた：アラートが鳴る",
+          "高値を更新したが出来高がない：静か",
+          "出来高はあるが高値に届かない：静か"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "tag": "24時間高値 {p}",
+          "start": "列車の高さは {p}、乗客は{n}人。",
+          "step": "列車は {p}、乗客{n}人。高値まであと {d}。",
+          "both": "高値を更新、オレンジの車両に乗客：<b>アラートが鳴った</b>",
+          "peak": "高値を更新したが乗客は{n}人だけ：<b>静かなまま</b>",
+          "vol": "満員だが高値に届かない：<b>静かなまま</b>"
+        },
+        "stepAlts": [
+          "アプリの「24h高値/安値」条件：「新高値」を選択",
+          "アプリの「出来高の急増」条件：5m、SMA 20、3倍",
+          "アプリのアラートフォーム：24時間高値と出来高を「すべて · かつ」で接続"
+        ],
+        "rules": {
+          "title": "アラートは何を見る？",
+          "rows": [
+            [
+              "新高値",
+              "1分ごとに、その1分の最高値を直前24時間の高値と比べます。同じ値では足りず、超える必要があります。"
+            ],
+            [
+              "3倍の出来高",
+              "最後に確定した足でどれだけ取引されたかを見ます。20本平均の3倍を超えると条件を満たします。"
+            ],
+            [
+              "かつ＝両方同時",
+              "2つの条件が同じコインで同じ瞬間にそろう必要があります。片方だけでは届きません。"
+            ],
+            [
+              "5分足",
+              "出来高は足の確定時に測ります。短い足は早く知らせ、鳴る回数も増えることがあります。"
+            ],
+            [
+              "全コイン",
+              "どのコインも、自分の高値と自分の平均出来高で測ります。"
+            ],
+            [
+              "方向は示さない",
+              "出来高を伴う高値でも、上昇が続くとは限りません。起きたことだけを知らせます。"
+            ]
+          ]
+        },
+        "and": "かつ"
+      }
     }
   },
   "zh": {
@@ -9477,7 +10492,7 @@
         ],
         [
           "只通知一次还是每次突破都通知？",
-          "单个币种可以选择仅一次或重复。重复时你选择两次通知之间的等待时间，至少 10 分钟。全部币种始终是重复的。重复提醒在 Plus 和 Pro 中提供。"
+          "单个币种可以选择仅一次或重复。重复时你选择两次通知之间的等待时间，至少 15 分钟。全部币种始终是重复的。重复提醒在 Plus 和 Pro 中提供。"
         ],
         [
           "价格碰到最高价又回落，会通知吗？",
@@ -9493,6 +10508,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -10545,6 +11561,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "放量突破提醒",
+      "title": "放量突破提醒：24 小时新高 + 成交量 | MarketAlert",
+      "h1": "价格放量突破高点时，怎样收到提醒？",
+      "description": "币安币种放量突破 24 小时最高价时收到通知。用“且”把 24 小时新高和成交量放大两个条件连起来，缩量突破时提醒保持安静。",
+      "intro": "在一个提醒里放两个条件：[24 小时新高](features/24h-high-low-alerts)和[成交量放大](features/volume-spike-alerts)。选择“全部 · 且”后，只有两者在同一时刻发生才会提醒。如果突破时成交量很小，手机保持安静。",
+      "setupTitle": "三步完成设置",
+      "steps": [
+        [
+          "选择“24小时高/低”",
+          "在“创建提醒”里选好币种，条件点“24小时高/低”，再选“新高”。点“保存条件”回到表单。"
+        ],
+        [
+          "添加“成交量放大”",
+          "点“条件”卡片上的 + 添加第二个条件：“成交量放大”。示例用 5 分钟 K 线、20 根均值和 3 倍，都可以改。"
+        ],
+        [
+          "用“全部 · 且”连接并保存",
+          "有了第二个条件后，卡片上方会出现选项，点“全部 · 且”。再点“检查”和“确认并保存”。两个条件同时发生时就会收到通知。"
+        ]
+      ],
+      "details": [
+        [
+          "先突破高点，成交量后来才放大，会怎样？",
+          "那一刻提醒会重新检查是否出现新高。放量时价格没有再创新高，提醒保持安静；如果恰好又创出新高，就会响。"
+        ],
+        [
+          "选哪种 K 线、几倍？",
+          "5 分钟 K 线能更早看到放量，但可能响得更频繁。15 分钟或 1 小时通知更少、也更晚。如果通知太多，把倍数从 3 提高到 4 或 5。"
+        ],
+        [
+          "可以用于全部币种吗？",
+          "可以。把单个币种换成[全部币种](features/all-coins-alerts)，一个提醒就能扫描整个列表。新高和成交量始终在同一个币种上检查。"
+        ]
+      ],
+      "faq": [
+        [
+          "这个提醒在哪个方案里？",
+          "MarketAlert 需要订阅使用；Plus 和 Pro 都可免费试用 7 天。放量突破提醒在两个方案中都有：Plus 每个提醒最多 3 个条件，Pro 最多 5 个。不订阅也可以先准备好提醒；开始试用后提醒即开始工作。"
+        ],
+        [
+          "每次突破都会再响吗？",
+          "单个币种可以选“仅一次”或“重复”。选重复时由你设定两次通知的间隔，至少 15 分钟。全部币种始终是重复的。"
+        ],
+        [
+          "24 小时低点也能这样设吗？",
+          "可以。第一个条件把“新高”换成“新低”，成交量条件保持不变。"
+        ],
+        [
+          "应用关闭时也有效吗？",
+          "有效。监控在 MarketAlert 服务器上进行，应用关闭时也会收到通知。"
+        ],
+        [
+          "放量突破意味着价格会继续涨吗？",
+          "不意味着。提醒只告诉你两个条件同时发生了。它不是投资建议，也不会下单。"
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "每个提醒最多 3 个条件，支持且 / 或；推送和 Telegram。"
+        ],
+        [
+          "Pro",
+          "每个提醒最多 5 个条件，支持且 / 或；推送、Telegram 和 webhook。"
+        ]
+      ],
+      "bv": {
+        "kicker": "24 小时新高 + 成交量 · 且 · PLUS / PRO",
+        "alt": "方格背景上，一座桁架支撑的过山车。列车的高度是价格，橙色线是 24 小时最高价，乘客是成交量。列车满载越过橙线时，Zilbo 敲响铃铛，通知送达；如果车厢几乎是空的，或列车没有到达橙线，提醒保持安静。",
+        "ff": "示例数值 · 1 步 = 5 分钟",
+        "sndOn": "声音已开",
+        "sndOff": "打开声音",
+        "now": "现在",
+        "aria": "会发生什么？",
+        "checks": [
+          "突破最高价",
+          "成交量超过 3 倍"
+        ],
+        "knobs": [
+          "新高 + 放量",
+          "只有新高",
+          "只有放量"
+        ],
+        "hints": [
+          "两者同时发生：提醒响起",
+          "突破了高点，但没有放量：安静",
+          "放量了，但没有突破高点：安静"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "tag": "24 小时最高 {p}",
+          "start": "列车在 {p}，车上有 {n} 位乘客。",
+          "step": "列车在 {p}，{n} 位乘客，距最高价还有 {d}。",
+          "both": "突破最高价，橙色车厢有乘客：<b>提醒响了</b>",
+          "peak": "突破最高价，但只有 {n} 位乘客：<b>提醒安静</b>",
+          "vol": "列车坐满了，但没到最高价：<b>提醒安静</b>"
+        },
+        "stepAlts": [
+          "应用中的“24小时高/低”条件：已选“新高”",
+          "应用中的“成交量放大”条件：5m、SMA 20、3 倍",
+          "应用中的提醒表单：24 小时新高和成交量用“全部 · 且”连接"
+        ],
+        "rules": {
+          "title": "提醒在看什么？",
+          "rows": [
+            [
+              "新高",
+              "每分钟收盘时，把这一分钟的最高价与此前 24 小时的最高价比较。相等不算，必须超过。"
+            ],
+            [
+              "3 倍成交量",
+              "看最近一根已收盘 K 线成交了多少。超过 20 根均值的 3 倍，条件就成立。"
+            ],
+            [
+              "且 = 同时成立",
+              "两个条件必须在同一币种、同一时刻成立。缺一个就不会通知。"
+            ],
+            [
+              "5 分钟",
+              "成交量在 K 线收盘时计算。短周期更早通知，也可能响得更多。"
+            ],
+            [
+              "全部币种",
+              "每个币种都与自己的最高价和自己的平均成交量比较。"
+            ],
+            [
+              "不判断方向",
+              "放量新高不代表价格会继续上涨。提醒只报告已发生的事。"
+            ]
+          ]
+        },
+        "and": "且"
+      }
     }
   },
   "hi": {
@@ -10795,7 +11955,7 @@
         ],
         [
           "यह एक बार बताता है या हर ब्रेक पर?",
-          "एक कॉइन के लिए आप एक बार या दोहराना चुन सकते हैं। दोहराने पर दो सूचनाओं के बीच का इंतज़ार चुनते हैं, कम से कम 10 मिनट। सभी कॉइन पर यह हमेशा दोहराता है। दोहराने वाले अलर्ट Plus और Pro में हैं।"
+          "एक कॉइन के लिए आप एक बार या दोहराना चुन सकते हैं। दोहराने पर दो सूचनाओं के बीच का इंतज़ार चुनते हैं, कम से कम 15 मिनट। सभी कॉइन पर यह हमेशा दोहराता है। दोहराने वाले अलर्ट Plus और Pro में हैं।"
         ],
         [
           "भाव हाई को छूकर लौट जाए तो क्या सूचना आएगी?",
@@ -10811,6 +11971,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -11863,6 +13024,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "वॉल्यूम के साथ ब्रेकआउट अलर्ट",
+      "title": "वॉल्यूम के साथ ब्रेकआउट अलर्ट: 24 घंटे का हाई + वॉल्यूम | MarketAlert",
+      "h1": "कीमत वॉल्यूम के साथ हाई तोड़े तो सूचना कैसे मिले?",
+      "description": "Binance का कॉइन ज़्यादा वॉल्यूम के साथ 24 घंटे का हाई तोड़े तो सूचना पाएँ। दोनों शर्तें “और” से जोड़ें; बिना वॉल्यूम के ब्रेकआउट पर अलर्ट चुप रहता है।",
+      "intro": "एक अलर्ट में दो शर्तें रखें: [24 घंटे का हाई](features/24h-high-low-alerts) और [वॉल्यूम में उछाल](features/volume-spike-alerts)। “सभी · और” चुनने पर अलर्ट तभी बजता है जब दोनों एक ही पल में हों। कम वॉल्यूम पर हाई टूटे तो फ़ोन चुप रहता है।",
+      "setupTitle": "तीन कदम में सेट करें",
+      "steps": [
+        [
+          "“24 घं. उच्च/निम्न” चुनें",
+          "“अलर्ट बनाएँ” में कॉइन चुनें, शर्त के लिए “24 घं. उच्च/निम्न” पर टैप करें और “नया उच्च” चुनें। “शर्त सहेजें” से आप फ़ॉर्म पर लौटते हैं।"
+        ],
+        [
+          "“वॉल्यूम में उछाल” जोड़ें",
+          "“शर्तें” कार्ड पर + से दूसरी शर्त जोड़ें: “वॉल्यूम में उछाल”। उदाहरण में 5 मिनट की कैंडल, 20 कैंडल का औसत और 3 गुना है; सब बदला जा सकता है।"
+        ],
+        [
+          "“सभी · और” से जोड़कर सहेजें",
+          "दूसरी शर्त आते ही कार्ड के ऊपर विकल्प दिखता है; “सभी · और” पर टैप करें। फिर “समीक्षा करें” और “पुष्टि करें और सहेजें”। दोनों साथ हों तो सूचना आती है।"
+        ]
+      ],
+      "details": [
+        [
+          "हाई पहले टूटे और वॉल्यूम बाद में आए तो?",
+          "उस पल अलर्ट फिर से देखता है कि नया हाई बना है या नहीं। वॉल्यूम आने पर कीमत नया हाई न बनाए तो अलर्ट चुप रहता है; उसी समय नया हाई बने तो बजता है।"
+        ],
+        [
+          "कौन-सी कैंडल और कितने गुना?",
+          "5 मिनट की कैंडल वॉल्यूम जल्दी दिखाती है, पर ज़्यादा बार बज सकती है। 15 मिनट या 1 घंटा कम बार और देर से बताता है। सूचनाएँ ज़्यादा हों तो गुणक 3 से 4 या 5 कर दें।"
+        ],
+        [
+          "क्या यह सभी कॉइन पर चलता है?",
+          "हाँ। एक कॉइन की जगह [सभी कॉइन](features/all-coins-alerts) चुनें, एक ही अलर्ट पूरी सूची देखेगा। हाई और वॉल्यूम हमेशा एक ही कॉइन पर जाँचे जाते हैं।"
+        ]
+      ],
+      "faq": [
+        [
+          "यह अलर्ट किस प्लान में है?",
+          "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro दोनों में 7 दिन का मुफ़्त ट्रायल है। वॉल्यूम के साथ ब्रेकआउट अलर्ट दोनों प्लान में है: Plus में हर अलर्ट में 3 तक, Pro में 5 तक शर्तें। सब्सक्राइब किए बिना भी आप अपना अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह काम करने लगता है।"
+        ],
+        [
+          "क्या यह हर ब्रेकआउट पर फिर बजता है?",
+          "एक कॉइन के लिए “एक बार” या “दोहराएँ” चुनें। दोहराने पर दो सूचनाओं के बीच का समय आप तय करते हैं, कम से कम 15 मिनट। सभी कॉइन पर यह हमेशा दोहराता है।"
+        ],
+        [
+          "क्या 24 घंटे के लो के लिए भी ऐसा हो सकता है?",
+          "हाँ। पहली शर्त में “नया उच्च” की जगह “नया निम्न” चुनें; वॉल्यूम की शर्त वही रहती है।"
+        ],
+        [
+          "क्या ऐप बंद होने पर भी काम करता है?",
+          "हाँ। निगरानी MarketAlert के सर्वर करते हैं, इसलिए ऐप बंद होने पर भी सूचना आती है।"
+        ],
+        [
+          "क्या वॉल्यूम वाला ब्रेकआउट मतलब कीमत बढ़ेगी?",
+          "नहीं। अलर्ट सिर्फ़ बताता है कि दोनों शर्तें एक साथ पूरी हुईं। यह निवेश सलाह नहीं है और ट्रेड नहीं करता।"
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "हर अलर्ट में 3 तक शर्तें, और / या; push और Telegram।"
+        ],
+        [
+          "Pro",
+          "हर अलर्ट में 5 तक शर्तें, और / या; push, Telegram और webhook।"
+        ]
+      ],
+      "bv": {
+        "kicker": "24 घंटे का हाई + वॉल्यूम · और · PLUS / PRO",
+        "alt": "चौखाने वाले बैकग्राउंड पर जालीदार ढाँचे वाला रोलर कोस्टर। ट्रेन की ऊँचाई कीमत है, नारंगी रेखा 24 घंटे का हाई है और यात्री वॉल्यूम हैं। भरी ट्रेन रेखा पार करे तो Zilbo घंटी बजाता है और सूचना आती है; डिब्बे लगभग खाली हों या ट्रेन रेखा तक न पहुँचे तो अलर्ट चुप रहता है।",
+        "ff": "उदाहरण मान · 1 कदम = 5 मिनट",
+        "sndOn": "आवाज़ चालू",
+        "sndOff": "आवाज़ चालू करें",
+        "now": "अभी",
+        "aria": "क्या होता है?",
+        "checks": [
+          "हाई टूटा",
+          "वॉल्यूम 3 गुना से ऊपर"
+        ],
+        "knobs": [
+          "हाई + वॉल्यूम",
+          "सिर्फ़ हाई",
+          "सिर्फ़ वॉल्यूम"
+        ],
+        "hints": [
+          "दोनों हुए: अलर्ट बजता है",
+          "हाई टूटा, पर वॉल्यूम नहीं: चुप",
+          "वॉल्यूम है, पर हाई नहीं टूटा: चुप"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "tag": "24 घंटे का हाई {p}",
+          "start": "ट्रेन {p} की ऊँचाई पर, {n} यात्री हैं।",
+          "step": "ट्रेन {p} पर, {n} यात्री। हाई अभी {d} दूर है।",
+          "both": "हाई टूटा, नारंगी डिब्बे में यात्री: <b>अलर्ट बजा</b>",
+          "peak": "हाई टूटा, पर सिर्फ़ {n} यात्री: <b>अलर्ट चुप</b>",
+          "vol": "ट्रेन भरी है, पर हाई से नीचे: <b>अलर्ट चुप</b>"
+        },
+        "stepAlts": [
+          "ऐप में “24 घं. उच्च/निम्न” शर्त: “नया उच्च” चुना हुआ",
+          "ऐप में “वॉल्यूम में उछाल” शर्त: 5m, SMA 20, 3 गुना",
+          "ऐप में अलर्ट फ़ॉर्म: 24 घंटे का हाई और वॉल्यूम “सभी · और” से जुड़े"
+        ],
+        "rules": {
+          "title": "अलर्ट क्या देखता है?",
+          "rows": [
+            [
+              "नया हाई",
+              "हर मिनट बंद होने पर उसकी सबसे ऊँची कीमत पिछले 24 घंटे के हाई से मिलाई जाती है। बराबर होना काफ़ी नहीं, ऊपर जाना ज़रूरी है।"
+            ],
+            [
+              "3 गुना वॉल्यूम",
+              "पिछली बंद कैंडल में कितना कारोबार हुआ, यह देखा जाता है। 20 कैंडल के औसत के 3 गुना से ज़्यादा हो तो शर्त पूरी होती है।"
+            ],
+            [
+              "और = दोनों साथ",
+              "दोनों शर्तें एक ही कॉइन पर, एक ही पल में पूरी होनी चाहिए। एक भी कम हो तो सूचना नहीं आती।"
+            ],
+            [
+              "5 मिनट",
+              "वॉल्यूम कैंडल बंद होने पर नापा जाता है। छोटी कैंडल जल्दी बताती है और ज़्यादा बार भी बज सकती है।"
+            ],
+            [
+              "सभी कॉइन",
+              "हर कॉइन को उसके अपने हाई और अपने औसत वॉल्यूम से नापा जाता है।"
+            ],
+            [
+              "दिशा नहीं बताता",
+              "वॉल्यूम के साथ हाई का मतलब यह नहीं कि कीमत बढ़ती रहेगी। अलर्ट सिर्फ़ वही बताता है जो हुआ।"
+            ]
+          ]
+        },
+        "and": "और"
+      }
     }
   },
   "ar": {
@@ -12113,7 +13418,7 @@
         ],
         [
           "هل ينبّه مرة واحدة أم عند كل كسر؟",
-          "لعملة واحدة تختار مرة واحدة أو التكرار. عند التكرار تختار مدة الانتظار بين إشعارين، 10 دقائق على الأقل. على كل العملات يتكرر دائمًا. التنبيهات المتكررة متاحة في Plus وPro."
+          "لعملة واحدة تختار مرة واحدة أو التكرار. عند التكرار تختار مدة الانتظار بين إشعارين، 15 دقيقة على الأقل. على كل العملات يتكرر دائمًا. التنبيهات المتكررة متاحة في Plus وPro."
         ],
         [
           "إذا لمس السعر القمة ثم ارتد، هل يصلني إشعار؟",
@@ -12129,6 +13434,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -13181,6 +14487,150 @@
           ]
         }
       }
+    },
+    "breakout-volume-alerts": {
+      "link": "تنبيه اختراق القمة مع حجم تداول",
+      "title": "تنبيه اختراق مع حجم تداول: أعلى سعر 24 ساعة + الحجم | MarketAlert",
+      "h1": "كيف أعرف أن السعر كسر القمة بحجم تداول مرتفع؟",
+      "description": "احصل على إشعار عندما تكسر عملة على Binance أعلى سعر لها في 24 ساعة بحجم تداول مرتفع. اربط الشرطين بـ«و»، ويبقى التنبيه صامتًا إن كان الاختراق بلا حجم.",
+      "intro": "ضع شرطين في تنبيه واحد: [أعلى سعر خلال 24 ساعة](features/24h-high-low-alerts) و[ارتفاع حجم التداول](features/volume-spike-alerts). مع «الكل · و» لا يعمل التنبيه إلا إذا تحقق الاثنان في اللحظة نفسها. وإن كُسرت القمة بحجم ضعيف يبقى هاتفك صامتًا.",
+      "setupTitle": "أنشئه في ثلاث خطوات",
+      "steps": [
+        [
+          "اختر «أعلى/أدنى 24 س»",
+          "في «إنشاء تنبيه» اختر العملة، واضغط الشرط «أعلى/أدنى 24 س» ثم حدّد «قمة جديدة». يعيدك «حفظ الشرط» إلى النموذج."
+        ],
+        [
+          "أضف «ارتفاع الحجم»",
+          "بزر + في بطاقة الشروط أضف الشرط الثاني: «ارتفاع الحجم». في المثال شموع 5 دقائق ومتوسط 20 شمعة و3 أضعاف؛ ويمكنك تغييرها كلها."
+        ],
+        [
+          "اربطهما بـ«الكل · و» واحفظ",
+          "بعد الشرط الثاني يظهر خيار فوق البطاقة؛ اضغط «الكل · و». ثم «مراجعة» و«تأكيد وحفظ». وعندما يتحقق الاثنان معًا يصلك الإشعار."
+        ]
+      ],
+      "details": [
+        [
+          "ماذا لو كُسرت القمة أولًا وجاء الحجم لاحقًا؟",
+          "في تلك اللحظة يتحقق التنبيه مجددًا من وجود قمة جديدة. إن لم يسجل السعر قمة جديدة عند وصول الحجم بقي صامتًا؛ وإن سجلها في اللحظة نفسها عمل التنبيه."
+        ],
+        [
+          "أي شمعة وكم ضعفًا؟",
+          "شموع 5 دقائق ترى الحجم مبكرًا لكنها قد تنبّه أكثر. أما 15 دقيقة أو ساعة فتنبّه أقل وفي وقت متأخر. وإن كثرت الإشعارات فارفع المضاعف من 3 إلى 4 أو 5."
+        ],
+        [
+          "هل يعمل على كل العملات؟",
+          "نعم. اختر [كل العملات](features/all-coins-alerts) بدل عملة واحدة، فيفحص تنبيه واحد القائمة كلها. وتُفحص القمة والحجم دائمًا على العملة نفسها."
+        ]
+      ],
+      "faq": [
+        [
+          "في أي خطة يتوفر هذا التنبيه؟",
+          "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيه الاختراق مع حجم تداول متاح في الخطتين: حتى 3 شروط لكل تنبيه في Plus وحتى 5 في Pro. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عندما تبدأ التجربة."
+        ],
+        [
+          "هل ينبّه من جديد عند كل اختراق؟",
+          "لعملة واحدة تختار «مرة واحدة» أو «تكرار». مع التكرار تحدد المدة بين إشعارين، 15 دقيقة على الأقل. وعلى كل العملات يتكرر دائمًا."
+        ],
+        [
+          "هل يمكنني فعل ذلك لأدنى سعر خلال 24 ساعة؟",
+          "نعم. في الشرط الأول اختر «قاع جديد» بدل «قمة جديدة»، ويبقى شرط الحجم كما هو."
+        ],
+        [
+          "هل يعمل والتطبيق مغلق؟",
+          "نعم. تتم المراقبة على خوادم MarketAlert، ويصلك الإشعار حتى والتطبيق مغلق."
+        ],
+        [
+          "هل يعني الاختراق بحجم مرتفع أن السعر سيصعد؟",
+          "لا. يخبرك التنبيه فقط أن الشرطين تحققا معًا. وهو ليس نصيحة استثمارية ولا ينفذ صفقات."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "«و / أو» حتى 3 شروط لكل تنبيه؛ إشعارات push وTelegram."
+        ],
+        [
+          "Pro",
+          "«و / أو» حتى 5 شروط لكل تنبيه؛ push وTelegram وwebhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "أعلى سعر 24 ساعة + الحجم · و · PLUS / PRO",
+        "alt": "قطار ملاهٍ على هيكل شبكي فوق خلفية مربعات. ارتفاع القطار هو السعر، والخط البرتقالي هو أعلى سعر خلال 24 ساعة، والركاب هم حجم التداول. عندما يعبر القطار الممتلئ الخط يقرع Zilbo الجرس ويصل الإشعار؛ وإن كانت العربات شبه فارغة أو لم يبلغ القطار الخط يبقى التنبيه صامتًا.",
+        "ff": "قيم للمثال · الخطوة = 5 دقائق",
+        "sndOn": "الصوت مفعّل",
+        "sndOff": "شغّل الصوت",
+        "now": "الآن",
+        "aria": "ماذا يحدث؟",
+        "checks": [
+          "كُسرت القمة",
+          "الحجم فوق 3 أضعاف"
+        ],
+        "knobs": [
+          "قمة + حجم",
+          "قمة فقط",
+          "حجم فقط"
+        ],
+        "hints": [
+          "تحقق الاثنان: يعمل التنبيه",
+          "كُسرت القمة لكن بلا حجم: صمت",
+          "يوجد حجم لكن لم تُكسر القمة: صمت"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "tag": "أعلى 24 ساعة {p}",
+          "start": "القطار على ارتفاع {p}، وعدد الركاب {n}.",
+          "step": "القطار عند {p}، الركاب {n}. بقي {d} حتى القمة.",
+          "both": "كُسرت القمة وفي العربة البرتقالية راكب: <b>عمل التنبيه</b>",
+          "peak": "كُسرت القمة لكن عدد الركاب {n} فقط: <b>التنبيه صامت</b>",
+          "vol": "القطار ممتلئ لكنه تحت القمة: <b>التنبيه صامت</b>"
+        },
+        "stepAlts": [
+          "شرط «أعلى/أدنى 24 س» في التطبيق: «قمة جديدة» محددة",
+          "شرط «ارتفاع الحجم» في التطبيق: 5m وSMA 20 و3 أضعاف",
+          "نموذج التنبيه في التطبيق: أعلى سعر 24 ساعة والحجم مربوطان بـ«الكل · و»"
+        ],
+        "rules": {
+          "title": "ماذا يفحص التنبيه؟",
+          "rows": [
+            [
+              "قمة جديدة",
+              "عند إغلاق كل دقيقة يُقارن أعلى سعر فيها بأعلى سعر في الـ24 ساعة السابقة. التساوي لا يكفي، بل يجب تجاوزه."
+            ],
+            [
+              "حجم 3 أضعاف",
+              "ينظر إلى ما جرى تداوله في آخر شمعة مغلقة. يتحقق الشرط إذا تجاوز 3 أضعاف متوسط 20 شمعة."
+            ],
+            [
+              "و = الاثنان معًا",
+              "يجب أن يتحقق الشرطان على العملة نفسها وفي اللحظة نفسها. إن غاب أحدهما فلا يصل إشعار."
+            ],
+            [
+              "5 دقائق",
+              "يُقاس الحجم عند إغلاق الشمعة. الشمعة القصيرة تنبّه أبكر وقد تنبّه أكثر أيضًا."
+            ],
+            [
+              "كل العملات",
+              "تُقاس كل عملة بقمتها هي ومتوسط حجمها هي."
+            ],
+            [
+              "لا يحدد الاتجاه",
+              "القمة بحجم مرتفع لا تعني أن السعر سيواصل الصعود. التنبيه يخبرك بما حدث فقط."
+            ]
+          ]
+        },
+        "and": "و"
+      }
     }
   },
   "en": {
@@ -13435,7 +14885,7 @@
         ],
         [
           "Does it notify once or on every break?",
-          "For one coin you can set it to fire once or to repeat. When it repeats, you choose how long to wait between two notifications, at least 10 minutes. On all coins it always repeats. Repeating alerts are on Plus and Pro."
+          "For one coin you can set it to fire once or to repeat. When it repeats, you choose how long to wait between two notifications, at least 15 minutes. On all coins it always repeats. Repeating alerts are on Plus and Pro."
         ],
         [
           "If the price touches the high and turns back, do I get a notification?",
@@ -13451,6 +14901,7 @@
         ]
       ],
       "related": [
+        "features/breakout-volume-alerts",
         "features/or-condition-alerts",
         "guides/support-resistance-alerts",
         "features/all-coins-alerts",
@@ -14502,6 +15953,150 @@
             ]
           ]
         }
+      }
+    },
+    "breakout-volume-alerts": {
+      "link": "Breakout with volume alerts",
+      "title": "Breakout with volume alert: 24h high + volume | MarketAlert",
+      "h1": "How do I get alerted when price breaks the high with volume?",
+      "description": "Get a notification when a Binance coin breaks its 24-hour high on high volume. Join 24h high and volume spike with AND, so low-volume breakouts stay silent.",
+      "intro": "Put two conditions in one alert: the [24-hour high](features/24h-high-low-alerts) and a [volume spike](features/volume-spike-alerts). With “All · AND” selected, the alert fires only when both happen at the same moment. If the high breaks on thin volume, your phone stays quiet.",
+      "setupTitle": "Set it up in three steps",
+      "steps": [
+        [
+          "Pick “24h high/low”",
+          "In Create alert, choose the coin, tap “24h high/low” as the condition and select “New high”. “Save condition” takes you back to the form."
+        ],
+        [
+          "Add “Volume spike”",
+          "Use + on the Conditions card to add the second condition: “Volume spike”. The example uses 5-minute candles, a 20-candle average and 3×; you can change all of them."
+        ],
+        [
+          "Join them with “All · AND” and save",
+          "Once the second condition is in, a choice appears above the card; tap “All · AND”. Then “Review” and “Confirm and save”. When both happen together, you get a notification."
+        ]
+      ],
+      "details": [
+        [
+          "What if the high breaks first and volume comes later?",
+          "At that moment the alert checks again whether there is a new high. If price is not making a new high when the volume arrives, it stays silent; if it makes another new high right then, it fires."
+        ],
+        [
+          "Which candle and how many times the average?",
+          "5-minute candles see volume early but can fire more often. 15 minutes or 1 hour fire less often and later. If you get too many notifications, raise the multiplier from 3 to 4 or 5."
+        ],
+        [
+          "Can it cover all coins?",
+          "Yes. Choose [all coins](features/all-coins-alerts) instead of one coin and a single alert scans the list. High and volume are always checked on the same coin; one coin’s high is never paired with another coin’s volume."
+        ]
+      ],
+      "faq": [
+        [
+          "Which plan has this alert?",
+          "MarketAlert works with a subscription; Plus and Pro can be tried free for 7 days. Breakout with volume alerts are on both plans: up to 3 conditions per alert on Plus, up to 5 on Pro. You can prepare your alert without subscribing; it starts working once you start the trial."
+        ],
+        [
+          "Does it fire again on every breakout?",
+          "For one coin you choose “Once” or “Repeat”. With Repeat you set the wait between two notifications, at least 15 minutes. On all coins the alert always repeats."
+        ],
+        [
+          "Can I do the same for the 24-hour low?",
+          "Yes. In the first condition choose “New low” instead of “New high”; the volume condition stays the same."
+        ],
+        [
+          "Does it work while the app is closed?",
+          "Yes. MarketAlert’s servers do the watching, so the notification arrives even when the app is closed."
+        ],
+        [
+          "Does a breakout with volume mean price will rise?",
+          "No. The alert only tells you that both conditions happened at the same time. It is not investment advice and it does not trade."
+        ]
+      ],
+      "related": [
+        "features/24h-high-low-alerts",
+        "features/volume-spike-alerts",
+        "features/multi-condition-alerts",
+        "features/or-condition-alerts",
+        "guides/support-resistance-alerts",
+        "features/all-coins-alerts",
+        "coins/solana-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "AND / OR with up to 3 conditions per alert; push and Telegram."
+        ],
+        [
+          "Pro",
+          "AND / OR with up to 5 conditions per alert; push, Telegram and webhook."
+        ]
+      ],
+      "bv": {
+        "kicker": "24-HOUR HIGH + VOLUME · AND · PLUS / PRO",
+        "alt": "A roller coaster on a lattice frame over a grid background. The height of the train is the price, the orange line is the 24-hour high and the passengers are the volume. When the train crosses the line with full cars, Zilbo rings the bell and a notification arrives; if the cars are nearly empty or the train does not reach the line, the alert stays silent.",
+        "ff": "sample values · 1 step = 5 min",
+        "sndOn": "Sound on",
+        "sndOff": "Turn sound on",
+        "now": "now",
+        "aria": "What happens?",
+        "checks": [
+          "high broken",
+          "volume over 3×"
+        ],
+        "knobs": [
+          "High + volume",
+          "High only",
+          "Volume only"
+        ],
+        "hints": [
+          "Both happened: the alert fires",
+          "High broken but no volume: silent",
+          "Volume but no new high: silent"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "tag": "24h high {p}",
+          "start": "The train is at {p} with {n} riders.",
+          "step": "Train at {p}, {n} riders. {d} below the high.",
+          "both": "High broken, a rider in the orange car: <b>the alert fired</b>",
+          "peak": "High broken, but only {n} riders: <b>alert stays silent</b>",
+          "vol": "Train is full but below the high: <b>alert stays silent</b>"
+        },
+        "stepAlts": [
+          "24h high/low condition in the app: “New high” selected",
+          "Volume spike condition in the app: 5m, SMA 20, 3×",
+          "Alert form in the app: 24h high and volume joined with “All · AND”"
+        ],
+        "rules": {
+          "title": "What does the alert check?",
+          "rows": [
+            [
+              "New high",
+              "At the close of each minute, that minute’s highest price is compared with the high of the previous 24 hours. Equal is not enough; it has to go above."
+            ],
+            [
+              "3× volume",
+              "It looks at how much was traded in the last closed candle. The condition is met when that is more than 3 times the 20-candle average."
+            ],
+            [
+              "AND = both together",
+              "Both conditions must hold on the same coin at the same moment. If one is missing, no notification comes."
+            ],
+            [
+              "5 minutes",
+              "Volume is measured when the candle closes. A short candle tells you earlier and can also fire more often."
+            ],
+            [
+              "All coins",
+              "Each coin is measured against its own high and its own average volume."
+            ],
+            [
+              "No direction call",
+              "A high on strong volume does not mean price will keep rising. The alert only reports what happened."
+            ]
+          ]
+        },
+        "and": "AND"
       }
     }
   }

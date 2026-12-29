@@ -143,6 +143,20 @@
     ]
    ]
   },
+  "features/breakout-volume-alerts": {
+   "line": "A 24-hour high broken on high volume.",
+   "what": "Two conditions in one alert joined by AND: a new 24-hour high and a volume spike. It fires only when both hold on the same coin at the same moment, so a high on thin volume stays silent. On both plans, Plus and Pro.",
+   "facts": [
+    "The minute's high must be above the previous 24-hour high; an equal price is not enough.",
+    "The last closed candle's volume must be above your multiple (for example 3×) of its 20-candle average.",
+    "If the high breaks first and volume comes later, the alert fires only if price is making another new high at that moment.",
+    "One coin: Once or Repeat (at least 15 minutes between notifications). All coins: always Repeat."
+   ],
+   "example": "SOL breaks its 24-hour high AND its 5-minute volume is above 3× the 20-candle average.",
+   "faq": [
+    ["Can it watch the 24-hour low instead?", "Yes. Choose New low in the 24h high/low condition; the volume condition stays the same."]
+   ]
+  },
   "coins/bitcoin-price-alert": {
    "line": "Get notified when BTC rises above or falls below your level, including short wicks.",
    "what": "A Bitcoin price alert watches BTC/USDT or BTC/USDC on Binance Spot or Futures and notifies you when your level is reached. All four BTC markets and every condition type (price, percent move, 24-hour high/low, RSI, MACD, moving averages) are on both plans, Plus and Pro.",
@@ -208,7 +222,7 @@
    ]
   },
   "features/telegram-crypto-alerts": {
-   "line": "Get Binance price, RSI, volume and all-coins alerts as Telegram messages from the MarketAlert bot.",
+   "line": "Get Binance alerts as Telegram messages from the MarketAlert bot.",
    "what": "Telegram is a notification channel on Plus and Pro. Connect it once in the app: Telegram opens the MarketAlert bot, you press START, and /start links the account. No chat ID, bot token or exchange API key. Then pick Telegram as a channel on any alert, alone or with push.",
    "facts": [
     "Messages go only to your private chat with the MarketAlert bot, not to groups or channels.",
@@ -244,7 +258,7 @@
    "what": "The 24h high/low condition is on both plans, Plus and Pro. Pick a coin (or all coins on Plus and Pro) and New high, New low or Either. At the close of each minute MarketAlert compares the price with the 24 hours before it (not the calendar day) and notifies you when it breaks out.",
    "facts": [
         "A new high needs the minute's high to be greater than the previous 24-hour high; touching it is not enough.",
-    "On one coin it fires once, or on Plus and Pro repeats with a wait of at least 10 minutes; on all coins it always repeats.",
+    "On one coin it fires once, or on Plus and Pro repeats with a wait of at least 15 minutes; on all coins it always repeats.",
     "It can be set by typing or talking to the AI, or with a template that uses no AI allowance.",
     "A newly listed coin is checked once it has 24 hours of data."
    ],
@@ -416,7 +430,7 @@
   "features/usdc-pair-alerts": {"line": "Alerts on ETH/USDC and other USDC pairs, spot or futures.", "what": "Create alert → Market row → pick Spot USDC or Futures USDC in the 2×2 sheet (rows Spot/Futures, columns USDT/USDC), then coin and condition. Each alert watches one market's last trade price; USDC and USDT books trade separately and can differ by a few dollars. On Plus and Pro; you can prepare the alert without a subscription.", "facts": ["Push title names the market except on Spot USDT: “ETH/USDC rose above 3,500”, on futures “ETH/USDC Futures rose above 3,500”; the body shows USDC prices with the dollar sign.", "Changing the market keeps the coin if it trades there, otherwise asks to pick it again.", "Every condition type works on USDC markets; an all-coins alert scans only the chosen market's coins.", "Settings › Default market sets the starting market for quick alerts and the AI assistant."], "example": "Notify me when ETH/USDC on spot rises above 3,500", "faq": [["Will my ETH/USDC alert fire if ETH/USDT crosses the target?", "No. Each alert watches only the market it was set on."]]},
   "features/manage-alerts-with-ai": {"line": "Ask the AI to list, change or close your alerts.", "what": "AI tab → write “List my alerts”: active alerts come back as numbered rows that open the alert. Then “Change the second one to 90,000” or “Close my ETH alert”: in chat the change arrives as a card with “Save changes” and the close as a confirmation card with “Close alert” / “Cancel”; nothing changes until the user confirms. Updates can change a saved alert's level, coin, timeframe, channel, alert type or title. The voice assistant applies clear requests at once and asks yes/no first when the coin is unclear or more than 3 alerts would close. In Plus and Pro.", "facts": ["“The second one” means the second row of the last list the assistant showed.", "“Close all my RSI alerts” lists every match in one card; the button shows the count.", "“Why didn't my BTC alert fire?” answers from the alert's live status and changes nothing.", "Guests (not signed in) cannot use the AI assistant."], "example": "List my alerts, then change the second one to 90,000", "faq": [["Will the AI change an alert without asking?", "Not in chat: every change and close needs your tap on the card. The voice assistant applies clear requests right away."]]},
   "features/custom-alert-sound": {"line": "Pick the alert sound per event and per alert, and how long it rings.", "what": "The app has 8 bundled sounds (Crystal, Pulse, Rise, Fall, Gong, Radar, Classic bell, Alert) plus the phone's default. Sound by event sets separate sounds for Rise, Drop, Indicator, Volume and Grouped notification; an event without its own sound plays the general sound. Each alert can also have its own sound and ring length. On Plus and Pro.", "facts": ["Ring length: Short rings once, Normal 5 times, Persistent 30 seconds; Alarm rings on Android until stopped, even on silent, and 30 seconds on iPhone.", "Sound level 100% equals the phone's notification volume; rising sound reaches it in about 1 second. Vibration choice is Android only.", "Tapping the notification stops the sound; Alarm notifications have a Stop sound button.", "Adding your own sound file from the phone is not available yet."], "example": "Play Radar for my RSI alerts and Rise when BTC goes up", "faq": [["Can I use my own sound file?", "Not yet. There are 8 bundled sounds and the phone's default sound."]]},
-  "features/all-coins-notification-modes": {"line": "Choose how all-coins alert pushes arrive when many coins match: Instant, Balanced or Digest.", "what": "All-coins notifications setting (Settings → Push notifications → Timing). Instant: every match arrives right away with its own sound. Balanced (default, recommended): the first notification arrives right away with sound; follow-up matches of the same alert are bundled into silent groups. Digest: matches arrive in 15-minute digests at :00, :15, :30 and :45; the first one waits too. Push only; single-coin and price threshold alerts always arrive right away. On Plus and Pro.", "facts": ["Balanced groups: percent change 5 s, 24h high/low 60 s, other all-coins alerts 10 s, aligned to the clock.", "In Balanced, follow-ups of the same alert make no sound or vibration for 15 minutes; on Android they update the existing card instead of adding a new one.", "A digest shows the alert name, coin count and the three biggest movers.", "Every match is kept as its own entry in Notifications; grouping never drops a match."], "example": "I get too many notifications from my pump alert on all coins", "faq": [["If I pick Digest, are matches lost?", "No. Only the push timing changes; every match stays in Notifications."]]},
+  "features/all-coins-notification-modes": {"line": "How all-coins alert pushes arrive: Instant, Balanced or Digest.", "what": "All-coins notifications setting (Settings → Push notifications → Timing). Instant: every match arrives right away with its own sound. Balanced (default, recommended): the first notification arrives right away with sound; follow-up matches of the same alert are bundled into silent groups. Digest: matches arrive in 15-minute digests at :00, :15, :30 and :45; the first one waits too. Push only; single-coin and price threshold alerts always arrive right away. On Plus and Pro.", "facts": ["Balanced groups: percent change 5 s, 24h high/low 60 s, other all-coins alerts 10 s, aligned to the clock.", "In Balanced, follow-ups of the same alert make no sound or vibration for 15 minutes; on Android they update the existing card instead of adding a new one.", "A digest shows the alert name, coin count and the three biggest movers.", "Every match is kept as its own entry in Notifications; grouping never drops a match."], "example": "I get too many notifications from my pump alert on all coins", "faq": [["If I pick Digest, are matches lost?", "No. Only the push timing changes; every match stays in Notifications."]]},
   "guides/support-resistance-alerts": {
    "line": "Get notified when a level breaks.",
    "what": "Guide to setting price alerts at support and resistance. The user reads the level from the coin chart (press and hold a candle for its high and low), taps Set alert and types it as the target price; the app picks the direction from the current price. MarketAlert does not calculate or suggest levels. On Plus and Pro.",

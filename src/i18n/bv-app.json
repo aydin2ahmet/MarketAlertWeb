@@ -1,0 +1,68 @@
+{
+ "tr": {
+  "event": "{0} 24 saatin zirvesini kırdı",
+  "high": "24s zirve",
+  "vol": "Hacim",
+  "avg": "{0}× ort({1})"
+ },
+ "en": {
+  "event": "{0} broke its 24h high",
+  "high": "24h high",
+  "vol": "Volume",
+  "avg": "{0}× avg({1})"
+ },
+ "de": {
+  "event": "{0} hat das 24h-Hoch gebrochen",
+  "high": "24h-Hoch",
+  "vol": "Volumen",
+  "avg": "{0}× Ø({1})"
+ },
+ "es": {
+  "event": "{0} rompió su máximo de 24 h",
+  "high": "Máx. 24 h",
+  "vol": "Volumen",
+  "avg": "{0}× prom({1})"
+ },
+ "fr": {
+  "event": "{0} a franchi son plus haut 24 h",
+  "high": "Plus haut 24 h",
+  "vol": "Volume",
+  "avg": "{0}× moy({1})"
+ },
+ "pt-br": {
+  "event": "{0} rompeu a máxima de 24 h",
+  "high": "Máx. 24 h",
+  "vol": "Volume",
+  "avg": "{0}× méd({1})"
+ },
+ "ru": {
+  "event": "{0} обновил максимум за 24 ч",
+  "high": "Макс. 24 ч",
+  "vol": "Объём",
+  "avg": "{0}× ср({1})"
+ },
+ "zh": {
+  "event": "{0} 突破 24 小时最高价",
+  "high": "24 小时最高",
+  "vol": "成交量",
+  "avg": "{0}× 均值({1})"
+ },
+ "ja": {
+  "event": "{0} が 24 時間高値を更新しました",
+  "high": "24h 高値",
+  "vol": "出来高",
+  "avg": "{0}× 平均({1})"
+ },
+ "hi": {
+  "event": "{0} ने 24 घंटे का उच्च स्तर तोड़ा",
+  "high": "24 घं. उच्च",
+  "vol": "वॉल्यूम",
+  "avg": "{0}× औसत({1})"
+ },
+ "ar": {
+  "event": "{0} كسر أعلى سعر في 24 ساعة",
+  "high": "أعلى 24 س",
+  "vol": "الحجم",
+  "avg": "{0}× متوسط({1})"
+ }
+}

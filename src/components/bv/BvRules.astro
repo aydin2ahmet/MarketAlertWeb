@@ -1,0 +1,11 @@
+---
+/** "Alarm neye bakar?": iki koşulun kuralı, altı kısa madde. */
+import '../../styles/bv.css';
+interface Props { bv: any; html: string[] }
+const { bv, html } = Astro.props;
+const n = bv.rules.rows.length;
+---
+<section class="bv-f guide-section">
+  <h2>{bv.rules.title}</h2>
+  <ol class="bv-f6">{bv.rules.rows.map((f: string[], i: number) => <li><span class="no" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span><b>{f[0]}</b><p set:html={html[i]} /></li>)}</ol>
+</section>
