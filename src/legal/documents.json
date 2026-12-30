@@ -56,7 +56,7 @@
     },
     {
      "heading": "Uygulama içi ölçüm ve tercihin",
-     "body": "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de kullanım verisi izin vermeden toplanmaz; uygulama önce sorar. Diğer bölgelerde varsayılan olarak açıktır. Her yerde Ayarlar → Kullanım verisi anahtarıyla istediğin zaman kapatabilirsin; kapattığında telefonda bekleyen olaylar da silinir. Çökme raporları bu tercihten bağımsızdır, çünkü yalnızca hataları düzeltmek için kullanılır. iOS'ta reklam kimliği (IDFA) kullanmıyoruz ve seni başka şirketlerin uygulama ve sitelerinde izlemiyoruz. Android'de reklam kimliğini cihaz ayarlarından sıfırlayabilir veya silebilirsin."
+     "body": "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de kullanım verisi izin vermeden toplanmaz; uygulama önce sorar. Diğer bölgelerde varsayılan olarak açıktır. Her yerde Ayarlar → Kullanım verisi anahtarıyla istediğin zaman kapatabilirsin; kapattığında telefonda bekleyen olaylar da silinir. Çökme raporları bu tercihten bağımsızdır, çünkü yalnızca hataları düzeltmek için kullanılır. iOS'ta reklam kimliğini (IDFA) yalnızca takip izni verirsen kullanırız. Android'de reklam kimliğini cihaz ayarlarından sıfırlayabilir veya silebilirsin."
     },
     {
      "heading": "Saklama süresi",
@@ -138,7 +138,7 @@
     },
     {
      "heading": "In-app measurement and your choice",
-     "body": "In the European Economic Area, the United Kingdom and Switzerland, usage data is not collected without your permission; the app asks first. In other regions it is on by default. Everywhere, you can turn it off at any time with the Settings → Usage data switch; when you do, events waiting on your phone are deleted too. Crash reports are independent of this choice because they are used only to fix errors. On iOS we do not use the advertising identifier (IDFA) and we do not track you across other companies’ apps and websites. On Android you can reset or delete your advertising ID in the device settings."
+     "body": "In the European Economic Area, the United Kingdom and Switzerland, usage data is not collected without your permission; the app asks first. In other regions it is on by default. Everywhere, you can turn it off at any time with the Settings → Usage data switch; when you do, events waiting on your phone are deleted too. Crash reports are independent of this choice because they are used only to fix errors. On iOS we use the advertising identifier (IDFA) only if you allow tracking. On Android you can reset or delete your advertising ID in the device settings."
     },
     {
      "heading": "How long we keep it",
@@ -220,7 +220,7 @@
     },
     {
      "heading": "应用内统计与你的选择",
-     "body": "在欧洲经济区、英国和瑞士，未经你的许可不会收集使用数据；应用会先征求同意。在其他地区默认开启。在任何地区，你都可以随时通过“设置 → 使用数据”开关将其关闭；关闭后，手机上等待发送的事件也会被删除。崩溃报告不受此选择影响，因为它们只用于修复错误。在 iOS 上，我们不使用广告标识符（IDFA），也不会在其他公司的应用和网站中跟踪你。在 Android 上，你可以在设备设置中重置或删除广告 ID。"
+     "body": "在欧洲经济区、英国和瑞士，未经你的许可不会收集使用数据；应用会先征求同意。在其他地区默认开启。在任何地区，你都可以随时通过“设置 → 使用数据”开关将其关闭；关闭后，手机上等待发送的事件也会被删除。崩溃报告不受此选择影响，因为它们只用于修复错误。在 iOS 上，只有在你允许跟踪时，我们才会使用广告标识符（IDFA）。在 Android 上，你可以在设备设置中重置或删除广告 ID。"
     },
     {
      "heading": "保存期限",
@@ -302,7 +302,7 @@
     },
     {
      "heading": "Medición en la app y tu elección",
-     "body": "En el Espacio Económico Europeo, el Reino Unido y Suiza no se recogen datos de uso sin tu permiso; la app te lo pregunta primero. En otras regiones está activado por defecto. En cualquier lugar puedes desactivarlo cuando quieras con el interruptor Ajustes → Datos de uso; al hacerlo, también se borran los eventos pendientes en tu teléfono. Los informes de fallos no dependen de esta elección, porque solo se usan para corregir errores. En iOS no usamos el identificador de publicidad (IDFA) ni te rastreamos en apps y sitios web de otras empresas. En Android puedes restablecer o eliminar tu ID de publicidad en los ajustes del dispositivo."
+     "body": "En el Espacio Económico Europeo, el Reino Unido y Suiza no se recogen datos de uso sin tu permiso; la app te lo pregunta primero. En otras regiones está activado por defecto. En cualquier lugar puedes desactivarlo cuando quieras con el interruptor Ajustes → Datos de uso; al hacerlo, también se borran los eventos pendientes en tu teléfono. Los informes de fallos no dependen de esta elección, porque solo se usan para corregir errores. En iOS usamos el identificador de publicidad (IDFA) solo si permites el rastreo. En Android puedes restablecer o eliminar tu ID de publicidad en los ajustes del dispositivo."
     },
     {
      "heading": "Plazo de conservación",
@@ -384,7 +384,7 @@
     },
     {
      "heading": "ऐप में माप और आपकी पसंद",
-     "body": "यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड में आपकी अनुमति के बिना उपयोग डेटा एकत्र नहीं किया जाता; ऐप पहले पूछता है। अन्य क्षेत्रों में यह डिफ़ॉल्ट रूप से चालू है। हर जगह आप इसे सेटिंग → उपयोग डेटा स्विच से कभी भी बंद कर सकते हैं; बंद करने पर फ़ोन पर भेजे जाने के लिए रुके इवेंट भी हटा दिए जाते हैं। क्रैश रिपोर्ट इस पसंद से अलग हैं, क्योंकि उनका उपयोग केवल त्रुटियाँ ठीक करने के लिए होता है। iOS पर हम विज्ञापन पहचानकर्ता (IDFA) का उपयोग नहीं करते और अन्य कंपनियों के ऐप और वेबसाइटों पर आपको ट्रैक नहीं करते। Android पर आप डिवाइस सेटिंग में अपनी विज्ञापन ID रीसेट या हटा सकते हैं।"
+     "body": "यूरोपीय आर्थिक क्षेत्र, यूनाइटेड किंगडम और स्विट्ज़रलैंड में आपकी अनुमति के बिना उपयोग डेटा एकत्र नहीं किया जाता; ऐप पहले पूछता है। अन्य क्षेत्रों में यह डिफ़ॉल्ट रूप से चालू है। हर जगह आप इसे सेटिंग → उपयोग डेटा स्विच से कभी भी बंद कर सकते हैं; बंद करने पर फ़ोन पर भेजे जाने के लिए रुके इवेंट भी हटा दिए जाते हैं। क्रैश रिपोर्ट इस पसंद से अलग हैं, क्योंकि उनका उपयोग केवल त्रुटियाँ ठीक करने के लिए होता है। iOS पर हम विज्ञापन पहचानकर्ता (IDFA) का उपयोग केवल तभी करते हैं जब आप ट्रैकिंग की अनुमति देते हैं। Android पर आप डिवाइस सेटिंग में अपनी विज्ञापन ID रीसेट या हटा सकते हैं।"
     },
     {
      "heading": "डेटा कब तक रखा जाता है",
@@ -466,7 +466,7 @@
     },
     {
      "heading": "القياس داخل التطبيق واختيارك",
-     "body": "في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا لا تُجمع بيانات الاستخدام دون إذنك؛ إذ يسألك التطبيق أولًا. وفي المناطق الأخرى تكون مفعّلة افتراضيًا. ويمكنك في كل مكان إيقافها في أي وقت من مفتاح الإعدادات ← بيانات الاستخدام؛ وعند إيقافها تُحذف أيضًا الأحداث المنتظرة على هاتفك. تقارير الأعطال مستقلة عن هذا الاختيار لأنها تُستخدم لإصلاح الأخطاء فقط. على iOS لا نستخدم المعرّف الإعلاني (IDFA) ولا نتتبعك عبر تطبيقات ومواقع الشركات الأخرى. وعلى Android يمكنك إعادة تعيين المعرّف الإعلاني أو حذفه من إعدادات الجهاز."
+     "body": "في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا لا تُجمع بيانات الاستخدام دون إذنك؛ إذ يسألك التطبيق أولًا. وفي المناطق الأخرى تكون مفعّلة افتراضيًا. ويمكنك في كل مكان إيقافها في أي وقت من مفتاح الإعدادات ← بيانات الاستخدام؛ وعند إيقافها تُحذف أيضًا الأحداث المنتظرة على هاتفك. تقارير الأعطال مستقلة عن هذا الاختيار لأنها تُستخدم لإصلاح الأخطاء فقط. على iOS لا نستخدم المعرّف الإعلاني (IDFA) إلا إذا سمحت بالتتبع. وعلى Android يمكنك إعادة تعيين المعرّف الإعلاني أو حذفه من إعدادات الجهاز."
     },
     {
      "heading": "مدة الاحتفاظ",
@@ -548,7 +548,7 @@
     },
     {
      "heading": "Medição no app e sua escolha",
-     "body": "No Espaço Econômico Europeu, no Reino Unido e na Suíça, os dados de uso não são coletados sem sua permissão; o app pergunta antes. Nas demais regiões, ficam ativados por padrão. Em qualquer lugar, você pode desativá-los quando quiser no botão Ajustes → Dados de uso; ao desativar, os eventos pendentes no seu celular também são apagados. Os relatórios de falhas não dependem dessa escolha, pois são usados apenas para corrigir erros. No iOS não usamos o identificador de publicidade (IDFA) e não rastreamos você em apps e sites de outras empresas. No Android você pode redefinir ou excluir seu ID de publicidade nas configurações do aparelho."
+     "body": "No Espaço Econômico Europeu, no Reino Unido e na Suíça, os dados de uso não são coletados sem sua permissão; o app pergunta antes. Nas demais regiões, ficam ativados por padrão. Em qualquer lugar, você pode desativá-los quando quiser no botão Ajustes → Dados de uso; ao desativar, os eventos pendentes no seu celular também são apagados. Os relatórios de falhas não dependem dessa escolha, pois são usados apenas para corrigir erros. No iOS, usamos o identificador de publicidade (IDFA) somente se você permitir o rastreamento. No Android você pode redefinir ou excluir seu ID de publicidade nas configurações do aparelho."
     },
     {
      "heading": "Prazo de retenção",
@@ -630,7 +630,7 @@
     },
     {
      "heading": "Mesure dans l’application et ton choix",
-     "body": "Dans l’Espace économique européen, au Royaume-Uni et en Suisse, aucune donnée d’utilisation n’est collectée sans ton accord ; l’application te le demande d’abord. Dans les autres régions, elle est activée par défaut. Partout, tu peux la désactiver à tout moment avec l’interrupteur Réglages → Données d’utilisation ; les événements en attente sur ton téléphone sont alors supprimés. Les rapports de plantage ne dépendent pas de ce choix, car ils servent uniquement à corriger les erreurs. Sur iOS, nous n’utilisons pas l’identifiant publicitaire (IDFA) et ne te suivons pas dans les applications et sites d’autres entreprises. Sur Android, tu peux réinitialiser ou supprimer ton identifiant publicitaire dans les réglages de l’appareil."
+     "body": "Dans l’Espace économique européen, au Royaume-Uni et en Suisse, aucune donnée d’utilisation n’est collectée sans ton accord ; l’application te le demande d’abord. Dans les autres régions, elle est activée par défaut. Partout, tu peux la désactiver à tout moment avec l’interrupteur Réglages → Données d’utilisation ; les événements en attente sur ton téléphone sont alors supprimés. Les rapports de plantage ne dépendent pas de ce choix, car ils servent uniquement à corriger les erreurs. Sur iOS, nous utilisons l’identifiant publicitaire (IDFA) uniquement si tu autorises le suivi. Sur Android, tu peux réinitialiser ou supprimer ton identifiant publicitaire dans les réglages de l’appareil."
     },
     {
      "heading": "Durée de conservation",
@@ -712,7 +712,7 @@
     },
     {
      "heading": "Измерения в приложении и ваш выбор",
-     "body": "В Европейской экономической зоне, Великобритании и Швейцарии данные об использовании не собираются без вашего согласия: приложение сначала спрашивает. В других регионах сбор включён по умолчанию. Везде вы можете в любой момент отключить его переключателем Настройки → Данные об использовании; при этом удаляются и события, ожидающие отправки на телефоне. Отчёты о сбоях не зависят от этого выбора, так как используются только для исправления ошибок. На iOS мы не используем рекламный идентификатор (IDFA) и не отслеживаем вас в приложениях и на сайтах других компаний. На Android рекламный идентификатор можно сбросить или удалить в настройках устройства."
+     "body": "В Европейской экономической зоне, Великобритании и Швейцарии данные об использовании не собираются без вашего согласия: приложение сначала спрашивает. В других регионах сбор включён по умолчанию. Везде вы можете в любой момент отключить его переключателем Настройки → Данные об использовании; при этом удаляются и события, ожидающие отправки на телефоне. Отчёты о сбоях не зависят от этого выбора, так как используются только для исправления ошибок. На iOS мы используем рекламный идентификатор (IDFA), только если вы разрешите отслеживание. На Android рекламный идентификатор можно сбросить или удалить в настройках устройства."
     },
     {
      "heading": "Срок хранения",
@@ -794,7 +794,7 @@
     },
     {
      "heading": "Messung in der App und deine Wahl",
-     "body": "Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz werden Nutzungsdaten nicht ohne deine Einwilligung erhoben; die App fragt zuerst. In anderen Regionen ist die Erfassung standardmäßig aktiviert. Überall kannst du sie jederzeit mit dem Schalter Einstellungen → Nutzungsdaten deaktivieren; dabei werden auch die auf deinem Telefon wartenden Ereignisse gelöscht. Absturzberichte sind von dieser Wahl unabhängig, da sie nur zur Fehlerbehebung dienen. Unter iOS verwenden wir die Werbe-ID (IDFA) nicht und verfolgen dich nicht über Apps und Websites anderer Unternehmen hinweg. Unter Android kannst du deine Werbe-ID in den Geräteeinstellungen zurücksetzen oder löschen."
+     "body": "Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz werden Nutzungsdaten nicht ohne deine Einwilligung erhoben; die App fragt zuerst. In anderen Regionen ist die Erfassung standardmäßig aktiviert. Überall kannst du sie jederzeit mit dem Schalter Einstellungen → Nutzungsdaten deaktivieren; dabei werden auch die auf deinem Telefon wartenden Ereignisse gelöscht. Absturzberichte sind von dieser Wahl unabhängig, da sie nur zur Fehlerbehebung dienen. Unter iOS verwenden wir die Werbe-ID (IDFA) nur, wenn du das Tracking erlaubst. Unter Android kannst du deine Werbe-ID in den Geräteeinstellungen zurücksetzen oder löschen."
     },
     {
      "heading": "Speicherdauer",
@@ -876,7 +876,7 @@
     },
     {
      "heading": "アプリ内の測定と選択",
-     "body": "欧州経済領域、英国、スイスでは、同意なしに利用データを収集しません。アプリが最初に確認します。その他の地域では初期設定でオンです。どの地域でも「設定 → 利用データ」のスイッチでいつでもオフにでき、オフにすると端末で送信待ちのイベントも削除されます。クラッシュレポートはエラー修正のためだけに使用するため、この選択とは関係なく送信されます。iOS では広告識別子（IDFA）を使用せず、他社のアプリやウェブサイトをまたいでトラッキングすることもありません。Android では端末の設定で広告 ID をリセットまたは削除できます。"
+     "body": "欧州経済領域、英国、スイスでは、同意なしに利用データを収集しません。アプリが最初に確認します。その他の地域では初期設定でオンです。どの地域でも「設定 → 利用データ」のスイッチでいつでもオフにでき、オフにすると端末で送信待ちのイベントも削除されます。クラッシュレポートはエラー修正のためだけに使用するため、この選択とは関係なく送信されます。iOS では、トラッキングを許可した場合にのみ広告識別子（IDFA）を使用します。Android では端末の設定で広告 ID をリセットまたは削除できます。"
     },
     {
      "heading": "保存期間",
