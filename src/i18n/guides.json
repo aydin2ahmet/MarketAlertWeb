@@ -87,6 +87,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -170,6 +171,151 @@
             ]
           ],
           "note": "Örnek fiyatlar uydurmadır. MarketAlert seviye önermez; bu sayfa yatırım tavsiyesi değildir."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Stop loss alarmı",
+      "title": "Stop loss alarmı nasıl kurulur? | MarketAlert",
+      "h1": "Stop seviyeme gelince nasıl uyarı alırım?",
+      "description": "Fiyat stop seviyenin altına inince telefonuna bildirim gelsin: stopunu fiyat alarmına yaz, sesini seç, istersen biraz üstüne erken uyarı ekle.",
+      "intro": "Stop seviyeni bir [fiyat alarmına](features/price-alerts) yaz. Fiyat altına inince telefonuna bildirim gelir, grafiğe bakıp durman gerekmez. MarketAlert senin yerine satmaz; haber verir, karar sende kalır.",
+      "setupTitle": "Stop alarmını kur",
+      "steps": [
+        [
+          "Stop seviyeni yaz",
+          "Coin sayfasında “Alarm kur”a dokun ve hedef fiyata stopunu yaz, örneğin 85.000. Hedef şu anki fiyatın altında olduğu için “altına inince haber ver” kendiliğinden seçilir. Bildirimde “Sesli”yi seç."
+        ],
+        [
+          "Duyacağın sesi seç",
+          "“Sesli” seçiliyken çıkan ses satırına dokun, “Bu alarmın sesi” açılır. Stop için öteki alarmlardan farklı bir [ses](features/custom-alert-sound) seç; duyunca hangisi olduğunu anlarsın. Sonra “Alarmı kur”a dokun."
+        ],
+        [
+          "İkinci alarmı ekle",
+          "İstersen stopun biraz üstüne, örneğin 86.500’e bir alarm daha kur. İki alarm da coin grafiğinde turuncu kesikli çizgi olarak görünür."
+        ]
+      ],
+      "details": [
+        [
+          "MarketAlert borsadaki stop emrinin yerine geçer mi?",
+          "Hayır. MarketAlert borsa hesabına bağlanmaz, emir açmaz ve kapatmaz. Borsadaki stop emri satışı kendisi yapar; stop alarmı yalnız haber verir. İkisini birlikte kullanabilirsin: emir borsada durur, alarm sana olanı bildirir."
+        ],
+        [
+          "Erken uyarıyı nereye koymalıyım?",
+          "Stop ile şu anki fiyatın arasına, karar vermeye zamanın kalacak kadar yukarı. Kesin bir oran yok; coin ne kadar hızlı oynuyorsa o kadar uzağa koyabilirsin. Grafikte fiyatın döndüğü bir [destek seviyesi](guides/support-resistance-alerts) de iyi bir yerdir."
+        ],
+        [
+          "Vadeli işlemde hangi fiyat izlenir?",
+          "[Vadeli](features/binance-futures-alerts) alarmı son işlem fiyatına bakar, işaret (mark) fiyatına bakmaz. Borsadaki stopun işaret fiyatına bağlıysa ikisi aynı anda tetiklenmeyebilir."
+        ]
+      ],
+      "faq": [
+        [
+          "Stop alarmı hangi planda var?",
+          "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. Fiyat alarmı iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+        ],
+        [
+          "Fiyat stopuma tam değerse çalar mı?",
+          "Hayır, fiyatın stopun altına inmesi gerekir. Tam 85.000 $’a değip dönerse alarm sessiz kalır. Tam o seviyede de haber istiyorsan hedefi biraz yukarı, örneğin 85.010 yaz."
+        ],
+        [
+          "Kısa bir iğne stopumun altına inerse haber gelir mi?",
+          "Evet. Fiyat bir an inip dönse bile alarm çalar ve bildirimde görülen en düşük fiyat yazar. Ayrıntısı [iğne sayfasında](features/wick-touch-price-alerts)."
+        ],
+        [
+          "Stopumu yukarı taşırsam ne yapmalıyım?",
+          "Yeni seviyeyi alarmına da yaz. Alarm borsadaki emrini görmez, kendiliğinden taşınmaz. Çalmış bir fiyat alarmı kapanır; yeni stop için yeni alarm kur."
+        ],
+        [
+          "Kâr al seviyesine de alarm kurulur mu?",
+          "Evet. Hedefi şu anki fiyatın üstüne yaz, alarm fiyat üstüne çıkınca çalar. Stop ve kâr al için iki ayrı alarm kur; biri çalınca öteki izlemeye devam eder."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alarm; stop ve erken uyarı için ayrı fiyat alarmları, push ve Telegram."
+        ],
+        [
+          "Pro",
+          "100 alarm; daha çok coin ve seviye, push, Telegram ve webhook."
+        ]
+      ],
+      "yk": {
+        "kicker": "STOP SEVİYESİ · PLUS / PRO",
+        "alt": "Yakıt göstergesi: ibre fiyatı, turuncu bölge stopun altını gösterir. İbre 85.000 doların altına inince lamba yanar ve bildirim gelir. Araba gitmeye devam eder; karar sürücüdedir.",
+        "ff": "örnek fiyat · 1 adım = 5 dk",
+        "sndOn": "Ses açık",
+        "sndOff": "Sesi aç",
+        "now": "şimdi",
+        "aria": "Ne olsun?",
+        "checks": [
+          "erken",
+          "stop"
+        ],
+        "knobs": [
+          "Stop geçilir",
+          "Önce uyar",
+          "Geri döner"
+        ],
+        "hints": [
+          "Fiyat stopun altına iner: alarm çalar",
+          "İki alarm: biri stoptan önce, biri stopta",
+          "Stopa yaklaşır ama inmez: alarm sessiz"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "stop": "stop",
+          "early": "erken",
+          "start": "İbre <b>{p}</b> seviyesinde. Stopun: {s}.",
+          "step": "İbre {p}. Stopa <b>{d}</b> var.",
+          "first": "{e} geçildi: <b>ilk alarm çaldı</b>, düşünmek için zamanın var",
+          "near": "{p}: stopa yalnız <b>{d}</b> kaldı ama inmedi",
+          "hit": "İbre stopun altına indi: <b>alarm çaldı</b>, karar sende",
+          "quiet": "İbre stopa inmeden yükseldi: <b>alarm sessiz</b>"
+        },
+        "stepAlts": [
+          "MarketAlert Hızlı alarm: hedef fiyat 85.000, “BTC 85.000 USDT altına inince haber ver”, Sesli seçili",
+          "MarketAlert’te Bu alarmın sesi ekranı: ses kartları, Nabız seçili",
+          "MarketAlert’te BTC grafiği: 86.500 ve 85.000’deki iki alarm turuncu kesikli çizgi"
+        ],
+        "rules": {
+          "title": "Stop alarmı nasıl çalışır?",
+          "rows": [
+            [
+              "Emir değil, uyarı",
+              "MarketAlert borsa hesabına bağlanmaz ve işlem açmaz. Fiyat stopunu geçince haberin olur, satışı sen yaparsın."
+            ],
+            [
+              "Altına inince",
+              "Stopun 85.000 $ ise fiyat bu seviyenin altına inince çalar. Tam 85.000 $’da çalmaz."
+            ],
+            [
+              "Kısa iğne de sayılır",
+              "Fiyat stopun altına bir an inip dönse de alarm çalar. Bildirimde görülen en düşük fiyat yazar."
+            ],
+            [
+              "Önce uyar",
+              "Stopun biraz üstüne bir alarm daha kur, düşünmek için zamanın kalır. İki seviye, iki ayrı alarm demektir."
+            ],
+            [
+              "Short pozisyon",
+              "Short’ta stop fiyatın üstündedir. Hedefi şu anki fiyatın üstüne yaz; alarm üstüne çıkınca çalar."
+            ],
+            [
+              "Bir kez çalar",
+              "Fiyat alarmı çalınca kapanır. Stopunu taşırsan alarmı da yeni seviyeye göre kur."
+            ]
+          ]
         }
       }
     }
@@ -262,6 +408,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -345,6 +492,151 @@
             ]
           ],
           "note": "Sample prices are made up. MarketAlert doesn’t suggest levels; this page isn’t investment advice."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Stop loss alerts",
+      "title": "Stop loss alert: get notified at your stop level | MarketAlert",
+      "h1": "How do I get an alert when price hits my stop loss?",
+      "description": "Get a phone notification when the price falls below your stop loss: type your stop into a price alert, pick its sound and add an early warning above it.",
+      "intro": "Type your stop level into a [price alert](features/price-alerts). When the price falls below it, your phone gets a notification, so you don’t have to keep watching the chart. MarketAlert doesn’t sell for you; it tells you, and the decision stays yours.",
+      "setupTitle": "Set your stop alert",
+      "steps": [
+        [
+          "Type your stop level",
+          "On the coin page tap “Set alert” and enter your stop as the target price, for example 85,000. The target is below the current price, so “falls below” is picked for you. Under Notification choose “With sound”."
+        ],
+        [
+          "Pick the sound you’ll hear",
+          "With “With sound” selected, tap the sound line to open “This alarm’s sound”. Give your stop a different [sound](features/custom-alert-sound) from your other alerts, so you know which one it is by ear. Then tap “Set alert”."
+        ],
+        [
+          "Add a second alert",
+          "If you like, set another alert a little above your stop, for example at 86,500. Both alerts show on the coin chart as dashed orange lines."
+        ]
+      ],
+      "details": [
+        [
+          "Does MarketAlert replace a stop order on the exchange?",
+          "No. MarketAlert doesn’t connect to your exchange account and doesn’t open or close orders. A stop order on the exchange sells by itself; a stop alert only tells you. You can use both: the order sits on the exchange, the alert lets you know what happened."
+        ],
+        [
+          "Where should I put the early warning?",
+          "Between your stop and the current price, far enough above to leave you time to decide. There is no fixed distance; the faster the coin moves, the further away you can put it. A [support level](guides/support-resistance-alerts) where the price has turned before is a good spot too."
+        ],
+        [
+          "Which price is watched on Futures?",
+          "A [Futures](features/binance-futures-alerts) alert watches the last traded price, not the mark price. If your exchange stop is tied to the mark price, the two may not trigger at the same moment."
+        ]
+      ],
+      "faq": [
+        [
+          "Which plan has stop loss alerts?",
+          "MarketAlert works with a subscription; Plus and Pro can be tried free for 7 days. Price alerts are on both plans. You can prepare your alert without subscribing; it starts working once you start the trial."
+        ],
+        [
+          "Does it fire if the price touches my stop exactly?",
+          "No, the price has to fall below your stop. If it touches exactly $85,000 and turns back, the alert stays silent. If you want to hear about that too, set the target slightly higher, for example 85,010."
+        ],
+        [
+          "Do I hear about a short wick below my stop?",
+          "Yes. Even if the price dips below for a moment and comes back, the alert fires and the notification shows the lowest price seen. More on the [wick page](features/wick-touch-price-alerts)."
+        ],
+        [
+          "What do I do when I move my stop?",
+          "Put the new level into your alert as well. The alert can’t see your exchange order and doesn’t move by itself. A price alert that has fired is closed; set a new one for the new stop."
+        ],
+        [
+          "Can I set an alert for my take profit too?",
+          "Yes. Enter a target above the current price and the alert fires when the price rises above it. Set two separate alerts for stop and take profit; when one fires, the other keeps watching."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alerts; separate price alerts for your stop and early warning, push and Telegram."
+        ],
+        [
+          "Pro",
+          "100 alerts; more coins and levels, push, Telegram and webhook."
+        ]
+      ],
+      "yk": {
+        "kicker": "STOP LEVEL · PLUS / PRO",
+        "alt": "Fuel gauge: the needle shows the price, the orange zone is below your stop. When the needle drops below 85,000 dollars the lamp lights up and a notification arrives. The car keeps driving; the driver decides.",
+        "ff": "sample price · 1 step = 5 min",
+        "sndOn": "Sound on",
+        "sndOff": "Turn sound on",
+        "now": "now",
+        "aria": "What happens?",
+        "checks": [
+          "early",
+          "stop"
+        ],
+        "knobs": [
+          "Stop breaks",
+          "Warn early",
+          "Turns back"
+        ],
+        "hints": [
+          "Price falls below the stop: the alert fires",
+          "Two alerts: one before the stop, one at it",
+          "Gets close but stays above: no alert"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "stop": "stop",
+          "early": "early",
+          "start": "The needle is at <b>{p}</b>. Your stop: {s}.",
+          "step": "Needle at {p}. <b>{d}</b> above your stop.",
+          "first": "Below {e}: <b>first alert fired</b>, you have time to think",
+          "near": "{p}: only <b>{d}</b> above the stop, but not below",
+          "hit": "The needle fell below your stop: <b>alert fired</b>, your call",
+          "quiet": "The needle rose without reaching the stop: <b>no alert</b>"
+        },
+        "stepAlts": [
+          "Quick alert in MarketAlert: target price 85,000, “Notify me when BTC falls below 85,000 USDT”, With sound selected",
+          "This alarm’s sound in MarketAlert: sound cards with Pulse selected",
+          "BTC chart in MarketAlert: two alerts at 86,500 and 85,000 as dashed orange lines"
+        ],
+        "rules": {
+          "title": "How does a stop alert work?",
+          "rows": [
+            [
+              "An alert, not an order",
+              "MarketAlert doesn’t connect to your exchange account or place trades. You hear when the price passes your stop; the selling is up to you."
+            ],
+            [
+              "When it falls below",
+              "With a stop at $85,000 the alert fires once the price is below that level. At exactly $85,000 it stays silent."
+            ],
+            [
+              "Short wicks count",
+              "Even if the price dips below your stop for a moment, the alert fires. The notification shows the lowest price seen."
+            ],
+            [
+              "Warn early",
+              "Set another alert a little above your stop and you get time to think. Two levels mean two separate alerts."
+            ],
+            [
+              "Short positions",
+              "On a short, the stop sits above the price. Enter a target above the current price; the alert fires when it rises above."
+            ],
+            [
+              "Fires once",
+              "A price alert closes after it fires. If you move your stop, set the alert to the new level too."
+            ]
+          ]
         }
       }
     }
@@ -437,6 +729,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -520,6 +813,151 @@
             ]
           ],
           "note": "Die Beispielpreise sind erfunden. MarketAlert schlägt keine Niveaus vor; diese Seite ist keine Anlageberatung."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Stop-Loss-Alarm",
+      "title": "Stop-Loss-Alarm: Nachricht am Stop-Niveau | MarketAlert",
+      "h1": "Wie werde ich gewarnt, wenn der Kurs meinen Stop-Loss erreicht?",
+      "description": "Nachricht aufs Handy, wenn der Kurs unter deinen Stop-Loss fällt: Stop als Preisalarm eintragen, Ton wählen und eine frühe Warnung darüber setzen.",
+      "intro": "Trage dein Stop-Niveau in einen [Preisalarm](features/price-alerts) ein. Fällt der Preis darunter, bekommst du eine Nachricht aufs Handy und musst nicht ständig auf den Chart schauen. MarketAlert verkauft nicht für dich; es meldet sich, die Entscheidung bleibt bei dir.",
+      "setupTitle": "Richte deinen Stop-Alarm ein",
+      "steps": [
+        [
+          "Stop-Niveau eintragen",
+          "Tippe auf der Coin-Seite auf „Alarm einrichten“ und gib deinen Stop als Zielpreis ein, zum Beispiel 85.000. Das Ziel liegt unter dem aktuellen Preis, also wählt die App „unter … fällt“ von selbst. Wähle bei Benachrichtigung „Mit Ton“."
+        ],
+        [
+          "Ton auswählen",
+          "Ist „Mit Ton“ gewählt, tippe auf die Tonzeile: „Ton dieses Alarms“ öffnet sich. Gib deinem Stop einen anderen [Ton](features/custom-alert-sound) als den übrigen Alarmen, dann hörst du sofort, welcher es ist. Tippe danach auf „Alarm setzen“."
+        ],
+        [
+          "Zweiten Alarm ergänzen",
+          "Wenn du willst, setze einen weiteren Alarm etwas über deinen Stop, zum Beispiel bei 86.500. Beide Alarme erscheinen im Coin-Chart als orange gestrichelte Linien."
+        ]
+      ],
+      "details": [
+        [
+          "Ersetzt MarketAlert die Stop-Order an der Börse?",
+          "Nein. MarketAlert verbindet sich nicht mit deinem Börsenkonto und öffnet oder schließt keine Orders. Eine Stop-Order an der Börse verkauft selbst, ein Stop-Alarm meldet sich nur. Du kannst beides nutzen: Die Order liegt an der Börse, der Alarm sagt dir, was passiert ist."
+        ],
+        [
+          "Wohin gehört die frühe Warnung?",
+          "Zwischen deinen Stop und den aktuellen Preis, so weit oben, dass dir Zeit zum Entscheiden bleibt. Einen festen Abstand gibt es nicht; je schneller der Coin sich bewegt, desto weiter weg kannst du sie setzen. Auch eine [Unterstützung](guides/support-resistance-alerts), an der der Preis schon gedreht hat, passt gut."
+        ],
+        [
+          "Welcher Preis zählt bei Futures?",
+          "Ein [Futures](features/binance-futures-alerts)-Alarm beobachtet den letzten Handelspreis, nicht den Mark-Preis. Hängt dein Stop an der Börse am Mark-Preis, lösen beide eventuell nicht im selben Moment aus."
+        ]
+      ],
+      "faq": [
+        [
+          "In welchem Plan gibt es Stop-Alarme?",
+          "MarketAlert funktioniert mit einem Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Preisalarme gibt es in beiden Plänen. Deinen Alarm kannst du auch ohne Abo vorbereiten; er startet, sobald du den Test beginnst."
+        ],
+        [
+          "Löst der Alarm aus, wenn der Preis meinen Stop genau berührt?",
+          "Nein, der Preis muss unter deinen Stop fallen. Berührt er genau 85.000 $ und dreht, bleibt der Alarm still. Willst du auch das hören, setze das Ziel etwas höher, zum Beispiel 85.010."
+        ],
+        [
+          "Zählt ein kurzer Docht unter meinem Stop?",
+          "Ja. Auch wenn der Preis nur kurz darunter fällt und zurückkommt, löst der Alarm aus, und die Nachricht zeigt den tiefsten gesehenen Preis. Mehr dazu auf der [Docht-Seite](features/wick-touch-price-alerts)."
+        ],
+        [
+          "Was mache ich, wenn ich meinen Stop nachziehe?",
+          "Trage das neue Niveau auch im Alarm ein. Der Alarm sieht deine Börsenorder nicht und wandert nicht von selbst mit. Ein ausgelöster Preisalarm ist geschlossen; setze für den neuen Stop einen neuen."
+        ],
+        [
+          "Geht das auch für mein Take-Profit?",
+          "Ja. Gib ein Ziel über dem aktuellen Preis ein, dann löst der Alarm beim Anstieg darüber aus. Nimm für Stop und Take-Profit zwei getrennte Alarme; löst einer aus, wacht der andere weiter."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 Alarme; getrennte Preisalarme für Stop und frühe Warnung, Push und Telegram."
+        ],
+        [
+          "Pro",
+          "100 Alarme; mehr Coins und Niveaus, Push, Telegram und Webhook."
+        ]
+      ],
+      "yk": {
+        "kicker": "STOP-NIVEAU · PLUS / PRO",
+        "alt": "Tankanzeige: Der Zeiger ist der Preis, die orange Zone liegt unter deinem Stop. Fällt der Zeiger unter 85.000 Dollar, geht die Lampe an und eine Nachricht kommt. Das Auto fährt weiter; der Fahrer entscheidet.",
+        "ff": "Beispiel · 1 Schritt = 5 Min.",
+        "sndOn": "Ton an",
+        "sndOff": "Ton einschalten",
+        "now": "jetzt",
+        "aria": "Was passiert?",
+        "checks": [
+          "früh",
+          "Stop"
+        ],
+        "knobs": [
+          "Stop fällt",
+          "Früh warnen",
+          "Dreht um"
+        ],
+        "hints": [
+          "Preis fällt unter den Stop: Alarm löst aus",
+          "Zwei Alarme: einer vor dem Stop, einer am Stop",
+          "Kommt nah heran, fällt nicht darunter: kein Alarm"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "stop": "Stop",
+          "early": "früh",
+          "start": "Der Zeiger steht bei <b>{p}</b>. Dein Stop: {s}.",
+          "step": "Zeiger bei {p}. Noch <b>{d}</b> bis zum Stop.",
+          "first": "Unter {e}: <b>erster Alarm</b>, du hast Zeit zum Nachdenken",
+          "near": "{p}: nur noch <b>{d}</b> bis zum Stop, aber nicht darunter",
+          "hit": "Der Zeiger fiel unter den Stop: <b>Alarm!</b> Du entscheidest",
+          "quiet": "Der Zeiger stieg vor dem Stop wieder: <b>kein Alarm</b>"
+        },
+        "stepAlts": [
+          "Schnellalarm in MarketAlert: Zielpreis 85.000, „Benachrichtige mich, wenn BTC unter 85.000 USDT fällt“, Mit Ton gewählt",
+          "Ton dieses Alarms in MarketAlert: Tonkarten, Puls ausgewählt",
+          "BTC-Chart in MarketAlert: zwei Alarme bei 86.500 und 85.000 als orange gestrichelte Linien"
+        ],
+        "rules": {
+          "title": "Wie funktioniert ein Stop-Alarm?",
+          "rows": [
+            [
+              "Alarm, keine Order",
+              "MarketAlert verbindet sich nicht mit deinem Börsenkonto und handelt nicht. Du erfährst, dass der Stop durchbrochen ist; verkaufen musst du selbst."
+            ],
+            [
+              "Beim Fall darunter",
+              "Liegt dein Stop bei 85.000 $, löst der Alarm aus, sobald der Preis darunter ist. Bei genau 85.000 $ bleibt er still."
+            ],
+            [
+              "Kurze Dochte zählen",
+              "Auch wenn der Preis nur kurz unter deinen Stop fällt, löst der Alarm aus. Die Nachricht zeigt den tiefsten gesehenen Preis."
+            ],
+            [
+              "Früh warnen",
+              "Setze einen weiteren Alarm etwas über den Stop, dann bleibt Zeit zum Nachdenken. Zwei Niveaus heißen zwei getrennte Alarme."
+            ],
+            [
+              "Short-Position",
+              "Beim Short liegt der Stop über dem Preis. Gib ein Ziel über dem aktuellen Preis ein; der Alarm löst beim Anstieg darüber aus."
+            ],
+            [
+              "Löst einmal aus",
+              "Ein Preisalarm schließt sich nach dem Auslösen. Ziehst du den Stop nach, setze auch den Alarm auf das neue Niveau."
+            ]
+          ]
         }
       }
     }
@@ -612,6 +1050,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -695,6 +1134,151 @@
             ]
           ],
           "note": "Los precios de ejemplo son inventados. MarketAlert no sugiere niveles; esta página no es asesoramiento de inversión."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Alerta de stop loss",
+      "title": "Alerta de stop loss: aviso en tu nivel de stop | MarketAlert",
+      "h1": "¿Cómo recibo un aviso cuando el precio llega a mi stop loss?",
+      "description": "Recibe una notificación cuando el precio baje de tu stop loss: escribe tu stop en una alerta de precio, elige el sonido y añade un aviso previo.",
+      "intro": "Escribe tu nivel de stop en una [alerta de precio](features/price-alerts). Cuando el precio baje de él, te llega una notificación al móvil y no tienes que estar mirando el gráfico. MarketAlert no vende por ti; te avisa y la decisión sigue siendo tuya.",
+      "setupTitle": "Crea tu alerta de stop",
+      "steps": [
+        [
+          "Escribe tu nivel de stop",
+          "En la página de la moneda toca “Crear alerta” y escribe tu stop como precio objetivo, por ejemplo 85.000. Como está por debajo del precio actual, la app elige sola “baje por debajo”. En Notificación elige “Con sonido”."
+        ],
+        [
+          "Elige el sonido que oirás",
+          "Con “Con sonido” elegido, toca la línea del sonido y se abre “Sonido de esta alarma”. Dale a tu stop un [sonido](features/custom-alert-sound) distinto al de las demás alertas y lo reconocerás de oído. Después toca “Crear alerta”."
+        ],
+        [
+          "Añade una segunda alerta",
+          "Si quieres, crea otra alerta un poco por encima del stop, por ejemplo en 86.500. Las dos aparecen en el gráfico de la moneda como líneas naranjas discontinuas."
+        ]
+      ],
+      "details": [
+        [
+          "¿MarketAlert sustituye a la orden stop del exchange?",
+          "No. MarketAlert no se conecta a tu cuenta del exchange ni abre o cierra órdenes. La orden stop del exchange vende sola; la alerta de stop solo te avisa. Puedes usar las dos: la orden queda en el exchange y la alerta te cuenta lo que ha pasado."
+        ],
+        [
+          "¿Dónde pongo el aviso previo?",
+          "Entre tu stop y el precio actual, lo bastante arriba para que te dé tiempo a decidir. No hay una distancia fija; cuanto más rápido se mueve la moneda, más lejos puedes ponerlo. Un [soporte](guides/support-resistance-alerts) donde el precio ya giró también es buen sitio."
+        ],
+        [
+          "¿Qué precio se vigila en Futuros?",
+          "Una alerta de [Futuros](features/binance-futures-alerts) mira el último precio negociado, no el precio de marca (mark). Si tu stop del exchange depende del precio de marca, puede que no salten en el mismo momento."
+        ]
+      ],
+      "faq": [
+        [
+          "¿En qué plan está la alerta de stop?",
+          "MarketAlert funciona con suscripción; Plus y Pro se pueden probar gratis 7 días. Las alertas de precio están en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+        ],
+        [
+          "¿Suena si el precio toca mi stop exacto?",
+          "No, el precio tiene que bajar de tu stop. Si toca exactamente 85.000 $ y gira, la alerta no suena. Si también quieres enterarte de eso, pon el objetivo un poco más arriba, por ejemplo 85.010."
+        ],
+        [
+          "¿Me avisa si una mecha corta baja de mi stop?",
+          "Sí. Aunque el precio baje solo un instante y vuelva, la alerta suena y la notificación muestra el precio más bajo visto. Más detalles en la [página de mechas](features/wick-touch-price-alerts)."
+        ],
+        [
+          "¿Qué hago si muevo mi stop?",
+          "Escribe el nuevo nivel también en tu alerta. La alerta no ve tu orden del exchange y no se mueve sola. Una alerta de precio que ya sonó queda cerrada; crea otra para el nuevo stop."
+        ],
+        [
+          "¿Sirve también para el take profit?",
+          "Sí. Escribe un objetivo por encima del precio actual y sonará cuando el precio lo supere. Crea dos alertas separadas para stop y take profit; si suena una, la otra sigue vigilando."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alertas de precio separadas para el stop y el aviso previo, push y Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; más monedas y niveles, push, Telegram y webhook."
+        ]
+      ],
+      "yk": {
+        "kicker": "NIVEL DE STOP · PLUS / PRO",
+        "alt": "Indicador de gasolina: la aguja es el precio y la zona naranja queda por debajo de tu stop. Cuando la aguja baja de 85.000 dólares se enciende la luz y llega una notificación. El coche sigue; decide quien conduce.",
+        "ff": "ejemplo · 1 paso = 5 min",
+        "sndOn": "Sonido activado",
+        "sndOff": "Activar sonido",
+        "now": "ahora",
+        "aria": "¿Qué ocurre?",
+        "checks": [
+          "previo",
+          "stop"
+        ],
+        "knobs": [
+          "Pasa el stop",
+          "Aviso previo",
+          "Se da la vuelta"
+        ],
+        "hints": [
+          "El precio baja del stop: la alerta suena",
+          "Dos alertas: una antes del stop y otra en el stop",
+          "Se acerca pero no baja del stop: sin alerta"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "stop": "stop",
+          "early": "previo",
+          "start": "La aguja está en <b>{p}</b>. Tu stop: {s}.",
+          "step": "Aguja en {p}. Faltan <b>{d}</b> para el stop.",
+          "first": "Bajó de {e}: <b>sonó la primera alerta</b>, tienes tiempo para pensar",
+          "near": "{p}: a solo <b>{d}</b> del stop, pero no bajó",
+          "hit": "La aguja bajó del stop: <b>sonó la alerta</b>, tú decides",
+          "quiet": "La aguja subió sin llegar al stop: <b>sin alerta</b>"
+        },
+        "stepAlts": [
+          "Alerta rápida en MarketAlert: precio objetivo 85.000, “Avísame cuando BTC baje por debajo de 85.000 USDT”, Con sonido elegido",
+          "Sonido de esta alarma en MarketAlert: tarjetas de sonido con Pulso elegido",
+          "Gráfico de BTC en MarketAlert: dos alertas en 86.500 y 85.000 como líneas naranjas discontinuas"
+        ],
+        "rules": {
+          "title": "¿Cómo funciona una alerta de stop?",
+          "rows": [
+            [
+              "Aviso, no orden",
+              "MarketAlert no se conecta a tu cuenta del exchange ni opera. Te enteras de que el precio pasó tu stop; vender depende de ti."
+            ],
+            [
+              "Cuando baja de él",
+              "Con el stop en 85.000 $, suena en cuanto el precio está por debajo. En 85.000 $ exactos no suena."
+            ],
+            [
+              "Las mechas cuentan",
+              "Aunque el precio baje de tu stop solo un instante, la alerta suena. La notificación muestra el precio más bajo visto."
+            ],
+            [
+              "Aviso previo",
+              "Crea otra alerta un poco por encima del stop y tendrás tiempo para pensar. Dos niveles son dos alertas separadas."
+            ],
+            [
+              "Posición corta",
+              "En un short el stop está por encima del precio. Escribe un objetivo superior al precio actual; suena cuando lo supera."
+            ],
+            [
+              "Suena una vez",
+              "La alerta de precio se cierra después de sonar. Si mueves tu stop, crea la alerta en el nuevo nivel."
+            ]
+          ]
         }
       }
     }
@@ -787,6 +1371,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -870,6 +1455,151 @@
             ]
           ],
           "note": "Les prix d’exemple sont inventés. MarketAlert ne propose pas de niveaux ; cette page n’est pas un conseil en investissement."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Alerte stop loss",
+      "title": "Alerte stop loss : préviens-moi à mon stop | MarketAlert",
+      "h1": "Comment être prévenu quand le prix atteint mon stop loss ?",
+      "description": "Reçois une notification quand le prix passe sous ton stop loss : saisis ton stop dans une alerte de prix, choisis le son et ajoute une alerte anticipée.",
+      "intro": "Saisis ton niveau de stop dans une [alerte de prix](features/price-alerts). Quand le prix passe en dessous, ton téléphone reçoit une notification : plus besoin de surveiller le graphique. MarketAlert ne vend pas à ta place ; il te prévient, et la décision reste la tienne.",
+      "setupTitle": "Crée ton alerte de stop",
+      "steps": [
+        [
+          "Saisis ton niveau de stop",
+          "Sur la page de la crypto, touche « Créer une alerte » et saisis ton stop comme prix cible, par exemple 85 000. La cible étant sous le prix actuel, l’app choisit d’elle-même « passe en dessous ». Dans Notification, choisis « Avec son »."
+        ],
+        [
+          "Choisis le son que tu entendras",
+          "Quand « Avec son » est choisi, touche la ligne du son : « Son de cette alarme » s’ouvre. Donne à ton stop un [son](features/custom-alert-sound) différent des autres alertes, tu le reconnaîtras à l’oreille. Touche ensuite « Créer l’alerte »."
+        ],
+        [
+          "Ajoute une deuxième alerte",
+          "Si tu veux, crée une autre alerte un peu au-dessus du stop, par exemple à 86 500. Les deux apparaissent sur le graphique en pointillés orange."
+        ]
+      ],
+      "details": [
+        [
+          "MarketAlert remplace-t-il l’ordre stop de la plateforme ?",
+          "Non. MarketAlert ne se connecte pas à ton compte d’échange et n’ouvre ni ne ferme d’ordre. L’ordre stop de la plateforme vend tout seul ; l’alerte de stop te prévient seulement. Tu peux utiliser les deux : l’ordre reste sur la plateforme, l’alerte te dit ce qui s’est passé."
+        ],
+        [
+          "Où placer l’alerte anticipée ?",
+          "Entre ton stop et le prix actuel, assez haut pour te laisser le temps de décider. Il n’y a pas de distance fixe ; plus la crypto bouge vite, plus tu peux la placer loin. Un [support](guides/support-resistance-alerts) où le prix a déjà rebondi est aussi un bon endroit."
+        ],
+        [
+          "Quel prix est surveillé en Futures ?",
+          "Une alerte [Futures](features/binance-futures-alerts) regarde le dernier prix échangé, pas le prix de référence (mark). Si ton stop sur la plateforme suit le prix mark, les deux peuvent ne pas se déclencher au même moment."
+        ]
+      ],
+      "faq": [
+        [
+          "Dans quelle formule sont les alertes de stop ?",
+          "MarketAlert fonctionne avec un abonnement ; Plus et Pro peuvent être essayés gratuitement pendant 7 jours. Les alertes de prix sont dans les deux formules. Tu peux préparer ton alerte sans t’abonner ; elle commence à fonctionner quand tu lances l’essai."
+        ],
+        [
+          "L’alerte sonne-t-elle si le prix touche exactement mon stop ?",
+          "Non, le prix doit passer sous ton stop. S’il touche exactement 85 000 $ et repart, l’alerte reste silencieuse. Pour l’entendre aussi dans ce cas, place la cible un peu plus haut, par exemple 85 010."
+        ],
+        [
+          "Une mèche courte sous mon stop compte-t-elle ?",
+          "Oui. Même si le prix passe dessous un instant puis remonte, l’alerte sonne et la notification affiche le prix le plus bas vu. Plus de détails sur la [page des mèches](features/wick-touch-price-alerts)."
+        ],
+        [
+          "Que faire si je déplace mon stop ?",
+          "Saisis aussi le nouveau niveau dans ton alerte. Elle ne voit pas ton ordre sur la plateforme et ne se déplace pas seule. Une alerte de prix qui a sonné est fermée ; crée-en une pour le nouveau stop."
+        ],
+        [
+          "Est-ce possible aussi pour mon take profit ?",
+          "Oui. Saisis une cible au-dessus du prix actuel : l’alerte sonne quand le prix la dépasse. Crée deux alertes séparées pour le stop et le take profit ; si l’une sonne, l’autre continue de surveiller."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertes ; alertes de prix séparées pour le stop et l’alerte anticipée, push et Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertes ; plus de cryptos et de niveaux, push, Telegram et webhook."
+        ]
+      ],
+      "yk": {
+        "kicker": "NIVEAU DE STOP · PLUS / PRO",
+        "alt": "Jauge d’essence : l’aiguille est le prix, la zone orange se trouve sous ton stop. Quand l’aiguille passe sous 85 000 dollars, le voyant s’allume et une notification arrive. La voiture continue ; c’est au conducteur de décider.",
+        "ff": "prix d’exemple · 1 pas = 5 min",
+        "sndOn": "Son activé",
+        "sndOff": "Activer le son",
+        "now": "maintenant",
+        "aria": "Que se passe-t-il ?",
+        "checks": [
+          "avant",
+          "stop"
+        ],
+        "knobs": [
+          "Stop franchi",
+          "Avant le stop",
+          "Remonte"
+        ],
+        "hints": [
+          "Le prix passe sous le stop : l’alerte sonne",
+          "Deux alertes : une avant le stop, une au stop",
+          "Il s’approche sans passer dessous : pas d’alerte"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "stop": "stop",
+          "early": "avant",
+          "start": "L’aiguille est à <b>{p}</b>. Ton stop : {s}.",
+          "step": "Aiguille à {p}. Encore <b>{d}</b> avant le stop.",
+          "first": "Sous {e} : <b>la première alerte a sonné</b>, tu as le temps de réfléchir",
+          "near": "{p} : à seulement <b>{d}</b> du stop, mais pas dessous",
+          "hit": "L’aiguille est passée sous le stop : <b>l’alerte a sonné</b>, à toi de décider",
+          "quiet": "L’aiguille est remontée avant le stop : <b>pas d’alerte</b>"
+        },
+        "stepAlts": [
+          "Alerte rapide dans MarketAlert : prix cible 85 000, « Préviens-moi quand BTC passe en dessous de 85 000 USDT », Avec son choisi",
+          "Son de cette alarme dans MarketAlert : cartes de son, Pulsation choisie",
+          "Graphique BTC dans MarketAlert : deux alertes à 86 500 et 85 000 en pointillés orange"
+        ],
+        "rules": {
+          "title": "Comment marche une alerte de stop ?",
+          "rows": [
+            [
+              "Une alerte, pas un ordre",
+              "MarketAlert ne se connecte pas à ton compte d’échange et ne passe pas d’ordre. Tu sais que le prix a franchi ton stop ; vendre dépend de toi."
+            ],
+            [
+              "Quand il passe dessous",
+              "Avec un stop à 85 000 $, l’alerte sonne dès que le prix est en dessous. À 85 000 $ pile, elle ne sonne pas."
+            ],
+            [
+              "Les mèches comptent",
+              "Même si le prix passe sous ton stop un seul instant, l’alerte sonne. La notification affiche le prix le plus bas vu."
+            ],
+            [
+              "Avant le stop",
+              "Crée une autre alerte un peu au-dessus du stop pour avoir le temps de réfléchir. Deux niveaux, deux alertes séparées."
+            ],
+            [
+              "Position short",
+              "En short, le stop est au-dessus du prix. Saisis une cible supérieure au prix actuel ; l’alerte sonne quand il la dépasse."
+            ],
+            [
+              "Sonne une fois",
+              "Une alerte de prix se ferme après avoir sonné. Si tu déplaces ton stop, recrée l’alerte au nouveau niveau."
+            ]
+          ]
         }
       }
     }
@@ -962,6 +1692,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -1045,6 +1776,151 @@
             ]
           ],
           "note": "Os preços de exemplo são inventados. O MarketAlert não sugere níveis; esta página não é recomendação de investimento."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Alerta de stop loss",
+      "title": "Alerta de stop loss: aviso no seu nível de stop | MarketAlert",
+      "h1": "Como recebo um aviso quando o preço chega ao meu stop loss?",
+      "description": "Receba uma notificação quando o preço cair abaixo do seu stop loss: digite seu stop em um alerta de preço, escolha o som e adicione um aviso antes.",
+      "intro": "Digite seu nível de stop em um [alerta de preço](features/price-alerts). Quando o preço cair abaixo dele, seu celular recebe uma notificação e você não precisa ficar olhando o gráfico. O MarketAlert não vende por você; ele avisa, e a decisão continua sendo sua.",
+      "setupTitle": "Crie seu alerta de stop",
+      "steps": [
+        [
+          "Digite seu nível de stop",
+          "Na página da moeda, toque em “Criar alerta” e digite seu stop como preço-alvo, por exemplo 85.000. Como o alvo está abaixo do preço atual, o app escolhe sozinho “cair abaixo”. Em Notificação, escolha “Com som”."
+        ],
+        [
+          "Escolha o som que vai ouvir",
+          "Com “Com som” escolhido, toque na linha do som e “Som deste alarme” se abre. Dê ao seu stop um [som](features/custom-alert-sound) diferente dos outros alertas e você o reconhece de ouvido. Depois toque em “Criar alerta”."
+        ],
+        [
+          "Adicione um segundo alerta",
+          "Se quiser, crie outro alerta um pouco acima do stop, por exemplo em 86.500. Os dois aparecem no gráfico da moeda como linhas laranja tracejadas."
+        ]
+      ],
+      "details": [
+        [
+          "O MarketAlert substitui a ordem stop da corretora?",
+          "Não. O MarketAlert não se conecta à sua conta na corretora e não abre nem fecha ordens. A ordem stop da corretora vende sozinha; o alerta de stop só avisa. Você pode usar os dois: a ordem fica na corretora e o alerta conta o que aconteceu."
+        ],
+        [
+          "Onde coloco o aviso antecipado?",
+          "Entre o seu stop e o preço atual, alto o bastante para dar tempo de decidir. Não há distância fixa; quanto mais rápido a moeda se move, mais longe você pode colocar. Um [suporte](guides/support-resistance-alerts) onde o preço já virou também é um bom lugar."
+        ],
+        [
+          "Qual preço é observado em Futuros?",
+          "Um alerta de [Futuros](features/binance-futures-alerts) olha o último preço negociado, não o preço de marcação (mark). Se o seu stop na corretora usa o preço de marcação, os dois podem não disparar no mesmo momento."
+        ]
+      ],
+      "faq": [
+        [
+          "Em qual plano está o alerta de stop?",
+          "O MarketAlert funciona por assinatura; Plus e Pro podem ser testados grátis por 7 dias. Os alertas de preço estão nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
+        ],
+        [
+          "Ele toca se o preço encostar exatamente no meu stop?",
+          "Não, o preço precisa cair abaixo do stop. Se encostar em exatos US$ 85.000 e voltar, o alerta fica em silêncio. Se também quiser saber disso, coloque o alvo um pouco acima, por exemplo 85.010."
+        ],
+        [
+          "Um pavio curto abaixo do meu stop conta?",
+          "Sim. Mesmo que o preço caia só por um instante e volte, o alerta toca e a notificação mostra o menor preço visto. Mais na [página sobre pavios](features/wick-touch-price-alerts)."
+        ],
+        [
+          "O que faço se eu mover meu stop?",
+          "Digite o novo nível no alerta também. O alerta não vê sua ordem na corretora e não se move sozinho. Um alerta de preço que já tocou fica fechado; crie outro para o novo stop."
+        ],
+        [
+          "Dá para criar um alerta para o take profit?",
+          "Sim. Digite um alvo acima do preço atual e o alerta toca quando o preço subir acima dele. Crie dois alertas separados para stop e take profit; se um tocar, o outro continua observando."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alertas de preço separados para o stop e o aviso antecipado, push e Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; mais moedas e níveis, push, Telegram e webhook."
+        ]
+      ],
+      "yk": {
+        "kicker": "NÍVEL DE STOP · PLUS / PRO",
+        "alt": "Marcador de combustível: o ponteiro é o preço e a zona laranja fica abaixo do seu stop. Quando o ponteiro cai abaixo de 85.000 dólares, a luz acende e chega uma notificação. O carro continua andando; quem dirige decide.",
+        "ff": "preço de exemplo · 1 passo = 5 min",
+        "sndOn": "Som ligado",
+        "sndOff": "Ligar som",
+        "now": "agora",
+        "aria": "O que acontece?",
+        "checks": [
+          "antes",
+          "stop"
+        ],
+        "knobs": [
+          "Passa o stop",
+          "Avisa antes",
+          "Volta a subir"
+        ],
+        "hints": [
+          "O preço cai abaixo do stop: o alerta toca",
+          "Dois alertas: um antes do stop, outro no stop",
+          "Chega perto, mas não cai abaixo: sem alerta"
+        ],
+        "scene": {
+          "usd": "US$ {0}",
+          "stop": "stop",
+          "early": "antes",
+          "start": "O ponteiro está em <b>{p}</b>. Seu stop: {s}.",
+          "step": "Ponteiro em {p}. Faltam <b>{d}</b> para o stop.",
+          "first": "Caiu abaixo de {e}: <b>o primeiro alerta tocou</b>, há tempo para pensar",
+          "near": "{p}: a só <b>{d}</b> do stop, mas não passou",
+          "hit": "O ponteiro caiu abaixo do stop: <b>o alerta tocou</b>, você decide",
+          "quiet": "O ponteiro subiu sem chegar ao stop: <b>sem alerta</b>"
+        },
+        "stepAlts": [
+          "Alerta rápido no MarketAlert: preço-alvo 85.000, “Avise-me quando BTC cair abaixo de 85.000 USDT”, Com som escolhido",
+          "Som deste alarme no MarketAlert: cartões de som com Pulso escolhido",
+          "Gráfico do BTC no MarketAlert: dois alertas em 86.500 e 85.000 como linhas laranja tracejadas"
+        ],
+        "rules": {
+          "title": "Como funciona um alerta de stop?",
+          "rows": [
+            [
+              "Aviso, não ordem",
+              "O MarketAlert não se conecta à sua conta na corretora nem faz operações. Você fica sabendo que o preço passou do stop; vender é com você."
+            ],
+            [
+              "Quando cai abaixo",
+              "Com stop em US$ 85.000, o alerta toca assim que o preço fica abaixo. Em exatos US$ 85.000 ele não toca."
+            ],
+            [
+              "Pavios contam",
+              "Mesmo que o preço caia abaixo do stop só por um instante, o alerta toca. A notificação mostra o menor preço visto."
+            ],
+            [
+              "Avisa antes",
+              "Crie outro alerta um pouco acima do stop e ganhe tempo para pensar. Dois níveis são dois alertas separados."
+            ],
+            [
+              "Posição short",
+              "No short, o stop fica acima do preço. Digite um alvo acima do preço atual; o alerta toca quando o preço sobe acima dele."
+            ],
+            [
+              "Toca uma vez",
+              "O alerta de preço se fecha depois de tocar. Se mover o stop, crie o alerta no novo nível também."
+            ]
+          ]
         }
       }
     }
@@ -1137,6 +2013,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -1220,6 +2097,151 @@
             ]
           ],
           "note": "Цены в примере вымышлены. MarketAlert не предлагает уровни; эта страница не является инвестиционной рекомендацией."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "Алерт на стоп-лосс",
+      "title": "Алерт на стоп-лосс: сигнал на уровне стопа | MarketAlert",
+      "h1": "Как получить сигнал, когда цена дойдёт до моего стоп-лосса?",
+      "description": "Уведомление на телефон, когда цена опустится ниже стоп-лосса: впишите стоп в ценовое оповещение, выберите звук и добавьте раннее предупреждение.",
+      "intro": "Впишите уровень стопа в [ценовое оповещение](features/price-alerts). Когда цена опустится ниже, на телефон придёт уведомление, и не нужно всё время смотреть на график. MarketAlert не продаёт за вас; он сообщает, а решение остаётся за вами.",
+      "setupTitle": "Настройте алерт на стоп",
+      "steps": [
+        [
+          "Впишите уровень стопа",
+          "На странице монеты нажмите «Создать оповещение» и введите стоп как целевую цену, например 85 000. Цель ниже текущей цены, поэтому приложение само выберет «опустится ниже». В разделе «Уведомление» выберите «Со звуком»."
+        ],
+        [
+          "Выберите звук",
+          "Когда выбрано «Со звуком», нажмите на строку звука — откроется «Звук этого оповещения». Дайте стопу [звук](features/custom-alert-sound), отличный от остальных, и вы узнаете его на слух. Затем нажмите «Создать алерт»."
+        ],
+        [
+          "Добавьте второй алерт",
+          "При желании создайте ещё один алерт чуть выше стопа, например на 86 500. Оба видны на графике монеты оранжевыми пунктирными линиями."
+        ]
+      ],
+      "details": [
+        [
+          "MarketAlert заменяет стоп-ордер на бирже?",
+          "Нет. MarketAlert не подключается к вашему счёту на бирже, не открывает и не закрывает ордера. Стоп-ордер на бирже продаёт сам, а алерт на стоп только сообщает. Можно использовать оба: ордер стоит на бирже, алерт говорит, что произошло."
+        ],
+        [
+          "Где поставить раннее предупреждение?",
+          "Между стопом и текущей ценой, достаточно высоко, чтобы успеть принять решение. Точного расстояния нет: чем быстрее движется монета, тем дальше его можно поставить. Подойдёт и [уровень поддержки](guides/support-resistance-alerts), от которого цена уже разворачивалась."
+        ],
+        [
+          "Какая цена отслеживается на фьючерсах?",
+          "Алерт на [фьючерсах](features/binance-futures-alerts) смотрит на цену последней сделки, а не на цену маркировки (mark). Если ваш стоп на бирже привязан к цене маркировки, они могут сработать не одновременно."
+        ]
+      ],
+      "faq": [
+        [
+          "В каком тарифе есть алерт на стоп?",
+          "MarketAlert работает по подписке; Plus и Pro можно попробовать бесплатно 7 дней. Ценовые оповещения есть в обоих тарифах. Оповещение можно подготовить и без подписки; оно начнёт работать, когда вы запустите пробный период."
+        ],
+        [
+          "Сработает ли он, если цена коснётся стопа точно?",
+          "Нет, цена должна опуститься ниже стопа. Если она коснулась ровно 85 000 $ и развернулась, алерт молчит. Хотите узнать и об этом — поставьте цель чуть выше, например 85 010."
+        ],
+        [
+          "Считается ли короткая тень ниже стопа?",
+          "Да. Даже если цена опустилась ниже на мгновение и вернулась, алерт сработает, а в уведомлении будет самая низкая увиденная цена. Подробнее — на [странице о тенях](features/wick-touch-price-alerts)."
+        ],
+        [
+          "Что делать, если я передвинул стоп?",
+          "Впишите новый уровень и в алерт. Он не видит ваш ордер на бирже и сам не передвигается. Сработавшее ценовое оповещение закрывается; для нового стопа создайте новое."
+        ],
+        [
+          "Можно так же следить за тейк-профитом?",
+          "Да. Введите цель выше текущей цены, и алерт сработает, когда цена поднимется выше неё. Для стопа и тейк-профита создайте два отдельных алерта: если сработает один, второй продолжит следить."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 алертов; отдельные ценовые оповещения на стоп и раннее предупреждение, push и Telegram."
+        ],
+        [
+          "Pro",
+          "100 алертов; больше монет и уровней, push, Telegram и вебхук."
+        ]
+      ],
+      "yk": {
+        "kicker": "УРОВЕНЬ СТОПА · PLUS / PRO",
+        "alt": "Указатель топлива: стрелка — цена, оранжевая зона — ниже вашего стопа. Когда стрелка опускается ниже 85 000 долларов, загорается лампа и приходит уведомление. Машина едет дальше; решает водитель.",
+        "ff": "пример цены · 1 шаг = 5 мин",
+        "sndOn": "Звук включён",
+        "sndOff": "Включить звук",
+        "now": "сейчас",
+        "aria": "Что произойдёт?",
+        "checks": [
+          "ранний",
+          "стоп"
+        ],
+        "knobs": [
+          "Ниже стопа",
+          "Ранний сигнал",
+          "Разворот"
+        ],
+        "hints": [
+          "Цена опускается ниже стопа: алерт срабатывает",
+          "Два алерта: один до стопа, другой на стопе",
+          "Подходит близко, но не ниже: тишина"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "stop": "стоп",
+          "early": "ранний",
+          "start": "Стрелка на <b>{p}</b>. Ваш стоп: {s}.",
+          "step": "Стрелка на {p}. До стопа <b>{d}</b>.",
+          "first": "Ниже {e}: <b>сработал первый алерт</b>, есть время подумать",
+          "near": "{p}: до стопа всего <b>{d}</b>, но не ниже",
+          "hit": "Стрелка ниже стопа: <b>алерт сработал</b>, решать вам",
+          "quiet": "Стрелка поднялась, не дойдя до стопа: <b>тишина</b>"
+        },
+        "stepAlts": [
+          "Быстрый алерт в MarketAlert: целевая цена 85 000, «Сообщить, когда BTC опустится ниже 85 000 USDT», выбрано «Со звуком»",
+          "«Звук этого оповещения» в MarketAlert: карточки звуков, выбран Пульс",
+          "График BTC в MarketAlert: два алерта на 86 500 и 85 000 оранжевым пунктиром"
+        ],
+        "rules": {
+          "title": "Как работает алерт на стоп?",
+          "rows": [
+            [
+              "Сигнал, а не ордер",
+              "MarketAlert не подключается к счёту на бирже и не торгует. Вы узнаёте, что цена прошла стоп; продаёте вы сами."
+            ],
+            [
+              "Когда цена ниже",
+              "При стопе 85 000 $ алерт срабатывает, как только цена оказалась ниже. Ровно на 85 000 $ он молчит."
+            ],
+            [
+              "Тени считаются",
+              "Даже если цена опустилась ниже стопа на мгновение, алерт сработает. В уведомлении — самая низкая увиденная цена."
+            ],
+            [
+              "Ранний сигнал",
+              "Создайте ещё один алерт чуть выше стопа, и останется время подумать. Два уровня — это два отдельных алерта."
+            ],
+            [
+              "Шорт",
+              "В шорте стоп стоит выше цены. Введите цель выше текущей цены; алерт сработает, когда цена поднимется выше."
+            ],
+            [
+              "Срабатывает один раз",
+              "После срабатывания ценовое оповещение закрывается. Передвинули стоп — создайте алерт на новом уровне."
+            ]
+          ]
         }
       }
     }
@@ -1312,6 +2334,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -1395,6 +2418,151 @@
             ]
           ],
           "note": "示例价格为虚构。MarketAlert 不推荐价位；本页不构成投资建议。"
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "止损提醒",
+      "title": "止损提醒：价格跌破止损位时通知你 | MarketAlert",
+      "h1": "价格到达我的止损位时，怎样收到提醒？",
+      "description": "价格跌破止损位时手机收到通知：把止损价填进价格提醒，选好声音，还可以在稍高处加一个提前预警。",
+      "intro": "把你的止损位填进一个[价格提醒](features/price-alerts)。价格跌破时手机就会收到通知，不用一直盯着图表。MarketAlert 不会替你卖出；它只负责通知，决定由你来做。",
+      "setupTitle": "设置你的止损提醒",
+      "steps": [
+        [
+          "填入止损价",
+          "在币种页面点按“设置提醒”，把止损价填为目标价格，例如 85,000。目标低于当前价，应用会自动选择“跌破时通知”。在“通知”里选“有声”。"
+        ],
+        [
+          "选一个听得出的声音",
+          "选中“有声”后，点按声音那一行，打开“此提醒的声音”。给止损选一个和其他提醒不同的[声音](features/custom-alert-sound)，一听就知道是它。然后点按“设置提醒”。"
+        ],
+        [
+          "再加一个提醒",
+          "需要的话，在止损稍高处再设一个提醒，例如 86,500。两个提醒都会以橙色虚线显示在币种图表上。"
+        ]
+      ],
+      "details": [
+        [
+          "MarketAlert 能代替交易所的止损单吗？",
+          "不能。MarketAlert 不连接你的交易所账户，也不会开仓或平仓。交易所的止损单会自动卖出；止损提醒只负责通知。两者可以一起用：订单放在交易所，提醒告诉你发生了什么。"
+        ],
+        [
+          "提前预警放在哪里合适？",
+          "放在止损位和当前价之间，高到足够让你有时间做决定。没有固定距离；币种波动越快，就可以放得越远。价格曾经回头的[支撑位](guides/support-resistance-alerts)也是个好位置。"
+        ],
+        [
+          "合约看的是哪个价格？",
+          "[合约](features/binance-futures-alerts)提醒看的是最新成交价，不是标记价格。如果你在交易所的止损按标记价格触发，两者可能不会同时触发。"
+        ]
+      ],
+      "faq": [
+        [
+          "哪个方案有止损提醒？",
+          "MarketAlert 需要订阅使用；Plus 和 Pro 都可免费试用 7 天。价格提醒在两个方案中都有。不订阅也可以先准备好提醒；开始试用后提醒即开始工作。"
+        ],
+        [
+          "价格刚好碰到止损位会提醒吗？",
+          "不会，价格必须跌到止损位以下。刚好碰到 $85,000 又回头，提醒不会响。如果这种情况也想知道，就把目标设高一点，例如 85,010。"
+        ],
+        [
+          "短暂插针跌破止损会通知吗？",
+          "会。即使价格只跌破一瞬间又回来，提醒也会响，通知里会写出看到的最低价。详见[插针页面](features/wick-touch-price-alerts)。"
+        ],
+        [
+          "我移动了止损怎么办？",
+          "把新的价位也填进提醒。提醒看不到你在交易所的订单，不会自己移动。响过的价格提醒会关闭；请为新的止损再设一个。"
+        ],
+        [
+          "止盈也能设提醒吗？",
+          "可以。目标填在当前价之上，价格涨破时提醒就会响。止损和止盈请分别设两个提醒；一个响了，另一个继续盯着。"
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 个提醒；止损和提前预警分别设置价格提醒，推送和 Telegram。"
+        ],
+        [
+          "Pro",
+          "100 个提醒；更多币种和价位，推送、Telegram 和 Webhook。"
+        ]
+      ],
+      "yk": {
+        "kicker": "止损位 · PLUS / PRO",
+        "alt": "油量表：指针是价格，橙色区域在你的止损位以下。指针跌破 85,000 美元时，警示灯亮起，通知到达。车继续开，由司机决定。",
+        "ff": "示例价格 · 1 步 = 5 分钟",
+        "sndOn": "声音已开",
+        "sndOff": "打开声音",
+        "now": "现在",
+        "aria": "会发生什么？",
+        "checks": [
+          "预警",
+          "止损"
+        ],
+        "knobs": [
+          "跌破止损",
+          "提前预警",
+          "中途回头"
+        ],
+        "hints": [
+          "价格跌破止损：提醒响起",
+          "两个提醒：一个在止损之前，一个在止损位",
+          "接近止损但没跌破：不提醒"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "stop": "止损",
+          "early": "预警",
+          "start": "指针在 <b>{p}</b>。你的止损：{s}。",
+          "step": "指针 {p}，离止损还有 <b>{d}</b>。",
+          "first": "跌破 {e}：<b>第一个提醒响了</b>，你还有时间考虑",
+          "near": "{p}：离止损只差 <b>{d}</b>，但没有跌破",
+          "hit": "指针跌破止损：<b>提醒响了</b>，由你决定",
+          "quiet": "指针没到止损就回升：<b>不提醒</b>"
+        },
+        "stepAlts": [
+          "MarketAlert 快速提醒：目标价格 85,000，“BTC 跌破 85,000 USDT 时通知我”，已选有声",
+          "MarketAlert 的“此提醒的声音”：声音卡片，已选脉冲",
+          "MarketAlert 的 BTC 图表：86,500 和 85,000 的两个提醒显示为橙色虚线"
+        ],
+        "rules": {
+          "title": "止损提醒是怎么工作的？",
+          "rows": [
+            [
+              "是提醒，不是订单",
+              "MarketAlert 不连接交易所账户，也不下单。价格越过止损位时你会知道，卖不卖由你决定。"
+            ],
+            [
+              "跌破才响",
+              "止损位是 $85,000 时，价格低于它才会响。刚好 $85,000 不会响。"
+            ],
+            [
+              "短插针也算",
+              "即使价格只跌破止损一瞬间，提醒也会响。通知里写的是看到的最低价。"
+            ],
+            [
+              "提前预警",
+              "在止损稍高处再设一个提醒，就有时间考虑。两个价位就是两个独立的提醒。"
+            ],
+            [
+              "做空时",
+              "做空的止损在价格上方。把目标填在当前价之上，价格涨破时提醒会响。"
+            ],
+            [
+              "只响一次",
+              "价格提醒响过后就会关闭。移动了止损，也请按新价位重新设置提醒。"
+            ]
+          ]
         }
       }
     }
@@ -1487,6 +2655,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -1570,6 +2739,151 @@
             ]
           ],
           "note": "例の価格は架空のものです。MarketAlertは水準を提案しません。このページは投資助言ではありません。"
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "損切りアラート",
+      "title": "損切りアラートの設定方法：損切りラインで通知 | MarketAlert",
+      "h1": "損切りラインに来たら通知を受け取るには？",
+      "description": "価格が損切りラインを下回ったらスマホに通知。損切り価格を価格アラートに入力し、音を選び、少し上に早めのアラートも追加できます。",
+      "intro": "損切りラインを[価格アラート](features/price-alerts)に入力します。価格が下回るとスマホに通知が届くので、チャートを見続ける必要はありません。MarketAlert が代わりに売ることはありません。知らせるだけで、決めるのはあなたです。",
+      "setupTitle": "損切りアラートを設定する",
+      "steps": [
+        [
+          "損切りラインを入力する",
+          "コインのページで「アラートを設定」をタップし、目標価格に損切り価格を入力します（例：85,000）。目標が現在の価格より下なので、「下回ったら通知」が自動で選ばれます。通知は「サウンドあり」を選びます。"
+        ],
+        [
+          "聞き分けられる音を選ぶ",
+          "「サウンドあり」を選んで音の行をタップすると、「このアラームのサウンド」が開きます。ほかのアラートと違う[音](features/custom-alert-sound)にすれば、聞いただけで損切りだとわかります。最後に「アラートを設定」をタップします。"
+        ],
+        [
+          "2つ目のアラートを追加する",
+          "必要なら、損切りラインの少し上（例：86,500）にもう1つ設定します。どちらもコインのチャートにオレンジの破線で表示されます。"
+        ]
+      ],
+      "details": [
+        [
+          "取引所の逆指値注文の代わりになりますか？",
+          "なりません。MarketAlert は取引所の口座に接続せず、注文を出すことも閉じることもありません。取引所の逆指値注文は自動で売りますが、損切りアラートは知らせるだけです。両方使えます。注文は取引所に置き、アラートで起きたことを知ります。"
+        ],
+        [
+          "早めのアラートはどこに置く？",
+          "損切りラインと現在の価格の間で、判断する時間が残るくらい上に置きます。決まった距離はありません。値動きが速いコインほど遠くに置けます。以前に価格が反転した[サポート](guides/support-resistance-alerts)も良い場所です。"
+        ],
+        [
+          "先物ではどの価格を見ますか？",
+          "[先物](features/binance-futures-alerts)のアラートは直近の約定価格を見ます。マーク価格は見ません。取引所の損切りがマーク価格基準の場合、同じ瞬間に作動しないことがあります。"
+        ]
+      ],
+      "faq": [
+        [
+          "損切りアラートはどのプランで使えますか？",
+          "MarketAlert はサブスクリプションで利用します。Plus と Pro はどちらも7日間無料でお試しいただけます。価格アラートは両方のプランにあります。サブスクリプションなしでもアラートを用意でき、トライアルを開始すると動き始めます。"
+        ],
+        [
+          "価格が損切りラインにちょうど触れたら鳴りますか？",
+          "いいえ、損切りラインを下回る必要があります。ちょうど $85,000 に触れて戻った場合は鳴りません。そのときも知りたければ、目標を少し上、たとえば 85,010 にします。"
+        ],
+        [
+          "一瞬のヒゲで下回っても通知されますか？",
+          "はい。一瞬だけ下回って戻ってもアラートは鳴り、通知には見えた最安値が表示されます。詳しくは[ヒゲのページ](features/wick-touch-price-alerts)へ。"
+        ],
+        [
+          "損切りラインを動かしたら？",
+          "アラートにも新しい水準を入力してください。アラートは取引所の注文を見られず、自動では動きません。一度鳴った価格アラートは閉じるので、新しい損切りには新しく設定します。"
+        ],
+        [
+          "利確ラインにも設定できますか？",
+          "はい。現在の価格より上に目標を入力すると、上回ったときに鳴ります。損切りと利確は別々のアラートにしてください。片方が鳴っても、もう片方は見張り続けます。"
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "アラート20件。損切りと早めの通知に別々の価格アラート、プッシュとTelegram。"
+        ],
+        [
+          "Pro",
+          "アラート100件。より多くのコインと水準、プッシュ、Telegram、Webhook。"
+        ]
+      ],
+      "yk": {
+        "kicker": "損切りライン · PLUS / PRO",
+        "alt": "燃料計：針が価格、オレンジの部分が損切りラインの下。針が85,000ドルを下回るとランプが点き、通知が届きます。車は走り続け、決めるのは運転手です。",
+        "ff": "例の価格 · 1歩 = 5分",
+        "sndOn": "音オン",
+        "sndOff": "音を出す",
+        "now": "今",
+        "aria": "何が起きる？",
+        "checks": [
+          "早め",
+          "損切り"
+        ],
+        "knobs": [
+          "下回る",
+          "早めに通知",
+          "途中で戻る"
+        ],
+        "hints": [
+          "価格が損切りを下回る：アラートが鳴る",
+          "アラート2つ：損切りの手前と損切りライン",
+          "近づくが下回らない：鳴らない"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "stop": "損切り",
+          "early": "早め",
+          "start": "針は <b>{p}</b>。損切りライン：{s}。",
+          "step": "針は {p}。損切りまで <b>{d}</b>。",
+          "first": "{e} を下回った：<b>1つ目が鳴った</b>、考える時間があります",
+          "near": "{p}：損切りまであと <b>{d}</b>、でも下回らず",
+          "hit": "針が損切りを下回った：<b>アラートが鳴った</b>、決めるのはあなた",
+          "quiet": "針は損切りの手前で上昇：<b>鳴らない</b>"
+        },
+        "stepAlts": [
+          "MarketAlert のクイックアラート：目標価格85,000、「BTC が 85,000 USDT を下回ったら通知」、サウンドありを選択",
+          "MarketAlert の「このアラームのサウンド」：音のカード、パルスを選択中",
+          "MarketAlert の BTC チャート：86,500と85,000の2つのアラートがオレンジの破線で表示"
+        ],
+        "rules": {
+          "title": "損切りアラートの仕組み",
+          "rows": [
+            [
+              "注文ではなく通知",
+              "MarketAlert は取引所の口座に接続せず、取引もしません。価格が損切りを越えたことを知らせ、売るのはあなたです。"
+            ],
+            [
+              "下回ったら鳴る",
+              "損切りが $85,000 なら、それより下になったときに鳴ります。ちょうど $85,000 では鳴りません。"
+            ],
+            [
+              "一瞬のヒゲも対象",
+              "損切りを一瞬だけ下回って戻っても鳴ります。通知には見えた最安値が表示されます。"
+            ],
+            [
+              "早めに通知",
+              "損切りの少し上にもう1つ設定すると、考える時間ができます。2つの水準には2つの別々のアラートが必要です。"
+            ],
+            [
+              "ショートの場合",
+              "ショートの損切りは価格より上です。現在の価格より上に目標を入力すると、上回ったときに鳴ります。"
+            ],
+            [
+              "鳴るのは1回",
+              "価格アラートは鳴ると閉じます。損切りを動かしたら、アラートも新しい水準で設定してください。"
+            ]
+          ]
         }
       }
     }
@@ -1662,6 +2976,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -1745,6 +3060,151 @@
             ]
           ],
           "note": "उदाहरण कीमतें काल्पनिक हैं। MarketAlert लेवल नहीं सुझाता; यह पेज निवेश सलाह नहीं है।"
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "स्टॉप लॉस अलर्ट",
+      "title": "स्टॉप लॉस अलर्ट कैसे लगाएँ? | MarketAlert",
+      "h1": "कीमत मेरे स्टॉप लॉस पर आए तो सूचना कैसे पाऊँ?",
+      "description": "कीमत आपके स्टॉप लॉस से नीचे जाते ही फ़ोन पर सूचना पाएँ: स्टॉप को प्राइस अलर्ट में लिखें, आवाज़ चुनें और थोड़ा ऊपर पहले वाला अलर्ट जोड़ें।",
+      "intro": "अपना स्टॉप लेवल एक [प्राइस अलर्ट](features/price-alerts) में लिखें। कीमत उससे नीचे जाते ही फ़ोन पर सूचना आती है, चार्ट देखते रहने की ज़रूरत नहीं। MarketAlert आपकी जगह बेचता नहीं; वह सूचना देता है, फ़ैसला आपका रहता है।",
+      "setupTitle": "अपना स्टॉप अलर्ट लगाएँ",
+      "steps": [
+        [
+          "अपना स्टॉप लेवल लिखें",
+          "कॉइन पेज पर “अलर्ट लगाएँ” पर टैप करें और लक्ष्य मूल्य में अपना स्टॉप लिखें, जैसे 85,000। लक्ष्य मौजूदा कीमत से नीचे है, इसलिए ऐप “नीचे आए तो” ख़ुद चुनता है। सूचना में “आवाज़ के साथ” चुनें।"
+        ],
+        [
+          "सुनाई देने वाली आवाज़ चुनें",
+          "“आवाज़ के साथ” चुनने पर आवाज़ वाली लाइन पर टैप करें, “इस अलार्म की आवाज़” खुलेगा। स्टॉप के लिए बाकी अलर्ट से अलग [आवाज़](features/custom-alert-sound) चुनें, सुनते ही पहचान लेंगे। फिर “अलर्ट सेट करें” पर टैप करें।"
+        ],
+        [
+          "दूसरा अलर्ट जोड़ें",
+          "चाहें तो स्टॉप से थोड़ा ऊपर, जैसे 86,500 पर एक और अलर्ट लगाएँ। दोनों अलर्ट कॉइन चार्ट पर नारंगी टूटी रेखाओं में दिखते हैं।"
+        ]
+      ],
+      "details": [
+        [
+          "क्या MarketAlert एक्सचेंज के स्टॉप ऑर्डर की जगह लेता है?",
+          "नहीं। MarketAlert आपके एक्सचेंज खाते से नहीं जुड़ता और कोई ऑर्डर नहीं खोलता या बंद करता। एक्सचेंज का स्टॉप ऑर्डर ख़ुद बेचता है; स्टॉप अलर्ट सिर्फ़ सूचना देता है। दोनों साथ इस्तेमाल कर सकते हैं: ऑर्डर एक्सचेंज पर रहता है, अलर्ट बताता है कि क्या हुआ।"
+        ],
+        [
+          "पहले वाला अलर्ट कहाँ रखें?",
+          "स्टॉप और मौजूदा कीमत के बीच, इतना ऊपर कि फ़ैसला करने का समय मिले। कोई तय दूरी नहीं है; कॉइन जितना तेज़ चलता है, उतना दूर रख सकते हैं। वह [सपोर्ट लेवल](guides/support-resistance-alerts) भी अच्छी जगह है जहाँ से कीमत पहले मुड़ी थी।"
+        ],
+        [
+          "फ़्यूचर्स में कौन सी कीमत देखी जाती है?",
+          "[फ़्यूचर्स](features/binance-futures-alerts) अलर्ट आख़िरी सौदे की कीमत देखता है, मार्क प्राइस नहीं। अगर एक्सचेंज पर आपका स्टॉप मार्क प्राइस से जुड़ा है, तो दोनों शायद एक ही पल में न चलें।"
+        ]
+      ],
+      "faq": [
+        [
+          "स्टॉप अलर्ट किस प्लान में है?",
+          "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro दोनों में 7 दिन का मुफ़्त ट्रायल है। प्राइस अलर्ट दोनों प्लान में हैं। सब्सक्राइब किए बिना भी आप अपना अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह काम करने लगता है।"
+        ],
+        [
+          "कीमत ठीक मेरे स्टॉप को छूए तो अलर्ट बजेगा?",
+          "नहीं, कीमत को स्टॉप से नीचे जाना होगा। ठीक $85,000 छूकर लौट जाए तो अलर्ट चुप रहता है। यह भी जानना हो तो लक्ष्य थोड़ा ऊपर रखें, जैसे 85,010।"
+        ],
+        [
+          "छोटी विक स्टॉप से नीचे जाए तो सूचना आएगी?",
+          "हाँ। कीमत पल भर के लिए नीचे जाकर लौट आए, तब भी अलर्ट बजता है और सूचना में दिखी सबसे कम कीमत लिखी होती है। विस्तार से [विक वाले पेज](features/wick-touch-price-alerts) पर।"
+        ],
+        [
+          "स्टॉप बदलूँ तो क्या करूँ?",
+          "नया लेवल अलर्ट में भी लिखें। अलर्ट आपका एक्सचेंज ऑर्डर नहीं देखता और ख़ुद नहीं खिसकता। बज चुका प्राइस अलर्ट बंद हो जाता है; नए स्टॉप के लिए नया अलर्ट लगाएँ।"
+        ],
+        [
+          "क्या टेक प्रॉफ़िट के लिए भी अलर्ट लग सकता है?",
+          "हाँ। लक्ष्य मौजूदा कीमत से ऊपर लिखें, कीमत उससे ऊपर जाते ही अलर्ट बजेगा। स्टॉप और टेक प्रॉफ़िट के लिए दो अलग अलर्ट लगाएँ; एक बजे तो दूसरा नज़र रखता रहता है।"
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 अलर्ट; स्टॉप और पहले वाली सूचना के लिए अलग प्राइस अलर्ट, पुश और Telegram।"
+        ],
+        [
+          "Pro",
+          "100 अलर्ट; ज़्यादा कॉइन और लेवल, पुश, Telegram और वेबहुक।"
+        ]
+      ],
+      "yk": {
+        "kicker": "स्टॉप लेवल · PLUS / PRO",
+        "alt": "फ़्यूल गेज: सुई कीमत है और नारंगी हिस्सा आपके स्टॉप से नीचे है। सुई 85,000 डॉलर से नीचे जाते ही लाइट जलती है और सूचना आती है। गाड़ी चलती रहती है; फ़ैसला चालक का है।",
+        "ff": "उदाहरण कीमत · 1 कदम = 5 मिनट",
+        "sndOn": "आवाज़ चालू",
+        "sndOff": "आवाज़ चालू करें",
+        "now": "अभी",
+        "aria": "क्या होता है?",
+        "checks": [
+          "पहले",
+          "स्टॉप"
+        ],
+        "knobs": [
+          "स्टॉप टूटे",
+          "पहले बताए",
+          "लौट जाए"
+        ],
+        "hints": [
+          "कीमत स्टॉप से नीचे जाती है: अलर्ट बजता है",
+          "दो अलर्ट: एक स्टॉप से पहले, एक स्टॉप पर",
+          "पास आती है पर नीचे नहीं जाती: अलर्ट चुप"
+        ],
+        "scene": {
+          "usd": "${0}",
+          "stop": "स्टॉप",
+          "early": "पहले",
+          "start": "सुई <b>{p}</b> पर है। आपका स्टॉप: {s}।",
+          "step": "सुई {p} पर। स्टॉप तक <b>{d}</b> बाकी।",
+          "first": "{e} से नीचे: <b>पहला अलर्ट बजा</b>, सोचने का समय है",
+          "near": "{p}: स्टॉप से सिर्फ़ <b>{d}</b> दूर, पर नीचे नहीं गई",
+          "hit": "सुई स्टॉप से नीचे गई: <b>अलर्ट बजा</b>, फ़ैसला आपका",
+          "quiet": "सुई स्टॉप तक पहुँचे बिना ऊपर गई: <b>अलर्ट चुप</b>"
+        },
+        "stepAlts": [
+          "MarketAlert में क्विक अलर्ट: लक्ष्य मूल्य 85,000, “जब BTC 85,000 USDT से नीचे आए तो मुझे बताएँ”, आवाज़ के साथ चुना हुआ",
+          "MarketAlert में “इस अलार्म की आवाज़”: साउंड कार्ड, पल्स चुना हुआ",
+          "MarketAlert में BTC चार्ट: 86,500 और 85,000 पर दो अलर्ट नारंगी टूटी रेखाओं में"
+        ],
+        "rules": {
+          "title": "स्टॉप अलर्ट कैसे काम करता है?",
+          "rows": [
+            [
+              "ऑर्डर नहीं, सूचना",
+              "MarketAlert एक्सचेंज खाते से नहीं जुड़ता और सौदा नहीं करता। कीमत स्टॉप पार करे तो आपको पता चलता है; बेचना आपके हाथ में है।"
+            ],
+            [
+              "नीचे जाने पर",
+              "स्टॉप $85,000 हो तो कीमत उससे नीचे जाते ही अलर्ट बजता है। ठीक $85,000 पर नहीं बजता।"
+            ],
+            [
+              "छोटी विक भी गिनी जाती है",
+              "कीमत पल भर के लिए स्टॉप से नीचे जाए, तब भी अलर्ट बजता है। सूचना में दिखी सबसे कम कीमत लिखी होती है।"
+            ],
+            [
+              "पहले बताए",
+              "स्टॉप से थोड़ा ऊपर एक और अलर्ट लगाएँ, सोचने का समय मिलेगा। दो लेवल मतलब दो अलग अलर्ट।"
+            ],
+            [
+              "शॉर्ट पोज़िशन",
+              "शॉर्ट में स्टॉप कीमत से ऊपर होता है। लक्ष्य मौजूदा कीमत से ऊपर लिखें; कीमत ऊपर जाते ही अलर्ट बजता है।"
+            ],
+            [
+              "एक बार बजता है",
+              "प्राइस अलर्ट बजने के बाद बंद हो जाता है। स्टॉप बदलें तो अलर्ट भी नए लेवल पर लगाएँ।"
+            ]
+          ]
         }
       }
     }
@@ -1837,6 +3297,7 @@
       ],
       "related": [
         "features/price-alerts",
+        "guides/stop-level-alerts",
         "features/wick-touch-price-alerts",
         "features/24h-high-low-alerts",
         "features/or-condition-alerts",
@@ -1920,6 +3381,151 @@
             ]
           ],
           "note": "الأسعار في المثال افتراضية. لا يقترح MarketAlert مستويات؛ وهذه الصفحة ليست نصيحة استثمارية."
+        }
+      }
+    },
+    "stop-level-alerts": {
+      "link": "تنبيه وقف الخسارة",
+      "title": "تنبيه وقف الخسارة: إشعار عند مستوى الوقف | MarketAlert",
+      "h1": "كيف يصلني تنبيه عندما يبلغ السعر وقف الخسارة؟",
+      "description": "استقبل إشعارًا على هاتفك عندما ينزل السعر تحت وقف الخسارة: اكتب مستوى الوقف في تنبيه السعر، اختر الصوت، وأضف تنبيهًا مبكرًا فوقه بقليل.",
+      "intro": "اكتب مستوى الوقف في [تنبيه السعر](features/price-alerts). عندما ينزل السعر تحته يصل إشعار إلى هاتفك، فلا تحتاج إلى مراقبة الرسم البياني طوال الوقت. لا يبيع MarketAlert نيابةً عنك؛ هو يخبرك والقرار يبقى لك.",
+      "setupTitle": "اضبط تنبيه الوقف",
+      "steps": [
+        [
+          "اكتب مستوى الوقف",
+          "في صفحة العملة اضغط «إنشاء تنبيه» واكتب الوقف في السعر المستهدف، مثل 85,000. الهدف تحت السعر الحالي، لذلك يختار التطبيق «ينخفض تحت» تلقائيًا. في الإشعار اختر «مع صوت»."
+        ],
+        [
+          "اختر الصوت الذي ستسمعه",
+          "بعد اختيار «مع صوت» اضغط سطر الصوت فيفتح «صوت هذا التنبيه». أعطِ الوقف [صوتًا](features/custom-alert-sound) مختلفًا عن بقية التنبيهات لتعرفه بمجرد سماعه. ثم اضغط «إنشاء التنبيه»."
+        ],
+        [
+          "أضف تنبيهًا ثانيًا",
+          "إن أردت، اضبط تنبيهًا آخر فوق الوقف بقليل، مثل 86,500. يظهر التنبيهان على رسم العملة بخطين برتقاليين متقطعين."
+        ]
+      ],
+      "details": [
+        [
+          "هل يحل MarketAlert محل أمر الوقف في المنصة؟",
+          "لا. لا يتصل MarketAlert بحسابك في المنصة ولا يفتح أوامر أو يغلقها. أمر الوقف في المنصة يبيع وحده، أما تنبيه الوقف فيخبرك فقط. يمكنك استخدامهما معًا: الأمر في المنصة، والتنبيه يخبرك بما حدث."
+        ],
+        [
+          "أين أضع التنبيه المبكر؟",
+          "بين الوقف والسعر الحالي، على ارتفاع يترك لك وقتًا للقرار. لا توجد مسافة ثابتة؛ كلما تحركت العملة أسرع أمكنك وضعه أبعد. ومستوى [الدعم](guides/support-resistance-alerts) الذي ارتد منه السعر سابقًا مكان جيد أيضًا."
+        ],
+        [
+          "أي سعر يُراقَب في العقود الآجلة؟",
+          "ينظر تنبيه [العقود الآجلة](features/binance-futures-alerts) إلى سعر آخر صفقة، لا إلى سعر العلامة (mark). إذا كان وقفك في المنصة مرتبطًا بسعر العلامة فقد لا يعمل الاثنان في اللحظة نفسها."
+        ]
+      ],
+      "faq": [
+        [
+          "في أي خطة يتوفر تنبيه الوقف؟",
+          "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيهات السعر متاحة في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عندما تبدأ التجربة."
+        ],
+        [
+          "هل يعمل إذا لمس السعر الوقف تمامًا؟",
+          "لا، يجب أن ينزل السعر تحت الوقف. إذا لمس 85,000 $ تمامًا ثم ارتد يبقى التنبيه صامتًا. إن أردت معرفة ذلك أيضًا فاجعل الهدف أعلى قليلًا، مثل 85,010."
+        ],
+        [
+          "هل يُحتسب ذيل قصير تحت الوقف؟",
+          "نعم. حتى لو نزل السعر تحته لحظةً ثم عاد يعمل التنبيه، ويعرض الإشعار أدنى سعر شوهد. التفاصيل في [صفحة الذيل](features/wick-touch-price-alerts)."
+        ],
+        [
+          "ماذا أفعل إذا حرّكت الوقف؟",
+          "اكتب المستوى الجديد في التنبيه أيضًا. التنبيه لا يرى أمرك في المنصة ولا يتحرك وحده. تنبيه السعر الذي عمل يُغلق؛ أنشئ تنبيهًا جديدًا للوقف الجديد."
+        ],
+        [
+          "هل يمكن ضبط تنبيه لجني الربح أيضًا؟",
+          "نعم. اكتب هدفًا فوق السعر الحالي فيعمل التنبيه عندما يصعد السعر فوقه. اضبط تنبيهين منفصلين للوقف وجني الربح؛ إذا عمل أحدهما يواصل الآخر المراقبة."
+        ]
+      ],
+      "related": [
+        "features/price-alerts",
+        "guides/support-resistance-alerts",
+        "features/wick-touch-price-alerts",
+        "features/binance-futures-alerts",
+        "features/custom-alert-sound",
+        "features/percent-from-setup-alerts",
+        "coins/bitcoin-price-alert"
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 تنبيهًا؛ تنبيهات سعر منفصلة للوقف والتنبيه المبكر، إشعارات فورية وTelegram."
+        ],
+        [
+          "Pro",
+          "100 تنبيه؛ عملات ومستويات أكثر، إشعارات فورية وTelegram وويب هوك."
+        ]
+      ],
+      "yk": {
+        "kicker": "مستوى الوقف · PLUS / PRO",
+        "alt": "عدّاد وقود: الإبرة هي السعر والمنطقة البرتقالية تحت مستوى الوقف. عندما تنزل الإبرة تحت 85,000 دولار يضيء المصباح ويصل إشعار. السيارة تواصل السير، والقرار للسائق.",
+        "ff": "سعر للمثال · الخطوة = 5 دقائق",
+        "sndOn": "الصوت مفعّل",
+        "sndOff": "شغّل الصوت",
+        "now": "الآن",
+        "aria": "ماذا يحدث؟",
+        "checks": [
+          "مبكر",
+          "الوقف"
+        ],
+        "knobs": [
+          "كسر الوقف",
+          "تنبيه مبكر",
+          "يرتد"
+        ],
+        "hints": [
+          "ينزل السعر تحت الوقف: يعمل التنبيه",
+          "تنبيهان: واحد قبل الوقف وواحد عنده",
+          "يقترب ولا ينزل تحته: لا تنبيه"
+        ],
+        "scene": {
+          "usd": "{0} $",
+          "stop": "الوقف",
+          "early": "مبكر",
+          "start": "الإبرة عند <b>{p}</b>. الوقف: {s}.",
+          "step": "الإبرة عند {p}. بقي <b>{d}</b> حتى الوقف.",
+          "first": "تحت {e}: <b>عمل التنبيه الأول</b>، لديك وقت للتفكير",
+          "near": "{p}: بقي <b>{d}</b> فقط حتى الوقف ولم ينزل تحته",
+          "hit": "نزلت الإبرة تحت الوقف: <b>عمل التنبيه</b> والقرار لك",
+          "quiet": "صعدت الإبرة قبل بلوغ الوقف: <b>لا تنبيه</b>"
+        },
+        "stepAlts": [
+          "تنبيه سريع في MarketAlert: السعر المستهدف 85,000 و«نبّهني عندما ينخفض BTC تحت 85,000 USDT» مع اختيار «مع صوت»",
+          "«صوت هذا التنبيه» في MarketAlert: بطاقات الأصوات، نبض مختار",
+          "رسم BTC البياني في MarketAlert: تنبيهان عند 86,500 و85,000 بخطين برتقاليين متقطعين"
+        ],
+        "rules": {
+          "title": "كيف يعمل تنبيه الوقف؟",
+          "rows": [
+            [
+              "تنبيه لا أمر",
+              "لا يتصل MarketAlert بحسابك في المنصة ولا ينفذ صفقات. تعرف أن السعر تجاوز الوقف، والبيع بيدك."
+            ],
+            [
+              "عند النزول تحته",
+              "إذا كان الوقف 85,000 $ يعمل التنبيه حين يصبح السعر تحته. عند 85,000 $ تمامًا لا يعمل."
+            ],
+            [
+              "الذيل القصير يُحتسب",
+              "حتى لو نزل السعر تحت الوقف لحظة واحدة يعمل التنبيه. يعرض الإشعار أدنى سعر شوهد."
+            ],
+            [
+              "تنبيه مبكر",
+              "اضبط تنبيهًا آخر فوق الوقف بقليل ليبقى لك وقت للتفكير. مستويان يعنيان تنبيهين منفصلين."
+            ],
+            [
+              "صفقة بيع (شورت)",
+              "في الشورت يكون الوقف فوق السعر. اكتب هدفًا فوق السعر الحالي؛ يعمل التنبيه عندما يصعد السعر فوقه."
+            ],
+            [
+              "يعمل مرة واحدة",
+              "يُغلق تنبيه السعر بعد عمله. إذا حرّكت الوقف فاضبط التنبيه على المستوى الجديد."
+            ]
+          ]
         }
       }
     }

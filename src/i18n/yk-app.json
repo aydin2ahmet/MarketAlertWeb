@@ -1,0 +1,13 @@
+{
+ "tr": {"below": "{0} {1} altına indi"},
+ "en": {"below": "{0} fell below {1}"},
+ "de": {"below": "{0} ist unter {1} gefallen"},
+ "es": {"below": "{0} bajó de {1}"},
+ "fr": {"below": "{0} est passé sous {1}"},
+ "pt-br": {"below": "{0} caiu abaixo de {1}"},
+ "ru": {"below": "{0} опустился ниже {1}"},
+ "zh": {"below": "{0} 跌破 {1}"},
+ "ja": {"below": "{0} が {1} を下回りました"},
+ "hi": {"below": "{0} {1} से नीचे गया"},
+ "ar": {"below": "{0} هبط دون {1}"}
+}

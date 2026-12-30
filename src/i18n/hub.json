@@ -76,6 +76,7 @@
    "pages": [
     "features/guest-mode",
     "guides/support-resistance-alerts",
+    "guides/stop-level-alerts",
     "guides/alert-not-triggering",
     "guides/android-notifications-delayed",
     "learn/what-is-rsi",
@@ -180,7 +181,8 @@
    "features/or-condition-alerts": "Koşullardan biri olunca çalan alarm: fiyat, RSI ya da dip, hangisi önce.",
    "guides/support-resistance-alerts": "Seviyeyi grafikten oku, destek ya da direnç kırılınca haber al.",
    "learn/ema-vs-sma": "EMA ve SMA farkı, hangisi önce haber verir, alarmda hangisi seçilir.",
-   "features/breakout-volume-alerts": "24 saatin zirvesi yüksek hacimle kırılınca."
+   "features/breakout-volume-alerts": "24 saatin zirvesi yüksek hacimle kırılınca.",
+   "guides/stop-level-alerts": "Fiyat stop seviyenin altına inince haber al, istersen biraz önce de."
   },
   "faq": [
    [
@@ -293,7 +295,8 @@
    "features/or-condition-alerts": "An alert that fires when any one condition is met: price, RSI or the low, whichever comes first.",
    "guides/support-resistance-alerts": "Read the level from the chart and hear when support or resistance breaks.",
    "learn/ema-vs-sma": "EMA vs SMA: the difference, which tells you first, which to pick.",
-   "features/breakout-volume-alerts": "When the 24-hour high breaks on high volume."
+   "features/breakout-volume-alerts": "When the 24-hour high breaks on high volume.",
+   "guides/stop-level-alerts": "Hear when the price falls below your stop, or a little earlier."
   },
   "faq": [
    [
@@ -406,7 +409,8 @@
    "features/or-condition-alerts": "Alarm, der bei einer erfüllten Bedingung auslöst: Kurs, RSI oder Tief, was zuerst kommt.",
    "guides/support-resistance-alerts": "Niveau im Chart ablesen und erfahren, wenn Unterstützung oder Widerstand bricht.",
    "learn/ema-vs-sma": "EMA oder SMA: der Unterschied, wer zuerst reagiert, was zum Alarm passt.",
-   "features/breakout-volume-alerts": "Wenn das 24h-Hoch mit hohem Volumen bricht."
+   "features/breakout-volume-alerts": "Wenn das 24h-Hoch mit hohem Volumen bricht.",
+   "guides/stop-level-alerts": "Nachricht, wenn der Preis unter deinen Stop fällt, auf Wunsch etwas früher."
   },
   "faq": [
    [
@@ -519,7 +523,8 @@
    "features/or-condition-alerts": "Alerta que suena cuando se cumple una condición: precio, RSI o mínimo, lo que llegue antes.",
    "guides/support-resistance-alerts": "Lee el nivel en el gráfico y entérate cuando se rompa un soporte o una resistencia.",
    "learn/ema-vs-sma": "Diferencia entre EMA y SMA, cuál avisa antes y cuál elegir.",
-   "features/breakout-volume-alerts": "Cuando el máximo de 24 h se rompe con mucho volumen."
+   "features/breakout-volume-alerts": "Cuando el máximo de 24 h se rompe con mucho volumen.",
+   "guides/stop-level-alerts": "Entérate cuando el precio baje de tu stop, o un poco antes."
   },
   "faq": [
    [
@@ -632,7 +637,8 @@
    "features/or-condition-alerts": "Alerte qui sonne dès qu’une condition est remplie : prix, RSI ou plus bas, le premier arrivé.",
    "guides/support-resistance-alerts": "Lis le niveau sur le graphique et sois prévenu quand un support ou une résistance casse.",
    "learn/ema-vs-sma": "EMA ou SMA : la différence, laquelle prévient d’abord, laquelle choisir.",
-   "features/breakout-volume-alerts": "Quand le plus haut 24 h est cassé avec un fort volume."
+   "features/breakout-volume-alerts": "Quand le plus haut 24 h est cassé avec un fort volume.",
+   "guides/stop-level-alerts": "Sois prévenu quand le prix passe sous ton stop, ou un peu avant."
   },
   "faq": [
    [
@@ -745,7 +751,8 @@
    "features/or-condition-alerts": "Alerta que toca quando uma condição ocorre: preço, RSI ou mínima, o que vier primeiro.",
    "guides/support-resistance-alerts": "Leia o nível no gráfico e saiba quando um suporte ou uma resistência romper.",
    "learn/ema-vs-sma": "Diferença entre EMA e SMA, qual avisa antes e qual escolher.",
-   "features/breakout-volume-alerts": "Quando a máxima de 24 h é rompida com volume alto."
+   "features/breakout-volume-alerts": "Quando a máxima de 24 h é rompida com volume alto.",
+   "guides/stop-level-alerts": "Saiba quando o preço cair abaixo do seu stop, ou um pouco antes."
   },
   "faq": [
    [
@@ -858,7 +865,8 @@
    "features/or-condition-alerts": "Алерт, который срабатывает при любом условии: цена, RSI или минимум — что раньше.",
    "guides/support-resistance-alerts": "Прочитайте уровень на графике и узнайте о пробое поддержки или сопротивления.",
    "learn/ema-vs-sma": "EMA и SMA: разница, что реагирует раньше и что выбрать.",
-   "features/breakout-volume-alerts": "Когда максимум за 24 ч пробит на высоком объёме."
+   "features/breakout-volume-alerts": "Когда максимум за 24 ч пробит на высоком объёме.",
+   "guides/stop-level-alerts": "Узнайте, когда цена опустится ниже стопа, или чуть раньше."
   },
   "faq": [
    [
@@ -971,7 +979,8 @@
    "features/or-condition-alerts": "任一条件满足就提醒：价格、RSI 或低点，谁先到就提醒。",
    "guides/support-resistance-alerts": "从图表读出价位，支撑或阻力被突破时收到通知。",
    "learn/ema-vs-sma": "EMA 和 SMA 的区别、哪个先有反应、提醒里选哪个。",
-   "features/breakout-volume-alerts": "放量突破 24 小时最高价时。"
+   "features/breakout-volume-alerts": "放量突破 24 小时最高价时。",
+   "guides/stop-level-alerts": "价格跌破止损位时收到通知，也可以提前一点。"
   },
   "faq": [
    [
@@ -1084,7 +1093,8 @@
    "features/or-condition-alerts": "条件のどれか1つで鳴るアラート：価格、RSI、安値のうち先に来たもの。",
    "guides/support-resistance-alerts": "チャートで水準を読み、サポートやレジスタンスを抜けたら通知。",
    "learn/ema-vs-sma": "EMAとSMAの違い、先に反応するのはどちらか、アラートでの選び方。",
-   "features/breakout-volume-alerts": "24時間高値を高い出来高で更新したとき。"
+   "features/breakout-volume-alerts": "24時間高値を高い出来高で更新したとき。",
+   "guides/stop-level-alerts": "価格が損切りラインを下回ったら通知。少し手前でも知らせます。"
   },
   "faq": [
    [
@@ -1197,7 +1207,8 @@
    "features/or-condition-alerts": "किसी एक शर्त पर बजने वाला अलर्ट: कीमत, RSI या निम्न स्तर, जो पहले आए।",
    "guides/support-resistance-alerts": "चार्ट से लेवल पढ़ें और सपोर्ट या रेजिस्टेंस टूटते ही सूचना पाएँ।",
    "learn/ema-vs-sma": "EMA और SMA में अंतर, कौन पहले बताता है, अलर्ट में कौन सा चुनें।",
-   "features/breakout-volume-alerts": "24 घंटे का हाई ज़्यादा वॉल्यूम के साथ टूटे तो।"
+   "features/breakout-volume-alerts": "24 घंटे का हाई ज़्यादा वॉल्यूम के साथ टूटे तो।",
+   "guides/stop-level-alerts": "कीमत स्टॉप से नीचे जाते ही सूचना पाएँ, चाहें तो थोड़ा पहले भी।"
   },
   "faq": [
    [
@@ -1310,7 +1321,8 @@
    "features/or-condition-alerts": "تنبيه يعمل عند تحقق أي شرط: السعر أو RSI أو القاع، أيّها أسبق.",
    "guides/support-resistance-alerts": "اقرأ المستوى من الرسم البياني واعرف فور كسر الدعم أو المقاومة.",
    "learn/ema-vs-sma": "الفرق بين EMA وSMA، وأيهما ينبّه أولًا، وأيهما تختار.",
-   "features/breakout-volume-alerts": "عندما تُكسر قمة 24 ساعة بحجم تداول مرتفع."
+   "features/breakout-volume-alerts": "عندما تُكسر قمة 24 ساعة بحجم تداول مرتفع.",
+   "guides/stop-level-alerts": "اعرف عندما ينزل السعر تحت الوقف، أو قبله بقليل."
   },
   "faq": [
    [

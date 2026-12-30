@@ -1,0 +1,11 @@
+---
+/** "Stop alarmı nasıl çalışır?", altı kısa madde. */
+import '../../styles/yk.css';
+interface Props { yk: any; html: string[] }
+const { yk, html } = Astro.props;
+const n = yk.rules.rows.length;
+---
+<section class="yk-f guide-section">
+  <h2>{yk.rules.title}</h2>
+  <ol class="yk-f6">{yk.rules.rows.map((f: string[], i: number) => <li><span class="no" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span><b>{f[0]}</b><p set:html={html[i]} /></li>)}</ol>
+</section>
