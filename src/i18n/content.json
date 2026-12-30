@@ -25,7 +25,7 @@
     "k": "price",
     "t": "Hedefi geçen iğne bile kaçmaz",
     "s": "Fiyat alarmı",
-    "d": "Fiyat alarmları işlemleri 250 ms'lik pencerelerin en yüksek ve en düşük değeriyle kontrol eder. Fiyat hedefi bir an geçip dönse bile haber alırsın; bildirimde dokunuş fiyatı ve son fiyat birlikte yazar."
+    "d": "Fiyat alarmları yalnız son fiyata değil, gerçekleşen işlemlerin en yüksek ve en düşüğüne de bakar. Fiyat hedefi bir an geçip dönse bile haber alırsın; bildirimde dokunuş fiyatı ve son fiyat birlikte yazar."
    },
    {
     "k": "types",
@@ -331,7 +331,7 @@
     "k": "price",
     "t": "Even a quick wick won't slip past",
     "s": "Price alerts",
-    "d": "Price alerts check the high and low of every 250 ms trade window. If the price passes your target for a split second, you still hear about it, with both the touch price and the last price."
+    "d": "Price alerts check the highest and lowest traded prices, not just the last one. If the price passes your target for a split second, you still hear about it, with both the touch price and the last price."
    },
    {
     "k": "types",
@@ -637,7 +637,7 @@
     "k": "price",
     "t": "即使是瞬间的影线也不会错过",
     "s": "价格提醒",
-    "d": "价格提醒会检查每个 250 毫秒成交窗口的最高价和最低价。价格哪怕只越过目标一瞬间，你也会收到通知，通知中同时显示触及价和最新价。"
+    "d": "价格提醒会检查成交中的最高价和最低价，而不只是最新价。价格哪怕只越过目标一瞬间，你也会收到通知，通知中同时显示触及价和最新价。"
    },
    {
     "k": "types",
@@ -943,7 +943,7 @@
     "k": "price",
     "t": "Ni una mecha rápida se te escapa",
     "s": "Alertas de precio",
-    "d": "Las alertas de precio revisan el máximo y el mínimo de cada ventana de operaciones de 250 ms. Si el precio cruza tu objetivo un instante, igual te avisamos, con el precio de toque y el último precio."
+    "d": "Las alertas de precio revisan el precio más alto y el más bajo negociados, no solo el último. Si el precio cruza tu objetivo un instante, igual te avisamos, con el precio de toque y el último precio."
    },
    {
     "k": "types",
@@ -1249,7 +1249,7 @@
     "k": "price",
     "t": "तेज़ विक भी नहीं छूटेगी",
     "s": "प्राइस अलर्ट",
-    "d": "प्राइस अलर्ट हर 250 ms ट्रेड विंडो के उच्चतम और न्यूनतम को जांचते हैं। अगर कीमत पल भर के लिए भी आपके टारगेट को पार कर ले, तो भी आपको सूचना मिलेगी, टच प्राइस और आख़िरी कीमत के साथ।"
+    "d": "प्राइस अलर्ट सिर्फ़ आख़िरी कीमत नहीं, सौदों की सबसे ऊँची और सबसे नीची कीमत भी जांचते हैं। अगर कीमत पल भर के लिए भी आपके टारगेट को पार कर ले, तो भी आपको सूचना मिलेगी, टच प्राइस और आख़िरी कीमत के साथ।"
    },
    {
     "k": "types",
@@ -1555,7 +1555,7 @@
     "k": "price",
     "t": "حتى الذيل السريع لن يفوتك",
     "s": "تنبيهات السعر",
-    "d": "تفحص تنبيهات السعر أعلى وأدنى قيمة في كل نافذة تداول مدتها 250 مللي ثانية. إذا تجاوز السعر هدفك للحظة، يصلك التنبيه مع سعر اللمس وآخر سعر."
+    "d": "تفحص تنبيهات السعر أعلى وأدنى سعر تم التداول به، لا آخر سعر فقط. إذا تجاوز السعر هدفك للحظة، يصلك التنبيه مع سعر اللمس وآخر سعر."
    },
    {
     "k": "types",
@@ -1861,7 +1861,7 @@
     "k": "price",
     "t": "Nem um pavio rápido passa despercebido",
     "s": "Alertas de preço",
-    "d": "Os alertas de preço verificam a máxima e a mínima de cada janela de negociação de 250 ms. Se o preço passar do seu alvo por um instante, você é avisado mesmo assim, com o preço do toque e o último preço."
+    "d": "Os alertas de preço verificam o maior e o menor preço negociado, não só o último. Se o preço passar do seu alvo por um instante, você é avisado mesmo assim, com o preço do toque e o último preço."
    },
    {
     "k": "types",
@@ -2167,7 +2167,7 @@
     "k": "price",
     "t": "Même une mèche éclair ne vous échappe pas",
     "s": "Alertes de prix",
-    "d": "Les alertes de prix vérifient le plus haut et le plus bas de chaque fenêtre de transactions de 250 ms. Si le prix franchit votre cible une fraction de seconde, vous êtes quand même prévenu, avec le prix de contact et le dernier prix."
+    "d": "Les alertes de prix vérifient le prix négocié le plus haut et le plus bas, pas seulement le dernier. Si le prix franchit votre cible une fraction de seconde, vous êtes quand même prévenu, avec le prix de contact et le dernier prix."
    },
    {
     "k": "types",
@@ -2473,7 +2473,7 @@
     "k": "price",
     "t": "Не пропустите даже быструю тень свечи",
     "s": "Ценовые оповещения",
-    "d": "Ценовые оповещения проверяют максимум и минимум каждого торгового окна длиной 250 мс. Если цена прошла цель лишь на мгновение, вы всё равно получите уведомление — с ценой касания и последней ценой."
+    "d": "Ценовые оповещения проверяют самую высокую и самую низкую цену сделок, а не только последнюю. Если цена прошла цель лишь на мгновение, вы всё равно получите уведомление — с ценой касания и последней ценой."
    },
    {
     "k": "types",
@@ -2779,7 +2779,7 @@
     "k": "price",
     "t": "Selbst ein kurzer Docht entgeht dir nicht",
     "s": "Preisalarme",
-    "d": "Preisalarme prüfen Hoch und Tief jedes 250-ms-Handelsfensters. Überschreitet der Preis dein Ziel nur kurz, wirst du trotzdem benachrichtigt – mit Berührungspreis und letztem Preis."
+    "d": "Preisalarme prüfen den höchsten und den niedrigsten gehandelten Preis, nicht nur den letzten. Überschreitet der Preis dein Ziel nur kurz, wirst du trotzdem benachrichtigt – mit Berührungspreis und letztem Preis."
    },
    {
     "k": "types",
@@ -3085,7 +3085,7 @@
     "k": "price",
     "t": "一瞬のヒゲも見逃さない",
     "s": "価格アラート",
-    "d": "価格アラートは 250 ミリ秒ごとの取引ウィンドウの高値と安値をチェックします。価格が一瞬だけ目標を越えても通知し、タッチ価格と最新価格を一緒に表示します。"
+    "d": "価格アラートは最新価格だけでなく、約定した最高値と最安値もチェックします。価格が一瞬だけ目標を越えても通知し、タッチ価格と最新価格を一緒に表示します。"
    },
    {
     "k": "types",
