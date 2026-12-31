@@ -1,0 +1,99 @@
+---
+/**
+ * İlk ekran, tasarım C "Fırın ve çaydanlık" (2026-12-31, Ahmet). Kek RSI, fırın zili mumun kapanışı, çaydanlık fiyat alarmı.
+ * Düğmeler: kapanışta altında (çalar), geri döner (sessiz), fiyat alarmı (zili beklemez). Her olayda sahne durur, cümle okunur.
+ * Düğmeye dokunulmadıkça üç durum sırayla oynar. JS yoksa ya da hareket azaltma açıksa seçilen düğmenin son hâli durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { FK_C, FK_PRICE, fkEnd, fkPush, fkSay, fkScene, fkUsd } from '../../lib/fk-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/fk.css';
+interface Props { code: string; hreflang: string; fk: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, fk, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang), m0 = code === 'hi' ? 30 : 0, T = { ...fk.scene, close: fk.close }, s = FK_C[0], end = fkEnd(s);
+const price = fk.checks[2].replace('{p}', fkUsd(T, loc, FK_PRICE)), push = FK_C.map(q => fkPush(code, loc, q));
+const cfg = { loc, m0, T, hints: fk.hints, rsi: fk.checks[0], price, push };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="fk-h" data-fk-h data-cfg={JSON.stringify(cfg)}>
+  <div class="fk-bleed fk-st" role="img" aria-label={fk.alt}>
+    <button class="fk-snd" type="button" aria-pressed="false" data-on={fk.sndOn} data-off={fk.sndOff}><Fragment set:html={SPK} /><span>{fk.sndOff}</span></button>
+    <b class="fk-ff" aria-hidden="true">{fk.ff}</b>
+    <p class="fk-big" aria-hidden="true" set:html={fkSay(T, loc, s, end)} />
+    <p class="fk-ck" aria-hidden="true"><span class="k1 ok"><u>✓</u><em>{fk.checks[0]}</em></span><span class="k2 ok"><u>✓</u>{fk.checks[1]}</span></p>
+    <div class="fk-pd hit" aria-hidden="true"><Fragment set:html={fkScene(900, s, end, T, loc, m0, 'd') + fkScene(374, s, end, T, loc, m0, 'm')} /><Zb who="zilbo" class="fk-zo" /><Zb who="zilba" class="fk-za" /><Zb who="zilbe" class="fk-ze" /></div>
+    <div class="fk-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{fk.now}</span></div><strong>{push[0][0]}</strong><span class="b" dir="ltr">{push[0][1]}</span></div></div>
+  </div>
+  <div class="fk-kn">
+    <span class="fk-ig" role="group" aria-label={fk.aria}>{fk.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="fk-cap">{fk.hints[0]}</p>
+  </div>
+  <div class="fk-head">
+    <p class="fk-kick">{fk.kicker}</p><h1>{h1}</h1>
+    <p class="fk-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { FK_C, fkCake, fkDial, fkEnd, fkFill, fkGeo, fkLive, fkSay, fkScene } from '../../lib/fk-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-fk-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.fk-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const pd = q('.fk-pd'), big = q('.fk-big'), pp = q('.fk-pp'), cap = q('.fk-cap', r), k1 = q('.k1'), k2 = q('.k2');
+    const Z = [q('.fk-zo'), q('.fk-za'), q('.fk-ze')], N = ['zilbo', 'zilba', 'zilbe'];
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    let si = 0, k = 0, auto = true, w = 0;
+    snBind(q('.fk-snd') as HTMLButtonElement);
+    zbPrime(r);
+    /* Genişlik değişmedikçe mutfak yeniden kurulmaz; yalnız kek, kadran, çubuk ve değer değişir. */
+    const at = (x: number) => {
+      const s = FK_C[si], G = fkGeo(w);
+      q('.ck', pd).setAttribute('d', fkCake(G, s, x)); q('.tn', pd).setAttribute('transform', fkDial(x));
+      q('.br1', pd).setAttribute('width', fkFill(G, x)); q('.vl', pd).textContent = fkLive(C.T, C.loc, C.m0, s, x);
+    };
+    const draw = (i: number) => {
+      if (pd.clientWidth !== w) { w = pd.clientWidth; pd.querySelectorAll(':scope > svg').forEach(e => e.remove()); pd.insertAdjacentHTML('afterbegin', fkScene(w, FK_C[si], i, C.T, C.loc, C.m0)); }
+      at(i);
+    };
+    const pick = (i: number) => { si = i; bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); cap.textContent = C.hints[i]; };
+    const say = (i: number) => {
+      const s = FK_C[si]; big.innerHTML = fkSay(C.T, C.loc, s, i); S.classList.toggle('pr', !!s.pr);
+      q('em', k1).textContent = s.pr ? C.price : C.rsi; k1.classList.toggle('ok', !!s.c[i]); k2.classList.toggle('ok', !s.pr && i === fkEnd(s));
+    };
+    const end = () => {
+      const s = FK_C[si], t = C.push[si]; q('strong', pp).textContent = t[0]; q('.b', pp).textContent = t[1];
+      pd.classList.toggle('hit', s.ring && !s.pr); pd.classList.toggle('boil', !!s.pr); pp.classList.toggle('on', s.ring); S.classList.toggle('sil', !s.ring);
+    };
+    const still = () => { const e = fkEnd(FK_C[si]); draw(e); say(e); end(); };
+    if (zbReduce) { still(); bs.forEach((b, i) => b.onclick = () => { pick(i); still(); }); addEventListener('resize', still); continue; }
+    const tween = (i: number, ok: () => boolean) => new Promise<void>(done => {
+      const t0 = performance.now();
+      const f = (now: number) => { if (!ok()) return done(); const p = Math.min(1, Math.max(0, now - t0) / 1500); at(p < 1 ? i - 1 + p : i); if (p < 1) requestAnimationFrame(f); else done(); };
+      requestAnimationFrame(f);
+    });
+    const run = async (n: number) => {
+      const ok = () => n === k, s = FK_C[si], e = fkEnd(s);
+      pp.classList.remove('on'); big.classList.remove('hot'); pd.classList.remove('hit', 'boil'); S.classList.remove('sil'); draw(0); say(0);
+      await sleep(2200);
+      for (let i = 1; i <= e; i++) {
+        if (!ok()) return;
+        await tween(i, ok); if (!ok()) return;
+        say(i);
+        if (i < e) { zbPlay(Z[0], s.c[i] ? 'zilbo-sevin' : 'zilbo-el'); zbPlay(Z[1 + i % 2], `${N[1 + i % 2]}-el`); await sleep(2300); }
+      }
+      if (!ok()) return;
+      big.classList.add('hot'); end();
+      if (s.ring) { snHear('crystal'); zbPlay(Z[0], 'zilbo-zil'); zbPlay(Z[1], 'zilba-sevin'); zbPlay(Z[2], 'zilbe-sevin'); await sleep(1800); if (ok()) zbPlay(Z[0], 'zilbo-zil'); await sleep(4000); }
+      else { zbPlay(Z[0], 'zilbo-el'); zbPlay(Z[1], 'zilba-sasir'); zbPlay(Z[2], 'zilbe-el'); await sleep(5800); }
+      if (ok() && auto) pick((si + 1) % FK_C.length);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { auto = false; pick(i); if (S.dataset.on) loop(); });
+    let rz = 0;
+    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { if (pd.clientWidth !== w && S.dataset.on) loop(); }, 150); });
+    new IntersectionObserver(es => { S.classList.toggle('off', !es[0].isIntersecting); if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>

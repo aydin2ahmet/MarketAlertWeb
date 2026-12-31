@@ -1,0 +1,12 @@
+---
+/** "Hangi alarm neyi bekler?", altı kısa madde. */
+import '../../styles/fk.css';
+interface Props { fk: any; html: string[] }
+const { fk, html } = Astro.props;
+const n = fk.rules.rows.length;
+---
+<section class="fk-f guide-section">
+  <h2>{fk.rules.title}</h2>
+  <ol class="fk-f6">{fk.rules.rows.map((f: string[], i: number) => <li><span class="no" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span><b>{f[0]}</b><small>{f[1]}</small><p set:html={html[i]} /></li>)}</ol>
+  <p class="fk-note">{fk.rules.note}</p>
+</section>

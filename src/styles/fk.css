@@ -1,0 +1,107 @@
+/* Mum kapanışı sayfası (47. gün): tasarım C "Fırın ve çaydanlık" (2026-12-31 Ahmet). Kek = RSI, fırın zili = mum kapanışı, çaydanlık = fiyat alarmı. Önek: fk- */
+.fk-bleed { position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden; }
+.fk-st { height: 650px; }
+.fk-snd { position: absolute; inset-inline-start: max(14px, calc(50% - 540px)); top: 14px; z-index: 10; display: inline-flex; gap: 6px; align-items: center; font: 800 12.5px var(--mono); border: 1.5px solid var(--tx); border-radius: 999px; padding: 6px 12px; background: var(--bg); color: var(--tx); cursor: pointer; }
+.fk-snd svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fk-snd[aria-pressed=true] { background: var(--pri); color: var(--priText); }
+.fk-snd:not([aria-pressed=true]) { animation: fk-pulse 1.4s ease-in-out infinite; }
+.fk-snd:focus-visible { outline: 2px solid var(--tx); outline-offset: 3px; }
+@keyframes fk-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--pri) 30%, transparent); } }
+.fk-ff { position: absolute; z-index: 5; inset-inline-end: max(14px, calc(50% - 540px)); top: 20px; font: 800 11.5px var(--mono); color: var(--mut); white-space: nowrap; }
+/* sahne */
+.fk-big { position: absolute; z-index: 7; left: 50%; top: 50px; transform: translateX(-50%); width: min(900px, calc(100% - 20px)); margin: 0; text-align: center; font: 600 21px/1.25 var(--disp); color: var(--tx); text-wrap: balance; }
+.fk-big b { font-weight: 800; background: color-mix(in srgb, var(--pri) 38%, transparent); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+:lang(ar) .fk-ff, :lang(hi) .fk-ff, :lang(ja) .fk-ff, :lang(zh) .fk-ff, :lang(ru) .fk-ff { font-family: var(--f); }
+.fk-big.hot { animation: fk-hot .35s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes fk-hot { from { transform: translateX(-50%) scale(.9); } }
+.fk-pd { position: absolute; left: calc(50% - 450px); top: 194px; width: 900px; height: 446px; direction: ltr; }
+.fk-pd > svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+.fk-pd > .m { display: none; }
+.fk-pd .ink { fill: none; stroke: var(--tx); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.fk-pd .fill { fill: var(--bg); } .fk-pd .o1 { fill: color-mix(in srgb, var(--pri) 28%, var(--bg)); } .fk-pd .o2 { fill: var(--pri); } .fk-pd .g1 { fill: color-mix(in srgb, var(--tx) 13%, var(--bg)); } .fk-pd .bk { fill: var(--tx); } .fk-pd .glw { fill: color-mix(in srgb, var(--pri) 13%, var(--bg)); }
+.fk-pd .thin { fill: none; stroke: var(--tx); stroke-width: 1.2; opacity: .4; stroke-linecap: round; } .fk-pd .tl { opacity: .13; }
+.fk-pd text { font: 800 12px var(--mono), var(--f); fill: var(--tx); text-anchor: middle; } .fk-pd .sm { font-weight: 700; font-size: 11.5px; }
+.fk-pd .rlr { fill: var(--pri); } .fk-pd .rlt { fill: var(--priText); font-size: 11.5px; }
+.fk-pd .rop { fill: none; stroke: var(--pri); stroke-width: 3.2; stroke-dasharray: 9 6; stroke-linecap: round; } .hit .rop { stroke-dasharray: none; }
+.pr .lim { display: none; }
+.fk-pd .br0 { fill: color-mix(in srgb, var(--tx) 10%, var(--bg)); stroke: var(--tx); stroke-width: 1.6; } .fk-pd .br1 { fill: var(--pri); }
+.fk-pd .rg { fill: none; stroke: var(--pri); stroke-width: 4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fk-pd.hit .rg:not(.k), .fk-pd.boil .rg.k { animation: fk-ring 1s ease-out 3; }
+@keyframes fk-ring { from { opacity: .9; } to { opacity: 0; transform: scale(5); } }
+.fk-pd .stm { fill: none; stroke: var(--tx); stroke-width: 2; stroke-linecap: round; opacity: 0; } .boil .stm { animation: fk-stm 1.3s linear infinite; }
+@keyframes fk-stm { 0% { opacity: 0; transform: translateY(8px); } 30% { opacity: .7; } 100% { opacity: 0; transform: translateY(-22px); } }
+.fk-pd .ktl { transform-box: fill-box; transform-origin: 50% 100%; } .boil .ktl { animation: fk-ktl .12s ease-in-out infinite alternate; }
+@keyframes fk-ktl { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.off .stm, .off .ktl { animation-play-state: paused; }
+/* karakterler: ikisi yerde, Zilbe masaüstünde tezgâhta, telefonda fırının üstünde (ölçüler lib/fk-data fkGeo ile aynı) */
+.fk-pd .zb { position: absolute; z-index: 4; --zs: 146px; top: calc(440px - var(--zs) * .98); }
+.fk-zo { left: calc(180px - var(--zs) / 2); } .fk-za { left: calc(711px - var(--zs) / 2); } .fk-pd .fk-ze { --zs: 126px; left: calc(207px - var(--zs) / 2); top: calc(185px - var(--zs) * .98); }
+/* iki kutucuk: koşul ve mum */
+.fk-ck { position: absolute; z-index: 7; left: 50%; top: 92px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; margin: 0; font: 800 12.5px var(--mono), var(--f); white-space: nowrap; color: var(--mut); }
+.fk-ck span { display: inline-flex; align-items: center; gap: 6px; transition: color .25s; } .fk-ck em { font-style: normal; }
+.fk-ck u { width: 19px; height: 19px; border: 2px solid var(--tx); border-radius: 6px; display: grid; place-items: center; text-decoration: none; color: transparent; font: 900 13px/1 var(--disp); background: var(--bg); transition: .25s; }
+.fk-ck .ok { color: var(--tx); } .fk-ck .ok u { background: var(--pri); border-color: var(--pri); color: var(--priText); transform: scale(1.12); }
+.fk-st.sil .fk-big b { background: color-mix(in srgb, var(--tx) 12%, transparent); }
+.pr .k2 { display: none !important; }
+/* bildirim */
+.fk-pp { position: absolute; z-index: 8; left: 50%; top: 128px; width: min(360px, 90vw); transform: translate(-50%, -24px) scale(.92); opacity: 0; transition: .45s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; background: color-mix(in srgb, var(--sf) 94%, transparent); border: 1.5px solid var(--pri); border-radius: 18px; padding: 10px 12px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45); text-align: start; font-size: 13.5px; line-height: 1.35; }
+.fk-pp.on { opacity: 1; transform: translate(-50%, 0); }
+.fk-pp img { width: 34px; height: 34px; border-radius: 9px; }
+.fk-pp .h { display: flex; justify-content: space-between; color: var(--mut); font-size: 12px; }
+.fk-pp strong { display: block; font-weight: 700; }
+.fk-pp .b { display: block; font: 600 12px var(--mono); color: var(--mut); }
+[dir=rtl] .fk-pp .b { text-align: right; }
+/* düğmeler ve başlık */
+.fk-kn { display: grid; justify-items: center; gap: 6px; padding: 8px 16px 0; position: relative; z-index: 5; }
+.fk-ig { display: inline-flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 2px; border: 1.5px solid var(--tx); border-radius: 22px; padding: 3px; background: var(--bg); max-width: 100%; direction: ltr; }
+.fk-ig button { min-width: 38px; height: 38px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: var(--tx); cursor: pointer; font: 800 13px var(--mono); white-space: nowrap; }
+.fk-ig button[aria-pressed=true] { background: var(--tx); color: var(--bg); }
+.fk-ig button:focus-visible { outline: 2px solid var(--pri); outline-offset: 2px; }
+.fk-cap { margin: 0; font: 600 12.5px var(--mono); color: var(--mut); text-align: center; text-wrap: balance; max-width: 720px; }
+.fk-head { max-width: 860px; margin: 30px auto 0; text-align: center; }
+.fk-head h1 { font-size: clamp(32px, 4.2vw, 54px); text-wrap: balance; }
+:lang(ja) .fk-head h1, :lang(zh) .fk-head h1 { word-break: auto-phrase; }
+.fk-kick { font: 600 12px/1.6 var(--mono); color: var(--cat3); margin: 0 0 14px; }
+.fk-intro { color: var(--mut); font-size: 18px; margin: 16px auto 20px; max-width: 720px; }
+/* Hangi alarm neyi bekler? */
+.fk-f { margin-top: 56px; }
+.fk-f h2 { margin-bottom: 18px; }
+.fk-f6 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.fk-f6 li { border-top: 2px solid var(--tx); padding: 14px 4px 10px; display: grid; align-content: start; gap: 4px; }
+.fk-f6 .no { justify-self: start; font: 800 12px var(--mono); color: var(--mut); border: 1.5px solid currentColor; border-radius: 6px; padding: 2px 7px; margin-bottom: 6px; }
+.fk-f6 b { display: block; font: 800 22px/1.1 var(--disp); color: var(--pri); }
+.fk-f6 small { font: 700 13px var(--mono), var(--f); color: var(--tx); margin-bottom: 4px; }
+.fk-f6 p { margin: 0; color: var(--mut); font-size: 15px; }
+@media (max-width: 900px) { .fk-f6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fk-note { margin: 18px 0 0; color: var(--mut); font-size: 14px; }
+/* adımlar */
+.fk-sh { position: relative; width: 100%; border-radius: 30px; border: 7px solid var(--frame); overflow: hidden; background: var(--sf); box-shadow: var(--shadow); }
+.fk-sh img { display: block; width: 100%; height: auto; }
+.fk-c ol { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.fk-c li { position: relative; }
+.fk-n { font: 800 13px var(--mono); color: var(--pri); }
+.fk-c h3 { margin: 6px 0; font-size: 19px; }
+.fk-c p { color: var(--mut); margin: 0 0 18px; }
+.fk-rise { position: relative; width: 240px; transition: opacity .9s, transform .9s cubic-bezier(.2, 1.1, .3, 1); }
+.fk-js .fk-rise:not(.in) { opacity: 0; transform: translateY(40px); }
+.fk-rise .zb { position: absolute; --zs: 80px; inset-inline-end: -76px; bottom: -8px; }
+@media (max-width: 900px) { .fk-c ol { grid-template-columns: 1fr; } .fk-c li { display: grid; justify-items: center; text-align: center; } }
+@media (max-width: 760px) {
+  .fk-st { height: 600px; }
+  .fk-snd { inset-inline-start: 12px; top: 12px; font-size: 11.5px; padding: 5px 10px; }
+  .fk-ff { inset-inline-end: 12px; top: 19px; font-size: 10px; }
+  .fk-big { top: 46px; font-size: 17px; line-height: 1.2; }
+  .fk-ck { top: 96px; font-size: 11.5px; gap: 13px; }
+  .fk-pd { left: 8px; width: calc(100% - 16px); top: 148px; }
+  .fk-pd .rlt { font-size: 11px; } .fk-pd .sm { font-size: 10.5px; } .fk-pd > .m { display: block; } .fk-pd > .d { display: none; }
+  .fk-pd > svg.m { width: 100%; height: 446px; }
+  .fk-pd .zb { --zs: min(104px, calc((100vw - 16px) * .28)); top: calc(436px - var(--zs) * .98); }
+  .fk-zo { left: calc(13% - var(--zs) / 2); } .fk-za { left: calc(87% - var(--zs) / 2); }
+  .fk-pd .fk-ze { --zs: min(83px, calc((100vw - 16px) * .224)); left: calc(50% - min(214px, 58%) * .2 - var(--zs) / 2); top: calc(196px - var(--zs) * .98); }
+  .fk-pp { top: 122px; font-size: 12.5px; } .fk-pp .b { font-size: 11px; }
+  .fk-ig button { min-width: 0; height: 34px; padding: 0 9px; font-size: 12px; }
+  .fk-rise .zb { --zs: 64px; inset-inline-end: -59px; }
+  .fk-f6 { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) { .fk-ig button { padding: 0 6px; font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .fk-st *, .fk-snd { animation: none !important; transition: none !important; } }

@@ -123,6 +123,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -252,6 +253,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -416,11 +418,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Mum kapanışı ve alarm",
+      "title": "Mum kapanışı alarmı: indikatör alarmı neden bekler? | MarketAlert",
+      "h1": "İndikatör alarmı neden mum kapanınca gelir?",
+      "description": "RSI, MACD ve EMA alarmları mum kapanınca kesinleşen değere bakar, fiyat alarmı beklemez. Farkı fırın ve çaydanlık örneğiyle gör, mumların kapanış saatlerini öğren.",
+      "intro": "Mum kapanana kadar RSI gibi değerler değişmeye devam eder. MarketAlert mumun kapanmasını bekler ve kesinleşen değere bakar. Böylece yarıda görünüp kaybolan bir sinyal için telefonun çalmaz.",
+      "setupTitle": "Mum kapanışına bakan alarm nasıl kurulur?",
+      "steps": [
+        [
+          "İndikatörü seç",
+          "Alarm oluştur’da coini seç, koşul türünde “Göstergeler” sekmesinden RSI, MACD ya da ortalamayı aç."
+        ],
+        [
+          "Mumun boyunu seç",
+          "Seviyeyi yaz, kadrandan mum boyunu seç. 1h seçersen uygulama “1 saatlik mum kapanınca bakarız” diye yazar."
+        ],
+        [
+          "Kaydet, gerisini telefonun bekler",
+          "Formda koşulun ve mum boyu birlikte görünür. Kanalı seç, “Gözden geçir”e dokun. Mum kapanınca koşul tamamsa bildirim gelir."
+        ]
+      ],
+      "details": [
+        [
+          "Mumlar saat kaçta kapanır?",
+          "Türkiye saatiyle 15 dakikalık mum her çeyrekte, 1 saatlik mum her saat başında kapanır. 4 saatlik mumlar 03.00, 07.00, 11.00, 15.00, 19.00 ve 23.00’te, günlük mum gece 03.00’te kapanır. Günlük RSI alarmın bu yüzden gece gelebilir."
+        ],
+        [
+          "Grafikte RSI 28’di, alarm neden çalmadı?",
+          "Büyük ihtimalle o mum daha kapanmamıştı. RSI mum içinde 28’e inip kapanışta 32’ye dönerse kapanan mumun değeri 32 olur ve alarm çalmaz. Başka nedenler için [alarmım neden çalmadı](guides/alert-not-triggering) sayfasına bak."
+        ],
+        [
+          "Hangi mumu seçmelisin?",
+          "Kısa mum daha erken haber verir ama daha sık çalabilir; uzun mum sakindir ama seni daha çok bekletir. Bir seviyeyi anında duymak istiyorsan indikatör yerine [fiyat alarmı](features/price-alerts) kur."
+        ]
+      ],
+      "faq": [
+        [
+          "Mum kapanmadan RSI alarmı gelir mi?",
+          "Hayır. RSI, MACD, EMA ve SMA kesişimi ile hacim artışı kapanmış mumla değerlendirilir. Mum açıkken görünen ara değer alarmı çaldırmaz."
+        ],
+        [
+          "Fiyat alarmı da mumun kapanmasını bekler mi?",
+          "Hayır. Fiyat alarmı canlı işlem fiyatına bakar; fiyat hedefini bir an geçse bile çalar."
+        ],
+        [
+          "Kapanış fiyatına bakan bir fiyat alarmı kurabilir miyim?",
+          "Fiyatın bir ortalamanın üstünde ya da altında kapanmasını izletebilirsin: “Fiyat ve SMA/EMA” koşulu kapanan mumun fiyatına bakar. Hedef fiyat koşulu ise kapanışı beklemez."
+        ],
+        [
+          "Fiyat ve RSI aynı alarmdaysa ne olur?",
+          "VE ile bağlarsan fiyat canlı izlenir, RSI için son kapanan mumun değeri kullanılır. İkisi birlikte sağlanınca bildirim gelir."
+        ],
+        [
+          "İndikatör alarmları ücretsiz mi?",
+          "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. İndikatör alarmları iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alarm; RSI, MACD, EMA/SMA ve hacim alarmı, alarm başına 3 koşul. Push ve Telegram."
+        ],
+        [
+          "Pro",
+          "100 alarm; RSI, MACD, EMA/SMA ve hacim alarmı, alarm başına 5 koşul. Push, Telegram ve imzalı webhook."
+        ]
+      ],
+      "fk": {
+        "kicker": "ÖĞREN · MUM KAPANIŞI · PLUS / PRO",
+        "alt": "Benzetme: fırındaki kek RSI, fırın zili mumun kapanışı. Kek 30 çizgisini geçse bile alarm zili bekler. Fırının üstündeki çaydanlık fiyat alarmıdır; kaynadığı an öter.",
+        "ff": "örnek · 1 saatlik mum",
+        "aria": "Hangi durum?",
+        "knobs": [
+          "Kapanışta altında",
+          "Geri döner",
+          "Fiyat alarmı"
+        ],
+        "hints": [
+          "RSI kapanışta 30’un altında: alarm çalar",
+          "RSI erken indi ama kapanışta 30’un üstünde: alarm sessiz",
+          "Fiyat alarmı kapanışı beklemez: hedef geçilince çalar"
+        ],
+        "checks": [
+          "RSI 30’un altında",
+          "mum kapandı",
+          "fiyat {p} altında"
+        ],
+        "close": "{t} kapanış",
+        "scene": {
+          "usd": "{0} $",
+          "start": "Kek fırına girdi. <b>Mum açıldı</b>, RSI değişiyor.",
+          "kal": [
+            "Kek kabarıyor ama çizginin altında.",
+            "Çizgiye az kaldı.",
+            "Kek çizgiyi geçti. <b>Süre dolmadı</b>, alarm bekliyor.",
+            "Fırın zili çaldı, kek kabarık: <b>alarm geldi</b>"
+          ],
+          "don": [
+            "Kek çizgiyi geçti! Ama <b>süre dolmadı</b>, alarm bekliyor.",
+            "Hâlâ kabarık. Zil çalmadan belli olmaz.",
+            "Kek söndü. RSI yeniden 30’un üstünde.",
+            "Fırın zili çaldı, kek sönük: <b>alarm sessiz</b>"
+          ],
+          "fiy": [
+            "Bu kez <b>fiyat alarmı</b>: üstteki çaydanlık gibi.",
+            "Su ısınıyor. ETH {p} üstünde.",
+            "Su kaynadı, fırını beklemeden <b>alarm hemen geldi</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert koşul tipi penceresi: Göstergeler sekmesinde RSI, MACD ve hareketli ortalama",
+          "RSI koşulu: periyot 14, seviye 30, zaman dilimi 1 saat; altında “1 saatlik mum kapanınca bakarız” yazıyor",
+          "Alarm formu: ETH/USDT, RSI(14) 30 altına inince, 1h"
+        ],
+        "rules": {
+          "title": "Hangi alarm neyi bekler?",
+          "rows": [
+            [
+              "Mum bir süredir",
+              "14.00’te açılır, 15.00’te kapanır",
+              "1 saatlik mum bir saat boyunca açık kalır. 15 dakikalık mum 15 dakika, günlük mum bir gün sürer."
+            ],
+            [
+              "Açıkken değer oynar",
+              "Henüz son sözü söylemedi",
+              "Mum açıkken fiyat değiştikçe RSI da değişir. 28’e inip kapanmadan 32’ye dönebilir."
+            ],
+            [
+              "Kapanınca kesinleşir",
+              "Alarm bu değere bakar",
+              "Mum kapandıktan sonra değer değişmez. Alarm yarıda görünüp kaybolan sinyalle çalmaz."
+            ],
+            [
+              "Kapanışı bekleyenler",
+              "İndikatör alarmları",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [EMA kesişimi](features/ema-crossover-alerts) ve hacim artışı. Hepsi seçtiğin mum kapanınca değerlendirilir."
+            ],
+            [
+              "Beklemeyen",
+              "Fiyat alarmı",
+              "Hedef fiyat bir an geçilse bile alarm çalar. Mumun kapanması gerekmez."
+            ],
+            [
+              "Daha erken duymak için",
+              "Daha kısa mum seç",
+              "15 dakikalık mumda karar 15 dakikada bir verilir. Haber erken gelir, alarm daha sık da çalabilir."
+            ]
+          ],
+          "note": "Mutfak sahnesi bir benzetmedir, değerler örnektir. Bu sayfa yatırım tavsiyesi değildir."
+        },
+        "sndOn": "Ses açık",
+        "sndOff": "Sesi aç",
+        "now": "şimdi"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -548,6 +714,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -677,6 +844,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -841,11 +1009,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Candle close and alerts",
+      "title": "Candle close alerts: why RSI and MACD alerts wait | MarketAlert",
+      "h1": "Why do indicator alerts arrive at candle close?",
+      "description": "RSI, MACD and EMA alerts use the final value of a closed candle; a price alert does not wait. See the difference with an oven and a kettle, plus candle close times in UTC.",
+      "intro": "Until a candle closes, values like RSI keep changing. MarketAlert waits for the close and checks the final value, so your phone does not ring for a signal that appears halfway and disappears.",
+      "setupTitle": "How do you set a candle close alert?",
+      "steps": [
+        [
+          "Pick the indicator",
+          "In Create alert, choose your coin, then open RSI, MACD or a moving average from the Indicators tab."
+        ],
+        [
+          "Pick the candle length",
+          "Type the level and choose the candle on the dial. With 1h, the alert is checked when each hourly candle closes."
+        ],
+        [
+          "Save, your phone does the waiting",
+          "The form shows your condition together with the candle length. Pick the channel and tap Review. If the condition holds at the close, you get a notification."
+        ]
+      ],
+      "details": [
+        [
+          "What time do candles close?",
+          "15-minute candles close at every quarter hour and 1-hour candles at the top of the hour. In UTC, 4-hour candles close at 00:00, 04:00, 08:00, 12:00, 16:00 and 20:00, and the daily candle at 00:00. That is 7 pm in New York in winter and 8 pm in summer."
+        ],
+        [
+          "The chart showed RSI 28. Why was there no alert?",
+          "Most likely that candle was still open. If RSI dips to 28 inside the candle and is back at 32 at the close, the closed candle’s value is 32 and the alert stays silent. For other causes, see [why an alert did not fire](guides/alert-not-triggering)."
+        ],
+        [
+          "Which candle should you choose?",
+          "A short candle tells you sooner but may ring more often; a long candle is calmer but makes you wait. If you want to hear about a level right away, set a [price alert](features/price-alerts) instead of an indicator."
+        ]
+      ],
+      "faq": [
+        [
+          "Can an RSI alert fire before the candle closes?",
+          "No. RSI, MACD, EMA and SMA crosses and volume spikes are evaluated on closed candles. A value seen while the candle is open does not fire the alert."
+        ],
+        [
+          "Does a price alert wait for the candle close too?",
+          "No. A price alert watches live trades and fires even if the price passes your target for only a moment."
+        ],
+        [
+          "Can I get an alert only when price closes above or below a line?",
+          "Yes, for a moving average: the Price vs SMA/EMA condition uses the closing price of the candle. A target price condition does not wait for the close."
+        ],
+        [
+          "What if price and RSI are in the same alert?",
+          "With AND, price is watched live and RSI uses the value of the last closed candle. You are notified when both hold together."
+        ],
+        [
+          "Are indicator alerts free?",
+          "MarketAlert works with a subscription; Plus and Pro come with a 7-day free trial. Indicator alerts are in both plans. You can prepare your alert without subscribing; it starts working once you start the trial."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alerts; RSI, MACD, EMA/SMA and volume alerts, up to 3 conditions per alert. Push and Telegram."
+        ],
+        [
+          "Pro",
+          "100 alerts; RSI, MACD, EMA/SMA and volume alerts, up to 5 conditions per alert. Push, Telegram and signed webhook."
+        ]
+      ],
+      "fk": {
+        "kicker": "LEARN · CANDLE CLOSE · PLUS / PRO",
+        "alt": "Analogy: the cake in the oven is RSI and the oven bell is the candle close. Even when the cake passes the 30 line, the alert waits for the bell. The kettle on top is a price alert: it whistles the moment it boils.",
+        "ff": "example · 1-hour candle",
+        "aria": "Which case?",
+        "knobs": [
+          "Below at close",
+          "Comes back",
+          "Price alert"
+        ],
+        "hints": [
+          "RSI is below 30 at the close: the alert fires",
+          "RSI dipped early but closed above 30: no alert",
+          "A price alert does not wait: it fires when the target is passed"
+        ],
+        "checks": [
+          "RSI below 30",
+          "candle closed",
+          "price below {p}"
+        ],
+        "close": "{t} close",
+        "scene": {
+          "usd": "${0}",
+          "start": "The cake is in. <b>The candle opened</b>, RSI is moving.",
+          "kal": [
+            "The cake is rising but below the line.",
+            "Almost at the line.",
+            "Past the line. <b>Time is not up</b>, so the alert waits.",
+            "The oven bell rang, the cake is up: <b>alert fired</b>"
+          ],
+          "don": [
+            "Past the line! But <b>time is not up</b>, so the alert waits.",
+            "Still up. Nothing is final before the bell.",
+            "The cake sank. RSI is above 30 again.",
+            "The oven bell rang, the cake is flat: <b>no alert</b>"
+          ],
+          "fiy": [
+            "Now a <b>price alert</b>: like the kettle on top.",
+            "The water is warming. ETH is above {p}.",
+            "It boiled. No waiting for the oven: <b>alert fired at once</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert condition type sheet: RSI, MACD and moving averages on the Indicators tab",
+          "RSI condition: period 14, level 30, 1-hour timeframe, with a note that the hourly candle close is checked",
+          "Alert form: ETH/USDT, RSI(14) falls below 30, 1h"
+        ],
+        "rules": {
+          "title": "Which alert waits for what?",
+          "rows": [
+            [
+              "A candle is a time span",
+              "Opens at 14:00, closes at 15:00",
+              "A 1-hour candle stays open for an hour. A 15-minute candle lasts 15 minutes, a daily candle a whole day."
+            ],
+            [
+              "While open, values move",
+              "Not the final word yet",
+              "RSI changes with the price while the candle is open. It can dip to 28 and be back at 32 before the close."
+            ],
+            [
+              "The close makes it final",
+              "The alert checks this value",
+              "After the close, the value no longer changes. The alert does not ring for a signal that came and went."
+            ],
+            [
+              "These wait for the close",
+              "Indicator alerts",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [EMA crossover](features/ema-crossover-alerts) and volume spikes. All are checked when your chosen candle closes."
+            ],
+            [
+              "This one does not wait",
+              "Price alert",
+              "It fires even if the price passes the target for a moment. The candle does not need to close."
+            ],
+            [
+              "To hear sooner",
+              "Pick a shorter candle",
+              "With 15-minute candles the check runs every 15 minutes. You hear earlier, and the alert may ring more often."
+            ]
+          ],
+          "note": "The kitchen scene is an analogy and its values are examples. This page is not investment advice."
+        },
+        "sndOn": "Sound on",
+        "sndOff": "Turn sound on",
+        "now": "now"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -973,6 +1305,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -1102,6 +1435,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -1266,11 +1600,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Kerzenschluss und Alarm",
+      "title": "Kerzenschluss-Alarm: Warum RSI und MACD warten | MarketAlert",
+      "h1": "Warum kommt der Indikator-Alarm erst zum Kerzenschluss?",
+      "description": "RSI-, MACD- und EMA-Alarme prüfen den endgültigen Wert der geschlossenen Kerze, ein Preisalarm wartet nicht. Sieh den Unterschied an Ofen und Wasserkessel, mit Schlusszeiten.",
+      "intro": "Bis die Kerze schließt, ändern sich Werte wie der RSI ständig. MarketAlert wartet auf den Schluss und prüft den endgültigen Wert. So klingelt dein Handy nicht für ein Signal, das zwischendurch auftaucht und wieder verschwindet.",
+      "setupTitle": "Wie richtest du einen Kerzenschluss-Alarm ein?",
+      "steps": [
+        [
+          "Indikator wählen",
+          "Wähle unter „Alarm erstellen“ deinen Coin und öffne im Tab „Indikatoren“ RSI, MACD oder einen Durchschnitt."
+        ],
+        [
+          "Kerzenlänge wählen",
+          "Gib das Niveau ein und wähle am Drehrad die Kerze. Bei 1h wird bei jedem Schluss der Stundenkerze geprüft."
+        ],
+        [
+          "Speichern, dein Handy wartet",
+          "Im Formular siehst du Bedingung und Kerzenlänge zusammen. Wähle den Kanal und tippe auf „Prüfen“. Stimmt die Bedingung zum Schluss, kommt die Nachricht."
+        ]
+      ],
+      "details": [
+        [
+          "Um wie viel Uhr schließen die Kerzen?",
+          "15-Minuten-Kerzen schließen zu jeder Viertelstunde, Stundenkerzen zur vollen Stunde. Die 4-Stunden-Kerzen schließen in Deutschland im Winter um 1, 5, 9, 13, 17 und 21 Uhr, die Tageskerze um 1 Uhr nachts. In der Sommerzeit ist es jeweils eine Stunde später."
+        ],
+        [
+          "Im Chart stand RSI 28. Warum kam kein Alarm?",
+          "Sehr wahrscheinlich war die Kerze noch offen. Fällt der RSI in der Kerze auf 28 und steht zum Schluss wieder bei 32, zählt 32 und der Alarm bleibt still. Andere Gründe findest du unter [Alarm nicht ausgelöst](guides/alert-not-triggering)."
+        ],
+        [
+          "Welche Kerze solltest du wählen?",
+          "Eine kurze Kerze meldet sich früher, kann aber öfter klingeln; eine lange ist ruhiger, lässt dich aber länger warten. Willst du ein Niveau sofort erfahren, nimm statt eines Indikators einen [Preisalarm](features/price-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "Kommt der RSI-Alarm, bevor die Kerze schließt?",
+          "Nein. RSI, MACD, EMA- und SMA-Kreuzungen und Volumenanstiege werden mit geschlossenen Kerzen geprüft. Ein Zwischenwert in der offenen Kerze löst nichts aus."
+        ],
+        [
+          "Wartet auch der Preisalarm auf den Kerzenschluss?",
+          "Nein. Der Preisalarm beobachtet die laufenden Trades und klingelt auch dann, wenn der Preis dein Ziel nur kurz überschreitet."
+        ],
+        [
+          "Kann ich nur bei einem Schlusskurs über oder unter einer Linie benachrichtigt werden?",
+          "Ja, bei einem gleitenden Durchschnitt: Die Bedingung „Preis vs. SMA/EMA“ nutzt den Schlusskurs der Kerze. Ein Zielpreis wartet nicht auf den Schluss."
+        ],
+        [
+          "Was gilt, wenn Preis und RSI in einem Alarm stehen?",
+          "Mit UND wird der Preis live beobachtet, beim RSI zählt der Wert der letzten geschlossenen Kerze. Die Nachricht kommt, wenn beides zusammen zutrifft."
+        ],
+        [
+          "Sind Indikator-Alarme kostenlos?",
+          "MarketAlert funktioniert mit einem Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Indikator-Alarme gibt es in beiden Plänen. Du kannst deinen Alarm auch ohne Abo vorbereiten; er startet, sobald du den Test beginnst."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 Alarme; RSI-, MACD-, EMA/SMA- und Volumenalarm, bis zu 3 Bedingungen pro Alarm. Push und Telegram."
+        ],
+        [
+          "Pro",
+          "100 Alarme; RSI-, MACD-, EMA/SMA- und Volumenalarm, bis zu 5 Bedingungen pro Alarm. Push, Telegram und signierter Webhook."
+        ]
+      ],
+      "fk": {
+        "kicker": "LERNEN · KERZENSCHLUSS · PLUS / PRO",
+        "alt": "Vergleich: Der Kuchen im Ofen ist der RSI, die Ofenklingel der Kerzenschluss. Auch wenn der Kuchen die 30er-Linie erreicht, wartet der Alarm auf die Klingel. Der Kessel auf dem Ofen ist der Preisalarm: Er pfeift, sobald es kocht.",
+        "ff": "Beispiel · 1-Stunden-Kerze",
+        "aria": "Welcher Fall?",
+        "knobs": [
+          "Schluss unter 30",
+          "Kehrt um",
+          "Preisalarm"
+        ],
+        "hints": [
+          "RSI zum Schluss unter 30: Der Alarm klingelt",
+          "RSI fiel früh, schloss aber über 30: kein Alarm",
+          "Der Preisalarm wartet nicht: Er klingelt, sobald das Ziel passiert ist"
+        ],
+        "checks": [
+          "RSI unter 30",
+          "Kerze zu",
+          "Preis unter {p}"
+        ],
+        "close": "{t} Schluss",
+        "scene": {
+          "usd": "{0} $",
+          "start": "Der Kuchen ist im Ofen. <b>Die Kerze ist offen</b>, der RSI ändert sich.",
+          "kal": [
+            "Der Kuchen geht auf, aber noch unter der Linie.",
+            "Fast an der Linie.",
+            "Über der Linie. <b>Die Zeit läuft noch</b>, der Alarm wartet.",
+            "Die Ofenklingel! Der Kuchen steht hoch: <b>Alarm!</b>"
+          ],
+          "don": [
+            "Über der Linie! Aber <b>die Zeit läuft noch</b>, der Alarm wartet.",
+            "Noch oben. Erst die Klingel entscheidet.",
+            "Der Kuchen fällt zusammen. RSI wieder über 30.",
+            "Die Ofenklingel! Der Kuchen ist flach: <b>kein Alarm</b>"
+          ],
+          "fiy": [
+            "Jetzt ein <b>Preisalarm</b>: wie der Kessel oben.",
+            "Das Wasser wird warm. ETH über {p}.",
+            "Es kocht! Ohne auf den Ofen zu warten: <b>Alarm sofort</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert, Bedingungstyp: RSI, MACD und gleitende Durchschnitte im Tab Indikatoren",
+          "RSI-Bedingung: Periode 14, Niveau 30, Zeitintervall 1 Stunde, mit dem Hinweis auf den Schluss der Stundenkerze",
+          "Alarmformular: ETH/USDT, RSI(14) fällt unter 30, 1h"
+        ],
+        "rules": {
+          "title": "Welcher Alarm wartet worauf?",
+          "rows": [
+            [
+              "Eine Kerze ist ein Zeitraum",
+              "Öffnet um 14 Uhr, schließt um 15 Uhr",
+              "Eine Stundenkerze bleibt eine Stunde offen. Eine 15-Minuten-Kerze dauert 15 Minuten, eine Tageskerze einen Tag."
+            ],
+            [
+              "Offen: Der Wert schwankt",
+              "Noch nicht das letzte Wort",
+              "Solange die Kerze offen ist, ändert sich der RSI mit dem Preis. Er kann auf 28 fallen und vor dem Schluss wieder bei 32 stehen."
+            ],
+            [
+              "Der Schluss macht es fest",
+              "Diesen Wert prüft der Alarm",
+              "Nach dem Schluss ändert sich der Wert nicht mehr. Für ein Signal, das kam und ging, klingelt nichts."
+            ],
+            [
+              "Diese warten",
+              "Indikator-Alarme",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [EMA-Kreuzung](features/ema-crossover-alerts) und Volumenanstieg. Alle werden geprüft, wenn deine Kerze schließt."
+            ],
+            [
+              "Dieser wartet nicht",
+              "Preisalarm",
+              "Er klingelt, auch wenn der Preis das Ziel nur kurz überschreitet. Die Kerze muss nicht schließen."
+            ],
+            [
+              "Früher Bescheid wissen",
+              "Kürzere Kerze wählen",
+              "Bei 15-Minuten-Kerzen wird alle 15 Minuten geprüft. Du erfährst es früher, der Alarm kann aber öfter klingeln."
+            ]
+          ],
+          "note": "Die Küchenszene ist ein Vergleich, die Werte sind Beispiele. Diese Seite ist keine Anlageberatung."
+        },
+        "sndOn": "Ton an",
+        "sndOff": "Ton einschalten",
+        "now": "jetzt"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -1398,6 +1896,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -1527,6 +2026,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -1691,11 +2191,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Clôture de bougie et alertes",
+      "title": "Alerte à la clôture de bougie : pourquoi RSI et MACD attendent | MarketAlert",
+      "h1": "Pourquoi l’alerte d’indicateur arrive-t-elle à la clôture de la bougie ?",
+      "description": "Les alertes RSI, MACD et EMA lisent la valeur finale de la bougie clôturée ; l’alerte de prix n’attend pas. Voyez la différence avec un four et une bouilloire, et les heures de clôture.",
+      "intro": "Tant que la bougie n’est pas clôturée, des valeurs comme le RSI changent sans cesse. MarketAlert attend la clôture et lit la valeur définitive. Votre téléphone ne sonne donc pas pour un signal apparu en cours de route puis disparu.",
+      "setupTitle": "Comment créer une alerte à la clôture de bougie ?",
+      "steps": [
+        [
+          "Choisissez l’indicateur",
+          "Dans « Créer une alerte », choisissez la crypto, puis ouvrez RSI, MACD ou une moyenne dans l’onglet des indicateurs."
+        ],
+        [
+          "Choisissez la durée de la bougie",
+          "Saisissez le niveau et choisissez la bougie sur le cadran. Avec 1h, la vérification se fait à chaque clôture horaire."
+        ],
+        [
+          "Enregistrez, le téléphone attend pour vous",
+          "Le formulaire montre la condition et la bougie ensemble. Choisissez le canal et touchez « Relire ». Si la condition est remplie à la clôture, la notification arrive."
+        ]
+      ],
+      "details": [
+        [
+          "À quelle heure les bougies clôturent-elles ?",
+          "La bougie de 15 minutes clôture à chaque quart d’heure, celle d’1 heure à l’heure pile. En France, en hiver, les bougies de 4 heures clôturent à 1 h, 5 h, 9 h, 13 h, 17 h et 21 h, et la bougie quotidienne à 1 h du matin. En heure d’été, c’est une heure plus tard."
+        ],
+        [
+          "Le graphique affichait un RSI de 28. Pourquoi pas d’alerte ?",
+          "La bougie était sans doute encore ouverte. Si le RSI descend à 28 dans la bougie et clôture à 32, c’est 32 qui compte et l’alerte reste muette. Pour les autres causes, voyez [pourquoi mon alerte n’a pas sonné](guides/alert-not-triggering)."
+        ],
+        [
+          "Quelle bougie choisir ?",
+          "Une bougie courte prévient plus tôt mais peut sonner plus souvent ; une longue est plus calme mais fait attendre. Pour connaître un niveau tout de suite, créez une [alerte de prix](features/price-alerts) plutôt qu’un indicateur."
+        ]
+      ],
+      "faq": [
+        [
+          "L’alerte RSI peut-elle sonner avant la clôture de la bougie ?",
+          "Non. Le RSI, le MACD, les croisements d’EMA et de SMA et les pics de volume sont évalués sur des bougies clôturées. Une valeur vue pendant que la bougie est ouverte ne déclenche rien."
+        ],
+        [
+          "L’alerte de prix attend-elle aussi la clôture ?",
+          "Non. L’alerte de prix suit les transactions en direct et sonne même si le prix ne dépasse votre objectif qu’un instant."
+        ],
+        [
+          "Puis-je être prévenu seulement si le prix clôture au-dessus ou en dessous d’une ligne ?",
+          "Oui, pour une moyenne mobile : la condition « Prix vs SMA/EMA » utilise le prix de clôture de la bougie. La condition de prix cible, elle, n’attend pas la clôture."
+        ],
+        [
+          "Et si le prix et le RSI sont dans la même alerte ?",
+          "Avec ET, le prix est suivi en direct et le RSI prend la valeur de la dernière bougie clôturée. La notification arrive quand les deux sont remplis ensemble."
+        ],
+        [
+          "Les alertes d’indicateurs sont-elles gratuites ?",
+          "MarketAlert fonctionne par abonnement ; Plus et Pro s’essaient gratuitement pendant 7 jours. Les alertes d’indicateurs sont dans les deux formules. Vous pouvez préparer votre alerte sans vous abonner ; elle commence à fonctionner dès que vous lancez l’essai."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertes ; alertes RSI, MACD, EMA/SMA et volume, jusqu’à 3 conditions par alerte. Push et Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertes ; alertes RSI, MACD, EMA/SMA et volume, jusqu’à 5 conditions par alerte. Push, Telegram et webhook signé."
+        ]
+      ],
+      "fk": {
+        "kicker": "APPRENDRE · CLÔTURE DE BOUGIE · PLUS / PRO",
+        "alt": "Comparaison : le gâteau au four est le RSI, la sonnerie du four est la clôture de la bougie. Même si le gâteau dépasse la ligne des 30, l’alerte attend la sonnerie. La bouilloire posée dessus est l’alerte de prix : elle siffle dès que l’eau bout.",
+        "ff": "exemple · bougie d’1 heure",
+        "aria": "Quel cas ?",
+        "knobs": [
+          "Clôture dessous",
+          "Il remonte",
+          "Alerte de prix"
+        ],
+        "hints": [
+          "RSI sous 30 à la clôture : l’alerte sonne",
+          "Le RSI a baissé tôt mais clôture au-dessus de 30 : pas d’alerte",
+          "L’alerte de prix n’attend pas : elle sonne dès l’objectif dépassé"
+        ],
+        "checks": [
+          "RSI sous 30",
+          "bougie clôturée",
+          "prix sous {p}"
+        ],
+        "close": "{t} clôture",
+        "scene": {
+          "usd": "{0} $",
+          "start": "Le gâteau est au four. <b>La bougie s’ouvre</b>, le RSI bouge.",
+          "kal": [
+            "Le gâteau monte mais reste sous la ligne.",
+            "Presque à la ligne.",
+            "Ligne dépassée. <b>Il reste du temps</b> : l’alerte attend.",
+            "Le four a sonné, le gâteau est haut : <b>alerte reçue</b>"
+          ],
+          "don": [
+            "Ligne dépassée ! Mais <b>il reste du temps</b> : l’alerte attend.",
+            "Toujours haut. Rien n’est sûr avant la sonnerie.",
+            "Le gâteau est retombé. RSI de nouveau au-dessus de 30.",
+            "Le four a sonné, le gâteau est plat : <b>pas d’alerte</b>"
+          ],
+          "fiy": [
+            "Cette fois, une <b>alerte de prix</b> : comme la bouilloire.",
+            "L’eau chauffe. ETH au-dessus de {p}.",
+            "Ça bout ! Sans attendre le four, <b>alerte immédiate</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert, type de condition : RSI, MACD et moyennes mobiles dans l’onglet des indicateurs",
+          "Condition RSI : période 14, niveau 30, intervalle 1 heure, avec la mention de la clôture de la bougie",
+          "Formulaire d’alerte : ETH/USDT, RSI(14) passe sous 30, 1h"
+        ],
+        "rules": {
+          "title": "Quelle alerte attend quoi ?",
+          "rows": [
+            [
+              "Une bougie est une durée",
+              "Ouvre à 14 h, clôture à 15 h",
+              "La bougie d’1 heure reste ouverte une heure. Celle de 15 minutes dure 15 minutes, la quotidienne une journée."
+            ],
+            [
+              "Ouverte, la valeur bouge",
+              "Pas encore le dernier mot",
+              "Tant que la bougie est ouverte, le RSI change avec le prix. Il peut descendre à 28 et revenir à 32 avant la clôture."
+            ],
+            [
+              "La clôture fige la valeur",
+              "C’est elle que lit l’alerte",
+              "Après la clôture, la valeur ne change plus. L’alerte ne sonne pas pour un signal venu puis reparti."
+            ],
+            [
+              "Celles qui attendent",
+              "Alertes d’indicateurs",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [croisement d’EMA](features/ema-crossover-alerts) et pic de volume. Toutes sont évaluées à la clôture de la bougie choisie."
+            ],
+            [
+              "Celle qui n’attend pas",
+              "Alerte de prix",
+              "Elle sonne même si le prix ne dépasse l’objectif qu’un instant. La bougie n’a pas besoin de clôturer."
+            ],
+            [
+              "Pour savoir plus tôt",
+              "Une bougie plus courte",
+              "Avec des bougies de 15 minutes, la vérification a lieu toutes les 15 minutes. Vous savez plus tôt, l’alerte peut aussi sonner plus souvent."
+            ]
+          ],
+          "note": "La scène de cuisine est une comparaison, les valeurs sont des exemples. Cette page n’est pas un conseil en investissement."
+        },
+        "sndOn": "Son activé",
+        "sndOff": "Activer le son",
+        "now": "maintenant"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -1823,6 +2487,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -1952,6 +2617,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -2116,11 +2782,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Cierre de vela y alertas",
+      "title": "Alerta al cierre de vela: por qué esperan RSI y MACD | MarketAlert",
+      "h1": "¿Por qué la alerta de indicador llega al cierre de la vela?",
+      "description": "Las alertas de RSI, MACD y EMA usan el valor final de la vela cerrada; la de precio no espera. Mira la diferencia con un horno y una tetera, y a qué hora cierran las velas.",
+      "intro": "Hasta que la vela cierra, valores como el RSI siguen cambiando. MarketAlert espera el cierre y mira el valor definitivo. Así tu móvil no suena por una señal que aparece a mitad de camino y desaparece.",
+      "setupTitle": "¿Cómo se crea una alerta al cierre de vela?",
+      "steps": [
+        [
+          "Elige el indicador",
+          "En «Crear alerta», elige la moneda y abre RSI, MACD o una media en la pestaña de indicadores."
+        ],
+        [
+          "Elige la duración de la vela",
+          "Escribe el nivel y elige la vela en el dial. Con 1h, se comprueba cada vez que cierra la vela de una hora."
+        ],
+        [
+          "Guarda y deja que espere el móvil",
+          "El formulario muestra la condición y la vela juntas. Elige el canal y toca «Revisar». Si la condición se cumple al cierre, te llega el aviso."
+        ]
+      ],
+      "details": [
+        [
+          "¿A qué hora cierran las velas?",
+          "La vela de 15 minutos cierra cada cuarto de hora y la de 1 hora, a la hora en punto. En UTC, las de 4 horas cierran a las 0:00, 4:00, 8:00, 12:00, 16:00 y 20:00, y la diaria a las 0:00: en España es la 1:00 en invierno y las 2:00 en verano; en Ciudad de México, las 18:00."
+        ],
+        [
+          "El gráfico marcaba RSI 28. ¿Por qué no sonó?",
+          "Lo más probable es que la vela siguiera abierta. Si el RSI baja a 28 dentro de la vela y cierra en 32, cuenta 32 y la alerta no suena. Para otras causas, mira [por qué no sonó mi alerta](guides/alert-not-triggering)."
+        ],
+        [
+          "¿Qué vela conviene elegir?",
+          "Una vela corta avisa antes, pero puede sonar más a menudo; una larga es más tranquila, pero te hace esperar. Si quieres enterarte de un nivel al momento, crea una [alerta de precio](features/price-alerts) en lugar de un indicador."
+        ]
+      ],
+      "faq": [
+        [
+          "¿Puede sonar la alerta de RSI antes de que cierre la vela?",
+          "No. El RSI, el MACD, los cruces de EMA y SMA y los picos de volumen se evalúan con velas cerradas. Un valor intermedio con la vela abierta no hace sonar la alerta."
+        ],
+        [
+          "¿La alerta de precio también espera el cierre?",
+          "No. La alerta de precio sigue las operaciones en vivo y suena aunque el precio pase tu objetivo solo un instante."
+        ],
+        [
+          "¿Puedo recibir un aviso solo si el precio cierra por encima o por debajo de una línea?",
+          "Sí, con una media móvil: la condición «Precio vs SMA/EMA» usa el precio de cierre de la vela. La condición de precio objetivo no espera el cierre."
+        ],
+        [
+          "¿Y si precio y RSI están en la misma alerta?",
+          "Con Y, el precio se sigue en vivo y para el RSI se usa el valor de la última vela cerrada. El aviso llega cuando se cumplen los dos a la vez."
+        ],
+        [
+          "¿Las alertas de indicadores son gratis?",
+          "MarketAlert funciona con suscripción; Plus y Pro se pueden probar gratis 7 días. Las alertas de indicadores están en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alertas de RSI, MACD, EMA/SMA y volumen, hasta 3 condiciones por alerta. Push y Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alertas de RSI, MACD, EMA/SMA y volumen, hasta 5 condiciones por alerta. Push, Telegram y webhook firmado."
+        ]
+      ],
+      "fk": {
+        "kicker": "APRENDE · CIERRE DE VELA · PLUS / PRO",
+        "alt": "Comparación: el bizcocho en el horno es el RSI y el timbre del horno es el cierre de la vela. Aunque el bizcocho pase la línea de 30, la alerta espera el timbre. La tetera de arriba es la alerta de precio: silba en cuanto hierve.",
+        "ff": "ejemplo · vela de 1 hora",
+        "aria": "¿Qué caso?",
+        "knobs": [
+          "Cierra debajo",
+          "Se recupera",
+          "Alerta de precio"
+        ],
+        "hints": [
+          "El RSI cierra por debajo de 30: suena la alerta",
+          "El RSI bajó antes, pero cerró por encima de 30: sin alerta",
+          "La alerta de precio no espera: suena al pasar el objetivo"
+        ],
+        "checks": [
+          "RSI bajo 30",
+          "vela cerrada",
+          "precio bajo {p}"
+        ],
+        "close": "{t} cierre",
+        "scene": {
+          "usd": "{0} $",
+          "start": "El bizcocho está en el horno. <b>La vela se abrió</b> y el RSI cambia.",
+          "kal": [
+            "El bizcocho sube, pero sigue bajo la línea.",
+            "Casi llega a la línea.",
+            "Pasó la línea. <b>Queda tiempo</b>: la alerta espera.",
+            "Sonó el horno y el bizcocho está arriba: <b>llegó la alerta</b>"
+          ],
+          "don": [
+            "¡Pasó la línea! Pero <b>queda tiempo</b>: la alerta espera.",
+            "Sigue arriba. Nada es definitivo hasta el timbre.",
+            "El bizcocho se hundió. El RSI vuelve a estar sobre 30.",
+            "Sonó el horno y el bizcocho está plano: <b>sin alerta</b>"
+          ],
+          "fiy": [
+            "Ahora una <b>alerta de precio</b>: como la tetera de arriba.",
+            "El agua se calienta. ETH sobre {p}.",
+            "¡Hirvió! Sin esperar al horno, <b>alerta al instante</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert, tipo de condición: RSI, MACD y medias móviles en la pestaña de indicadores",
+          "Condición RSI: periodo 14, nivel 30, intervalo de 1 hora, con la nota de que se mira el cierre de la vela",
+          "Formulario de alerta: ETH/USDT, RSI(14) baja de 30, 1h"
+        ],
+        "rules": {
+          "title": "¿Qué espera cada alerta?",
+          "rows": [
+            [
+              "Una vela es un tiempo",
+              "Abre a las 14:00 y cierra a las 15:00",
+              "La vela de 1 hora está abierta una hora. La de 15 minutos dura 15 minutos y la diaria, un día entero."
+            ],
+            [
+              "Abierta, el valor se mueve",
+              "Aún no es la última palabra",
+              "Con la vela abierta, el RSI cambia con el precio. Puede bajar a 28 y volver a 32 antes del cierre."
+            ],
+            [
+              "Al cerrar queda fijo",
+              "La alerta mira este valor",
+              "Tras el cierre, el valor ya no cambia. La alerta no suena por una señal que apareció y se fue."
+            ],
+            [
+              "Las que esperan el cierre",
+              "Alertas de indicadores",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [cruce de EMA](features/ema-crossover-alerts) y pico de volumen. Todas se evalúan cuando cierra la vela elegida."
+            ],
+            [
+              "La que no espera",
+              "Alerta de precio",
+              "Suena aunque el precio pase el objetivo solo un instante. No hace falta que cierre la vela."
+            ],
+            [
+              "Para enterarte antes",
+              "Elige una vela más corta",
+              "Con velas de 15 minutos se comprueba cada 15 minutos. Te enteras antes, y la alerta puede sonar más a menudo."
+            ]
+          ],
+          "note": "La escena de la cocina es una comparación y los valores son ejemplos. Esta página no es asesoramiento de inversión."
+        },
+        "sndOn": "Sonido activado",
+        "sndOff": "Activar sonido",
+        "now": "ahora"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -2248,6 +3078,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -2377,6 +3208,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -2541,11 +3373,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Fechamento do candle e alertas",
+      "title": "Alerta no fechamento do candle: por que RSI e MACD esperam | MarketAlert",
+      "h1": "Por que o alerta de indicador chega no fechamento do candle?",
+      "description": "Alertas de RSI, MACD e EMA usam o valor final do candle fechado; o de preço não espera. Veja a diferença com um forno e uma chaleira e a que horas os candles fecham em Brasília.",
+      "intro": "Até o candle fechar, valores como o RSI continuam mudando. O MarketAlert espera o fechamento e olha o valor definitivo. Assim seu celular não toca por um sinal que aparece no meio do caminho e some.",
+      "setupTitle": "Como criar um alerta no fechamento do candle?",
+      "steps": [
+        [
+          "Escolha o indicador",
+          "Em “Criar alerta”, escolha a moeda e abra RSI, MACD ou uma média na aba de indicadores."
+        ],
+        [
+          "Escolha a duração do candle",
+          "Digite o nível e escolha o candle no seletor. Com 1h, a checagem acontece a cada fechamento do candle de uma hora."
+        ],
+        [
+          "Salve e deixe o celular esperar",
+          "O formulário mostra a condição e o candle juntos. Escolha o canal e toque em “Revisar”. Se a condição valer no fechamento, a notificação chega."
+        ]
+      ],
+      "details": [
+        [
+          "A que horas os candles fecham?",
+          "O candle de 15 minutos fecha a cada quarto de hora, e o de 1 hora, na hora cheia. No horário de Brasília, os candles de 4 horas fecham às 21h, 1h, 5h, 9h, 13h e 17h, e o diário fecha às 21h."
+        ],
+        [
+          "O gráfico mostrava RSI 28. Por que não tocou?",
+          "Provavelmente o candle ainda estava aberto. Se o RSI cai a 28 dentro do candle e fecha em 32, vale 32 e o alerta fica quieto. Para outras causas, veja [por que meu alerta não tocou](guides/alert-not-triggering)."
+        ],
+        [
+          "Qual candle escolher?",
+          "Um candle curto avisa antes, mas pode tocar mais vezes; um longo é mais calmo, mas faz você esperar. Se quer saber de um nível na hora, crie um [alerta de preço](features/price-alerts) em vez de um indicador."
+        ]
+      ],
+      "faq": [
+        [
+          "O alerta de RSI pode tocar antes de o candle fechar?",
+          "Não. RSI, MACD, cruzamentos de EMA e SMA e picos de volume são avaliados com candles fechados. Um valor visto com o candle aberto não dispara o alerta."
+        ],
+        [
+          "O alerta de preço também espera o fechamento?",
+          "Não. O alerta de preço acompanha os negócios ao vivo e toca mesmo que o preço passe do alvo só por um instante."
+        ],
+        [
+          "Posso ser avisado só se o preço fechar acima ou abaixo de uma linha?",
+          "Sim, com uma média móvel: a condição “Preço vs SMA/EMA” usa o preço de fechamento do candle. A condição de preço-alvo não espera o fechamento."
+        ],
+        [
+          "E se preço e RSI estiverem no mesmo alerta?",
+          "Com E, o preço é acompanhado ao vivo e o RSI usa o valor do último candle fechado. O aviso chega quando os dois valem juntos."
+        ],
+        [
+          "Alertas de indicadores são grátis?",
+          "O MarketAlert funciona por assinatura; Plus e Pro podem ser testados grátis por 7 dias. Os alertas de indicadores estão nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 alertas; alertas de RSI, MACD, EMA/SMA e volume, até 3 condições por alerta. Push e Telegram."
+        ],
+        [
+          "Pro",
+          "100 alertas; alertas de RSI, MACD, EMA/SMA e volume, até 5 condições por alerta. Push, Telegram e webhook assinado."
+        ]
+      ],
+      "fk": {
+        "kicker": "APRENDA · FECHAMENTO DO CANDLE · PLUS / PRO",
+        "alt": "Comparação: o bolo no forno é o RSI e a campainha do forno é o fechamento do candle. Mesmo que o bolo passe da linha dos 30, o alerta espera a campainha. A chaleira em cima é o alerta de preço: apita assim que ferve.",
+        "ff": "exemplo · candle de 1 hora",
+        "aria": "Qual caso?",
+        "knobs": [
+          "Fecha abaixo",
+          "Volta",
+          "Alerta de preço"
+        ],
+        "hints": [
+          "RSI abaixo de 30 no fechamento: o alerta toca",
+          "O RSI caiu antes, mas fechou acima de 30: sem alerta",
+          "O alerta de preço não espera: toca ao passar do alvo"
+        ],
+        "checks": [
+          "RSI abaixo de 30",
+          "candle fechado",
+          "preço abaixo de {p}"
+        ],
+        "close": "{t} fechamento",
+        "scene": {
+          "usd": "US$ {0}",
+          "start": "O bolo entrou no forno. <b>O candle abriu</b> e o RSI muda.",
+          "kal": [
+            "O bolo cresce, mas está abaixo da linha.",
+            "Falta pouco para a linha.",
+            "Passou da linha. <b>Ainda há tempo</b>: o alerta espera.",
+            "O forno apitou e o bolo está alto: <b>o alerta chegou</b>"
+          ],
+          "don": [
+            "Passou da linha! Mas <b>ainda há tempo</b>: o alerta espera.",
+            "Continua alto. Nada é certo antes da campainha.",
+            "O bolo murchou. RSI de novo acima de 30.",
+            "O forno apitou e o bolo está murcho: <b>sem alerta</b>"
+          ],
+          "fiy": [
+            "Agora um <b>alerta de preço</b>: como a chaleira em cima.",
+            "A água esquenta. ETH acima de {p}.",
+            "Ferveu! Sem esperar o forno, <b>o alerta chegou na hora</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert, tipo de condição: RSI, MACD e médias móveis na aba de indicadores",
+          "Condição RSI: período 14, nível 30, intervalo de 1 hora, com a nota de que se olha o fechamento do candle",
+          "Formulário de alerta: ETH/USDT, RSI(14) cai abaixo de 30, 1h"
+        ],
+        "rules": {
+          "title": "Qual alerta espera o quê?",
+          "rows": [
+            [
+              "Um candle é um tempo",
+              "Abre às 14h e fecha às 15h",
+              "O candle de 1 hora fica aberto por uma hora. O de 15 minutos dura 15 minutos, o diário, um dia inteiro."
+            ],
+            [
+              "Aberto, o valor se mexe",
+              "Ainda não é a palavra final",
+              "Com o candle aberto, o RSI muda junto com o preço. Pode cair a 28 e voltar a 32 antes do fechamento."
+            ],
+            [
+              "Fechou, ficou definitivo",
+              "O alerta olha este valor",
+              "Depois do fechamento o valor não muda mais. O alerta não toca por um sinal que apareceu e sumiu."
+            ],
+            [
+              "Os que esperam",
+              "Alertas de indicadores",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [cruzamento de EMA](features/ema-crossover-alerts) e pico de volume. Todos são avaliados quando o candle escolhido fecha."
+            ],
+            [
+              "O que não espera",
+              "Alerta de preço",
+              "Toca mesmo que o preço passe do alvo só por um instante. O candle não precisa fechar."
+            ],
+            [
+              "Para saber antes",
+              "Escolha um candle mais curto",
+              "Com candles de 15 minutos, a checagem é a cada 15 minutos. Você sabe antes, e o alerta pode tocar mais vezes."
+            ]
+          ],
+          "note": "A cena da cozinha é uma comparação e os valores são exemplos. Esta página não é recomendação de investimento."
+        },
+        "sndOn": "Som ligado",
+        "sndOff": "Ligar som",
+        "now": "agora"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -2673,6 +3669,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -2802,6 +3799,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -2966,11 +3964,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "Закрытие свечи и алерты",
+      "title": "Алерт по закрытию свечи: почему RSI и MACD ждут | MarketAlert",
+      "h1": "Почему алерт по индикатору приходит при закрытии свечи?",
+      "description": "Алерты по RSI, MACD и EMA берут итоговое значение закрытой свечи, алерт по цене не ждёт. Посмотрите разницу на примере духовки и чайника и узнайте время закрытия свечей по Москве.",
+      "intro": "Пока свеча не закрыта, значения вроде RSI всё время меняются. MarketAlert ждёт закрытия и смотрит на итоговое значение. Поэтому телефон не зазвонит из-за сигнала, который появился на полпути и исчез.",
+      "setupTitle": "Как настроить алерт по закрытию свечи?",
+      "steps": [
+        [
+          "Выберите индикатор",
+          "В «Создать оповещение» выберите монету и откройте RSI, MACD или среднюю на вкладке индикаторов."
+        ],
+        [
+          "Выберите длину свечи",
+          "Введите уровень и выберите свечу на круговой шкале. С 1h проверка идёт при каждом закрытии часовой свечи."
+        ],
+        [
+          "Сохраните, ждать будет телефон",
+          "В форме условие и свеча видны вместе. Выберите канал и нажмите «Проверить». Если при закрытии условие выполнено, придёт уведомление."
+        ]
+      ],
+      "details": [
+        [
+          "Во сколько закрываются свечи?",
+          "15-минутная свеча закрывается каждую четверть часа, часовая — в начале каждого часа. По московскому времени 4-часовые свечи закрываются в 3:00, 7:00, 11:00, 15:00, 19:00 и 23:00, а дневная — в 3:00 ночи. Поэтому алерт по дневному RSI может прийти ночью."
+        ],
+        [
+          "На графике был RSI 28. Почему алерт не сработал?",
+          "Скорее всего, свеча ещё не закрылась. Если внутри свечи RSI опустился до 28, а закрылся на 32, считается 32, и алерт молчит. Другие причины — на странице [почему алерт не сработал](guides/alert-not-triggering)."
+        ],
+        [
+          "Какую свечу выбрать?",
+          "Короткая свеча сообщает раньше, но может звонить чаще; длинная спокойнее, но ждать дольше. Если о каком-то уровне нужно узнать сразу, вместо индикатора поставьте [алерт по цене](features/price-alerts)."
+        ]
+      ],
+      "faq": [
+        [
+          "Сработает ли алерт по RSI до закрытия свечи?",
+          "Нет. RSI, MACD, пересечения EMA и SMA и всплески объёма проверяются по закрытым свечам. Промежуточное значение открытой свечи алерт не запускает."
+        ],
+        [
+          "Алерт по цене тоже ждёт закрытия свечи?",
+          "Нет. Он следит за сделками вживую и срабатывает, даже если цена прошла вашу цель лишь на мгновение."
+        ],
+        [
+          "Можно получать алерт, только если цена закрылась выше или ниже линии?",
+          "Да, для скользящей средней: условие «Цена и SMA/EMA» берёт цену закрытия свечи. Условие с целевой ценой закрытия не ждёт."
+        ],
+        [
+          "Что если цена и RSI стоят в одном алерте?",
+          "При связке И цена отслеживается вживую, а для RSI берётся значение последней закрытой свечи. Уведомление придёт, когда оба условия выполнены вместе."
+        ],
+        [
+          "Алерты по индикаторам бесплатные?",
+          "MarketAlert работает по подписке; Plus и Pro можно бесплатно попробовать 7 дней. Алерты по индикаторам есть в обоих планах. Подготовить алерт можно и без подписки; он начнёт работать, когда вы запустите пробный период."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 алертов; RSI, MACD, EMA/SMA и объём, до 3 условий в алерте. Push и Telegram."
+        ],
+        [
+          "Pro",
+          "100 алертов; RSI, MACD, EMA/SMA и объём, до 5 условий в алерте. Push, Telegram и подписанный вебхук."
+        ]
+      ],
+      "fk": {
+        "kicker": "УЧИМСЯ · ЗАКРЫТИЕ СВЕЧИ · PLUS / PRO",
+        "alt": "Сравнение: кекс в духовке — это RSI, а звонок духовки — закрытие свечи. Даже если кекс поднялся выше линии 30, алерт ждёт звонка. Чайник сверху — алерт по цене: свистит сразу, как закипит.",
+        "ff": "пример · часовая свеча",
+        "aria": "Какой случай?",
+        "knobs": [
+          "Закрылся ниже",
+          "Вернулся",
+          "Алерт по цене"
+        ],
+        "hints": [
+          "RSI при закрытии ниже 30: алерт звонит",
+          "RSI опускался раньше, но закрылся выше 30: тишина",
+          "Алерт по цене не ждёт: звонит, как только цель пройдена"
+        ],
+        "checks": [
+          "RSI ниже 30",
+          "свеча закрыта",
+          "цена ниже {p}"
+        ],
+        "close": "{t} закрытие",
+        "scene": {
+          "usd": "{0} $",
+          "start": "Кекс в духовке. <b>Свеча открылась</b>, RSI меняется.",
+          "kal": [
+            "Кекс растёт, но ещё ниже линии.",
+            "До линии совсем чуть-чуть.",
+            "Кекс выше линии. <b>Время не вышло</b>, алерт ждёт.",
+            "Духовка прозвенела, кекс высокий: <b>алерт пришёл</b>"
+          ],
+          "don": [
+            "Кекс выше линии! Но <b>время не вышло</b>, алерт ждёт.",
+            "Всё ещё высокий. До звонка ничего не решено.",
+            "Кекс осел. RSI снова выше 30.",
+            "Духовка прозвенела, кекс осел: <b>тишина</b>"
+          ],
+          "fiy": [
+            "Теперь <b>алерт по цене</b>: как чайник сверху.",
+            "Вода греется. ETH выше {p}.",
+            "Закипел! Духовку не ждём: <b>алерт сразу</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert, тип условия: RSI, MACD и скользящие средние на вкладке индикаторов",
+          "Условие RSI: период 14, уровень 30, таймфрейм 1 час, с пометкой о закрытии часовой свечи",
+          "Форма алерта: ETH/USDT, RSI(14) опускается ниже 30, 1h"
+        ],
+        "rules": {
+          "title": "Какой алерт чего ждёт?",
+          "rows": [
+            [
+              "Свеча — это отрезок времени",
+              "Открылась в 14:00, закрылась в 15:00",
+              "Часовая свеча открыта один час. 15-минутная длится 15 минут, дневная — целый день."
+            ],
+            [
+              "Пока открыта, всё меняется",
+              "Это ещё не итог",
+              "Пока свеча открыта, RSI меняется вместе с ценой. Он может опуститься до 28 и до закрытия вернуться к 32."
+            ],
+            [
+              "Закрытие фиксирует",
+              "На это значение смотрит алерт",
+              "После закрытия значение уже не меняется. Алерт не звонит из-за сигнала, который появился и пропал."
+            ],
+            [
+              "Кто ждёт закрытия",
+              "Алерты по индикаторам",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [пересечение EMA](features/ema-crossover-alerts) и всплеск объёма. Все проверяются, когда закрывается выбранная свеча."
+            ],
+            [
+              "Кто не ждёт",
+              "Алерт по цене",
+              "Срабатывает, даже если цена прошла цель лишь на мгновение. Закрытие свечи не нужно."
+            ],
+            [
+              "Чтобы узнать раньше",
+              "Возьмите свечу короче",
+              "С 15-минутной свечой проверка идёт каждые 15 минут. Вы узнаёте раньше, но алерт может звонить чаще."
+            ]
+          ],
+          "note": "Сцена на кухне — это сравнение, значения приведены для примера. Страница не является инвестиционной рекомендацией."
+        },
+        "sndOn": "Звук включён",
+        "sndOff": "Включить звук",
+        "now": "сейчас"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -3098,6 +4260,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -3227,6 +4390,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -3391,11 +4555,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "K 线收盘与提醒",
+      "title": "K线收盘提醒：RSI、MACD 为什么要等收盘 | MarketAlert",
+      "h1": "指标提醒为什么在 K 线收盘时才来？",
+      "description": "RSI、MACD、EMA 提醒看的是已收盘 K 线的最终数值，价格提醒不用等。用烤箱和水壶看懂区别，并查看北京时间的 K 线收盘时刻。",
+      "intro": "K 线收盘之前，RSI 这类数值一直在变。MarketAlert 会等收盘，只看确定下来的数值。这样，手机就不会为中途出现又消失的信号响起。",
+      "setupTitle": "怎样设置看 K 线收盘的提醒？",
+      "steps": [
+        [
+          "选指标",
+          "点“创建提醒”，选好币种，在指标标签页里打开 RSI、MACD 或均线。"
+        ],
+        [
+          "选 K 线长度",
+          "填好水平，在转盘上选 K 线。选 1h，就在每根 1 小时 K 线收盘时检查。"
+        ],
+        [
+          "保存，剩下的交给手机等",
+          "表单里会同时显示条件和 K 线长度。选好渠道，点“检查”。收盘时条件成立，通知就会来。"
+        ]
+      ],
+      "details": [
+        [
+          "K 线几点收盘？",
+          "15 分钟 K 线每一刻钟收盘，1 小时 K 线在整点收盘。按北京时间，4 小时 K 线在 0:00、4:00、8:00、12:00、16:00、20:00 收盘，日线在早上 8:00 收盘。"
+        ],
+        [
+          "图表上 RSI 是 28，为什么没提醒？",
+          "多半是那根 K 线还没收盘。如果盘中 RSI 降到 28，收盘时回到 32，就以 32 为准，提醒不会响。其他原因见[提醒为什么没响](guides/alert-not-triggering)。"
+        ],
+        [
+          "该选哪种 K 线？",
+          "短 K 线通知更早，但可能响得更频繁；长 K 线更安静，但要等更久。如果想第一时间知道某个价位，请用[价格提醒](features/price-alerts)，而不是指标。"
+        ]
+      ],
+      "faq": [
+        [
+          "K 线没收盘，RSI 提醒会来吗？",
+          "不会。RSI、MACD、EMA 和 SMA 交叉以及放量都用已收盘的 K 线判断。K 线进行中的临时数值不会触发提醒。"
+        ],
+        [
+          "价格提醒也要等 K 线收盘吗？",
+          "不用。价格提醒看实时成交，价格只要越过目标一瞬间也会响。"
+        ],
+        [
+          "能只在价格收盘高于或低于某条线时提醒吗？",
+          "可以，用均线：“价格与SMA/EMA”条件看的是 K 线收盘价。目标价条件则不等收盘。"
+        ],
+        [
+          "价格和 RSI 放在同一个提醒里会怎样？",
+          "用“且”连接时，价格实时跟踪，RSI 用最近一根已收盘 K 线的数值。两个条件同时成立就会通知你。"
+        ],
+        [
+          "指标提醒免费吗？",
+          "MarketAlert 采用订阅制；Plus 和 Pro 可免费试用 7 天。指标提醒两个方案都有。不订阅也可以先准备好提醒；开始试用后就会运行。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 个提醒；RSI、MACD、EMA/SMA 和成交量提醒，每个提醒最多 3 个条件。推送和 Telegram。"
+        ],
+        [
+          "Pro",
+          "100 个提醒；RSI、MACD、EMA/SMA 和成交量提醒，每个提醒最多 5 个条件。推送、Telegram 和签名 Webhook。"
+        ]
+      ],
+      "fk": {
+        "kicker": "学习 · K 线收盘 · PLUS / PRO",
+        "alt": "比喻：烤箱里的蛋糕是 RSI，烤箱铃声是 K 线收盘。蛋糕就算越过 30 的线，提醒也要等铃响。烤箱上的水壶是价格提醒，一烧开就响。",
+        "ff": "示例 · 1 小时 K 线",
+        "aria": "哪种情况？",
+        "knobs": [
+          "收盘低于 30",
+          "又回来了",
+          "价格提醒"
+        ],
+        "hints": [
+          "收盘时 RSI 低于 30：提醒响",
+          "RSI 早些时候跌破，但收盘高于 30：不提醒",
+          "价格提醒不等收盘：越过目标就响"
+        ],
+        "checks": [
+          "RSI 低于 30",
+          "K 线已收盘",
+          "价格低于 {p}"
+        ],
+        "close": "{t} 收盘",
+        "scene": {
+          "usd": "${0}",
+          "start": "蛋糕进烤箱了。<b>K 线开盘</b>，RSI 在变化。",
+          "kal": [
+            "蛋糕在长高，但还没到线。",
+            "快到线了。",
+            "蛋糕过线了。<b>时间还没到</b>，提醒在等。",
+            "烤箱铃响，蛋糕很高：<b>提醒来了</b>"
+          ],
+          "don": [
+            "蛋糕过线了！但<b>时间还没到</b>，提醒在等。",
+            "还很高。铃响之前都不算数。",
+            "蛋糕塌了。RSI 又回到 30 以上。",
+            "烤箱铃响，蛋糕是扁的：<b>不提醒</b>"
+          ],
+          "fiy": [
+            "这次是<b>价格提醒</b>：就像上面的水壶。",
+            "水在变热。ETH 高于 {p}。",
+            "水开了！不等烤箱，<b>提醒马上来</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert 条件类型：指标标签页中的 RSI、MACD 和移动平均线",
+          "RSI 条件：周期 14，水平 30，时间周期 1 小时，并注明在 1 小时 K 线收盘时检查",
+          "提醒表单：ETH/USDT，RSI(14) 跌破 30，1h"
+        ],
+        "rules": {
+          "title": "哪种提醒在等什么？",
+          "rows": [
+            [
+              "K 线是一段时间",
+              "14:00 开盘，15:00 收盘",
+              "1 小时 K 线会开一个小时。15 分钟 K 线持续 15 分钟，日线持续一整天。"
+            ],
+            [
+              "没收盘，数值会动",
+              "还不是最后结果",
+              "K 线进行中，RSI 随价格变化。它可能降到 28，收盘前又回到 32。"
+            ],
+            [
+              "收盘后就定了",
+              "提醒看的就是它",
+              "收盘之后数值不再变化。中途出现又消失的信号不会让提醒响。"
+            ],
+            [
+              "要等收盘的",
+              "指标提醒",
+              "[RSI](learn/what-is-rsi)、[MACD](learn/what-is-macd)、[EMA 交叉](features/ema-crossover-alerts)和放量。都在你选的 K 线收盘时判断。"
+            ],
+            [
+              "不用等的",
+              "价格提醒",
+              "价格越过目标哪怕一瞬间也会响，不需要等 K 线收盘。"
+            ],
+            [
+              "想早点知道",
+              "选更短的 K 线",
+              "15 分钟 K 线每 15 分钟判断一次。通知更早，但也可能响得更频繁。"
+            ]
+          ],
+          "note": "厨房场景是比喻，数值为示例。本页不构成投资建议。"
+        },
+        "sndOn": "声音已开",
+        "sndOff": "打开声音",
+        "now": "现在"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -3523,6 +4851,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -3652,6 +4981,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -3816,11 +5146,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "足の確定とアラート",
+      "title": "ローソク足の確定で通知：RSI・MACDアラートが待つ理由 | MarketAlert",
+      "h1": "インジケーターのアラートは、なぜ足の確定で届くのか",
+      "description": "RSI・MACD・EMAのアラートは確定した足の値を見ます。価格アラートは待ちません。違いをオーブンとやかんで確認し、日本時間の足の確定時刻もチェックできます。",
+      "intro": "足が確定するまで、RSIなどの値は変わり続けます。MarketAlertは確定を待ち、決まった値を見ます。だから、途中で現れて消えたサインでスマホが鳴ることはありません。",
+      "setupTitle": "足の確定で鳴るアラートの作り方",
+      "steps": [
+        [
+          "インジケーターを選ぶ",
+          "「アラートを作成」でコインを選び、インジケーターのタブからRSI、MACD、移動平均線を開きます。"
+        ],
+        [
+          "足の長さを選ぶ",
+          "水準を入力し、ダイヤルで足を選びます。1hなら、1時間足が確定するたびに確認します。"
+        ],
+        [
+          "保存したら、待つのはスマホ",
+          "フォームには条件と足の長さが並んで表示されます。通知先を選び、「確認」をタップ。確定時に条件を満たしていれば通知が届きます。"
+        ]
+      ],
+      "details": [
+        [
+          "足は何時に確定する？",
+          "15分足は15分ごと、1時間足は毎時0分に確定します。日本時間では、4時間足は1時・5時・9時・13時・17時・21時、日足は朝9時に確定します。"
+        ],
+        [
+          "チャートでRSIが28だったのに鳴らなかったのは？",
+          "多くの場合、その足はまだ確定していません。途中でRSIが28まで下がっても、確定時に32へ戻れば32が採用され、アラートは鳴りません。ほかの原因は[アラートが鳴らなかった理由](guides/alert-not-triggering)をご覧ください。"
+        ],
+        [
+          "どの足を選べばいい？",
+          "短い足は早く知らせますが、鳴る回数が増えることがあります。長い足は落ち着いていますが、待つ時間も長くなります。ある水準をすぐ知りたいなら、インジケーターではなく[価格アラート](features/price-alerts)を使いましょう。"
+        ]
+      ],
+      "faq": [
+        [
+          "足が確定する前にRSIアラートが鳴ることはある？",
+          "ありません。RSI、MACD、EMA・SMAのクロス、出来高の急増は確定した足で判定します。途中の値では鳴りません。"
+        ],
+        [
+          "価格アラートも足の確定を待つ？",
+          "待ちません。価格アラートはリアルタイムの約定を見ていて、価格が目標を一瞬超えただけでも鳴ります。"
+        ],
+        [
+          "終値がラインの上や下で確定したときだけ通知できる？",
+          "移動平均線ならできます。「価格とSMA/EMA」条件は足の終値を見ます。目標価格の条件は確定を待ちません。"
+        ],
+        [
+          "価格とRSIを同じアラートに入れたら？",
+          "ANDでつなぐと、価格はリアルタイムで見て、RSIは直近の確定した足の値を使います。両方がそろったときに通知します。"
+        ],
+        [
+          "インジケーターのアラートは無料？",
+          "MarketAlert はサブスクリプションで利用します。Plus と Pro は 7 日間無料で試せます。インジケーターのアラートはどちらのプランにもあります。登録しなくてもアラートの準備はでき、無料体験を始めると動き出します。"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "アラート20件。RSI・MACD・EMA/SMA・出来高アラート、1アラートあたり最大3条件。プッシュとTelegram。"
+        ],
+        [
+          "Pro",
+          "アラート100件。RSI・MACD・EMA/SMA・出来高アラート、1アラートあたり最大5条件。プッシュ、Telegram、署名付きWebhook。"
+        ]
+      ],
+      "fk": {
+        "kicker": "学ぶ · 足の確定 · PLUS / PRO",
+        "alt": "たとえ：オーブンのケーキがRSI、オーブンのベルが足の確定。ケーキが30の線を越えても、アラートはベルを待ちます。上のやかんは価格アラートで、沸いた瞬間に鳴ります。",
+        "ff": "例 · 1時間足",
+        "aria": "どのケース？",
+        "knobs": [
+          "確定で30未満",
+          "戻る",
+          "価格アラート"
+        ],
+        "hints": [
+          "確定時にRSIが30を下回る：アラートが鳴る",
+          "途中で下がったが30より上で確定：鳴らない",
+          "価格アラートは確定を待たない：目標を超えたら鳴る"
+        ],
+        "checks": [
+          "RSIが30未満",
+          "足が確定",
+          "価格が{p}未満"
+        ],
+        "close": "{t} 確定",
+        "scene": {
+          "usd": "${0}",
+          "start": "ケーキをオーブンへ。<b>足が始まり</b>、RSIが動いています。",
+          "kal": [
+            "ふくらんできたけど、まだ線の下。",
+            "線まであと少し。",
+            "線を越えた。<b>まだ時間内</b>なのでアラートは待機。",
+            "ベルが鳴り、ケーキは高いまま：<b>アラートが届いた</b>"
+          ],
+          "don": [
+            "線を越えた！でも<b>まだ時間内</b>、アラートは待機。",
+            "まだ高い。ベルが鳴るまでは決まりません。",
+            "ケーキがしぼんだ。RSIは再び30より上。",
+            "ベルが鳴り、ケーキはぺたんこ：<b>鳴らない</b>"
+          ],
+          "fiy": [
+            "今度は<b>価格アラート</b>：上のやかんと同じ。",
+            "お湯が温まってきた。ETHは{p}より上。",
+            "沸いた！オーブンを待たずに<b>すぐ通知</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlertの条件タイプ：インジケーターのタブにRSI、MACD、移動平均線",
+          "RSI条件：期間14、水準30、時間足1時間。1時間足の確定時に確認すると表示",
+          "アラートフォーム：ETH/USDT、RSI(14)が30を下回る、1h"
+        ],
+        "rules": {
+          "title": "どのアラートが何を待つ？",
+          "rows": [
+            [
+              "足はひとつの時間",
+              "14:00に始まり、15:00に確定",
+              "1時間足は1時間続きます。15分足は15分、日足は丸一日です。"
+            ],
+            [
+              "途中の値は動く",
+              "まだ決まっていない",
+              "足の途中では、RSIは価格と一緒に変わります。28まで下がっても、確定前に32へ戻ることがあります。"
+            ],
+            [
+              "確定で決まる",
+              "アラートはこの値を見る",
+              "確定後は値が変わりません。現れて消えたサインでは鳴りません。"
+            ],
+            [
+              "確定を待つもの",
+              "インジケーターのアラート",
+              "[RSI](learn/what-is-rsi)、[MACD](learn/what-is-macd)、[EMAクロス](features/ema-crossover-alerts)、出来高の急増。選んだ足が確定したときに判定します。"
+            ],
+            [
+              "待たないもの",
+              "価格アラート",
+              "価格が目標を一瞬超えただけでも鳴ります。足の確定は必要ありません。"
+            ],
+            [
+              "早く知りたいなら",
+              "短い足を選ぶ",
+              "15分足なら15分ごとに判定します。早く分かる一方、鳴る回数が増えることもあります。"
+            ]
+          ],
+          "note": "キッチンの場面はたとえで、値は例です。このページは投資助言ではありません。"
+        },
+        "sndOn": "音オン",
+        "sndOff": "音を出す",
+        "now": "今"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -3948,6 +5442,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -4077,6 +5572,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -4241,11 +5737,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "कैंडल क्लोज़ और अलर्ट",
+      "title": "कैंडल क्लोज़ अलर्ट: RSI और MACD अलर्ट क्यों रुकते हैं | MarketAlert",
+      "h1": "इंडिकेटर अलर्ट कैंडल बंद होने पर ही क्यों आता है?",
+      "description": "RSI, MACD और EMA अलर्ट बंद कैंडल का पक्का मान देखते हैं, कीमत अलर्ट नहीं रुकता। ओवन और केतली से फ़र्क समझें और भारतीय समय में कैंडल बंद होने का समय जानें।",
+      "intro": "कैंडल बंद होने तक RSI जैसे मान बदलते रहते हैं। MarketAlert कैंडल बंद होने का इंतज़ार करता है और पक्का मान देखता है। इसलिए बीच में दिखकर ग़ायब हो जाने वाले सिग्नल पर आपका फ़ोन नहीं बजता।",
+      "setupTitle": "कैंडल क्लोज़ वाला अलर्ट कैसे लगाएँ?",
+      "steps": [
+        [
+          "इंडिकेटर चुनें",
+          "“अलर्ट बनाएँ” में कॉइन चुनें, फिर इंडिकेटर टैब से RSI, MACD या मूविंग एवरेज खोलें।"
+        ],
+        [
+          "कैंडल की लंबाई चुनें",
+          "लेवल लिखें और डायल से कैंडल चुनें। 1h चुनने पर हर 1 घंटे की कैंडल बंद होते ही जाँच होती है।"
+        ],
+        [
+          "सहेजें, इंतज़ार फ़ोन करेगा",
+          "फ़ॉर्म में शर्त और कैंडल साथ दिखते हैं। चैनल चुनें और “समीक्षा करें” दबाएँ। कैंडल बंद होने पर शर्त पूरी हो तो सूचना आती है।"
+        ]
+      ],
+      "details": [
+        [
+          "कैंडल कितने बजे बंद होती है?",
+          "भारतीय समय में 15 मिनट की कैंडल हर 15 मिनट पर और 1 घंटे की कैंडल हर घंटे के 30वें मिनट पर बंद होती है, जैसे 2:30 और 3:30। 4 घंटे की कैंडल 1:30, 5:30 और 9:30 बजे (सुबह और शाम दोनों) और दैनिक कैंडल सुबह 5:30 बजे बंद होती है।"
+        ],
+        [
+          "चार्ट पर RSI 28 था, अलर्ट क्यों नहीं बजा?",
+          "ज़्यादा संभावना है कि वह कैंडल अभी खुली थी। अगर RSI कैंडल के भीतर 28 तक जाए और बंद होते समय 32 हो, तो 32 गिना जाता है और अलर्ट चुप रहता है। दूसरी वजहों के लिए देखें [अलर्ट क्यों नहीं बजा](guides/alert-not-triggering)।"
+        ],
+        [
+          "कौन सी कैंडल चुनें?",
+          "छोटी कैंडल जल्दी बताती है पर ज़्यादा बार बज सकती है; लंबी कैंडल शांत है पर ज़्यादा इंतज़ार कराती है। किसी लेवल की ख़बर तुरंत चाहिए तो इंडिकेटर की जगह [कीमत अलर्ट](features/price-alerts) लगाएँ।"
+        ]
+      ],
+      "faq": [
+        [
+          "क्या कैंडल बंद होने से पहले RSI अलर्ट आ सकता है?",
+          "नहीं। RSI, MACD, EMA और SMA क्रॉस और वॉल्यूम की तेज़ी बंद कैंडल पर जाँची जाती है। खुली कैंडल में दिखा बीच का मान अलर्ट नहीं बजाता।"
+        ],
+        [
+          "क्या कीमत अलर्ट भी कैंडल बंद होने का इंतज़ार करता है?",
+          "नहीं। कीमत अलर्ट लाइव सौदे देखता है और कीमत पल भर के लिए भी लक्ष्य पार करे तो बजता है।"
+        ],
+        [
+          "क्या कीमत किसी लाइन के ऊपर या नीचे बंद होने पर ही अलर्ट मिल सकता है?",
+          "हाँ, मूविंग एवरेज के लिए: “कीमत बनाम SMA/EMA” शर्त कैंडल की क्लोज़िंग कीमत देखती है। लक्ष्य कीमत वाली शर्त कैंडल बंद होने का इंतज़ार नहीं करती।"
+        ],
+        [
+          "एक ही अलर्ट में कीमत और RSI हों तो?",
+          "“और” से जोड़ने पर कीमत लाइव देखी जाती है और RSI के लिए पिछली बंद कैंडल का मान लिया जाता है। दोनों साथ पूरे होने पर सूचना आती है।"
+        ],
+        [
+          "क्या इंडिकेटर अलर्ट मुफ़्त हैं?",
+          "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro को 7 दिन मुफ़्त आज़मा सकते हैं। इंडिकेटर अलर्ट दोनों प्लान में हैं। सब्सक्राइब किए बिना भी अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह चलने लगता है।"
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 अलर्ट; RSI, MACD, EMA/SMA और वॉल्यूम अलर्ट, हर अलर्ट में 3 शर्तें तक। पुश और Telegram।"
+        ],
+        [
+          "Pro",
+          "100 अलर्ट; RSI, MACD, EMA/SMA और वॉल्यूम अलर्ट, हर अलर्ट में 5 शर्तें तक। पुश, Telegram और साइन किया हुआ वेबहुक।"
+        ]
+      ],
+      "fk": {
+        "kicker": "सीखें · कैंडल क्लोज़ · PLUS / PRO",
+        "alt": "उदाहरण: ओवन का केक RSI है और ओवन की घंटी कैंडल का बंद होना। केक 30 की लाइन पार कर ले तब भी अलर्ट घंटी का इंतज़ार करता है। ऊपर की केतली कीमत अलर्ट है: उबलते ही सीटी देती है।",
+        "ff": "उदाहरण · 1 घंटे की कैंडल",
+        "aria": "कौन सी स्थिति?",
+        "knobs": [
+          "30 से नीचे बंद",
+          "लौट आया",
+          "कीमत अलर्ट"
+        ],
+        "hints": [
+          "कैंडल बंद होने पर RSI 30 से नीचे: अलर्ट बजता है",
+          "RSI पहले गिरा पर 30 से ऊपर बंद हुआ: अलर्ट चुप",
+          "कीमत अलर्ट नहीं रुकता: लक्ष्य पार होते ही बजता है"
+        ],
+        "checks": [
+          "RSI 30 से नीचे",
+          "कैंडल बंद",
+          "कीमत {p} से नीचे"
+        ],
+        "close": "{t} बंद",
+        "scene": {
+          "usd": "${0}",
+          "start": "केक ओवन में गया। <b>कैंडल खुली</b>, RSI बदल रहा है।",
+          "kal": [
+            "केक फूल रहा है पर लाइन से नीचे है।",
+            "लाइन बस थोड़ी दूर है।",
+            "केक लाइन पार कर गया। <b>समय बाकी है</b>, अलर्ट रुका है।",
+            "ओवन की घंटी बजी, केक ऊँचा है: <b>अलर्ट आया</b>"
+          ],
+          "don": [
+            "केक लाइन पार कर गया! पर <b>समय बाकी है</b>, अलर्ट रुका है।",
+            "अब भी ऊँचा है। घंटी से पहले कुछ पक्का नहीं।",
+            "केक बैठ गया। RSI फिर 30 से ऊपर।",
+            "ओवन की घंटी बजी, केक बैठा है: <b>अलर्ट चुप</b>"
+          ],
+          "fiy": [
+            "इस बार <b>कीमत अलर्ट</b>: ऊपर रखी केतली जैसा।",
+            "पानी गरम हो रहा है। ETH {p} से ऊपर।",
+            "पानी उबला! ओवन का इंतज़ार नहीं, <b>अलर्ट तुरंत</b>"
+          ]
+        },
+        "stepAlts": [
+          "MarketAlert में शर्त का प्रकार: इंडिकेटर टैब में RSI, MACD और मूविंग एवरेज",
+          "RSI शर्त: अवधि 14, लेवल 30, समयावधि 1 घंटा, साथ में लिखा है कि कैंडल बंद होने पर जाँच होती है",
+          "अलर्ट फ़ॉर्म: ETH/USDT, RSI(14) 30 से नीचे जाए, 1h"
+        ],
+        "rules": {
+          "title": "कौन सा अलर्ट किसका इंतज़ार करता है?",
+          "rows": [
+            [
+              "कैंडल एक समय है",
+              "2:30 बजे खुली, 3:30 बजे बंद",
+              "1 घंटे की कैंडल एक घंटा खुली रहती है। 15 मिनट की कैंडल 15 मिनट और दैनिक कैंडल पूरा दिन चलती है।"
+            ],
+            [
+              "खुली हो तो मान बदलता है",
+              "अभी आख़िरी बात नहीं",
+              "कैंडल खुली रहने तक RSI कीमत के साथ बदलता है। वह 28 तक जाकर बंद होने से पहले 32 पर लौट सकता है।"
+            ],
+            [
+              "बंद होते ही पक्का",
+              "अलर्ट यही मान देखता है",
+              "कैंडल बंद होने के बाद मान नहीं बदलता। आकर चले गए सिग्नल पर अलर्ट नहीं बजता।"
+            ],
+            [
+              "जो इंतज़ार करते हैं",
+              "इंडिकेटर अलर्ट",
+              "[RSI](learn/what-is-rsi), [MACD](learn/what-is-macd), [EMA क्रॉसओवर](features/ema-crossover-alerts) और वॉल्यूम की तेज़ी। सब आपकी चुनी कैंडल बंद होने पर जाँचे जाते हैं।"
+            ],
+            [
+              "जो नहीं रुकता",
+              "कीमत अलर्ट",
+              "कीमत पल भर के लिए भी लक्ष्य पार करे तो बजता है। कैंडल का बंद होना ज़रूरी नहीं।"
+            ],
+            [
+              "जल्दी जानना हो तो",
+              "छोटी कैंडल चुनें",
+              "15 मिनट की कैंडल में हर 15 मिनट पर जाँच होती है। ख़बर जल्दी मिलती है, अलर्ट ज़्यादा बार भी बज सकता है।"
+            ]
+          ],
+          "note": "रसोई का दृश्य एक उदाहरण है और मान भी उदाहरण हैं। यह पेज निवेश सलाह नहीं है।"
+        },
+        "sndOn": "आवाज़ चालू",
+        "sndOff": "आवाज़ चालू करें",
+        "now": "अभी"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   },
@@ -4373,6 +6033,7 @@
       },
       "related": [
         "features/rsi-overbought-oversold-alerts",
+        "learn/closed-candle-alerts",
         "features/rsi-alerts",
         "features/macd-rsi-alerts",
         "features/multi-condition-alerts",
@@ -4502,6 +6163,7 @@
       },
       "related": [
         "features/macd-crossover-alerts",
+        "learn/closed-candle-alerts",
         "learn/ema-vs-sma",
         "features/macd-rsi-alerts",
         "learn/what-is-rsi",
@@ -4666,11 +6328,175 @@
       },
       "related": [
         "features/price-crosses-moving-average",
+        "learn/closed-candle-alerts",
         "features/ema-crossover-alerts",
         "features/golden-cross-death-cross-alerts",
         "learn/what-is-macd",
         "learn/what-is-rsi",
         "features/all-coins-alerts"
+      ]
+    },
+    "closed-candle-alerts": {
+      "link": "إغلاق الشمعة والتنبيهات",
+      "title": "تنبيه إغلاق الشمعة: لماذا ينتظر RSI وMACD؟ | MarketAlert",
+      "h1": "لماذا يصل تنبيه المؤشر عند إغلاق الشمعة؟",
+      "description": "تنبيهات RSI وMACD وEMA تنظر إلى القيمة النهائية للشمعة المغلقة، أما تنبيه السعر فلا ينتظر. شاهد الفرق بمثال الفرن والإبريق، واعرف مواعيد إغلاق الشموع بتوقيت السعودية.",
+      "intro": "حتى تُغلق الشمعة تظل قيم مثل RSI تتغيّر. ينتظر MarketAlert الإغلاق وينظر إلى القيمة النهائية، فلا يرن هاتفك لإشارة ظهرت في منتصف الطريق ثم اختفت.",
+      "setupTitle": "كيف تنشئ تنبيهًا عند إغلاق الشمعة؟",
+      "steps": [
+        [
+          "اختر المؤشر",
+          "من «إنشاء تنبيه» اختر العملة، ثم افتح RSI أو MACD أو المتوسط من تبويب المؤشرات."
+        ],
+        [
+          "اختر طول الشمعة",
+          "اكتب المستوى واختر الشمعة من القرص. مع 1h يتم الفحص عند إغلاق كل شمعة ساعة."
+        ],
+        [
+          "احفظ، والهاتف ينتظر عنك",
+          "يعرض النموذج الشرط وطول الشمعة معًا. اختر القناة واضغط «مراجعة». إذا تحقق الشرط عند الإغلاق يصلك الإشعار."
+        ]
+      ],
+      "details": [
+        [
+          "متى تُغلق الشموع؟",
+          "تُغلق شمعة 15 دقيقة كل ربع ساعة، وشمعة الساعة على رأس كل ساعة. بتوقيت السعودية تُغلق شموع 4 ساعات عند 3 و7 و11 صباحًا ومساءً، وتُغلق الشمعة اليومية الساعة 3 فجرًا، لذلك قد يصلك تنبيه RSI اليومي ليلًا."
+        ],
+        [
+          "كان RSI على الرسم 28، فلماذا لم يعمل التنبيه؟",
+          "الأرجح أن الشمعة كانت لا تزال مفتوحة. إذا نزل RSI إلى 28 داخل الشمعة ثم أغلق عند 32، فالقيمة المعتمدة 32 ولا يعمل التنبيه. لأسباب أخرى راجع [لماذا لم يعمل تنبيهي](guides/alert-not-triggering)."
+        ],
+        [
+          "أي شمعة تختار؟",
+          "الشمعة القصيرة تخبرك أبكر لكنها قد ترن أكثر، والطويلة أهدأ لكنها تجعلك تنتظر. إذا أردت معرفة مستوى معيّن فورًا، فأنشئ [تنبيه سعر](features/price-alerts) بدل المؤشر."
+        ]
+      ],
+      "faq": [
+        [
+          "هل يعمل تنبيه RSI قبل إغلاق الشمعة؟",
+          "لا. يُقيَّم RSI وMACD وتقاطعات EMA وSMA وارتفاع الحجم على الشموع المغلقة. القيمة المؤقتة أثناء فتح الشمعة لا تشغّل التنبيه."
+        ],
+        [
+          "هل ينتظر تنبيه السعر إغلاق الشمعة أيضًا؟",
+          "لا. يتابع تنبيه السعر الصفقات مباشرة ويعمل حتى لو تجاوز السعر هدفك للحظة فقط."
+        ],
+        [
+          "هل يمكنني التنبيه فقط إذا أغلق السعر فوق خط أو تحته؟",
+          "نعم، مع المتوسط المتحرك: شرط «السعر مقابل SMA/EMA» يستخدم سعر إغلاق الشمعة. أما شرط السعر المستهدف فلا ينتظر الإغلاق."
+        ],
+        [
+          "ماذا لو كان السعر وRSI في تنبيه واحد؟",
+          "عند الربط بـ«و» يُتابَع السعر مباشرة، ويُستخدم لمؤشر RSI آخر قيمة لشمعة مغلقة. يصلك الإشعار عندما يتحقق الاثنان معًا."
+        ],
+        [
+          "هل تنبيهات المؤشرات مجانية؟",
+          "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيهات المؤشرات موجودة في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عند بدء التجربة."
+        ]
+      ],
+      "plans": [
+        [
+          "Plus",
+          "20 تنبيهًا؛ تنبيهات RSI وMACD وEMA/SMA والحجم، حتى 3 شروط لكل تنبيه. إشعارات فورية وTelegram."
+        ],
+        [
+          "Pro",
+          "100 تنبيه؛ تنبيهات RSI وMACD وEMA/SMA والحجم، حتى 5 شروط لكل تنبيه. إشعارات فورية وTelegram وويب هوك موقّع."
+        ]
+      ],
+      "fk": {
+        "kicker": "تعلّم · إغلاق الشمعة · PLUS / PRO",
+        "alt": "تشبيه: الكعكة في الفرن هي RSI وجرس الفرن هو إغلاق الشمعة. حتى لو تجاوزت الكعكة خط 30 ينتظر التنبيه الجرس. والإبريق فوق الفرن هو تنبيه السعر: يصفر فور الغليان.",
+        "ff": "مثال · شمعة ساعة واحدة",
+        "aria": "أي حالة؟",
+        "knobs": [
+          "أغلق تحت 30",
+          "عاد",
+          "تنبيه السعر"
+        ],
+        "hints": [
+          "RSI تحت 30 عند الإغلاق: يعمل التنبيه",
+          "نزل RSI مبكرًا لكنه أغلق فوق 30: لا تنبيه",
+          "تنبيه السعر لا ينتظر: يعمل فور تجاوز الهدف"
+        ],
+        "checks": [
+          "RSI تحت 30",
+          "أُغلقت الشمعة",
+          "السعر تحت {p}"
+        ],
+        "close": "{t} الإغلاق",
+        "scene": {
+          "usd": "{0} $",
+          "start": "دخلت الكعكة الفرن. <b>فُتحت الشمعة</b> وRSI يتغيّر.",
+          "kal": [
+            "الكعكة ترتفع لكنها تحت الخط.",
+            "اقتربت من الخط.",
+            "تجاوزت الخط. <b>الوقت لم ينتهِ</b>، والتنبيه ينتظر.",
+            "رن جرس الفرن والكعكة مرتفعة: <b>وصل التنبيه</b>"
+          ],
+          "don": [
+            "تجاوزت الخط! لكن <b>الوقت لم ينتهِ</b>، والتنبيه ينتظر.",
+            "ما زالت مرتفعة. لا شيء مؤكد قبل الجرس.",
+            "هبطت الكعكة. عاد RSI فوق 30.",
+            "رن جرس الفرن والكعكة هابطة: <b>لا تنبيه</b>"
+          ],
+          "fiy": [
+            "هذه المرة <b>تنبيه سعر</b>: مثل الإبريق في الأعلى.",
+            "الماء يسخن. ETH فوق {p}.",
+            "غلى الماء! دون انتظار الفرن <b>وصل التنبيه فورًا</b>"
+          ]
+        },
+        "stepAlts": [
+          "نوع الشرط في MarketAlert: ‏RSI وMACD والمتوسطات المتحركة في تبويب المؤشرات",
+          "شرط RSI: الفترة 14 والمستوى 30 والإطار الزمني ساعة، مع توضيح أن الفحص عند إغلاق الشمعة",
+          "نموذج التنبيه: ETH/USDT، ‏RSI(14) ينزل تحت 30، ‏1h"
+        ],
+        "rules": {
+          "title": "أي تنبيه ينتظر ماذا؟",
+          "rows": [
+            [
+              "الشمعة مدة زمنية",
+              "تُفتح 14:00 وتُغلق 15:00",
+              "تبقى شمعة الساعة مفتوحة ساعة كاملة. شمعة 15 دقيقة تدوم 15 دقيقة، واليومية يومًا كاملًا."
+            ],
+            [
+              "وهي مفتوحة تتحرك القيمة",
+              "ليست الكلمة الأخيرة",
+              "ما دامت الشمعة مفتوحة يتغيّر RSI مع السعر. قد ينزل إلى 28 ثم يعود إلى 32 قبل الإغلاق."
+            ],
+            [
+              "الإغلاق يثبّت القيمة",
+              "هذه ما ينظر إليها التنبيه",
+              "بعد الإغلاق لا تتغيّر القيمة. لا يرن التنبيه لإشارة ظهرت ثم اختفت."
+            ],
+            [
+              "ما ينتظر الإغلاق",
+              "تنبيهات المؤشرات",
+              "[RSI](learn/what-is-rsi) و[MACD](learn/what-is-macd) و[تقاطع EMA](features/ema-crossover-alerts) وارتفاع الحجم. تُقيَّم كلها عند إغلاق الشمعة التي اخترتها."
+            ],
+            [
+              "ما لا ينتظر",
+              "تنبيه السعر",
+              "يعمل حتى لو تجاوز السعر الهدف للحظة. لا حاجة إلى إغلاق الشمعة."
+            ],
+            [
+              "لتعرف أبكر",
+              "اختر شمعة أقصر",
+              "مع شمعة 15 دقيقة يتم الفحص كل 15 دقيقة. تعرف أبكر، وقد يرن التنبيه أكثر أيضًا."
+            ]
+          ],
+          "note": "مشهد المطبخ تشبيه والقيم أمثلة. هذه الصفحة ليست نصيحة استثمارية."
+        },
+        "sndOn": "الصوت مفعّل",
+        "sndOff": "شغّل الصوت",
+        "now": "الآن"
+      },
+      "related": [
+        "learn/what-is-rsi",
+        "features/price-alerts",
+        "guides/alert-not-triggering",
+        "learn/what-is-macd",
+        "learn/ema-vs-sma",
+        "features/ema-crossover-alerts"
       ]
     }
   }
