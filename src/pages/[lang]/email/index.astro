@@ -1,0 +1,50 @@
+---
+// E-postadaki bağlantıların açtığı sayfa (2026-12-31): #confirm=… adresi onaylar, #unsubscribe=… sorup listeden çıkarır. Aramaya kapalıdır.
+// Anahtar # bölümündedir ve sayfa açılır açılmaz adres çubuğundan silinir; sunucu günlüğüne ve ölçüme gitmez.
+import Base from '../../../layouts/Base.astro';
+import '../../../styles/zb.css';
+import texts from '../../../i18n/mail-box.json';
+import { LOCALES } from '../../../config';
+export function getStaticPaths() { return LOCALES.map(l => ({ params: { lang: l.code }, props: { locale: l } })); }
+const { locale } = Astro.props;
+const code = locale.code;
+const t = (texts as any)[code].page;
+---
+<Base lang={code === 'pt-br' ? 'pt-BR' : locale.hreflang === 'zh-Hans' ? 'zh' : code} dir={locale.dir} title={`${t.pt} · MarketAlert`} description={t.pt} path={`/${code}/email/`} ogImage={`/og/${code}.png`} jsonLd={[]} alternates={[]} noindex>
+  <script is:inline>window.maMailKey = location.hash.slice(1); if (window.maMailKey) history.replaceState(null, '', location.pathname);</script>
+  <main class="mp" data-t={JSON.stringify(t)}>
+    <a class="logo" href={`/${code}/`}><img src="/icons/logo-96.png" alt="" width="32" height="32" /><b>MarketAlert</b></a>
+    <span class="zb" style="--zs:190px" aria-hidden="true"><img src="/zilbo/zilba-el.webp" alt="" width="300" height="318" /></span>
+    <div aria-live="polite"><h1>{t.busy}</h1><p></p></div>
+    <button type="button" class="mp-go" hidden></button>
+    <button type="button" class="mp-lv" hidden>{t.leave}</button>
+    <a class="mp-hm" href={`/${code}/`}>{t.home}</a>
+  </main>
+</Base>
+<script>
+  import { post } from '../../../lib/mail-box';
+  import { zbPlay } from '../../../lib/zb';
+  const main = document.querySelector<HTMLElement>('.mp')!, t = JSON.parse(main.dataset.t!);
+  const h = main.querySelector('h1')!, p = main.querySelector('p')!, go = main.querySelector<HTMLButtonElement>('.mp-go')!, leave = main.querySelector<HTMLButtonElement>('.mp-lv')!;
+  const [, act, key] = /^(confirm|unsubscribe)=([0-9a-f]{64})$/.exec((window as any).maMailKey || '') || [];
+  const say = (a: string, b = '', g = '', l = false) => { h.textContent = a; p.textContent = b; go.textContent = g; go.hidden = !g; leave.hidden = !l; };
+  const bad = (r: string, again: () => void, label: string) => {
+    if (r === 'ERR1570007') return say(t.badT, t.badP);
+    say(t.pt, t.retry, label); go.onclick = again;
+  };
+  const wave = () => zbPlay(main.querySelector<HTMLElement>('.zb'), 'zilba-el');
+  const ask = () => { say(t.outT, t.outP, t.outGo); go.onclick = out; };
+  const out = async () => { say(t.busy); const r = await post('Unsubscribe?token=' + key); if (r === 'ok') say(t.outDoneT, t.outDoneP); else bad(r, out, t.outGo); };
+  const confirm = async () => { say(t.busy); const r = await post('Confirm', { token: key }); if (r === 'ok') { say(t.okT, t.okP, '', true); wave(); } else bad(r, confirm, '↻'); };
+  leave.onclick = ask;
+  if (act === 'confirm') confirm(); else if (act === 'unsubscribe') ask(); else say(t.badT, t.badP);
+</script>
+<style>
+  .mp{min-height:100svh;display:grid;justify-items:center;align-content:center;gap:16px;padding:32px 20px 60px;text-align:center}
+  .mp h1{font-size:clamp(28px,7vw,42px);text-wrap:balance}.mp p{color:var(--mut);font-size:17px;max-width:46ch;margin:10px auto 0}
+  .mp button{font:700 17px var(--f);cursor:pointer;min-height:44px}
+  .mp .mp-go{min-height:54px;min-width:54px;border:0;border-radius:999px;background:var(--pri);color:var(--priText);padding:8px 28px}
+  .mp .mp-lv{border:0;background:none;color:var(--mut);font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+  .mp-hm{color:var(--tx);font-weight:600;text-decoration:underline;text-decoration-color:var(--pri);text-decoration-thickness:2.5px;text-underline-offset:4px;min-height:44px;display:grid;place-items:center}
+  .mp [hidden]{display:none}
+</style>

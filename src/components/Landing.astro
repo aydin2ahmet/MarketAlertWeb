@@ -4,6 +4,7 @@ import StoreBadges from './StoreBadges.astro';
 import SearchBox from './SearchBox.astro';
 import SocialLinks from './SocialLinks.astro';
 import WhatIs from './WhatIs.astro';
+import MailBox from './MailBox.astro';
 import { GA_ID, LOCALES, legalUrl, shotSources } from '../config';
 import alertGuides from '../i18n/alert-guides.json';
 import coinGuides from '../i18n/coin-guides.json';
@@ -194,6 +195,8 @@ const coinLinks = Object.entries((coinGuides as any)[code] || {}).map(([slug, g]
     <h2 class="st"><span class="hash">#</span> {t.faqTitle}</h2>
     <div class="faq">{t.faq.map((q: string[], i: number) => <details open={i === 0}><summary>{q[0]}</summary><p>{q[1]}</p></details>)}</div>
   </section>
+
+  <MailBox code={code} appLocale={appLocale} />
 
   <section id="download" class="cta">
     <img src="/icons/icon-192.png" alt="" width="64" height="64" loading="lazy" />

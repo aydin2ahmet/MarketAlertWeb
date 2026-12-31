@@ -39,7 +39,7 @@
   },
   "privacy": {
    "title": "Gizlilik Politikası",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "Bu politika, MarketAlert uygulamasında hangi verileri topladığımızı, neden topladığımızı ve bunlar üzerinde hangi haklara sahip olduğunu açıklar.",
    "sections": [
     {
@@ -73,6 +73,10 @@
     {
      "heading": "Web sitesi ve çerezler",
      "body": "www.marketalertapp.com tanıtım sitesi Google Analytics kullanır. Analytics ziyaret edilen sayfaları, tıklanan butonları, yaklaşık konumu (ülke ve şehir), cihaz ve tarayıcı türünü toplar. Analytics çerezleri yalnızca izin verirsen tarayıcına yazılır; izin vermezsen yalnızca çerez kullanmayan ve seni tanımlamayan sayım sinyalleri gönderilir. Reklam amaçlı izinler her zaman kapalıdır. Bu verileri yalnızca siteyi geliştirmek için kullanırız. Tercihini sitenin altındaki “Çerez tercihleri” bağlantısından istediğin zaman değiştirebilirsin. Uygulamadaki ölçüm yukarıdaki “Uygulama içi ölçüm ve tercihin” bölümünde anlatılır."
+    },
+    {
+     "heading": "E-postayla ipuçları",
+     "body": "Ana sayfadaki kutuya e-posta adresini yazıp izin verirsen adresini, dilini, izin metnini ve izin verdiğin, onayladığın ve listeden çıktığın zamanı saklarız. Bu bilgileri yalnızca alarm ipuçlarını ve uygulama haberlerini göndermek ve iznini kanıtlamak için kullanırız; uygulama hesabınla eşleştirmeyiz. E-postalar e-posta gönderim hizmeti sağlayıcımız üzerinden gider. Onay e-postasındaki bağlantıya dokunmazsan adresin 7 gün sonra silinir. Her e-postadaki bağlantıyla istediğin zaman listeden çıkabilirsin; izin kaydın, çıktıktan 3 yıl sonra silinir."
     },
     {
      "heading": "İletişim ve değişiklikler",
@@ -121,7 +125,7 @@
   },
   "privacy": {
    "title": "Privacy Policy",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "This policy explains what data MarketAlert collects, why we collect it, and what rights you have over it.",
    "sections": [
     {
@@ -155,6 +159,10 @@
     {
      "heading": "Website and cookies",
      "body": "The www.marketalertapp.com website uses Google Analytics. It collects the pages visited, buttons clicked, approximate location (country and city), and device and browser type. Analytics cookies are stored in your browser only if you allow them; otherwise only cookieless signals that do not identify you are sent. Advertising permissions are always off. We use this data only to improve the website. You can change your choice at any time via the “Cookie settings” link at the bottom of the site. Measurement in the app is described in the “In-app measurement and your choice” section above."
+    },
+    {
+     "heading": "Tips by email",
+     "body": "If you enter your email address in the box on the home page and give consent, we store your address, your language, the consent text, and the times you gave consent, confirmed and unsubscribed. We use this only to send alert tips and app news and to prove your consent; we do not match it with your app account. Emails are sent through our email delivery provider. If you do not tap the link in the confirmation email, your address is deleted after 7 days. You can unsubscribe at any time with the link in every email; the consent record is deleted 3 years after you unsubscribe."
     },
     {
      "heading": "Contact and changes",
@@ -203,7 +211,7 @@
   },
   "privacy": {
    "title": "隐私政策",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "本政策说明 MarketAlert 收集哪些数据、为何收集，以及你对这些数据享有的权利。",
    "sections": [
     {
@@ -237,6 +245,10 @@
     {
      "heading": "网站与 Cookie",
      "body": "www.marketalertapp.com 网站使用 Google Analytics，收集访问的页面、点击的按钮、大致位置（国家和城市）以及设备和浏览器类型。只有在你同意后，Analytics Cookie 才会存储在你的浏览器中；否则只会发送不使用 Cookie、无法识别你身份的统计信号。广告相关权限始终关闭。我们仅将这些数据用于改进网站。你可以随时通过网站底部的“Cookie 设置”链接更改选择。应用内的统计方式见上文“应用内统计与你的选择”部分。"
+    },
+    {
+     "heading": "邮件技巧",
+     "body": "如果你在首页的框中填写邮箱并表示同意，我们会保存你的邮箱地址、语言、同意文本，以及你同意、确认和退订的时间。这些信息仅用于发送提醒技巧和应用动态，以及证明你的同意；我们不会将其与你的应用账户关联。邮件通过我们的邮件发送服务商发送。如果你没有点击确认邮件中的链接，你的邮箱地址会在 7 天后删除。你可以随时通过每封邮件中的链接退订；同意记录会在退订 3 年后删除。"
     },
     {
      "heading": "联系方式与政策变更",
@@ -285,7 +297,7 @@
   },
   "privacy": {
    "title": "Política de privacidad",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "Esta política explica qué datos recoge MarketAlert, por qué los recoge y qué derechos tienes sobre ellos.",
    "sections": [
     {
@@ -319,6 +331,10 @@
     {
      "heading": "Sitio web y cookies",
      "body": "El sitio www.marketalertapp.com usa Google Analytics, que recoge las páginas visitadas, los botones pulsados, la ubicación aproximada (país y ciudad) y el tipo de dispositivo y navegador. Las cookies de Analytics solo se guardan en tu navegador si lo permites; si no, solo se envían señales sin cookies que no te identifican. Los permisos publicitarios están siempre desactivados. Usamos estos datos solo para mejorar el sitio. Puedes cambiar tu elección en cualquier momento desde el enlace «Preferencias de cookies» al pie del sitio. La medición en la app se describe arriba, en la sección «Medición en la app y tu elección»."
+    },
+    {
+     "heading": "Consejos por correo",
+     "body": "Si escribes tu correo en el recuadro de la página de inicio y das tu consentimiento, guardamos tu dirección, tu idioma, el texto del consentimiento y el momento en que lo diste, lo confirmaste y te diste de baja. Usamos estos datos solo para enviarte consejos de alertas y novedades de la app y para acreditar tu consentimiento; no los vinculamos con tu cuenta de la app. Los correos se envían a través de nuestro proveedor de envío de correo. Si no tocas el enlace del correo de confirmación, tu dirección se elimina a los 7 días. Puedes darte de baja cuando quieras con el enlace de cada correo; el registro del consentimiento se elimina 3 años después de la baja."
     },
     {
      "heading": "Contacto y cambios",
@@ -367,7 +383,7 @@
   },
   "privacy": {
    "title": "गोपनीयता नीति",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "यह नीति बताती है कि MarketAlert कौन-सा डेटा एकत्र करता है, क्यों करता है और उस पर आपके क्या अधिकार हैं।",
    "sections": [
     {
@@ -401,6 +417,10 @@
     {
      "heading": "वेबसाइट और कुकीज़",
      "body": "www.marketalertapp.com वेबसाइट Google Analytics का उपयोग करती है, जो देखे गए पेज, क्लिक किए गए बटन, अनुमानित स्थान (देश और शहर) तथा डिवाइस और ब्राउज़र का प्रकार एकत्र करता है। Analytics कुकीज़ आपके ब्राउज़र में केवल आपकी अनुमति से रखी जाती हैं; अन्यथा केवल बिना कुकी वाले, आपकी पहचान न करने वाले संकेत भेजे जाते हैं। विज्ञापन से जुड़ी अनुमतियाँ हमेशा बंद रहती हैं। हम इस डेटा का उपयोग केवल वेबसाइट को बेहतर बनाने के लिए करते हैं। आप साइट के नीचे दिए “कुकी सेटिंग” लिंक से कभी भी अपनी पसंद बदल सकते हैं। ऐप में माप का विवरण ऊपर “ऐप में माप और आपकी पसंद” अनुभाग में है।"
+    },
+    {
+     "heading": "ईमेल पर सुझाव",
+     "body": "अगर आप होम पेज के बॉक्स में अपना ईमेल पता लिखकर सहमति देते हैं, तो हम आपका पता, भाषा, सहमति का पाठ और सहमति देने, पुष्टि करने तथा सूची से हटने का समय सहेजते हैं। इनका उपयोग केवल अलर्ट सुझाव और ऐप की ख़बरें भेजने तथा आपकी सहमति साबित करने के लिए होता है; इन्हें आपके ऐप खाते से नहीं जोड़ा जाता। ईमेल हमारे ईमेल भेजने वाले सेवा प्रदाता के ज़रिए जाते हैं। पुष्टि वाले ईमेल के लिंक पर टैप न करने पर आपका पता 7 दिन बाद मिटा दिया जाता है। हर ईमेल में दिए लिंक से आप कभी भी सूची से हट सकते हैं; सहमति का रिकॉर्ड हटने के 3 साल बाद मिटा दिया जाता है।"
     },
     {
      "heading": "संपर्क और परिवर्तन",
@@ -449,7 +469,7 @@
   },
   "privacy": {
    "title": "سياسة الخصوصية",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "توضح هذه السياسة البيانات التي يجمعها MarketAlert وسبب جمعها وحقوقك تجاهها.",
    "sections": [
     {
@@ -483,6 +503,10 @@
     {
      "heading": "الموقع الإلكتروني وملفات تعريف الارتباط",
      "body": "يستخدم موقع www.marketalertapp.com خدمة Google Analytics التي تجمع الصفحات التي تمت زيارتها والأزرار التي نُقر عليها والموقع التقريبي (الدولة والمدينة) ونوع الجهاز والمتصفح. لا تُحفظ ملفات تعريف الارتباط الخاصة بـ Analytics في متصفحك إلا بموافقتك؛ وإلا تُرسل فقط إشارات إحصائية بلا ملفات تعريف ارتباط ولا تحدد هويتك. أذونات الإعلانات معطلة دائمًا. نستخدم هذه البيانات فقط لتحسين الموقع. يمكنك تغيير اختيارك في أي وقت من رابط «إعدادات ملفات تعريف الارتباط» أسفل الموقع. القياس داخل التطبيق موضّح أعلاه في قسم «القياس داخل التطبيق واختيارك»."
+    },
+    {
+     "heading": "النصائح عبر البريد الإلكتروني",
+     "body": "إذا كتبت بريدك الإلكتروني في المربع الموجود في الصفحة الرئيسية ومنحت موافقتك، نحفظ عنوانك ولغتك ونص الموافقة وأوقات الموافقة والتأكيد وإلغاء الاشتراك. نستخدم ذلك فقط لإرسال نصائح التنبيهات وأخبار التطبيق ولإثبات موافقتك، ولا نربطه بحسابك في التطبيق. تُرسل الرسائل عبر مزود خدمة إرسال البريد لدينا. إذا لم تضغط على الرابط في رسالة التأكيد يُحذف عنوانك بعد 7 أيام. يمكنك إلغاء الاشتراك في أي وقت عبر الرابط الموجود في كل رسالة، ويُحذف سجل الموافقة بعد 3 سنوات من إلغاء الاشتراك."
     },
     {
      "heading": "التواصل والتغييرات",
@@ -531,7 +555,7 @@
   },
   "privacy": {
    "title": "Política de Privacidade",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "Esta política explica quais dados o MarketAlert coleta, por que os coleta e quais direitos você tem sobre eles.",
    "sections": [
     {
@@ -565,6 +589,10 @@
     {
      "heading": "Site e cookies",
      "body": "O site www.marketalertapp.com usa o Google Analytics, que coleta as páginas visitadas, os botões clicados, a localização aproximada (país e cidade) e o tipo de dispositivo e navegador. Os cookies do Analytics só são gravados no seu navegador se você permitir; caso contrário, são enviados apenas sinais sem cookies que não identificam você. As permissões de publicidade ficam sempre desativadas. Usamos esses dados apenas para melhorar o site. Você pode mudar sua escolha a qualquer momento pelo link “Preferências de cookies” no rodapé do site. A medição no app está descrita acima, na seção “Medição no app e sua escolha”."
+    },
+    {
+     "heading": "Dicas por e-mail",
+     "body": "Se você escrever seu e-mail na caixa da página inicial e der consentimento, guardamos seu endereço, seu idioma, o texto do consentimento e os momentos em que você consentiu, confirmou e saiu da lista. Usamos esses dados apenas para enviar dicas de alertas e novidades do app e para comprovar seu consentimento; não os associamos à sua conta do app. Os e-mails são enviados pelo nosso provedor de envio de e-mail. Se você não tocar no link do e-mail de confirmação, seu endereço é apagado após 7 dias. Você pode sair da lista quando quiser pelo link de cada e-mail; o registro do consentimento é apagado 3 anos após a saída."
     },
     {
      "heading": "Contato e alterações",
@@ -613,7 +641,7 @@
   },
   "privacy": {
    "title": "Politique de confidentialité",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "Cette politique explique quelles données MarketAlert collecte, pourquoi elle les collecte et quels droits tu as sur ces données.",
    "sections": [
     {
@@ -647,6 +675,10 @@
     {
      "heading": "Site web et cookies",
      "body": "Le site www.marketalertapp.com utilise Google Analytics, qui collecte les pages consultées, les boutons cliqués, la localisation approximative (pays et ville) ainsi que le type d’appareil et de navigateur. Les cookies Analytics ne sont enregistrés dans ton navigateur que si tu l’acceptes ; sinon, seuls des signaux sans cookies qui ne t’identifient pas sont envoyés. Les autorisations publicitaires sont toujours désactivées. Nous utilisons ces données uniquement pour améliorer le site. Tu peux modifier ton choix à tout moment via le lien « Préférences cookies » en bas du site. La mesure dans l’application est décrite plus haut, dans la section « Mesure dans l’application et ton choix »."
+    },
+    {
+     "heading": "Conseils par e-mail",
+     "body": "Si tu saisis ton adresse e-mail dans le cadre de la page d’accueil et donnes ton consentement, nous conservons ton adresse, ta langue, le texte du consentement et les dates auxquelles tu as consenti, confirmé et quitté la liste. Nous utilisons ces données uniquement pour envoyer des conseils d’alerte et des nouveautés de l’application et pour prouver ton consentement ; nous ne les relions pas à ton compte. Les e-mails passent par notre prestataire d’envoi. Si tu ne touches pas le lien de l’e-mail de confirmation, ton adresse est supprimée après 7 jours. Tu peux te désinscrire à tout moment avec le lien présent dans chaque e-mail ; la preuve du consentement est supprimée 3 ans après la désinscription."
     },
     {
      "heading": "Contact et modifications",
@@ -695,7 +727,7 @@
   },
   "privacy": {
    "title": "Политика конфиденциальности",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "Эта политика объясняет, какие данные собирает MarketAlert, зачем он их собирает и какие права у вас есть.",
    "sections": [
     {
@@ -729,6 +761,10 @@
     {
      "heading": "Сайт и файлы cookie",
      "body": "Сайт www.marketalertapp.com использует Google Analytics, который собирает просмотренные страницы, нажатые кнопки, примерное местоположение (страна и город), тип устройства и браузера. Файлы cookie Analytics сохраняются в браузере только с вашего согласия; без него отправляются лишь сигналы без cookie, не позволяющие вас идентифицировать. Рекламные разрешения всегда выключены. Мы используем эти данные только для улучшения сайта. Изменить выбор можно в любой момент по ссылке «Настройки cookie» внизу сайта. Измерения в приложении описаны выше, в разделе «Измерения в приложении и ваш выбор»."
+    },
+    {
+     "heading": "Советы по электронной почте",
+     "body": "Если вы укажете адрес почты в форме на главной странице и дадите согласие, мы сохраним адрес, язык, текст согласия, а также время согласия, подтверждения и отписки. Эти данные нужны только для отправки советов по оповещениям и новостей приложения и для подтверждения вашего согласия; мы не связываем их с вашей учётной записью в приложении. Письма отправляются через нашего поставщика услуг рассылки. Если не нажать на ссылку в письме с подтверждением, адрес удаляется через 7 дней. Отписаться можно в любой момент по ссылке в каждом письме; запись о согласии удаляется через 3 года после отписки."
     },
     {
      "heading": "Связь и изменения",
@@ -777,7 +813,7 @@
   },
   "privacy": {
    "title": "Datenschutzerklärung",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "Diese Erklärung beschreibt, welche Daten MarketAlert erhebt, warum wir sie erheben und welche Rechte du daran hast.",
    "sections": [
     {
@@ -811,6 +847,10 @@
     {
      "heading": "Website und Cookies",
      "body": "Die Website www.marketalertapp.com nutzt Google Analytics. Erfasst werden besuchte Seiten, angeklickte Schaltflächen, ungefährer Standort (Land und Stadt) sowie Geräte- und Browsertyp. Analytics-Cookies werden nur mit deiner Zustimmung in deinem Browser gespeichert; ohne Zustimmung werden nur cookielose Signale gesendet, die dich nicht identifizieren. Werbebezogene Berechtigungen sind immer deaktiviert. Wir nutzen diese Daten nur, um die Website zu verbessern. Du kannst deine Wahl jederzeit über den Link „Cookie-Einstellungen“ unten auf der Seite ändern. Die Messung in der App ist oben im Abschnitt „Messung in der App und deine Wahl“ beschrieben."
+    },
+    {
+     "heading": "Tipps per E-Mail",
+     "body": "Wenn du deine E-Mail-Adresse in das Feld auf der Startseite einträgst und einwilligst, speichern wir deine Adresse, deine Sprache, den Einwilligungstext sowie die Zeitpunkte von Einwilligung, Bestätigung und Abmeldung. Wir verwenden diese Daten nur, um Alarm-Tipps und App-Neuigkeiten zu senden und deine Einwilligung nachzuweisen; mit deinem App-Konto verknüpfen wir sie nicht. Die E-Mails werden über unseren E-Mail-Versanddienstleister verschickt. Tippst du nicht auf den Link in der Bestätigungs-E-Mail, wird deine Adresse nach 7 Tagen gelöscht. Du kannst dich jederzeit über den Link in jeder E-Mail abmelden; der Einwilligungsnachweis wird 3 Jahre nach der Abmeldung gelöscht."
     },
     {
      "heading": "Kontakt und Änderungen",
@@ -859,7 +899,7 @@
   },
   "privacy": {
    "title": "プライバシーポリシー",
-   "effectiveDate": "2026-12-30",
+   "effectiveDate": "2026-12-31",
    "intro": "本ポリシーは、MarketAlert が収集するデータ、その目的、および利用者の権利について説明します。",
    "sections": [
     {
@@ -893,6 +933,10 @@
     {
      "heading": "ウェブサイトと Cookie",
      "body": "www.marketalertapp.com のウェブサイトは Google Analytics を使用し、閲覧ページ、クリックしたボタン、おおよその位置（国・都市）、端末とブラウザの種類を収集します。Analytics の Cookie は同意いただいた場合にのみブラウザに保存されます。同意がない場合は、Cookie を使わず個人を特定しない計測信号のみが送信されます。広告関連の許可は常にオフです。これらのデータはサイトの改善にのみ使用します。選択はサイト下部の「Cookie 設定」リンクからいつでも変更できます。アプリ内の測定については、上記の「アプリ内の測定と選択」セクションをご覧ください。"
+    },
+    {
+     "heading": "メールでのヒント",
+     "body": "トップページの欄にメールアドレスを入力して同意すると、アドレス、言語、同意文、および同意・確認・配信停止の日時を保存します。これらはアラートのヒントとアプリのお知らせの送信、および同意の証明のためだけに使用し、アプリのアカウントとは結び付けません。メールは当社が利用するメール配信サービスを通じて送信されます。確認メール内のリンクをタップしない場合、アドレスは7日後に削除されます。各メールのリンクからいつでも配信を停止でき、同意の記録は配信停止の3年後に削除されます。"
     },
     {
      "heading": "お問い合わせと変更",

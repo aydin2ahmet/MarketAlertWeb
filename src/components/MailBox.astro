@@ -1,0 +1,92 @@
+---
+// Ana sayfadaki e-posta kutusu (2026-12-31, tasarım C "Örnek"): solda form, yanında gelecek e-postanın telefondaki örneği ve telefona yaslanan Zilba.
+// Metinler src/i18n/mail-box.json; "consent" metni API'deki MailSubscription.Consent ile birebir aynıdır (izin kaydına o yazılır). İstek: src/lib/mail-box.ts.
+import '../styles/zb.css';
+import { legalUrl } from '../config';
+import texts from '../i18n/mail-box.json';
+
+interface Props { code: string; appLocale: string }
+const { code, appLocale } = Astro.props;
+const t = (texts as any)[code];
+const rtl = code === 'ar';
+// Çizim aynalanmaz (fiyat soldan sağa akar); yalnız yazılar okunur yönde kalır.
+const TIP = [
+  `<path class="mb-ink" d="M4 22 L40 34 L70 18 L108 52 L126 44 L156 68"/><path d="M0 68H250" stroke="var(--pri)" stroke-width="3"/><path d="M0 100H250" class="mb-ink" stroke-dasharray="5 7"/><circle cx="156" cy="68" r="8" fill="var(--pri)" stroke="var(--tx)" stroke-width="2.4"/><text x="250" y="60" text-anchor="end">${t.a1}</text><text x="250" y="94" text-anchor="end">stop</text>`,
+  `<path d="M0 30H250" class="mb-ink" stroke-dasharray="5 7"/><path class="mb-ink" d="M4 62 L40 24 L66 50 L104 22 L136 54 L190 14 L222 40"/><g fill="none" stroke="var(--tx)" stroke-width="2.2"><path d="M32 108v-14h16v14M96 108v-18h16v18"/></g><path d="M182 108V60h16v48z" fill="var(--pri)" stroke="var(--tx)" stroke-width="2.4"/><circle cx="190" cy="14" r="8" fill="var(--pri)" stroke="var(--tx)" stroke-width="2.4"/><text x="0" y="22">RSI 70</text><text x="250" y="104" text-anchor="end">${t.a2}</text>`,
+  `<g fill="none" stroke="var(--tx)" stroke-width="2.4">${[20, 62, 104, 146, 188, 230].map(x => `<circle cx="${x}" cy="86" r="15"/><path d="M125 34L${x} 70" stroke-dasharray="4 6"/>`).join('')}</g><circle cx="146" cy="86" r="15" fill="var(--pri)" stroke="var(--tx)" stroke-width="2.4"/><path d="M111 32c0-20 28-20 28 0v6l5 6h-38l5-6zM120 48a5 5 0 0 0 10 0" fill="var(--pri)" stroke="var(--tx)" stroke-width="2.4" stroke-linejoin="round"/>`,
+];
+const tips = TIP.map((art, i) => ({ h: t['t' + (i + 1)], p: t['p' + (i + 1)], art }));
+const count = (i: number) => t.ex.replace('{i}', String(i)).replace('{n}', String(tips.length));
+// "e-posta" gibi tireli sözcükler başlıkta tireden bölünmez.
+const title = t.title.replace(/[^\s-]+-[^\s-]+/g, (w: string) => `<span class="mb-nb">${w}</span>`);
+const [doneA, doneB] = t.done.split('{mail}');
+---
+<section id="tips" class="mb" data-mb data-lang={appLocale} data-mail={t.errMail} data-consent={t.errConsent} data-limit={t.errLimit} data-send={t.errSend}>
+  <div class="mb-g">
+    <div>
+      <h2 set:html={title} />
+      <p class="mb-alt">{t.sub}</p>
+      <form class="mb-f" novalidate>
+        <label class="mb-l" for="mb-mail">{t.label}</label>
+        <input type="email" id="mb-mail" name="email" autocomplete="email" inputmode="email" maxlength="200" dir="ltr" placeholder={t.ph} aria-describedby="mb-err" />
+        <div class="mb-ck"><input type="checkbox" id="mb-ok" /><span><label for="mb-ok">{t.consent}</label> <a href={legalUrl('privacy', code)}>{t.privacy}</a></span></div>
+        <div class="mb-trap" aria-hidden="true"><label for="mb-web">Website</label><input id="mb-web" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="mb-err" id="mb-err" role="alert"></div>
+        <button class="mb-go">{t.go}</button>
+      </form>
+      <div class="mb-done" tabindex="-1" hidden><h3>{t.doneTitle}</h3><p>{doneA}<b dir="ltr"></b>{doneB}</p><button type="button">{t.fix}</button></div>
+    </div>
+    <div class="mb-scene">
+      <div class="mb-ph">
+        <div class="mb-from"><img src="/icons/logo-96.png" alt="" width="34" height="34" loading="lazy" /><span><b>MarketAlert</b>{t.from}</span></div>
+        <div class="mb-ml" aria-live="polite">{tips.map((x, i) => <div class={i ? undefined : 'on'} data-tip={count(i + 1)}><h3>{x.h}</h3><svg viewBox="0 0 250 112" aria-hidden="true" direction="ltr" set:html={x.art} /><p>{x.p}</p></div>)}</div>
+        <div class="mb-nx"><button type="button">{t.next}</button><span>{count(1)}</span></div>
+      </div>
+      <span class:list={['zb', { rtl }]} data-mb-zb aria-hidden="true"><img src="/zilbo/zilba-el.webp" alt="" width="300" height="318" loading="lazy" /></span>
+    </div>
+  </div>
+</section>
+<script>
+  import { mount } from '../lib/mail-box';
+  document.querySelectorAll<HTMLElement>('[data-mb]').forEach(mount);
+</script>
+<style is:global>
+  .mb{--gut:max(20px,calc((100vw - 1160px)/2));padding:34px var(--gut) 60px;overflow-x:clip}
+  .mb [hidden]{display:none!important}
+  .mb h2{font-size:clamp(29px,7.4vw,46px);text-wrap:balance}
+  .mb-nb{white-space:nowrap}
+  .mb-alt{color:var(--mut);font-size:17px;margin-top:12px;max-width:52ch}
+  .mb-g{display:grid;gap:26px}.mb-g>*{min-width:0}
+  .mb-f{display:grid;gap:14px;margin-top:22px;position:relative}
+  .mb-l{font-weight:600;font-size:15px}
+  .mb-f input[type=email]{width:100%;height:54px;font:500 17px var(--f);color:var(--tx);background:transparent;border:0;border-bottom:2.5px solid var(--tx);padding:0 4px;border-radius:0}
+  [dir=rtl] .mb-f input[type=email]{text-align:right}
+  .mb-f input[type=email]:focus{outline:0;border-color:var(--pri)}
+  .mb-f input::placeholder{color:var(--mut);opacity:.75}
+  .mb-ck{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:14.5px;line-height:1.45;color:var(--mut);align-items:start}
+  .mb-ck label{cursor:pointer}
+  .mb-ck input{appearance:none;width:26px;height:26px;margin:0;border:2.2px solid var(--tx);border-radius:8px;cursor:pointer;display:grid;place-items:center}
+  .mb-ck input:checked{background:var(--pri);border-color:var(--pri)}
+  .mb-ck input:checked::after{content:"";width:7px;height:12px;border:solid var(--priText);border-width:0 2.6px 2.6px 0;transform:rotate(42deg) translate(-1px,-1px)}
+  .mb-ck a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
+  .mb-trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mb-err{color:#B3261E;font-size:14.5px;font-weight:600}.mb-err:empty{display:none}
+  :root[data-theme=dark] .mb-err{color:#FF9C92}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mb-err{color:#FF9C92}}
+  .mb-go{min-height:54px;border:0;border-radius:999px;background:var(--pri);color:var(--priText);font:700 17px var(--f);padding:8px 28px;cursor:pointer}
+  .mb-go[disabled]{opacity:.6;cursor:progress}
+  .mb-done{margin-top:22px;outline:0}.mb-done h3{font-size:25px}.mb-done p{margin-top:9px;color:var(--mut);font-size:16px}.mb-done b{color:var(--tx);overflow-wrap:anywhere;unicode-bidi:isolate}
+  .mb-done button{margin-top:12px;border:0;background:none;color:var(--tx);font:600 15px var(--f);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;cursor:pointer}
+  .mb-ink{fill:none;stroke:var(--tx);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .mb-scene{position:relative;display:flex;justify-content:center;padding-inline-end:64px}
+  .mb-ph{width:min(290px,78vw);border:2.8px solid var(--tx);border-radius:34px;padding:16px 16px 18px;position:relative}
+  .mb-ph::before{content:"";display:block;width:74px;height:5px;border-radius:9px;background:var(--tx);margin:0 auto 14px}
+  .mb-from{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--mut)}.mb-from img{border-radius:10px}.mb-from b{display:block;color:var(--tx);font-size:14.5px;line-height:1.2}
+  /* Üç örnek üst üste durur: en uzunu yüksekliği belirler, örnek değişince sayfa oynamaz. */
+  .mb-ml{display:grid;margin-top:12px}.mb-ml>div{grid-area:1/1;visibility:hidden}.mb-ml>.on{visibility:visible}
+  .mb-ml h3{font-size:20px;line-height:1.2;text-wrap:balance}.mb-ml svg{display:block;width:100%;height:112px;margin:12px 0 8px;overflow:visible;font:600 13px var(--f);fill:var(--tx)}.mb-ml p{font-size:14.5px;line-height:1.5;color:var(--mut)}
+  .mb-nx{display:flex;flex-wrap:wrap;gap:0 16px;padding-inline-end:30px;align-items:center;border-top:1.5px dashed var(--bd);padding-top:8px;margin-top:10px;font-size:13.5px;color:var(--mut)}
+  .mb-nx button{border:0;background:none;color:var(--tx);font:600 14.5px var(--f);min-height:44px;cursor:pointer;padding:0;text-align:start;text-decoration:underline;text-decoration-color:var(--pri);text-decoration-thickness:2.5px;text-underline-offset:4px}
+  .mb-scene .zb{--zs:132px;position:absolute;inset-inline-end:max(-12px,calc(50% - 200px));bottom:-12px;pointer-events:none}
+  .mb-scene .zb.rtl{transform:scaleX(-1)}
+  @media(min-width:860px){.mb-g{grid-template-columns:1.05fr .95fr;align-items:center;gap:60px;max-width:1020px;margin:auto}.mb-scene{padding-inline-end:110px}.mb-ph{width:310px}.mb-scene .zb{--zs:185px;inset-inline-end:-24px}.mb-go{justify-self:start}}
+</style>

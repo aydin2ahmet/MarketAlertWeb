@@ -31,7 +31,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // /en/ kökün kopyası (canonical /), haritada yalnız kök durur.
-      filter: page => { const p = new URL(page).pathname; return p !== '/en/' && !/^\/(?:[^/]+\/)?legal\//.test(p); },
+      filter: page => { const p = new URL(page).pathname; return p !== '/en/' && !/^\/(?:[^/]+\/)?(?:legal|email)\//.test(p); },
       serialize(item) { const img = pageImages(item.url); if (img.length) item.img = img; return item; },
       i18n: {
         defaultLocale: 'x-default',
