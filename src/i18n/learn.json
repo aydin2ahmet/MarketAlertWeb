@@ -39,7 +39,7 @@
         [
           "RSI alarmı ücretli mi?",
           "MarketAlert abonelikle çalışır; Plus ve Pro 7 gün ücretsiz denenir. RSI alarmı iki planda da var. Abone olmadan da alarmını hazırlayabilirsin; denemeyi başlatınca çalışmaya başlar."
-        ],
+        ], ["RSI 14 ne demek?", "RSI 14, hesabın son 14 kapanmış mumla yapıldığı anlamına gelir. 1 saatlik grafikte son 14 saate, günlük grafikte son 14 güne bakar. En yaygın ayar 14’tür; küçük sayı daha hızlı, büyük sayı daha yavaş tepki verir."],
         [
           "RSI açık mumda mı hesaplanır?",
           "Hayır. MarketAlert RSI’yı mum kapanınca hesaplar. Mum açıkken RSI bir an 30’un altına inip kapanışta geri çıkarsa alarm çalmaz; kapanışta seviyenin ötesindeyse çalar."
@@ -630,7 +630,7 @@
         [
           "Do RSI alerts cost money?",
           "MarketAlert works with a subscription; Plus and Pro both come with a 7-day free trial. RSI alerts are included in both plans. You can prepare your alert without subscribing; it starts working when you start the trial."
-        ],
+        ], ["What does RSI 14 mean?", "RSI 14 means the value is based on the last 14 closed candles. On a 1-hour chart that is the last 14 hours; on a daily chart, the last 14 days. 14 is the most common setting; a smaller number reacts faster, a larger one more slowly."],
         [
           "Is RSI calculated on the open candle?",
           "No. MarketAlert calculates RSI when the candle closes. If RSI dips below 30 for a moment while the candle is open and comes back by the close, the alert does not fire; if it is past the level at the close, it fires."
@@ -1221,7 +1221,7 @@
         [
           "Kostet der RSI-Alarm etwas?",
           "MarketAlert funktioniert im Abo; Plus und Pro kannst du 7 Tage kostenlos testen. Der RSI-Alarm ist in beiden Plänen enthalten. Du kannst deinen Alarm auch ohne Abo vorbereiten; er läuft, sobald du den Test startest."
-        ],
+        ], ["Was bedeutet RSI 14?", "RSI 14 heißt, dass der Wert auf den letzten 14 geschlossenen Kerzen beruht. Im 1-Stunden-Chart sind das die letzten 14 Stunden, im Tageschart die letzten 14 Tage. 14 ist die gängigste Einstellung; eine kleinere Zahl reagiert schneller, eine größere langsamer."],
         [
           "Wird der RSI auf der offenen Kerze berechnet?",
           "Nein. MarketAlert berechnet den RSI, wenn die Kerze schließt. Fällt der RSI bei offener Kerze kurz unter 30 und ist zum Schluss wieder darüber, löst der Alarm nicht aus; liegt er beim Schluss jenseits des Werts, löst er aus."
@@ -1812,7 +1812,7 @@
         [
           "L’alerte RSI est-elle payante ?",
           "MarketAlert fonctionne par abonnement ; Plus et Pro incluent 7 jours d’essai gratuit. L’alerte RSI est incluse dans les deux offres. Vous pouvez préparer votre alerte sans vous abonner ; elle commence à fonctionner quand vous lancez l’essai."
-        ],
+        ], ["Que signifie RSI 14 ?", "RSI 14 signifie que la valeur repose sur les 14 dernières bougies clôturées. Sur un graphique 1 heure, ce sont les 14 dernières heures ; en journalier, les 14 derniers jours. 14 est le réglage le plus courant ; un nombre plus petit réagit plus vite, un plus grand plus lentement."],
         [
           "Le RSI est-il calculé sur la bougie ouverte ?",
           "Non. MarketAlert calcule le RSI à la clôture de la bougie. Si le RSI passe un instant sous 30 pendant la bougie puis remonte à la clôture, l’alerte ne se déclenche pas ; s’il est au-delà du niveau à la clôture, elle se déclenche."
@@ -2403,7 +2403,7 @@
         [
           "¿La alerta de RSI es de pago?",
           "MarketAlert funciona con suscripción; Plus y Pro incluyen 7 días de prueba gratis. La alerta de RSI está en los dos planes. Puedes preparar tu alerta sin suscribirte; empieza a funcionar cuando inicias la prueba."
-        ],
+        ], ["¿Qué significa RSI 14?", "RSI 14 significa que el valor se basa en las últimas 14 velas cerradas. En un gráfico de 1 hora son las últimas 14 horas; en uno diario, los últimos 14 días. 14 es el ajuste más común; un número menor reacciona más rápido y uno mayor, más lento."],
         [
           "¿El RSI se calcula con la vela abierta?",
           "No. MarketAlert calcula el RSI cuando la vela cierra. Si el RSI baja un momento de 30 con la vela abierta y vuelve a subir al cierre, la alerta no salta; si al cierre está más allá del nivel, salta."
@@ -2994,7 +2994,7 @@
         [
           "O alerta de RSI é pago?",
           "O MarketAlert funciona por assinatura; Plus e Pro têm 7 dias de teste grátis. O alerta de RSI está nos dois planos. Você pode preparar seu alerta sem assinar; ele começa a funcionar quando você inicia o teste."
-        ],
+        ], ["O que significa RSI 14?", "RSI 14 significa que o valor usa os últimos 14 candles fechados. No gráfico de 1 hora são as últimas 14 horas; no diário, os últimos 14 dias. 14 é o ajuste mais comum; um número menor reage mais rápido e um maior, mais devagar."],
         [
           "O RSI é calculado no candle aberto?",
           "Não. O MarketAlert calcula o RSI quando o candle fecha. Se o RSI cai abaixo de 30 por um instante com o candle aberto e volta no fechamento, o alerta não dispara; se no fechamento estiver além do nível, dispara."
@@ -3585,7 +3585,7 @@
         [
           "Оповещение по RSI платное?",
           "MarketAlert работает по подписке; Plus и Pro можно попробовать бесплатно 7 дней. Оповещение по RSI есть в обоих тарифах. Алерт можно подготовить и без подписки; он начнёт работать, когда вы запустите пробный период."
-        ],
+        ], ["Что означает RSI 14?", "RSI 14 означает, что значение считается по последним 14 закрытым свечам. На часовом графике это последние 14 часов, на дневном — последние 14 дней. 14 — самая распространённая настройка; меньшее число реагирует быстрее, большее — медленнее."],
         [
           "RSI считается по открытой свече?",
           "Нет. MarketAlert считает RSI, когда свеча закрывается. Если при открытой свече RSI на миг опустился ниже 30, а к закрытию вернулся, оповещение не сработает; если на закрытии он за уровнем — сработает."
@@ -4176,7 +4176,7 @@
         [
           "RSI 提醒收费吗？",
           "MarketAlert 需要订阅使用；Plus 和 Pro 都可免费试用 7 天。RSI 提醒在两个方案中都有。不订阅也可以先准备好提醒；开始试用后提醒即开始工作。"
-        ],
+        ], ["RSI 14 是什么意思？", "RSI 14 表示数值根据最近 14 根已收盘的蜡烛计算。在 1 小时图上就是最近 14 小时，在日线图上就是最近 14 天。14 是最常用的设置；数字越小反应越快，越大反应越慢。"],
         [
           "RSI 是按未收盘蜡烛计算的吗？",
           "不是。MarketAlert 在蜡烛收盘时计算 RSI。如果蜡烛未收盘时 RSI 短暂跌破 30、收盘时又回到上方，提醒不会触发；收盘时越过水平才会触发。"
@@ -4767,7 +4767,7 @@
         [
           "RSIアラートは有料？",
           "MarketAlert はサブスクリプションで利用します。Plus と Pro はどちらも7日間無料でお試しいただけます。RSIアラートはどちらのプランでも使えます。サブスクリプションなしでもアラートを用意でき、トライアルを開始すると動き始めます。"
-        ],
+        ], ["RSI 14とはどういう意味？", "RSI 14は、直近14本の確定したローソク足で計算した値という意味です。1時間足なら直近14時間、日足なら直近14日を見ます。14が最も一般的な設定で、数字が小さいほど速く、大きいほどゆっくり反応します。"],
         [
           "RSIは未確定の足で計算される？",
           "いいえ。MarketAlertはローソク足が確定したときにRSIを計算します。足の途中でRSIが一瞬30を下回っても、確定時に戻っていればアラートは鳴りません。確定時に水準を超えていれば鳴ります。"
@@ -5358,7 +5358,7 @@
         [
           "क्या RSI अलर्ट के पैसे लगते हैं?",
           "MarketAlert सब्सक्रिप्शन से चलता है; Plus और Pro दोनों में 7 दिन का मुफ़्त ट्रायल है। RSI अलर्ट दोनों प्लान में है। सब्सक्राइब किए बिना भी आप अपना अलर्ट तैयार कर सकते हैं; ट्रायल शुरू करते ही वह काम करने लगता है।"
-        ],
+        ], ["RSI 14 का मतलब क्या होता है?", "RSI 14 का मतलब है कि मान पिछली 14 बंद कैंडलों से निकाला गया है। 1 घंटे के चार्ट पर यह पिछले 14 घंटे और डेली चार्ट पर पिछले 14 दिन होते हैं। 14 सबसे आम सेटिंग है; छोटी संख्या तेज़ और बड़ी संख्या धीमी प्रतिक्रिया देती है।"],
         [
           "क्या RSI खुली कैंडल पर गिना जाता है?",
           "नहीं। MarketAlert कैंडल बंद होने पर RSI गिनता है। अगर खुली कैंडल में RSI एक पल 30 से नीचे जाकर क्लोज़ पर वापस आ जाए, तो अलर्ट नहीं बजता; क्लोज़ पर स्तर के पार हो तो बजता है।"
@@ -5949,7 +5949,7 @@
         [
           "هل تنبيه RSI مدفوع؟",
           "يعمل MarketAlert بالاشتراك؛ ويمكن تجربة Plus وPro مجانًا لمدة 7 أيام. تنبيه RSI متاح في الخطتين. يمكنك تجهيز تنبيهك دون اشتراك؛ ويبدأ العمل عندما تبدأ التجربة."
-        ],
+        ], ["ماذا يعني RSI 14؟", "يعني RSI 14 أن القيمة محسوبة من آخر 14 شمعة مغلقة. على الرسم البياني لساعة واحدة هي آخر 14 ساعة، وعلى اليومي آخر 14 يومًا. الرقم 14 هو الإعداد الأكثر شيوعًا؛ الرقم الأصغر أسرع استجابة والأكبر أبطأ."],
         [
           "هل يُحسب RSI على الشمعة المفتوحة؟",
           "لا. يحسب MarketAlert مؤشر RSI عند إغلاق الشمعة. إذا هبط RSI لحظةً تحت 30 والشمعة مفتوحة ثم عاد عند الإغلاق فلا يعمل التنبيه؛ وإذا كان عند الإغلاق خلف المستوى فإنه يعمل."
