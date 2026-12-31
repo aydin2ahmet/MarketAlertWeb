@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MarketAlert uygulamasını indir</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8ec;color:#111a33;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+main{padding:32px 24px;max-width:420px}
+img{width:120px;height:120px}
+h1{font-size:26px;margin:16px 0 8px}
+p{margin:0 0 24px;color:#4a5370}
+a.b{display:block;margin:12px 0;padding:16px;border-radius:14px;background:#f08a24;color:#fff;font-weight:700;font-size:18px;text-decoration:none}
+a.b.k{background:#111a33}
+</style>
+</head>
+<body>
+<main>
+<img src="/zilbo/zilbo.webp" alt="" onerror="this.remove()">
+<h1>MarketAlert</h1>
+<p>Kripto alarmları, saniyeler içinde.</p>
+<a class="b" id="gp" href="https://play.google.com/store/apps/details?id=com.marketalertapp">Google Play'den indir</a>
+<a class="b k" id="as" href="https://apps.apple.com/app/id6828913929">App Store'dan indir</a>
+</main>
+<script>
+// Instagram, TikTok gibi uygulama içi tarayıcılar Play bağlantısını web sayfası olarak açabiliyor.
+// Android'de intent:// ile doğrudan Play Store uygulamasını açar, iPhone'da App Store'a gider.
+(function(){
+  var q=new URLSearchParams(location.search);
+  var src=(q.get('k')||'instagram').replace(/[^a-z0-9_-]/gi,'').slice(0,30);
+  var med=(q.get('m')||'bio').replace(/[^a-z0-9_-]/gi,'').slice(0,30);
+  var ref='utm_source='+src+'&utm_medium='+med+'&utm_campaign=profil';
+  var play='https://play.google.com/store/apps/details?id=com.marketalertapp&referrer='+encodeURIComponent(ref);
+  document.getElementById('gp').href=play;
+  var ua=navigator.userAgent||'';
+  if(/android/i.test(ua)){
+    location.href='intent://details?id=com.marketalertapp&referrer='+encodeURIComponent(ref)+'#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url='+encodeURIComponent(play)+';end';
+  }else if(/iphone|ipad|ipod/i.test(ua)){
+    location.href='https://apps.apple.com/app/id6828913929';
+  }
+})();
+</script>
+</body>
+</html>
