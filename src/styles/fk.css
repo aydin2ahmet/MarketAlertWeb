@@ -99,7 +99,8 @@
   .fk-zo { left: calc(13% - var(--zs) / 2); } .fk-za { left: calc(87% - var(--zs) / 2); }
   .fk-pd .fk-ze { --zs: min(83px, calc((100vw - 16px) * .224)); left: calc(50% - min(214px, 58%) * .2 - var(--zs) / 2); top: calc(196px - var(--zs) * .98); }
   .fk-pp { top: 122px; font-size: 12.5px; } .fk-pp .b { font-size: 11px; }
-  .fk-ig button { min-width: 0; height: 34px; padding: 0 9px; font-size: 12px; }
+  .fk-kn { margin-inline: -14px; padding-inline: 0; }
+  .fk-ig button { min-width: 0; height: 34px; padding: 0 8px; font-size: 12px; }
   .fk-rise .zb { --zs: 64px; inset-inline-end: -59px; }
   .fk-f6 { grid-template-columns: 1fr; }
 }
