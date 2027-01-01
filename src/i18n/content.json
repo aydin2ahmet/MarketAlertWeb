@@ -189,6 +189,7 @@
     "MarketAlert ne yapar?",
     "MarketAlert bir kripto piyasa tarayıcısıdır. Sesle ya da yazarak bir koşul söylersin, örneğin “Spot USDT'de RSI 30'un altına inen ve hacmi ortalamanın 2 katını geçen coinleri haber ver”. MarketAlert bu koşulu sunucularında tüm coinlerde sürekli izler, gerçekleşince push, Telegram ya da webhook ile bildirir. Alım satım yapmaz, borsa hesabına bağlanmaz."
    ],
+   ["Telefonda hangi kripto alarm uygulamasını kullanabilirim?", "MarketAlert, iPhone ve Android için bir kripto alarm uygulamasıdır. App Store'dan ya da Google Play'den indirirsin; fiyat, yüzde değişim, RSI, MACD, hacim ve ortalama alarmlarını telefonundan kurarsın. Bildirim telefonuna gelir, istersen Telegram'a da gönderilir."],
    [
     "Uygulama kapalıyken alarm çalışır mı?",
     "Evet. Alarmlar MarketAlert sunucularında sürekli izlenir; uygulama kapalı ya da arka planda olsa da koşul gerçekleştiğinde bildirim gönderilir."
@@ -224,8 +225,8 @@
   ],
   "disclaimer": "MarketAlert, Binance ile bağlantılı değildir. Bildirimler bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.",
   "meta": {
-   "title": "MarketAlert | Tüm Coinleri Tarayan Kripto Alarmı: RSI, Hacim, Fiyat",
-   "desc": "MarketAlert tek alarmla tüm coinlerde RSI, MACD, hacim ve fiyat koşullarını birlikte izler, gerçekleşince bildirir. Sesle ya da yazarak kur, 7 gün ücretsiz dene."
+   "title": "Kripto Alarm Uygulaması: Fiyat, RSI, Hacim | MarketAlert",
+   "desc": "iPhone ve Android için kripto alarm uygulaması: fiyat, RSI, MACD ve hacim alarmını sesle ya da yazarak kur, tüm coinleri tek alarmla tara. 7 gün ücretsiz dene."
   },
   "ui": {
    "theme": "Temayı değiştir",
@@ -495,6 +496,7 @@
     "What does MarketAlert do?",
     "MarketAlert is a crypto market scanner. You say or type a condition, for example “Tell me about Spot USDT coins whose RSI drops below 30 while volume is over 2× the average.” MarketAlert watches that condition across every coin on its servers and notifies you by push, Telegram or webhook when it's met. It doesn't trade and never connects to your exchange account."
    ],
+   ["Which crypto alert app can I use on my phone?", "MarketAlert is a crypto alert app for iPhone and Android. Download it from the App Store or Google Play and set price, percent change, RSI, MACD, volume and moving average alerts on your phone. The notification arrives on your phone and, if you like, on Telegram too."],
    [
     "Do alerts work when the app is closed?",
     "Yes. Alerts are watched continuously on MarketAlert servers, so you are notified even when the app is closed or in the background."
@@ -530,8 +532,8 @@
   ],
   "disclaimer": "MarketAlert is not affiliated with Binance. Notifications are for information only and are not investment advice.",
   "meta": {
-   "title": "MarketAlert | Crypto Alerts That Scan Every Coin: RSI, Volume, Price",
-   "desc": "One MarketAlert alert watches RSI, MACD, volume and price together across every coin and notifies you when they're met. Set it by voice or text, try it free for 7 days."
+   "title": "Crypto Alert App: Price, RSI and Volume Alerts | MarketAlert",
+   "desc": "Crypto alert app for iPhone and Android: set price, RSI, MACD and volume alerts by voice or text and scan every coin with one alert. Try it free for 7 days."
   },
   "ui": {
    "theme": "Toggle theme",
@@ -801,6 +803,7 @@
     "MarketAlert 能做什么？",
     "MarketAlert 是一款加密货币市场扫描工具。你用语音或文字说出一个条件，例如“现货 USDT 中 RSI 跌破 30 且成交量超过平均 2 倍的币种提醒我”。MarketAlert 会在服务器上对所有币种持续监控这个条件，满足时通过推送、Telegram 或 webhook 通知你。它不会交易，也不会连接你的交易所账户。"
    ],
+   ["手机上可以用哪款加密货币提醒 App？", "MarketAlert 是一款适用于 iPhone 和 Android 的加密货币提醒 App。从 App Store 或 Google Play 下载后，就能在手机上设置价格、涨跌幅、RSI、MACD、成交量和均线提醒。通知会发送到你的手机，也可以同时发送到 Telegram。"],
    [
     "应用关闭时提醒还有效吗？",
     "有效。提醒在 MarketAlert 服务器上持续监控，即使应用关闭或在后台，条件满足时也会通知你。"
@@ -836,8 +839,8 @@
   ],
   "disclaimer": "MarketAlert 与 Binance 无关联。通知仅供参考，不构成投资建议。",
   "meta": {
-   "title": "MarketAlert | 扫描所有币种的加密货币提醒：RSI、成交量、价格",
-   "desc": "MarketAlert 用一个提醒在所有币种上同时监控 RSI、MACD、成交量和价格条件，满足时立即通知你。用语音或文字设置，免费试用 7 天。"
+   "title": "加密货币提醒 App：价格、RSI、成交量提醒 | MarketAlert",
+   "desc": "适用于 iPhone 和 Android 的加密货币提醒 App：用语音或文字设置价格、RSI、MACD 和成交量提醒，一个提醒扫描所有币种。免费试用 7 天。"
   },
   "ui": {
    "theme": "切换主题",
@@ -1107,6 +1110,7 @@
     "¿Qué hace MarketAlert?",
     "MarketAlert es un escáner del mercado cripto. Dices o escribes una condición, por ejemplo “Avísame de las monedas de Spot USDT con RSI por debajo de 30 y volumen más de 2 veces la media”. MarketAlert vigila esa condición en todas las monedas desde sus servidores y te avisa por push, Telegram o webhook cuando se cumple. No opera ni se conecta a tu cuenta del exchange."
    ],
+   ["¿Qué app de alertas de criptomonedas puedo usar en el móvil?", "MarketAlert es una app de alertas de criptomonedas para iPhone y Android. La descargas en App Store o Google Play y creas desde el móvil alertas de precio, cambio porcentual, RSI, MACD, volumen y medias móviles. La notificación llega a tu móvil y, si quieres, también a Telegram."],
    [
     "¿Las alertas funcionan con la app cerrada?",
     "Sí. Las alertas se vigilan continuamente en los servidores de MarketAlert, así que te avisamos aunque la app esté cerrada o en segundo plano."
@@ -1142,8 +1146,8 @@
   ],
   "disclaimer": "MarketAlert no está afiliado a Binance. Los avisos son solo informativos y no constituyen asesoramiento de inversión.",
   "meta": {
-   "title": "MarketAlert | Alertas cripto que escanean todas las monedas: RSI, volumen, precio",
-   "desc": "Una sola alerta de MarketAlert vigila a la vez RSI, MACD, volumen y precio en todas las monedas y te avisa cuando se cumplen. Por voz o texto, pruébalo 7 días gratis."
+   "title": "App de alertas cripto: precio, RSI y volumen | MarketAlert",
+   "desc": "App de alertas de criptomonedas para iPhone y Android: crea alertas de precio, RSI, MACD y volumen por voz o texto y escanea todas las monedas. Pruébala 7 días gratis."
   },
   "ui": {
    "theme": "Cambiar tema",
@@ -1413,6 +1417,7 @@
     "MarketAlert क्या करता है?",
     "MarketAlert एक क्रिप्टो मार्केट स्कैनर है। आप बोलकर या लिखकर एक शर्त बताते हैं, जैसे “Spot USDT में जिन कॉइन का RSI 30 से नीचे जाए और वॉल्यूम औसत के 2 गुना से ज़्यादा हो, मुझे बताओ”। MarketAlert अपने सर्वर पर सभी कॉइन में यह शर्त लगातार देखता है और पूरी होने पर push, Telegram या webhook से सूचना देता है। यह ट्रेड नहीं करता और आपके एक्सचेंज खाते से नहीं जुड़ता।"
    ],
+   ["फ़ोन पर कौन सा crypto alert app इस्तेमाल कर सकते हैं?", "MarketAlert iPhone और Android के लिए एक crypto alert app है। इसे App Store या Google Play से डाउनलोड करें और फ़ोन पर ही कीमत, प्रतिशत बदलाव, RSI, MACD, वॉल्यूम और मूविंग एवरेज के अलर्ट बनाएं। सूचना आपके फ़ोन पर आती है और चाहें तो Telegram पर भी।"],
    [
     "क्या ऐप बंद होने पर भी अलर्ट काम करते हैं?",
     "हां। अलर्ट MarketAlert के सर्वर पर लगातार देखे जाते हैं, इसलिए ऐप बंद हो या बैकग्राउंड में, शर्त पूरी होते ही सूचना मिलती है।"
@@ -1448,8 +1453,8 @@
   ],
   "disclaimer": "MarketAlert का Binance से कोई संबंध नहीं है। सूचनाएं केवल जानकारी के लिए हैं, निवेश सलाह नहीं।",
   "meta": {
-   "title": "MarketAlert | सभी कॉइन स्कैन करने वाले क्रिप्टो अलर्ट: RSI, वॉल्यूम, कीमत",
-   "desc": "MarketAlert एक ही अलर्ट से सभी कॉइन पर RSI, MACD, वॉल्यूम और कीमत की शर्तें एक साथ देखता है और पूरी होने पर सूचना देता है। आवाज़ या टेक्स्ट से बनाएं, 7 दिन मुफ़्त आज़माएँ।"
+   "title": "Crypto Alert App: क्रिप्टो प्राइस और RSI अलर्ट | MarketAlert",
+   "desc": "iPhone और Android के लिए crypto alert app: कीमत, RSI, MACD और वॉल्यूम अलर्ट बोलकर या लिखकर बनाएं, एक अलर्ट से सभी कॉइन स्कैन करें। 7 दिन मुफ़्त आज़माएँ।"
   },
   "ui": {
    "theme": "थीम बदलें",
@@ -1719,6 +1724,7 @@
     "ماذا يفعل MarketAlert؟",
     "MarketAlert ماسح لسوق العملات الرقمية. تقول أو تكتب شرطًا، مثل «أخبرني بعملات Spot USDT التي ينخفض فيها RSI تحت 30 ويتجاوز حجمها ضعفي المتوسط». يراقب MarketAlert هذا الشرط على كل العملات من خوادمه ويخبرك عبر الإشعارات أو Telegram أو webhook عند تحققه. لا يتداول ولا يتصل بحسابك في المنصة."
    ],
+   ["ما تطبيق تنبيهات العملات الرقمية الذي يمكنني استخدامه على الهاتف؟", "MarketAlert تطبيق تنبيهات للعملات الرقمية يعمل على iPhone وAndroid. نزّله من App Store أو Google Play وأنشئ من هاتفك تنبيهات السعر والتغير بالنسبة المئوية وRSI وMACD والحجم والمتوسطات المتحركة. يصل الإشعار إلى هاتفك، وإلى Telegram أيضًا إن أردت."],
    [
     "هل تعمل التنبيهات والتطبيق مغلق؟",
     "نعم. تُراقَب التنبيهات باستمرار على خوادم MarketAlert، فيصلك التنبيه حتى لو كان التطبيق مغلقًا."
@@ -1754,8 +1760,8 @@
   ],
   "disclaimer": "MarketAlert غير تابع لـ Binance. التنبيهات للمعلومات فقط وليست نصيحة استثمارية.",
   "meta": {
-   "title": "MarketAlert | تنبيهات كريبتو تفحص كل العملات: RSI والحجم والسعر",
-   "desc": "يراقب MarketAlert شروط RSI وMACD والحجم والسعر معًا على كل العملات بتنبيه واحد ويخبرك عند تحققها. أنشئه بالصوت أو الكتابة، وجرّبه مجانًا 7 أيام."
+   "title": "تطبيق تنبيهات العملات الرقمية: السعر وRSI | MarketAlert",
+   "desc": "تطبيق تنبيهات العملات الرقمية لأجهزة iPhone وAndroid: أنشئ تنبيهات السعر وRSI وMACD والحجم بالصوت أو الكتابة وافحص كل العملات بتنبيه واحد. جرّبه مجانًا 7 أيام."
   },
   "ui": {
    "theme": "تبديل المظهر",
@@ -2025,6 +2031,7 @@
     "O que o MarketAlert faz?",
     "O MarketAlert é um scanner do mercado cripto. Você fala ou digita uma condição, por exemplo “Me avise das moedas do Spot USDT com RSI abaixo de 30 e volume acima de 2 vezes a média”. O MarketAlert monitora essa condição em todas as moedas nos servidores dele e avisa por push, Telegram ou webhook quando ela se cumpre. Ele não opera nem se conecta à sua conta na exchange."
    ],
+   ["Qual app de alertas de criptomoedas posso usar no celular?", "O MarketAlert é um app de alertas de criptomoedas para iPhone e Android. Você baixa na App Store ou no Google Play e cria pelo celular alertas de preço, variação percentual, RSI, MACD, volume e médias móveis. A notificação chega no seu celular e, se quiser, também no Telegram."],
    [
     "Os alertas funcionam com o app fechado?",
     "Sim. Os alertas são monitorados continuamente nos servidores do MarketAlert, então você é avisado mesmo com o app fechado ou em segundo plano."
@@ -2060,8 +2067,8 @@
   ],
   "disclaimer": "O MarketAlert não tem vínculo com a Binance. Os avisos são apenas informativos e não são recomendação de investimento.",
   "meta": {
-   "title": "MarketAlert | Alertas cripto que escaneiam todas as moedas: RSI, volume, preço",
-   "desc": "O MarketAlert monitora juntos RSI, MACD, volume e preço em todas as moedas com um só alerta e avisa quando se cumprem. Crie por voz ou texto, teste grátis por 7 dias."
+   "title": "App de alertas cripto: preço, RSI e volume | MarketAlert",
+   "desc": "App de alertas de criptomoedas para iPhone e Android: crie alertas de preço, RSI, MACD e volume por voz ou texto e escaneie todas as moedas. Teste grátis por 7 dias."
   },
   "ui": {
    "theme": "Mudar tema",
@@ -2331,6 +2338,7 @@
     "Que fait MarketAlert ?",
     "MarketAlert est un scanner du marché crypto. Vous dites ou écrivez une condition, par exemple « Préviens-moi des cryptos Spot USDT dont le RSI passe sous 30 avec un volume supérieur à 2 fois la moyenne ». MarketAlert surveille cette condition sur toutes les cryptos depuis ses serveurs et vous prévient par push, Telegram ou webhook quand elle est remplie. Il ne passe aucun ordre et ne se connecte jamais à votre compte d’exchange."
    ],
+   ["Quelle application d’alerte crypto utiliser sur mobile ?", "MarketAlert est une application d’alerte crypto pour iPhone et Android. Téléchargez-la sur l’App Store ou Google Play, puis créez depuis votre téléphone des alertes de prix, de variation en pourcentage, de RSI, de MACD, de volume et de moyennes mobiles. La notification arrive sur votre téléphone et, si vous le souhaitez, sur Telegram."],
    [
     "Les alertes fonctionnent-elles app fermée ?",
     "Oui. Les alertes sont surveillées en continu sur les serveurs de MarketAlert : vous êtes prévenu même si l’app est fermée ou en arrière-plan."
@@ -2366,8 +2374,8 @@
   ],
   "disclaimer": "MarketAlert n’est pas affilié à Binance. Les notifications sont fournies à titre d’information et ne constituent pas un conseil en investissement.",
   "meta": {
-   "title": "MarketAlert | Alertes crypto qui scannent toutes les cryptos : RSI, volume, prix",
-   "desc": "Une alerte MarketAlert surveille RSI, MACD, volume et prix ensemble sur toutes les cryptos et vous prévient quand ils sont réunis. À la voix ou par écrit, 7 jours d’essai gratuit."
+   "title": "Application d’alerte crypto : prix, RSI, volume | MarketAlert",
+   "desc": "Application d’alerte crypto pour iPhone et Android : créez des alertes de prix, RSI, MACD et volume à la voix ou par écrit, sur toutes les cryptos. 7 jours d’essai gratuit."
   },
   "ui": {
    "theme": "Changer de thème",
@@ -2637,6 +2645,7 @@
     "Что делает MarketAlert?",
     "MarketAlert — сканер криптовалютного рынка. Вы говорите или пишете условие, например «Сообщи о монетах Spot USDT, у которых RSI ниже 30, а объём больше среднего в 2 раза». MarketAlert следит за этим условием на всех монетах на своих серверах и сообщает через push, Telegram или webhook, когда оно выполнено. Он не торгует и не подключается к вашему аккаунту на бирже."
    ],
+   ["Какое приложение для крипто-алертов поставить на телефон?", "MarketAlert — приложение для крипто-алертов на iPhone и Android. Скачайте его в App Store или Google Play и настройте на телефоне оповещения о цене, изменении в процентах, RSI, MACD, объёме и скользящих средних. Уведомление придёт на телефон, а при желании и в Telegram."],
    [
     "Работают ли оповещения, когда приложение закрыто?",
     "Да. Оповещения постоянно отслеживаются на серверах MarketAlert, поэтому вы получите уведомление, даже если приложение закрыто или в фоне."
@@ -2672,8 +2681,8 @@
   ],
   "disclaimer": "MarketAlert не связан с Binance. Уведомления носят информационный характер и не являются инвестиционной рекомендацией.",
   "meta": {
-   "title": "MarketAlert | крипто-оповещения, которые сканируют все монеты: RSI, объём, цена",
-   "desc": "Одно оповещение MarketAlert следит за RSI, MACD, объёмом и ценой на всех монетах сразу и сообщает, когда условия выполнены. Голосом или текстом, 7 дней бесплатно."
+   "title": "Приложение крипто-алертов: цена, RSI, объём | MarketAlert",
+   "desc": "Приложение для крипто-алертов на iPhone и Android: оповещения о цене, RSI, MACD и объёме голосом или текстом, проверка всех монет сразу. 7 дней бесплатно."
   },
   "ui": {
    "theme": "Сменить тему",
@@ -2943,6 +2952,7 @@
     "Was macht MarketAlert?",
     "MarketAlert ist ein Krypto-Marktscanner. Du sprichst oder tippst eine Bedingung, zum Beispiel „Melde mir Spot-USDT-Coins mit RSI unter 30 und Volumen über dem 2-Fachen des Durchschnitts“. MarketAlert überwacht diese Bedingung auf seinen Servern über alle Coins und benachrichtigt dich per Push, Telegram oder Webhook, sobald sie erfüllt ist. Die App handelt nicht und verbindet sich nie mit deinem Börsenkonto."
    ],
+   ["Welche Krypto-Alarm-App kann ich auf dem Handy nutzen?", "MarketAlert ist eine Krypto-Alarm-App für iPhone und Android. Du lädst sie im App Store oder bei Google Play und richtest Alarme für Kurs, prozentuale Änderung, RSI, MACD, Volumen und gleitende Durchschnitte direkt auf dem Handy ein. Die Benachrichtigung kommt auf dein Handy und auf Wunsch auch per Telegram."],
    [
     "Funktionieren Alarme bei geschlossener App?",
     "Ja. Alarme werden ständig auf den MarketAlert-Servern überwacht; du wirst auch benachrichtigt, wenn die App geschlossen ist."
@@ -2978,8 +2988,8 @@
   ],
   "disclaimer": "MarketAlert ist nicht mit Binance verbunden. Benachrichtigungen dienen nur der Information und sind keine Anlageberatung.",
   "meta": {
-   "title": "MarketAlert | Krypto-Alarme, die alle Coins scannen: RSI, Volumen, Preis",
-   "desc": "Ein MarketAlert-Alarm überwacht RSI, MACD, Volumen und Preis zusammen über alle Coins und meldet sich, sobald sie erfüllt sind. Per Sprache oder Text, 7 Tage kostenlos testen."
+   "title": "Krypto-Alarm-App: Kurs, RSI und Volumen | MarketAlert",
+   "desc": "Krypto-Alarm-App für iPhone und Android: Kurs-, RSI-, MACD- und Volumenalarme per Sprache oder Text einrichten, alle Coins mit einem Alarm scannen. 7 Tage gratis testen."
   },
   "ui": {
    "theme": "Design wechseln",
@@ -3249,6 +3259,7 @@
     "MarketAlert は何をしますか？",
     "MarketAlert は暗号資産マーケットスキャナーです。「現物 USDT で RSI が 30 を下回り、出来高が平均の2倍を超えた銘柄を知らせて」のように、条件を話すか入力します。MarketAlert はサーバー上で全銘柄についてその条件を監視し続け、条件がそろうとプッシュ、Telegram、Webhook で通知します。売買は行わず、取引所アカウントにも接続しません。"
    ],
+   ["スマホで使える仮想通貨アラートアプリは？", "MarketAlert は iPhone と Android で使える仮想通貨アラートアプリです。App Store または Google Play からダウンロードし、価格・変動率・RSI・MACD・出来高・移動平均のアラートをスマホで設定できます。通知はスマホに届き、Telegram でも受け取れます。"],
    [
     "アプリを閉じていてもアラートは動きますか？",
     "はい。アラートは MarketAlert のサーバーで常に監視されているため、アプリが閉じていてもバックグラウンドでも通知が届きます。"
@@ -3284,8 +3295,8 @@
   ],
   "disclaimer": "MarketAlert は Binance とは提携していません。通知は情報提供を目的としたもので、投資助言ではありません。",
   "meta": {
-   "title": "MarketAlert | 全銘柄をスキャンする暗号資産アラート：RSI・出来高・価格",
-   "desc": "MarketAlert は1つのアラートで全銘柄の RSI・MACD・出来高・価格の条件を同時に監視し、条件がそろうと通知します。音声でも文字でも設定でき、7日間無料でお試しいただけます。"
+   "title": "仮想通貨アラートアプリ：価格・RSI・出来高を通知 | MarketAlert",
+   "desc": "iPhone・Android対応の仮想通貨アラートアプリ。価格・RSI・MACD・出来高のアラートを音声や文字で設定し、1つのアラートで全銘柄をスキャン。7日間無料でお試しいただけます。"
   },
   "ui": {
    "theme": "テーマを切り替え",
