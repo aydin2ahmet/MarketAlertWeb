@@ -226,7 +226,7 @@
   "disclaimer": "MarketAlert, Binance ile bağlantılı değildir. Bildirimler bilgilendirme amaçlıdır, yatırım tavsiyesi değildir.",
   "meta": {
    "title": "Kripto Alarm Uygulaması: Fiyat, RSI, Hacim | MarketAlert",
-   "desc": "iPhone ve Android için kripto alarm uygulaması: fiyat, RSI, MACD ve hacim alarmını sesle ya da yazarak kur, tüm coinleri tek alarmla tara. 7 gün ücretsiz dene."
+   "desc": "iPhone ve Android için kripto ve coin alarm uygulaması: fiyat, RSI ve hacim alarmını sesle ya da yazarak kur, tüm coinleri tek alarmla tara. 7 gün ücretsiz dene."
   },
   "ui": {
    "theme": "Temayı değiştir",
@@ -1146,7 +1146,7 @@
   ],
   "disclaimer": "MarketAlert no está afiliado a Binance. Los avisos son solo informativos y no constituyen asesoramiento de inversión.",
   "meta": {
-   "title": "App de alertas cripto: precio, RSI y volumen | MarketAlert",
+   "title": "App de alertas de criptomonedas: precio y RSI | MarketAlert",
    "desc": "App de alertas de criptomonedas para iPhone y Android: crea alertas de precio, RSI, MACD y volumen por voz o texto y escanea todas las monedas. Pruébala 7 días gratis."
   },
   "ui": {
@@ -2067,7 +2067,7 @@
   ],
   "disclaimer": "O MarketAlert não tem vínculo com a Binance. Os avisos são apenas informativos e não são recomendação de investimento.",
   "meta": {
-   "title": "App de alertas cripto: preço, RSI e volume | MarketAlert",
+   "title": "App de alerta de criptomoedas: preço e RSI | MarketAlert",
    "desc": "App de alertas de criptomoedas para iPhone e Android: crie alertas de preço, RSI, MACD e volume por voz ou texto e escaneie todas as moedas. Teste grátis por 7 dias."
   },
   "ui": {
@@ -2681,7 +2681,7 @@
   ],
   "disclaimer": "MarketAlert не связан с Binance. Уведомления носят информационный характер и не являются инвестиционной рекомендацией.",
   "meta": {
-   "title": "Приложение крипто-алертов: цена, RSI, объём | MarketAlert",
+   "title": "Crypto Alert App: крипто-алерты о цене и RSI | MarketAlert",
    "desc": "Приложение для крипто-алертов на iPhone и Android: оповещения о цене, RSI, MACD и объёме голосом или текстом, проверка всех монет сразу. 7 дней бесплатно."
   },
   "ui": {
