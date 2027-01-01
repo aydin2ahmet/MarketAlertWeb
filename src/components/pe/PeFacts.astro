@@ -1,0 +1,12 @@
+---
+/** "PEPE hakkında 6 hap bilgi". Kaynaklar altta. */
+import '../../styles/pe.css';
+interface Props { pe: any; srcHtml: string }
+const { pe, srcHtml } = Astro.props;
+const n = pe.facts.length;
+---
+<section class="pe-f guide-section" id="facts">
+  <h2>{pe.factsT}</h2>
+  <ol class="pe-f6">{pe.facts.map((f: string[], i: number) => <li><span class="no" dir="ltr">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</span><b>{f[0]}</b><small>{f[1]}</small><p>{f[2]}</p></li>)}</ol>
+  <p class="pe-src" set:html={srcHtml} />
+</section>

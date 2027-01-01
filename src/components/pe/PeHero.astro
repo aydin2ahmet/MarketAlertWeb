@@ -1,0 +1,99 @@
+---
+/**
+ * İlk ekran, tasarım C "Damla ve bardak" (2027-01-01, Ahmet). Su seviyesi PEPE'nin fiyatı, turuncu çizgi hedef; damla düşünce artar, Zilbe içince azalır.
+ * Düğmeler: yukarı geçer (çalar), altına iner (çalar), sıfır eksik (sessiz). Her olayda sahne durur, cümle okunur.
+ * Düğmeye dokunulmadıkça üç durum sırayla oynar. JS yoksa ya da hareket azaltma açıksa seçilen düğmenin son hâli durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { PE_C, peBox, peEnd, peGoal, pePush, peScene } from '../../lib/pe-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/pe.css';
+interface Props { code: string; hreflang: string; pe: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, pe, h1, introHtml, setupTitle } = Astro.props;
+const loc = dateLocale(hreflang), T = pe.scene, s = PE_C[0], end = peEnd(s), push = PE_C.map(q => pePush(code, loc, q));
+const cfg = { loc, T, hints: pe.hints, push };
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>';
+---
+<section class="pe-h" data-pe-h data-cfg={JSON.stringify(cfg)}>
+  <div class="pe-bleed pe-st up hit" role="img" aria-label={pe.alt}>
+    <button class="pe-snd" type="button" aria-pressed="false" data-on={pe.sndOn} data-off={pe.sndOff}><Fragment set:html={SPK} /><span>{pe.sndOff}</span></button>
+    <b class="pe-ff" aria-hidden="true">{pe.ff}</b>
+    <p class="pe-big" aria-hidden="true" set:html={T.up[end]} />
+    <p class="pe-prc" aria-hidden="true"><span class="n" dir="ltr" set:html={peBox(loc, s.v[end])} /><span class="g" set:html={peGoal(T, loc, s)} /></p>
+    <div class="pe-pd" aria-hidden="true"><Fragment set:html={peScene(900, s, end, T, loc, 'pe-cd', 'd') + peScene(374, s, end, T, loc, 'pe-cm', 'm')} /><Zb who="zilbo" class="pe-zo" /><Zb who="zilbe" class="pe-ze" /><Zb who="zilba" class="pe-za" /></div>
+    <div class="pe-pp on" aria-hidden="true"><img src="/icons/logo-96.png" width="34" height="34" alt="" /><div><div class="h"><span>MarketAlert</span><span>{pe.now}</span></div><strong>{push[0][0]}</strong><span class="b" dir="ltr">{push[0][1]}</span></div></div>
+  </div>
+  <div class="pe-kn">
+    <span class="pe-ig" role="group" aria-label={pe.aria}>{pe.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed={String(j === 0)}>{k}</button>)}</span>
+    <p class="pe-cap">{pe.hints[0]}</p>
+  </div>
+  <div class="pe-head">
+    <p class="pe-kick">{pe.kicker}</p><h1>{h1}</h1>
+    <p class="pe-intro" set:html={introHtml} />
+    <a class="btn" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime, zbReduce, sleep } from '../../lib/zb';
+  import { snBind, snHear } from '../../lib/sn-audio';
+  import { PE_C, peBox, peDrop, peEnd, peGoal, peScene, peVal, peWater } from '../../lib/pe-data';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-pe-h]')) {
+    const C = JSON.parse(r.dataset.cfg || '{}');
+    const S = r.querySelector<HTMLElement>('.pe-st')!, q = (s: string, e: Element = S) => e.querySelector<HTMLElement>(s)!;
+    const pd = q('.pe-pd'), big = q('.pe-big'), num = q('.pe-prc .n'), goal = q('.pe-prc .g'), pp = q('.pe-pp'), cap = q('.pe-cap', r);
+    const Z = [q('.pe-zo'), q('.pe-ze'), q('.pe-za')];
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')];
+    let si = 0, k = 0, auto = true, w = 0;
+    snBind(q('.pe-snd') as HTMLButtonElement);
+    zbPrime(r);
+    /* Genişlik değişmedikçe sahne yeniden kurulmaz; yalnız su, damla ve sayı değişir. */
+    const at = (x: number) => {
+      const s = PE_C[si], [l, f] = peWater(w, s, x), [o, t] = peDrop(w, s, x), d = q('.drp', pd);
+      q('.wtl', pd).setAttribute('d', l); q('.wtr', pd).setAttribute('d', f); d.style.opacity = String(o); d.setAttribute('transform', t);
+      num.innerHTML = peBox(C.loc, peVal(s, x));
+    };
+    const draw = (i: number) => {
+      if (pd.clientWidth !== w) { w = pd.clientWidth; pd.querySelectorAll(':scope > svg').forEach(e => e.remove()); pd.insertAdjacentHTML('afterbegin', peScene(w, PE_C[si], i, C.T, C.loc, 'pe-cl')); }
+      at(i);
+    };
+    const pick = (i: number) => { si = i; bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); cap.textContent = C.hints[i]; };
+    const say = (i: number) => { big.innerHTML = C.T[PE_C[si].k][i]; };
+    const reset = () => {
+      const s = PE_C[si]; pp.classList.remove('on'); big.classList.remove('hot'); S.classList.remove('hit', 'sil');
+      PE_C.forEach(c => S.classList.toggle(c.k, c === s)); goal.innerHTML = peGoal(C.T, C.loc, s);
+    };
+    const end = () => {
+      const s = PE_C[si], t = C.push[si]; q('strong', pp).textContent = t[0]; q('.b', pp).textContent = t[1];
+      S.classList.toggle('hit', s.ring); S.classList.toggle('sil', !s.ring); pp.classList.toggle('on', s.ring);
+    };
+    const still = () => { const e = peEnd(PE_C[si]); reset(); draw(e); say(e); end(); };
+    if (zbReduce) { still(); bs.forEach((b, i) => b.onclick = () => { pick(i); still(); }); addEventListener('resize', still); continue; }
+    const tween = (i: number, ok: () => boolean) => new Promise<void>(done => {
+      const t0 = performance.now();
+      const f = (now: number) => { if (!ok()) return done(); const p = Math.min(1, Math.max(0, now - t0) / 1500); at(p < 1 ? i - 1 + p : i); if (p < 1) requestAnimationFrame(f); else done(); };
+      requestAnimationFrame(f);
+    });
+    const run = async (n: number) => {
+      const ok = () => n === k, s = PE_C[si], e = peEnd(s);
+      reset(); draw(0); say(0);
+      await sleep(2200);
+      for (let i = 1; i <= e; i++) {
+        if (!ok()) return;
+        await tween(i, ok); if (!ok()) return;
+        say(i);
+        if (i < e) { zbPlay(Z[i % 2 ? 0 : 2], i % 2 ? 'zilbo-el' : 'zilba-el'); if (s.v[i] < s.v[i - 1]) zbPlay(Z[1], 'zilbe-el'); await sleep(1900); }
+      }
+      if (!ok()) return;
+      big.classList.add('hot'); end();
+      if (s.ring) { snHear('crystal'); zbPlay(Z[0], 'zilbo-zipla'); zbPlay(Z[1], 'zilbe-sevin'); zbPlay(Z[2], 'zilba-zil'); await sleep(1800); if (ok()) zbPlay(Z[0], 'zilbo-zil'); await sleep(4000); }
+      else { zbPlay(Z[0], 'zilbo-el'); zbPlay(Z[1], 'zilbe-el'); zbPlay(Z[2], 'zilba-sasir'); await sleep(5800); }
+      if (ok() && auto) pick((si + 1) % PE_C.length);
+    };
+    const loop = async () => { const n = ++k; while (n === k) await run(n); };
+    bs.forEach((b, i) => b.onclick = () => { auto = false; pick(i); if (S.dataset.on) loop(); });
+    let rz = 0;
+    addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { if (pd.clientWidth !== w && S.dataset.on) loop(); }, 150); });
+    new IntersectionObserver(es => { S.classList.toggle('off', !es[0].isIntersecting); if (es[0].isIntersecting) { if (!S.dataset.on) { S.dataset.on = '1'; loop(); } } else { S.dataset.on = ''; k++; } }, { threshold: .1 }).observe(S);
+  }
+</script>
