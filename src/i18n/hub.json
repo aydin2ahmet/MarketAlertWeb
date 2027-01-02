@@ -75,6 +75,7 @@
   {
    "id": "help",
    "pages": [
+    "features/crypto-alert-app",
     "features/guest-mode",
     "guides/support-resistance-alerts",
     "guides/stop-level-alerts",
@@ -186,7 +187,8 @@
    "learn/ema-vs-sma": "EMA ve SMA farkı, hangisi önce haber verir, alarmda hangisi seçilir.",
    "features/breakout-volume-alerts": "24 saatin zirvesi yüksek hacimle kırılınca.",
    "guides/stop-level-alerts": "Fiyat stop seviyenin altına inince haber al, istersen biraz önce de.",
-   "learn/closed-candle-alerts": "İndikatör alarmı neden mum kapanınca gelir, fiyat alarmı neden beklemez."
+   "learn/closed-candle-alerts": "İndikatör alarmı neden mum kapanınca gelir, fiyat alarmı neden beklemez.",
+   "features/crypto-alert-app": "Uygulamanın gerçek ekranlarında dokunarak gez."
   },
   "faq": [
    [
@@ -302,7 +304,8 @@
    "learn/ema-vs-sma": "EMA vs SMA: the difference, which tells you first, which to pick.",
    "features/breakout-volume-alerts": "When the 24-hour high breaks on high volume.",
    "guides/stop-level-alerts": "Hear when the price falls below your stop, or a little earlier.",
-   "learn/closed-candle-alerts": "Why indicator alerts wait for the candle to close and price alerts do not."
+   "learn/closed-candle-alerts": "Why indicator alerts wait for the candle to close and price alerts do not.",
+   "features/crypto-alert-app": "Tap through the app’s real screens."
   },
   "faq": [
    [
@@ -418,7 +421,8 @@
    "learn/ema-vs-sma": "EMA oder SMA: der Unterschied, wer zuerst reagiert, was zum Alarm passt.",
    "features/breakout-volume-alerts": "Wenn das 24h-Hoch mit hohem Volumen bricht.",
    "guides/stop-level-alerts": "Nachricht, wenn der Preis unter deinen Stop fällt, auf Wunsch etwas früher.",
-   "learn/closed-candle-alerts": "Warum Indikator-Alarme auf den Kerzenschluss warten und Preisalarme nicht."
+   "learn/closed-candle-alerts": "Warum Indikator-Alarme auf den Kerzenschluss warten und Preisalarme nicht.",
+   "features/crypto-alert-app": "Tippe dich durch die echten Bildschirme der App."
   },
   "faq": [
    [
@@ -534,7 +538,8 @@
    "learn/ema-vs-sma": "Diferencia entre EMA y SMA, cuál avisa antes y cuál elegir.",
    "features/breakout-volume-alerts": "Cuando el máximo de 24 h se rompe con mucho volumen.",
    "guides/stop-level-alerts": "Entérate cuando el precio baje de tu stop, o un poco antes.",
-   "learn/closed-candle-alerts": "Por qué las alertas de indicadores esperan el cierre de vela y las de precio no."
+   "learn/closed-candle-alerts": "Por qué las alertas de indicadores esperan el cierre de vela y las de precio no.",
+   "features/crypto-alert-app": "Recorre las pantallas reales de la app tocándolas."
   },
   "faq": [
    [
@@ -650,7 +655,8 @@
    "learn/ema-vs-sma": "EMA ou SMA : la différence, laquelle prévient d’abord, laquelle choisir.",
    "features/breakout-volume-alerts": "Quand le plus haut 24 h est cassé avec un fort volume.",
    "guides/stop-level-alerts": "Sois prévenu quand le prix passe sous ton stop, ou un peu avant.",
-   "learn/closed-candle-alerts": "Pourquoi une alerte d’indicateur attend la clôture et pas une alerte de prix."
+   "learn/closed-candle-alerts": "Pourquoi une alerte d’indicateur attend la clôture et pas une alerte de prix.",
+   "features/crypto-alert-app": "Parcours les vrais écrans de l’app en les touchant."
   },
   "faq": [
    [
@@ -766,7 +772,8 @@
    "learn/ema-vs-sma": "Diferença entre EMA e SMA, qual avisa antes e qual escolher.",
    "features/breakout-volume-alerts": "Quando a máxima de 24 h é rompida com volume alto.",
    "guides/stop-level-alerts": "Saiba quando o preço cair abaixo do seu stop, ou um pouco antes.",
-   "learn/closed-candle-alerts": "Por que o alerta de indicador espera o candle fechar e o de preço não."
+   "learn/closed-candle-alerts": "Por que o alerta de indicador espera o candle fechar e o de preço não.",
+   "features/crypto-alert-app": "Navegue pelas telas reais do app com um toque."
   },
   "faq": [
    [
@@ -882,7 +889,8 @@
    "learn/ema-vs-sma": "EMA и SMA: разница, что реагирует раньше и что выбрать.",
    "features/breakout-volume-alerts": "Когда максимум за 24 ч пробит на высоком объёме.",
    "guides/stop-level-alerts": "Узнайте, когда цена опустится ниже стопа, или чуть раньше.",
-   "learn/closed-candle-alerts": "Почему алерт по индикатору ждёт закрытия свечи, а алерт по цене — нет."
+   "learn/closed-candle-alerts": "Почему алерт по индикатору ждёт закрытия свечи, а алерт по цене — нет.",
+   "features/crypto-alert-app": "Пройдитесь по настоящим экранам приложения."
   },
   "faq": [
    [
@@ -998,7 +1006,8 @@
    "learn/ema-vs-sma": "EMA 和 SMA 的区别、哪个先有反应、提醒里选哪个。",
    "features/breakout-volume-alerts": "放量突破 24 小时最高价时。",
    "guides/stop-level-alerts": "价格跌破止损位时收到通知，也可以提前一点。",
-   "learn/closed-candle-alerts": "为什么指标提醒要等 K 线收盘，而价格提醒不用等。"
+   "learn/closed-candle-alerts": "为什么指标提醒要等 K 线收盘，而价格提醒不用等。",
+   "features/crypto-alert-app": "点开 App 的真实界面逛一逛。"
   },
   "faq": [
    [
@@ -1114,7 +1123,8 @@
    "learn/ema-vs-sma": "EMAとSMAの違い、先に反応するのはどちらか、アラートでの選び方。",
    "features/breakout-volume-alerts": "24時間高値を高い出来高で更新したとき。",
    "guides/stop-level-alerts": "価格が損切りラインを下回ったら通知。少し手前でも知らせます。",
-   "learn/closed-candle-alerts": "インジケーターのアラートが足の確定を待ち、価格アラートが待たない理由。"
+   "learn/closed-candle-alerts": "インジケーターのアラートが足の確定を待ち、価格アラートが待たない理由。",
+   "features/crypto-alert-app": "アプリの本物の画面をタップして回れます。"
   },
   "faq": [
    [
@@ -1230,7 +1240,8 @@
    "learn/ema-vs-sma": "EMA और SMA में अंतर, कौन पहले बताता है, अलर्ट में कौन सा चुनें।",
    "features/breakout-volume-alerts": "24 घंटे का हाई ज़्यादा वॉल्यूम के साथ टूटे तो।",
    "guides/stop-level-alerts": "कीमत स्टॉप से नीचे जाते ही सूचना पाएँ, चाहें तो थोड़ा पहले भी।",
-   "learn/closed-candle-alerts": "इंडिकेटर अलर्ट कैंडल बंद होने का इंतज़ार क्यों करता है और कीमत अलर्ट क्यों नहीं।"
+   "learn/closed-candle-alerts": "इंडिकेटर अलर्ट कैंडल बंद होने का इंतज़ार क्यों करता है और कीमत अलर्ट क्यों नहीं।",
+   "features/crypto-alert-app": "ऐप की असली स्क्रीन छूकर देखें।"
   },
   "faq": [
    [
@@ -1346,7 +1357,8 @@
    "learn/ema-vs-sma": "الفرق بين EMA وSMA، وأيهما ينبّه أولًا، وأيهما تختار.",
    "features/breakout-volume-alerts": "عندما تُكسر قمة 24 ساعة بحجم تداول مرتفع.",
    "guides/stop-level-alerts": "اعرف عندما ينزل السعر تحت الوقف، أو قبله بقليل.",
-   "learn/closed-candle-alerts": "لماذا ينتظر تنبيه المؤشر إغلاق الشمعة ولا ينتظره تنبيه السعر."
+   "learn/closed-candle-alerts": "لماذا ينتظر تنبيه المؤشر إغلاق الشمعة ولا ينتظره تنبيه السعر.",
+   "features/crypto-alert-app": "تجوّل في شاشات التطبيق الحقيقية باللمس."
   },
   "faq": [
    [

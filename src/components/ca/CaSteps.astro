@@ -1,0 +1,7 @@
+---
+/** Üç adım: sayı, başlık, tek cümle. */
+import '../../styles/ca.css';
+interface Props { steps: string[][]; html: string[] }
+const { steps, html } = Astro.props;
+---
+<ol class="ca-s3">{steps.map((s, i) => <li><b aria-hidden="true">{i + 1}</b><div><h3>{s[0]}</h3><p set:html={html[i]} /></div></li>)}</ol>

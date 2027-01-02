@@ -1,0 +1,24 @@
+---
+/** "İçinde neler var?": dört gerçek ekran kesiti ve tek cümle; karakterler görününce oynar. */
+import Zb from '../eth/Zb.astro';
+import { CA_ROWS, caSrc } from '../../lib/ca-data';
+import '../../styles/ca.css';
+interface Props { code: string; ca: any }
+const { code, ca } = Astro.props;
+const who = ['zilbo', 'zilbe', 'zilba', 'zilbo'] as const;
+---
+<section class="guide-section ca-w" data-ca-w id="inside"><h2>{ca.rowsTitle}</h2>
+  {CA_ROWS.map(([k, w, h], i) => <div class="ca-fr"><div class="ca-cw"><div class="ca-cr"><img class="sh-l" src={caSrc(code, k, 'l')} alt={ca.rows[i][0]} width={w} height={h} loading="lazy" decoding="async" /><img class="sh-d" src={caSrc(code, k, 'd')} alt="" width={w} height={h} loading="lazy" decoding="async" /></div><Zb who={who[i]} /></div><div class="ca-tx"><h3>{ca.rows[i][0]}</h3><p>{ca.rows[i][1]}</p></div></div>)}
+</section>
+<script>
+  import { zbPlay, zbPrime } from '../../lib/zb';
+  for (const r of document.querySelectorAll<HTMLElement>('[data-ca-w]')) {
+    zbPrime(r);
+    [...r.querySelectorAll<HTMLElement>('.ca-fr')].forEach((f, i) => {
+      const z = f.querySelector<HTMLElement>('.zb')!, w = z.dataset.who;
+      z.onclick = () => zbPlay(z, `${w}-zipla`);
+      const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); zbPlay(z, `${w}-${['el', 'sevin', 'zipla', 'zil'][i]}`); } }, { threshold: .5 });
+      io.observe(f);
+    });
+  }
+</script>

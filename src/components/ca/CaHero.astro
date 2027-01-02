@@ -1,0 +1,122 @@
+---
+/**
+ * İlk ekran, tasarım A "Dokunarak dene" (2027-01-02, Ahmet). Telefonun içi gerçek uygulama ekranlarıdır; nereye dokunulursa orası açılır.
+ * Kendi kendine tıklamaz. Dokunulmadıkça dokunulabilen yerler ara sıra kısaca parlar; boş yere dokunulunca da parlar.
+ * Yalnız uygulamanın kendi cevabı kendiliğinden ilerler (dinliyor → kuruldu → bildirim). Düğmeler üç kısayoldur. JS yoksa ilk ekran durur.
+ */
+import Zb from '../eth/Zb.astro';
+import { CA_VERSION, caFirst, caPush, caSrc } from '../../lib/ca-data';
+import { dateLocale } from '../../lib/gc';
+import '../../styles/ca.css';
+interface Props { code: string; hreflang: string; ca: any; h1: string; introHtml: string; setupTitle: string }
+const { code, hreflang, ca, h1, introHtml, setupTitle } = Astro.props;
+const push = caPush(code, dateLocale(hreflang));
+---
+<section class="ca-h" data-ca-h data-code={code} data-v={CA_VERSION}>
+  <div class="ca-bleed ca-st">
+    <p class="ca-big" aria-live="polite" set:html={caFirst(code)} />
+    <div class="ca-ph" tabindex="0" role="group" aria-label={ca.phone}>
+      <div class="ca-sc"><div class="ca-im"><img class="sh-l" src={caSrc(code, 'home1', 'l')} alt={ca.alt} width="600" height="1267" fetchpriority="high" decoding="async" /><img class="sh-d" src={caSrc(code, 'home1', 'd')} alt="" width="600" height="1267" loading="lazy" decoding="async" /></div></div>
+      <div class="ca-hz" aria-hidden="true"></div>
+      <div class="ca-pp" aria-hidden="true"><img src="/icons/logo-96.png" width="28" height="28" alt="" /><div><div class="h"><span>MarketAlert</span></div><strong>{push[0]}</strong><span class="b" dir="ltr">{push[1]}</span></div></div>
+    </div>
+    <Zb who="zilbo" class="ca-zo" /><Zb who="zilbe" class="ca-ze" /><Zb who="zilba" class="ca-za" />
+  </div>
+  <div class="ca-kn"><span class="ca-ig" role="group" aria-label={ca.aria}>{ca.knobs.map((k: string, j: number) => <button type="button" data-s={j} aria-pressed="false">{k}</button>)}</span></div>
+  <div class="ca-head">
+    <p class="ca-kick">{ca.kicker}</p><h1>{h1}</h1>
+    <p class="ca-intro" set:html={introHtml} />
+    <slot />
+    <a class="text-link" href="#setup">{setupTitle} <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<script>
+  import { zbPlay, zbPrime } from '../../lib/zb';
+  type Link = [number, number, number, number, string];
+  type Screen = { L: Link[]; c: string; a?: [string, number] };
+  const TABS = /^(home\d|simp|grid|mk\d|ht\d|ai|chat|setm)$/;
+  const sec = (k: string) => /^(vl|vo)$/.test(k) ? 0 : /^(near|neard|n\d|nsol|qad)$/.test(k) ? 1 : /^(cust|(th|al|dl|mp|hp)\d)$/.test(k) ? 2 : -1;
+  /* Aynı yerdeki seçenekler geçmişte birbirinin yerine geçer; "geri" bir önceki yere çıkar. */
+  const grp = (x: string) => /^(near|neard|n\d)$/.test(x) ? 'n' : /^q[afvrb]$/.test(x) ? 'q' : /^c(type|pr|rsi|vol|move|high)$/.test(x) ? 'c' : /^det[0-4b]$/.test(x) ? 'd' : /^(th|al|dl|mp|hp)\d$/.test(x) ? x.slice(0, 2).replace('hp', 'mp') : x;
+  for (const r of document.querySelectorAll<HTMLElement>('[data-ca-h]')) {
+    const q = (s: string) => r.querySelector<HTMLElement>(s)!;
+    const P = q('.ca-ph'), SC = q('.ca-sc'), HZ = q('.ca-hz'), PP = q('.ca-pp'), big = q('.ca-big'), Z = [q('.ca-zo'), q('.ca-ze'), q('.ca-za')];
+    const WHO = ['zilbo', 'zilbe', 'zilba'], say = (i: number, act: string) => zbPlay(Z[i], `${WHO[i]}-${act}`);
+    const bs = [...r.querySelectorAll<HTMLButtonElement>('[data-s]')], base = `/app/${r.dataset.code}/`, v = `?v=${r.dataset.v}`;
+    const root = document.documentElement;
+    let forced = '';
+    const theme = () => forced || root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const src = (k: string) => `${base}${k}-${theme() === 'dark' ? 'd' : 'l'}.webp${v}`;
+    zbPrime(r);
+    /* Telefonda yazı telefonun üst kenarına değmesin: sığana kadar birer piksel küçülür. */
+    const fit = () => { big.style.fontSize = ''; if (innerWidth > 760) return; let f = parseFloat(getComputedStyle(big).fontSize); while (big.offsetTop + big.offsetHeight > P.offsetTop - 4 && f > 12) big.style.fontSize = (f -= 1) + 'px'; };
+    const txt = (h: string) => { big.innerHTML = h; fit(); };
+    fit(); document.fonts?.ready.then(fit);
+    fetch(`${base}g.json${v}`).then(x => x.json()).then(({ G, T }: { G: Record<string, Screen>; T: Record<string, string> }) => {
+      /* Ziyaretçinin seçimleri: liste çizimi, alarm detayı, piyasa listesi, ısı haritası, renk. Seçilen görünüm ilgili ekranda kalır. */
+      const V: Record<string, any> = { al: 1, dl: 0, mp: 4, hp: 2, th: 0, home: '', mkt: 'l' };
+      let hist = ['home1'], cur = 'home1', at = performance.now(), touched = false, n = 0, pushAt = 0, auto = 0, glowT = 0, seen = true;
+      const MAP: Record<string, () => string> = {
+        '@home': () => V.home || 'home' + V.al, '@det': () => 'det' + V.dl, '@mkt': () => V.mkt === 'h' ? 'ht' + V.hp : 'mk' + V.mp,
+        '@heat': () => { V.mkt = 'h'; return 'ht' + V.hp; }, '@list': () => { V.mkt = 'l'; return 'mk' + V.mp; },
+        '@th': () => 'th' + V.th, '@al': () => 'al' + V.al, '@dl': () => 'dl' + V.dl, '@mp': () => 'mp' + V.mp, '@hp': () => 'hp' + V.hp,
+        '@form': () => [...hist].reverse().find(x => /^(form|edit|copy)$/.test(x)) || 'form',
+        detn: () => { pushAt = V.dl ? 0 : performance.now() + 4200; return 'det' + V.dl; },
+      };
+      const res = (t: string) => MAP[t] ? MAP[t]() : t;
+      const draw = (k: string, how: string) => {
+        const old = [...SC.children] as HTMLElement[], e = document.createElement('div'), i = new Image();
+        i.alt = ''; i.src = src(k); e.className = `ca-im ${how}`; e.append(i); SC.append(e);
+        const show = () => { void e.offsetWidth; e.classList.remove(how); setTimeout(() => old.forEach(x => x.remove()), 440); };
+        i.decode().then(show, show);
+      };
+      const warm = () => G[cur].L.forEach(l => { if (G[l[4]]) new Image().src = src(l[4]); });
+      const go = (t: string, view = false) => {
+        if (t === '@light' || t === '@dark') { forced = t.slice(1); draw(cur, 'fd'); txt(T[forced]); return; }
+        let back = false, key = '';
+        if (t === '@back') { hist.pop(); key = hist.pop() || res('@home'); back = true; } else key = res(t);
+        const m = key.match(/^(th|al|dl|mp|hp)(\d)$/);
+        if (m) { V[m[1]] = +m[2]; if (m[1] === 'al') V.home = ''; if (m[1] === 'mp') V.mkt = 'l'; if (m[1] === 'hp') V.mkt = 'h'; }
+        if (key === 'simp' || key === 'grid') V.home = key;
+        if (view) { V.home = ''; key = 'home' + V.al; }
+        if (key === cur || !G[key]) return;
+        const same = !back && grp(key) === grp(cur);
+        if (t === 'detn') hist = [res('@home')]; else if (same) hist.pop();
+        const i = hist.indexOf(key); if (i >= 0) { hist = hist.slice(0, i); back = true; }
+        if (TABS.test(key) && key !== 'chat') hist = [];
+        hist.push(key); clearTimeout(auto); PP.classList.remove('on'); HZ.innerHTML = ''; cur = key; r.dataset.k = key;
+        draw(key, same || back || TABS.test(key) ? 'fd' : /^(vl|q\w+|sym|ctype|cpr|crsi|cvol|cmove|chigh|rev|coin|srch|nsol|del)$/.test(key) ? 'up' : 'in');
+        txt(G[key].c); say(n++ % 3, /^(qad|qbd|vo|det9|chat)$/.test(key) ? 'sevin' : 'el');
+        const s = sec(key); bs.forEach((b, j) => b.setAttribute('aria-pressed', String(j === s)));
+        if (!/^det[0-4]$/.test(key)) pushAt = 0;
+        at = performance.now(); setTimeout(() => { if (cur === key) warm(); }, 250);
+        const a = G[key].a; if (a) auto = window.setTimeout(() => { if (cur === key) go(a[0]); }, a[1]);
+      };
+      const k = () => SC.clientWidth / 360;
+      const glow = () => { const f = k(); HZ.innerHTML = G[cur].L.map(([x, y, w, h]) => `<i style="left:${x * f}px;top:${y * f}px;width:${w * f}px;height:${h * f}px"></i>`).join(''); clearTimeout(glowT); glowT = window.setTimeout(() => { HZ.innerHTML = ''; }, 1500); };
+      const hit = (x: number, y: number) => { let b: Link | null = null, a = 1e9; for (const l of G[cur].L) if (x >= l[0] - 4 && x <= l[0] + l[2] + 4 && y >= l[1] - 4 && y <= l[1] + l[3] + 4 && l[2] * l[3] < a) { a = l[2] * l[3]; b = l; } return b; };
+      const xy = (e: MouseEvent): [number, number] => { const b = SC.getBoundingClientRect(), f = k(); return [(e.clientX - b.left) / f, (e.clientY - b.top) / f]; };
+      const onPush = (e: Event) => PP.classList.contains('on') && (e.target as Element).closest('.ca-pp');
+      P.onclick = e => {
+        touched = true; const [x, y] = xy(e), d = document.createElement('b'), f = k();
+        d.className = 'ca-rp'; d.style.left = x * f + 'px'; d.style.top = y * f + 'px'; SC.append(d); setTimeout(() => d.remove(), 520);
+        if (onPush(e)) return go('nbtc');
+        const l = hit(x, y); if (l) go(l[4], l[4] === '@home' && cur === 'grid' && l[1] < 100); else glow();
+      };
+      P.onmousemove = e => { P.style.cursor = onPush(e) || hit(...xy(e)) ? 'pointer' : 'default'; };
+      P.onkeydown = e => { if (e.key === 'Escape') go('@back'); if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); glow(); } };
+      bs.forEach((b, i) => b.onclick = () => { touched = true; hist = [res('@home')]; go(['vl', 'near', 'cust'][i]); });
+      Z.forEach((z, i) => z.onclick = () => say(i, 'zipla'));
+      new MutationObserver(() => { forced = ''; draw(cur, 'fd'); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      new IntersectionObserver(es => { seen = es[0].isIntersecting; }, { threshold: .2 }).observe(P);
+      const tick = () => {
+        const t = performance.now();
+        if (pushAt && t > pushAt) { pushAt = 0; draw('det9', 'fd'); cur = 'det9'; r.dataset.k = cur; hist[hist.length - 1] = 'det9'; PP.classList.add('on'); say(0, 'zil'); say(1, 'zipla'); say(2, 'sevin'); txt(T.push); warm(); }
+        if (!touched && seen && !document.hidden && t - at > 2600) { at = t + 2600; glow(); }
+        setTimeout(tick, 300);
+      };
+      r.dataset.k = cur; setTimeout(warm, 1200); tick();
+    });
+  }
+</script>

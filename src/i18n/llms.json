@@ -24,6 +24,7 @@
   ["Notify me once if BTC drops below 85,000 USDT.", "one coin, price level · Plus / Pro"]
  ],
  "pages": {
+  "features/crypto-alert-app": {"line": "Try the app’s real screens on the page.", "what": "MarketAlert is a crypto alert app for iPhone and Android. You say, type or fill in what you are waiting for; MarketAlert's servers watch Binance Spot and Futures coins and send a push notification, and optionally a Telegram message, when the condition is met. The page has a phone with real app screens that visitors can tap through before downloading.", "facts": ["Alerts can be set by voice, in a written chat or with a form.", "One alert can watch a single coin or scan all coins.", "The alert list, alert details, markets page and colors can be changed in the app.", "The app is available in 11 languages."], "example": "Tell me when BTC goes above 70,000 USDT.", "faq": [["Does the app have to stay open?", "No. The servers do the watching, so notifications arrive while the app is closed."], ["Can the same alert fire again?", "Choose Once or Repeat; with Repeat the wait between two notifications is at least 15 minutes."]]},
   "features/price-alerts": {
    "line": "Set a price alert for one coin; even a brief cross counts.",
    "what": "A price alert watches the traded price of one coin on the Binance market you choose and notifies you when it reaches your target. It is the simplest alert and is included in both plans, Plus and Pro.",
@@ -171,7 +172,7 @@
    ]
   },
   "coins/ethereum-price-alert": {
-    "line": "Alerts when ETH crosses your level, or price and RSI in one alert.",
+    "line": "ETH price alerts, or price and RSI together.",
     "what": "An Ethereum price alert watches ETH/USDT or ETH/USDC on Binance Spot or Futures and notifies you by push, and optionally Telegram, when your level is reached. It is available on both plans, Plus and Pro.",
     "facts": [
       "Short wicks are caught: a dip to 2,998 that bounces back to 3,004 still fires an alert below 3,000.",
@@ -193,7 +194,7 @@
     ]
   },
   "coins/solana-price-alert": {
-    "line": "Get notified when SOL crosses your level; six sourced Solana facts.",
+    "line": "SOL price alerts with six sourced facts.",
     "what": "A Solana price alert watches SOL/USDT or SOL/USDC on Binance Spot or Futures and notifies you by push, and optionally Telegram, when your level is reached. It is available on both plans, Plus and Pro.",
     "facts": [
       "The four SOL markets are Spot USDT, Spot USDC, Futures USDT and Futures USDC; the notification title names the market.",
